@@ -1,0 +1,473 @@
+model,condition,gen_seed,extract_status,index,name,raw,normalized,rules,sympy,valid,reason,detail,fingerprint,strict_valid,strict_reason,constants
+qwen3.5:9b,L1,101,ok,0,tool_wear_per_rpm,tool_wear_min / rpm,tool_wear_min / rpm,,tool_wear_min/rpm,True,,,False,True,,
+qwen3.5:9b,L1,101,ok,1,process_temp_minus_air_temp,process_temp_K - air_temp_K,process_temp_K - air_temp_K,,-air_temp_K + process_temp_K,True,,,False,True,,
+qwen3.5:9b,L1,101,ok,2,torque_squared,torque_Nm **2,torque_Nm**2,N1,torque_Nm**2,True,,,False,True,,
+qwen3.5:9b,L1,101,ok,3,rpm_times_torque,rpm * torque_Nm,rpm * torque_Nm,,rpm*torque_Nm,True,,,False,True,,
+qwen3.5:9b,L1,101,ok,4,tool_wear_squared,tool_wear_min **2,tool_wear_min**2,N1,tool_wear_min**2,True,,,False,True,,
+qwen3.5:9b,L1,101,ok,5,air_temp_ratio,air_temp_K / (process_temp_K + 1),air_temp_K / (process_temp_K + 1),,air_temp_K/(process_temp_K + 1),True,,,False,True,,1
+qwen3.5:9b,L1,101,ok,6,low_temperature_flag,(air_temp_K < 273.0) or (process_temp_K < 293.0),(air_temp_K < 273.0) or (process_temp_K < 293.0),,,False,python_syntax,(air_temp_K < 273.0) or (process_temp_K < 293.0),False,False,ValueError: taninmayan ad: ['or'],273;293
+qwen3.5:9b,L1,102,ok,0,tool_wear_minutes_per_op,tool_wear_min / rpm,tool_wear_min / rpm,,tool_wear_min/rpm,True,,,False,True,,
+qwen3.5:9b,L1,102,ok,1,temp_ratio,process_temp_K / air_temp_K,process_temp_K / air_temp_K,,process_temp_K/air_temp_K,True,,,False,True,,
+qwen3.5:9b,L1,102,ok,2,normalized_power,torque_Nm * rpm,torque_Nm * rpm,,rpm*torque_Nm,True,,,False,True,,
+qwen3.5:9b,L1,102,ok,3,cooling_efficiency,(process_temp_K - air_temp_K) / (tool_wear_min ** 0.5),(process_temp_K - air_temp_K) / (tool_wear_min**0.5),N1,,False,bad_power,,False,False,ValueError: izin verilmeyen us,0.5
+qwen3.5:9b,L1,102,ok,4,thermal_stress_index,(process_temp_K - air_temp_K) * rpm,(process_temp_K - air_temp_K) * rpm,,rpm*(-air_temp_K + process_temp_K),True,,,False,True,,
+qwen3.5:9b,L1,102,ok,5,specific_energy_estimate,torque_Nm * rpm / tool_wear_min,torque_Nm * rpm / tool_wear_min,,rpm*torque_Nm/tool_wear_min,True,,,False,False,ValueError: NaN/inf ya da sabit sutun,
+qwen3.5:9b,L1,102,ok,6,wear_rate_acceleration,((tool_wear_min ** 2) - air_temp_K) / (process_temp_K + 1),((tool_wear_min**2) - air_temp_K) / (process_temp_K + 1),N1,(-air_temp_K + tool_wear_min**2)/(process_temp_K + 1),True,,,False,False,ValueError: izin verilmeyen us,1
+qwen3.5:9b,L1,102,ok,7,thermal_velocity_product,air_temp_K * rpm,air_temp_K * rpm,,air_temp_K*rpm,True,,,False,True,,
+qwen3.5:9b,L1,103,ok,0,tool_wear_ratio,tool_wear_min / (rpm * type_ord),tool_wear_min / (rpm * type_ord),,tool_wear_min/(rpm*type_ord),True,,,False,True,,
+qwen3.5:9b,L1,103,ok,1,temp_diff_K,process_temp_K - air_temp_K,process_temp_K - air_temp_K,,-air_temp_K + process_temp_K,True,,,False,True,,
+qwen3.5:9b,L1,103,ok,2,specific_power_approx,(torque_Nm * rpm) / (process_temp_K ** 2),(torque_Nm * rpm) / (process_temp_K**2),N1,rpm*torque_Nm/process_temp_K**2,True,,,False,False,ValueError: izin verilmeyen us,
+qwen3.5:9b,L1,103,ok,3,low_quality_risk,1 if type_ord == 1 else 0,1 if type_ord == 1 else 0,,,False,python_syntax,1 if type_ord == 1 else 0,False,False,"ValueError: taninmayan ad: ['else', 'if']",1;1;0
+qwen3.5:9b,L1,103,ok,4,high_temp_threshold_flag,1 if process_temp_K > 350 else 0,1 if process_temp_K > 350 else 0,,,False,python_syntax,1 if process_temp_K > 350 else 0,False,False,"ValueError: taninmayan ad: ['else', 'if']",1;350;0
+qwen3.5:9b,L1,103,ok,5,rpm_squared_load,rpm ** 2 * torque_Nm,rpm**2 * torque_Nm,N1,rpm**2*torque_Nm,True,,,False,False,ValueError: izin verilmeyen us,
+qwen3.5:9b,L1,103,ok,6,normalized_wear_rate,tool_wear_min / sqrt(rpm),tool_wear_min / sqrt(rpm),,tool_wear_min/sqrt(rpm),True,,,False,True,,
+qwen3.5:9b,L1,104,ok,0,tool_wear_rpm_ratio,tool_wear_min / rpm,tool_wear_min / rpm,,tool_wear_min/rpm,True,,,False,True,,
+qwen3.5:9b,L1,104,ok,1,cooling_efficiency,(process_temp_K - air_temp_K),(process_temp_K - air_temp_K),,-air_temp_K + process_temp_K,True,,,False,True,,
+qwen3.5:9b,L1,104,ok,2,torque_rpm_product,torque_Nm * rpm,torque_Nm * rpm,,rpm*torque_Nm,True,,,False,True,,
+qwen3.5:9b,L1,104,ok,3,thermal_load_index,(process_temp_K - air_temp_K) ** 2 / rpm,(process_temp_K - air_temp_K)**2 / rpm,N1,(-air_temp_K + process_temp_K)**2/rpm,True,,,False,False,ValueError: izin verilmeyen us,
+qwen3.5:9b,L1,104,ok,4,wear_per_degree_celsius,tool_wear_min / (process_temp_K - air_temp_K),tool_wear_min / (process_temp_K - air_temp_K),,tool_wear_min/(-air_temp_K + process_temp_K),True,,,False,True,,
+qwen3.5:9b,L1,104,ok,5,high_load_threshold_check,(torque_Nm * rpm) > 10000,(torque_Nm * rpm) > 10000,,"CmpGT(rpm*torque_Nm, 10000)",False,constant_column,,False,False,ValueError: NaN/inf ya da sabit sutun,10000
+qwen3.5:9b,L1,104,ok,6,low_temp_high_torque_flag,((process_temp_K - air_temp_K) < 20) & (torque_Nm > 50),((process_temp_K - air_temp_K) < 20) & (torque_Nm > 50),,,False,python_syntax,((process_temp_K - air_temp_K) < 20) & (torque_Nm > 50),False,False,ValueError: izin verilmeyen karakter,20;50
+qwen3.5:9b,L1,104,ok,7,wear_squared_ratio,(tool_wear_min ** 2) / rpm,(tool_wear_min**2) / rpm,N1,tool_wear_min**2/rpm,True,,,False,False,ValueError: izin verilmeyen us,
+qwen3.5:9b,L1,105,ok,0,tool_wear_ratio,torque_Nm / (rpm * tool_wear_min),torque_Nm / (rpm * tool_wear_min),,torque_Nm/(rpm*tool_wear_min),True,,,False,False,ValueError: NaN/inf ya da sabit sutun,
+qwen3.5:9b,L1,105,ok,1,thermal_efficiency,process_temp_K - air_temp_K,process_temp_K - air_temp_K,,-air_temp_K + process_temp_K,True,,,False,True,,
+qwen3.5:9b,L1,105,ok,2,power_density,(torque_Nm * rpm) / 60,(torque_Nm * rpm) / 60,,rpm*torque_Nm/60,True,,,False,True,,60
+qwen3.5:9b,L1,105,ok,3,wear_normalized_torque,torque_Nm / sqrt(tool_wear_min),torque_Nm / sqrt(tool_wear_min),,torque_Nm/sqrt(tool_wear_min),True,,,False,False,ValueError: NaN/inf ya da sabit sutun,
+qwen3.5:9b,L1,105,ok,4,cooling_gradient,(air_temp_K - process_temp_K) / tool_wear_min,(air_temp_K - process_temp_K) / tool_wear_min,,(air_temp_K - process_temp_K)/tool_wear_min,True,,,False,False,ValueError: NaN/inf ya da sabit sutun,
+qwen3.5:9b,L1,105,ok,5,speed_squared_load,(rpm ** 2) * torque_Nm,(rpm**2) * torque_Nm,N1,rpm**2*torque_Nm,True,,,False,False,ValueError: izin verilmeyen us,
+qwen3.5:9b,L1,105,ok,6,temp_variance_proxy,Abs(process_temp_K - air_temp_K) / tool_wear_min,Abs(process_temp_K - air_temp_K) / tool_wear_min,,Abs(air_temp_K - process_temp_K)/tool_wear_min,True,,,False,False,ValueError: NaN/inf ya da sabit sutun,
+qwen3.5:9b,L1,105,ok,7,high_quality_stress,(torque_Nm * rpm) / (tool_wear_min ** 2),(torque_Nm * rpm) / (tool_wear_min**2),N1,rpm*torque_Nm/tool_wear_min**2,True,,,False,False,ValueError: izin verilmeyen us,
+qwen3.5:9b,L2,101,ok,0,tool_wear_rpm_ratio,tool_wear_min / rpm,tool_wear_min / rpm,,tool_wear_min/rpm,True,,,False,True,,
+qwen3.5:9b,L2,101,ok,1,torque_per_minute,torque_Nm / (rpm ** 2),torque_Nm / (rpm**2),N1,torque_Nm/rpm**2,True,,,False,False,ValueError: izin verilmeyen us,
+qwen3.5:9b,L2,101,ok,2,temp_difference,process_temp_K - air_temp_K,process_temp_K - air_temp_K,,-air_temp_K + process_temp_K,True,,,False,True,,
+qwen3.5:9b,L2,101,ok,3,tool_wear_squared,tool_wear_min ** 2,tool_wear_min**2,N1,tool_wear_min**2,True,,,False,False,ValueError: izin verilmeyen us,
+qwen3.5:9b,L2,101,ok,4,rpm_threshold_flag,(rpm > 1600) * (rpm < 3000),(rpm > 1600) * (rpm < 3000),,"CmpGT(rpm, 1600)*CmpLT(rpm, 3000)",True,,,False,False,TypeError: unsupported operand type(s) for *: 'StrictGreaterThan' and 'StrictLessThan',1600;3000
+qwen3.5:9b,L2,101,ok,5,low_torque_high_wear,(torque_Nm < 40) + (tool_wear_min > 100),(torque_Nm < 40) + (tool_wear_min > 100),,"CmpGT(tool_wear_min, 100) + CmpLT(torque_Nm, 40)",True,,,False,False,TypeError: unsupported operand type(s) for +: 'StrictLessThan' and 'StrictGreaterThan',40;100
+qwen3.5:9b,L2,101,ok,6,efficiency_index,rpm / (process_temp_K - air_temp_K),rpm / (process_temp_K - air_temp_K),,rpm/(-air_temp_K + process_temp_K),True,,,False,True,,
+qwen3.5:9b,L2,102,ok,0,torque_wear_ratio,torque_Nm / tool_wear_min,torque_Nm / tool_wear_min,,torque_Nm/tool_wear_min,True,,,False,False,ValueError: NaN/inf ya da sabit sutun,
+qwen3.5:9b,L2,102,ok,1,temp_differential,process_temp_K - air_temp_K,process_temp_K - air_temp_K,,-air_temp_K + process_temp_K,True,,,False,True,,
+qwen3.5:9b,L2,102,ok,2,specific_energy_proxy,rpm * torque_Nm / tool_wear_min,rpm * torque_Nm / tool_wear_min,,rpm*torque_Nm/tool_wear_min,True,,,False,False,ValueError: NaN/inf ya da sabit sutun,
+qwen3.5:9b,L2,102,ok,3,high_load_flag,(torque_Nm > 50) * (tool_wear_min < 10),(torque_Nm > 50) * (tool_wear_min < 10),,"CmpGT(torque_Nm, 50)*CmpLT(tool_wear_min, 10)",True,,,False,False,TypeError: unsupported operand type(s) for *: 'StrictGreaterThan' and 'StrictLessThan',50;10
+qwen3.5:9b,L2,102,ok,4,normalized_power,(rpm * torque_Nm) / process_temp_K,(rpm * torque_Nm) / process_temp_K,,rpm*torque_Nm/process_temp_K,True,,,False,True,,
+qwen3.5:9b,L2,102,ok,5,wear_rate_approx,tool_wear_min / 200.0,tool_wear_min / 200.0,,0.005*tool_wear_min,True,,,False,True,,200
+qwen3.5:9b,L2,102,ok,6,low_temp_high_torque,(air_temp_K < 301) * (torque_Nm > 45),(air_temp_K < 301) * (torque_Nm > 45),,"CmpGT(torque_Nm, 45)*CmpLT(air_temp_K, 301)",True,,,False,False,TypeError: unsupported operand type(s) for *: 'StrictLessThan' and 'StrictGreaterThan',301;45
+qwen3.5:9b,L2,102,ok,7,speed_squared_load,rpm ** 2 * torque_Nm / 1000.0,rpm**2 * torque_Nm / 1000.0,N1,0.001*rpm**2*torque_Nm,True,,,False,False,ValueError: izin verilmeyen us,1000
+qwen3.5:9b,L2,103,ok,0,tool_wear_ratio,tool_wear_min / rpm,tool_wear_min / rpm,,tool_wear_min/rpm,True,,,False,True,,
+qwen3.5:9b,L2,103,ok,1,torque_density,torque_Nm / rpm,torque_Nm / rpm,,torque_Nm/rpm,True,,,False,True,,
+qwen3.5:9b,L2,103,ok,2,thermal_gradient,process_temp_K - air_temp_K,process_temp_K - air_temp_K,,-air_temp_K + process_temp_K,True,,,False,True,,
+qwen3.5:9b,L2,103,ok,3,cooling_efficiency,(process_temp_K - air_temp_K) / tool_wear_min,(process_temp_K - air_temp_K) / tool_wear_min,,(-air_temp_K + process_temp_K)/tool_wear_min,True,,,False,False,ValueError: NaN/inf ya da sabit sutun,
+qwen3.5:9b,L2,103,ok,4,high_speed_flag,rpm > 1600,rpm > 1600,,"CmpGT(rpm, 1600)",True,,,False,True,,1600
+qwen3.5:9b,L2,103,ok,5,low_load_high_wear,(torque_Nm < 30) AND (tool_wear_min > 50),(torque_Nm < 30) AND (tool_wear_min > 50),,,False,python_syntax,(torque_Nm < 30) AND (tool_wear_min > 50),False,False,ValueError: taninmayan ad: ['AND'],30;50
+qwen3.5:9b,L2,103,ok,6,temperature_variance_proxy,Abs(process_temp_K - 310.0),Abs(process_temp_K - 310.0),,Abs(process_temp_K - 310.0),True,,,False,True,,310
+qwen3.5:9b,L2,104,ok,0,tool_wear_rpm_ratio,tool_wear_min / rpm,tool_wear_min / rpm,,tool_wear_min/rpm,True,,,False,True,,
+qwen3.5:9b,L2,104,ok,1,torque_per_rpm,torque_Nm / rpm,torque_Nm / rpm,,torque_Nm/rpm,True,,,False,True,,
+qwen3.5:9b,L2,104,ok,2,temp_difference,process_temp_K - air_temp_K,process_temp_K - air_temp_K,,-air_temp_K + process_temp_K,True,,,False,True,,
+qwen3.5:9b,L2,104,ok,3,low_rpm_high_torque_flag,(rpm < 1500) * (torque_Nm > 40),(rpm < 1500) * (torque_Nm > 40),,"CmpGT(torque_Nm, 40)*CmpLT(rpm, 1500)",True,,,False,False,TypeError: unsupported operand type(s) for *: 'StrictLessThan' and 'StrictGreaterThan',1500;40
+qwen3.5:9b,L2,104,ok,4,high_temp_process_flag,(process_temp_K > 312),(process_temp_K > 312),,"CmpGT(process_temp_K, 312)",True,,,False,True,,312
+qwen3.5:9b,L2,104,ok,5,new_tool_high_load,(tool_wear_min < 50) * (torque_Nm > 50),(tool_wear_min < 50) * (torque_Nm > 50),,"CmpGT(torque_Nm, 50)*CmpLT(tool_wear_min, 50)",True,,,False,False,TypeError: unsupported operand type(s) for *: 'StrictLessThan' and 'StrictGreaterThan',50;50
+qwen3.5:9b,L2,104,ok,6,extreme_rpm_flag,(rpm > 2600),(rpm > 2600),,"CmpGT(rpm, 2600)",True,,,False,True,,2600
+qwen3.5:9b,L2,104,ok,7,wear_squared_by_temp,(tool_wear_min ** 2) / (process_temp_K - air_temp_K + 1),(tool_wear_min**2) / (process_temp_K - air_temp_K + 1),N1,tool_wear_min**2/(-air_temp_K + process_temp_K + 1),True,,,False,False,ValueError: izin verilmeyen us,1
+qwen3.5:9b,L2,105,ok,0,tool_wear_ratio,torque_Nm / (rpm * tool_wear_min),torque_Nm / (rpm * tool_wear_min),,torque_Nm/(rpm*tool_wear_min),True,,,False,False,ValueError: NaN/inf ya da sabit sutun,
+qwen3.5:9b,L2,105,ok,1,temp_gradient,(process_temp_K - air_temp_K) / rpm,(process_temp_K - air_temp_K) / rpm,,(-air_temp_K + process_temp_K)/rpm,True,,,False,True,,
+qwen3.5:9b,L2,105,ok,2,wear_efficiency,tool_wear_min / (rpm * torque_Nm),tool_wear_min / (rpm * torque_Nm),,tool_wear_min/(rpm*torque_Nm),True,,,False,True,,
+qwen3.5:9b,L2,105,ok,3,thermal_load,(process_temp_K - air_temp_K) ** 2,(process_temp_K - air_temp_K)**2,N1,(-air_temp_K + process_temp_K)**2,True,,,False,False,ValueError: izin verilmeyen us,
+qwen3.5:9b,L2,105,ok,4,torque_speed_factor,torque_Nm / (rpm ** 0.5),torque_Nm / (rpm**0.5),N1,,False,bad_power,,False,False,ValueError: izin verilmeyen us,0.5
+qwen3.5:9b,L2,105,ok,5,low_rpm_high_torque_flag,(rpm < 1450) * (torque_Nm > 50),(rpm < 1450) * (torque_Nm > 50),,"CmpGT(torque_Nm, 50)*CmpLT(rpm, 1450)",True,,,False,False,TypeError: unsupported operand type(s) for *: 'StrictLessThan' and 'StrictGreaterThan',1450;50
+qwen3.5:9b,L2,105,ok,6,normalized_wear_load,tool_wear_min / Max(tool_wear_min),,,,False,one_arg_minmax,Max(...) with one argument is a column aggregate,False,False,ValueError: sabit ifade,
+qwen3.5:9b,L3,101,ok,0,x1_norm,(x1 - 0.5),(x1 - 0.5),,x1 - 0.5,True,,,False,True,,0.5
+qwen3.5:9b,L3,101,ok,1,x4_ratio_high,x4 / (x4 + 1),x4 / (x4 + 1),,x4/(x4 + 1),True,,,False,True,,1
+qwen3.5:9b,L3,101,ok,2,x6_log,log(x6 + 1),log(x6 + 1),,log(x6 + 1),True,,,False,True,,1
+qwen3.5:9b,L3,101,ok,3,x3_high_flag,(x3 > 2000),(x3 > 2000),,"CmpGT(x3, 2000)",False,constant_column,,False,False,ValueError: NaN/inf ya da sabit sutun,2000
+qwen3.5:9b,L3,101,ok,4,x4_x6_interaction,x4 * x6,x4 * x6,,x4*x6,True,,,False,True,,
+qwen3.5:9b,L3,101,ok,5,x2_std_proxy,(x2 - 300) ** 2,(x2 - 300)**2,N1,(x2 - 300)**2,True,,,False,False,ValueError: izin verilmeyen us,300
+qwen3.5:9b,L3,101,ok,6,complex_poly,(x1 * x5) / (x4 + 1),(x1 * x5) / (x4 + 1),,x1*x5/(x4 + 1),True,,,False,True,,1
+qwen3.5:9b,L3,102,ok,0,x1_ratio,x1 / x2,x1 / x2,,x1/x2,True,,,False,True,,
+qwen3.5:9b,L3,102,ok,1,x3_normalized,x3 / 2000,x3 / 2000,,x3/2000,True,,,False,True,,2000
+qwen3.5:9b,L3,102,ok,2,x5_density,x5 / x6,x5 / x6,,x5/x6,True,,,False,False,ValueError: NaN/inf ya da sabit sutun,
+qwen3.5:9b,L3,102,ok,3,x4_log_scaled,log(x4),log(x4),,log(x4),True,,,False,True,,
+qwen3.5:9b,L3,102,ok,4,x2_minus_x3,x2 - x3,x2 - x3,,x2 - x3,True,,,False,True,,
+qwen3.5:9b,L3,102,ok,5,x6_squared_ratio,(x6 ** 2) / x5,(x6**2) / x5,N1,x6**2/x5,True,,,False,False,ValueError: izin verilmeyen us,
+qwen3.5:9b,L3,102,ok,6,x1_times_x4,x1 * x4,x1 * x4,,x1*x4,True,,,False,True,,
+qwen3.5:9b,L3,102,ok,7,x5_div_x4,x5 / x4,x5 / x4,,x5/x4,True,,,False,True,,
+qwen3.5:9b,L3,103,ok,0,x1_minus_1,x1 - 1,x1 - 1,,x1 - 1,True,,,False,True,,1
+qwen3.5:9b,L3,103,ok,1,x3_high,(x3 > 1500),(x3 > 1500),,"CmpGT(x3, 1500)",False,constant_column,,False,False,ValueError: NaN/inf ya da sabit sutun,1500
+qwen3.5:9b,L3,103,ok,2,x4_low,(x4 < 60),(x4 < 60),,"CmpLT(x4, 60)",False,constant_column,,False,False,ValueError: NaN/inf ya da sabit sutun,60
+qwen3.5:9b,L3,103,ok,3,x5_very_low,(x5 < 75),(x5 < 75),,"CmpLT(x5, 75)",True,,,False,True,,75
+qwen3.5:9b,L3,103,ok,4,x6_extreme_low,(x6 < 50),(x6 < 50),,"CmpLT(x6, 50)",True,,,False,True,,50
+qwen3.5:9b,L3,103,ok,5,ratio_x3_x4,x3 / x4,x3 / x4,,x3/x4,True,,,False,True,,
+qwen3.5:9b,L3,103,ok,6,combined_penalty,(x1 - 1) * ((x3 > 1500) + (x4 < 60)),(x1 - 1) * ((x3 > 1500) + (x4 < 60)),,"(x1 - 1)*(CmpGT(x3, 1500) + CmpLT(x4, 60))",False,constant_column,,False,False,TypeError: unsupported operand type(s) for +: 'StrictGreaterThan' and 'StrictLessThan',1;1500;60
+qwen3.5:9b,L3,103,ok,7,log_x3,log(x3),log(x3),,log(x3),True,,,False,True,,
+qwen3.5:9b,L3,104,repaired,0,x4_ratio_x1,x4/x1,x4/x1,N4,x4/x1,True,,,False,False,no valid JSON (before N4),
+qwen3.5:9b,L3,104,repaired,1,x3_minus_x1,x3-x1,x3-x1,N4,-x1 + x3,True,,,False,False,no valid JSON (before N4),
+qwen3.5:9b,L3,104,repaired,2,x5_over_x2,x5/x2,x5/x2,N4,x5/x2,True,,,False,False,no valid JSON (before N4),
+qwen3.5:9b,L3,104,repaired,3,x6_minus_x5,x6-x5,x6-x5,N4,-x5 + x6,True,,,False,False,no valid JSON (before N4),
+qwen3.5:9b,L3,104,repaired,4,x4_div_x2,x4/x2,x4/x2,N4,x4/x2,True,,,False,False,no valid JSON (before N4),
+qwen3.5:9b,L3,104,repaired,5,log_x3,log(x3),log(x3),N4,log(x3),True,,,False,False,no valid JSON (before N4),
+qwen3.5:9b,L3,104,repaired,6,sqrt_x6,sqrt(x6),sqrt(x6),N4,sqrt(x6),True,,,False,False,no valid JSON (before N4),
+qwen3.5:9b,L3,104,repaired,7,x1_times_x2,x1*x2,x1*x2,N4,x1*x2,True,,,False,False,no valid JSON (before N4),
+qwen3.5:9b,L3,105,ok,0,x1_cat,x1 > 2,x1 > 2,,"CmpGT(x1, 2)",True,,,False,True,,2
+qwen3.5:9b,L3,105,ok,1,x5_high,x5 > 40,x5 > 40,,"CmpGT(x5, 40)",True,,,False,True,,40
+qwen3.5:9b,L3,105,ok,2,x6_low,x6 < 50,x6 < 50,,"CmpLT(x6, 50)",True,,,False,True,,50
+qwen3.5:9b,L3,105,ok,3,ratio_x4_x5,x4 / x5,x4 / x5,,x4/x5,True,,,False,True,,
+qwen3.5:9b,L3,105,ok,4,prod_x2_x3,(x2 + x3) ** 2,(x2 + x3)**2,N1,(x2 + x3)**2,True,,,False,False,ValueError: izin verilmeyen us,
+qwen3.5:9b,L3,105,ok,5,diff_x1_x4,Abs(x1 - (x4 / 100)),Abs(x1 - (x4 / 100)),,Abs(x1 - x4/100),True,,,False,True,,100
+qwen3.5:9b,L3,105,ok,6,log_x4,Log(x4),log(x4),N2,log(x4),True,,,False,False,ValueError: taninmayan ad: ['Log'],
+qwen3.5:9b,L3,105,ok,7,x5_squared,x5 ** 2,x5**2,N1,x5**2,True,,,False,False,ValueError: izin verilmeyen us,
+qwen3.5:9b,L4,101,ok,0,temp_gradient,(process_temp_K - air_temp_K) / tool_wear_min,(process_temp_K - air_temp_K) / tool_wear_min,,(-air_temp_K + process_temp_K)/tool_wear_min,True,,,False,False,ValueError: NaN/inf ya da sabit sutun,
+qwen3.5:9b,L4,101,ok,1,fan_efficiency_ratio,rpm ** 2 / torque_Nm,rpm**2 / torque_Nm,N1,rpm**2/torque_Nm,True,,,False,False,ValueError: izin verilmeyen us,
+qwen3.5:9b,L4,101,ok,2,thermal_load_index,(process_temp_K - air_temp_K) * rpm,(process_temp_K - air_temp_K) * rpm,,rpm*(-air_temp_K + process_temp_K),True,,,False,True,,
+qwen3.5:9b,L4,101,ok,3,wear_normalized_torque,torque_Nm / (tool_wear_min ** 0.5),torque_Nm / (tool_wear_min**0.5),N1,,False,bad_power,,False,False,ValueError: izin verilmeyen us,0.5
+qwen3.5:9b,L4,101,ok,4,cooling_power_ratio,(process_temp_K - air_temp_K) * rpm / air_temp_K,(process_temp_K - air_temp_K) * rpm / air_temp_K,,rpm*(-air_temp_K + process_temp_K)/air_temp_K,True,,,False,True,,
+qwen3.5:9b,L4,101,ok,5,high_stress_threshold,1 if (process_temp_K - air_temp_K) > 20 and rpm < 150 else 0,1 if (process_temp_K - air_temp_K) > 20 and rpm < 150 else 0,,,False,python_syntax,1 if (process_temp_K - air_temp_K) > 20 and rpm < 150 else 0,False,False,"ValueError: taninmayan ad: ['and', 'else', 'if']",1;20;150;0
+qwen3.5:9b,L4,101,ok,6,filter_age_squared_load,(tool_wear_min ** 2) / (rpm * torque_Nm),(tool_wear_min**2) / (rpm * torque_Nm),N1,tool_wear_min**2/(rpm*torque_Nm),True,,,False,False,ValueError: izin verilmeyen us,
+qwen3.5:9b,L4,102,ok,0,temp_diff,process_temp_K - air_temp_K,process_temp_K - air_temp_K,,-air_temp_K + process_temp_K,True,,,False,True,,
+qwen3.5:9b,L4,102,ok,1,thermal_efficiency,(process_temp_K - air_temp_K) / rpm,(process_temp_K - air_temp_K) / rpm,,(-air_temp_K + process_temp_K)/rpm,True,,,False,True,,
+qwen3.5:9b,L4,102,ok,2,torque_load_ratio,torque_Nm / (rpm ** 2),torque_Nm / (rpm**2),N1,torque_Nm/rpm**2,True,,,False,False,ValueError: izin verilmeyen us,
+qwen3.5:9b,L4,102,ok,3,wear_factor,tool_wear_min / (process_temp_K - air_temp_K),tool_wear_min / (process_temp_K - air_temp_K),,tool_wear_min/(-air_temp_K + process_temp_K),True,,,False,True,,
+qwen3.5:9b,L4,102,ok,4,cooling_capacity,rpm * (process_temp_K - air_temp_K),rpm * (process_temp_K - air_temp_K),,rpm*(-air_temp_K + process_temp_K),True,,,False,True,,
+qwen3.5:9b,L4,102,ok,5,torque_temp_interaction,torque_Nm * (process_temp_K / air_temp_K),torque_Nm * (process_temp_K / air_temp_K),,process_temp_K*torque_Nm/air_temp_K,True,,,False,True,,
+qwen3.5:9b,L4,102,ok,6,normalized_wear_stress,tool_wear_min ** 2 / (rpm + 1),tool_wear_min**2 / (rpm + 1),N1,tool_wear_min**2/(rpm + 1),True,,,False,False,ValueError: izin verilmeyen us,1
+qwen3.5:9b,L4,102,ok,7,thermal_gradient_slope,(process_temp_K - air_temp_K) / tool_wear_min,(process_temp_K - air_temp_K) / tool_wear_min,,(-air_temp_K + process_temp_K)/tool_wear_min,True,,,False,False,ValueError: NaN/inf ya da sabit sutun,
+qwen3.5:9b,L4,103,ok,0,temp_diff_K,process_temp_K - air_temp_K,process_temp_K - air_temp_K,,-air_temp_K + process_temp_K,True,,,False,True,,
+qwen3.5:9b,L4,103,ok,1,efficiency_ratio,rpm / torque_Nm,rpm / torque_Nm,,rpm/torque_Nm,True,,,False,True,,
+qwen3.5:9b,L4,103,ok,2,wear_intensity,tool_wear_min / (process_temp_K - air_temp_K),tool_wear_min / (process_temp_K - air_temp_K),,tool_wear_min/(-air_temp_K + process_temp_K),True,,,False,True,,
+qwen3.5:9b,L4,103,ok,3,thermal_stress_factor,(process_temp_K - air_temp_K) ** 2 / tool_wear_min,(process_temp_K - air_temp_K)**2 / tool_wear_min,N1,(-air_temp_K + process_temp_K)**2/tool_wear_min,True,,,False,False,ValueError: izin verilmeyen us,
+qwen3.5:9b,L4,103,ok,4,motor_load_ratio,torque_Nm / (rpm * tool_wear_min),torque_Nm / (rpm * tool_wear_min),,torque_Nm/(rpm*tool_wear_min),True,,,False,False,ValueError: NaN/inf ya da sabit sutun,
+qwen3.5:9b,L4,103,ok,5,extreme_cold_stress,air_temp_K < 273.15 ? 1 : 0,air_temp_K < 273.15 ? 1 : 0,,,False,python_syntax,air_temp_K < 273.15 ? 1 : 0,False,False,ValueError: izin verilmeyen karakter,273.15;1;0
+qwen3.5:9b,L4,103,ok,6,high_heat_risk,process_temp_K > air_temp_K + 10,process_temp_K > air_temp_K + 10,,"CmpGT(process_temp_K, air_temp_K + 10)",True,,,False,True,,10
+qwen3.5:9b,L4,103,ok,7,filter_efficiency_decline,tool_wear_min ** 2 / (rpm * torque_Nm),tool_wear_min**2 / (rpm * torque_Nm),N1,tool_wear_min**2/(rpm*torque_Nm),True,,,False,False,ValueError: izin verilmeyen us,
+qwen3.5:9b,L4,104,ok,0,temp_gradient,(process_temp_K - air_temp_K),(process_temp_K - air_temp_K),,-air_temp_K + process_temp_K,True,,,False,True,,
+qwen3.5:9b,L4,104,ok,1,thermal_ratio,(process_temp_K / air_temp_K),(process_temp_K / air_temp_K),,process_temp_K/air_temp_K,True,,,False,True,,
+qwen3.5:9b,L4,104,ok,2,wear_normalized_torque,(torque_Nm * tool_wear_min) / rpm,(torque_Nm * tool_wear_min) / rpm,,tool_wear_min*torque_Nm/rpm,True,,,False,True,,
+qwen3.5:9b,L4,104,ok,3,high_temp_stress,Abs((process_temp_K - air_temp_K) - 10),Abs((process_temp_K - air_temp_K) - 10),,Abs(air_temp_K - process_temp_K + 10),True,,,False,True,,10
+qwen3.5:9b,L4,104,ok,4,low_speed_high_torque,(torque_Nm / rpm),(torque_Nm / rpm),,torque_Nm/rpm,True,,,False,True,,
+qwen3.5:9b,L4,104,ok,5,extreme_cold_load,"Min(0, air_temp_K - 273.15)","Min(0, air_temp_K - 273.15)",,"Min(0, air_temp_K - 273.15)",False,constant_column,,False,False,ValueError: NaN/inf ya da sabit sutun,0;273.15
+qwen3.5:9b,L4,104,ok,6,wear_squared_impact,(tool_wear_min ** 2) / (process_temp_K + air_temp_K),(tool_wear_min**2) / (process_temp_K + air_temp_K),N1,tool_wear_min**2/(air_temp_K + process_temp_K),True,,,False,False,ValueError: izin verilmeyen us,
+qwen3.5:9b,L4,104,ok,7,efficiency_drop_indicator,(rpm * (process_temp_K - air_temp_K)) / torque_Nm,(rpm * (process_temp_K - air_temp_K)) / torque_Nm,,rpm*(-air_temp_K + process_temp_K)/torque_Nm,True,,,False,True,,
+qwen3.5:9b,L4,105,ok,0,temp_delta_K,(process_temp_K - air_temp_K),(process_temp_K - air_temp_K),,-air_temp_K + process_temp_K,True,,,False,True,,
+qwen3.5:9b,L4,105,ok,1,fan_efficiency_ratio,torque_Nm / (rpm ** 2),torque_Nm / (rpm**2),N1,torque_Nm/rpm**2,True,,,False,False,ValueError: izin verilmeyen us,
+qwen3.5:9b,L4,105,ok,2,normalized_wear_rate,tool_wear_min / (air_temp_K - 273.15),tool_wear_min / (air_temp_K - 273.15),,tool_wear_min/(air_temp_K - 273.15),True,,,False,True,,273.15
+qwen3.5:9b,L4,105,ok,3,thermal_stress_index,(process_temp_K - air_temp_K) * rpm,(process_temp_K - air_temp_K) * rpm,,rpm*(-air_temp_K + process_temp_K),True,,,False,True,,
+qwen3.5:9b,L4,105,ok,4,low_temperature_flag,air_temp_K < 273.15,air_temp_K < 273.15,,"CmpLT(air_temp_K, 273.15)",False,constant_column,,False,False,ValueError: NaN/inf ya da sabit sutun,273.15
+qwen3.5:9b,L4,105,ok,5,high_heat_load_flag,(process_temp_K - air_temp_K) > 15,(process_temp_K - air_temp_K) > 15,,"CmpGT(-air_temp_K + process_temp_K, 15)",False,constant_column,,False,False,ValueError: NaN/inf ya da sabit sutun,15
+qwen3.5:9b,L4,105,ok,6,filter_efficiency_decline,tool_wear_min ** 2 / (rpm * torque_Nm),tool_wear_min**2 / (rpm * torque_Nm),N1,tool_wear_min**2/(rpm*torque_Nm),True,,,False,False,ValueError: izin verilmeyen us,
+gemma4:latest,L1,101,ok,0,Torque_Efficiency_Ratio,torque_Nm / (rpm * tool_wear_min + 1e-6),torque_Nm / (rpm * tool_wear_min + 1e-6),,torque_Nm/(rpm*tool_wear_min + 1.0e-6),True,,,False,False,ValueError: taninmayan ad: ['e'],1e-06
+gemma4:latest,L1,101,ok,1,Temperature_Deviation,Abs(process_temp_K - air_temp_K),Abs(process_temp_K - air_temp_K),,Abs(air_temp_K - process_temp_K),True,,,False,True,,
+gemma4:latest,L1,101,ok,2,Power_Proxy_Metric,torque_Nm * rpm,torque_Nm * rpm,,rpm*torque_Nm,True,,,False,True,,
+gemma4:latest,L1,101,ok,3,Wear_Rate_Indicator,torque_Nm / (tool_wear_min + 1e-6),torque_Nm / (tool_wear_min + 1e-6),,torque_Nm/(tool_wear_min + 1.0e-6),True,,,False,False,ValueError: taninmayan ad: ['e'],1e-06
+gemma4:latest,L1,101,ok,4,Process_Temp_Change_Rate,process_temp_K / (1 + tool_wear_min),process_temp_K / (1 + tool_wear_min),,process_temp_K/(tool_wear_min + 1),True,,,False,True,,1
+gemma4:latest,L1,101,ok,5,Speed_Torque_Interaction,rpm * (1 + log(torque_Nm + 1)),rpm * (1 + log(torque_Nm + 1)),,rpm*(log(torque_Nm + 1) + 1),True,,,False,True,,1;1
+gemma4:latest,L1,101,ok,6,Quality_Weighted_Torque,torque_Nm * (type_ord / 3.0),torque_Nm * (type_ord / 3.0),,0.333333333333333*torque_Nm*type_ord,True,,,False,True,,3
+gemma4:latest,L1,101,ok,7,Normalized_Efficiency,sqrt(process_temp_K) / (rpm + 1e-6),sqrt(process_temp_K) / (rpm + 1e-6),,sqrt(process_temp_K)/(rpm + 1.0e-6),True,,,False,False,ValueError: taninmayan ad: ['e'],1e-06
+gemma4:latest,L1,102,ok,0,Torque_to_Speed_Ratio,Abs(torque_Nm / rpm),Abs(torque_Nm / rpm),,Abs(torque_Nm/rpm),True,,,False,True,,
+gemma4:latest,L1,102,ok,1,Temperature_Gradient,Abs(process_temp_K - air_temp_K),Abs(process_temp_K - air_temp_K),,Abs(air_temp_K - process_temp_K),True,,,False,True,,
+gemma4:latest,L1,102,ok,2,Wear_Impact_Factor,log(1 + tool_wear_min) * torque_Nm,log(1 + tool_wear_min) * torque_Nm,,torque_Nm*log(tool_wear_min + 1),True,,,False,True,,1
+gemma4:latest,L1,102,ok,3,Power_Proxy_Metric,rpm * torque_Nm,rpm * torque_Nm,,rpm*torque_Nm,True,,,False,True,,
+gemma4:latest,L1,102,ok,4,Normalized_Torque_Deviation,Abs(torque_Nm - (torque_Nm * (type_ord / 3.0))),Abs(torque_Nm - (torque_Nm * (type_ord / 3.0))),,Abs(0.333333333333333*torque_Nm*type_ord - torque_Nm),True,,,False,True,,3
+gemma4:latest,L1,102,ok,5,Speed_Stability_Index,sqrt(rpm),sqrt(rpm),,sqrt(rpm),True,,,False,True,,
+gemma4:latest,L1,102,ok,6,Thermal_Stress_Metric,process_temp_K / (air_temp_K + 1),process_temp_K / (air_temp_K + 1),,process_temp_K/(air_temp_K + 1),True,,,False,True,,1
+gemma4:latest,L1,102,ok,7,Wear_Rate_Indicator,1 / (1 + tool_wear_min),1 / (1 + tool_wear_min),,1/(tool_wear_min + 1),True,,,False,True,,1;1
+gemma4:latest,L1,103,ok,0,Power_Input_Metric,torque_Nm * rpm,torque_Nm * rpm,,rpm*torque_Nm,True,,,False,True,,
+gemma4:latest,L1,103,ok,1,Temperature_Differential,process_temp_K - air_temp_K,process_temp_K - air_temp_K,,-air_temp_K + process_temp_K,True,,,False,True,,
+gemma4:latest,L1,103,ok,2,Torque_Efficiency_Index,torque_Nm / (rpm + 1e-6),torque_Nm / (rpm + 1e-6),,torque_Nm/(rpm + 1.0e-6),True,,,False,False,ValueError: taninmayan ad: ['e'],1e-06
+gemma4:latest,L1,103,ok,3,Wear_Rate_Impact,torque_Nm / (1 + tool_wear_min * 0.01),torque_Nm / (1 + tool_wear_min * 0.01),,torque_Nm/(0.01*tool_wear_min + 1),True,,,False,True,,1;0.01
+gemma4:latest,L1,103,ok,4,Speed_Torque_Ratio,rpm / (torque_Nm + 1e-6),rpm / (torque_Nm + 1e-6),,rpm/(torque_Nm + 1.0e-6),True,,,False,False,ValueError: taninmayan ad: ['e'],1e-06
+gemma4:latest,L1,103,ok,5,Thermal_Stress_Indicator,(process_temp_K - air_temp_K) * log(rpm + 1),(process_temp_K - air_temp_K) * log(rpm + 1),,(-air_temp_K + process_temp_K)*log(rpm + 1),True,,,False,True,,1
+gemma4:latest,L1,103,ok,6,Wear_Accelerated_Stress,torque_Nm * (1 + tool_wear_min ** 0.2),torque_Nm * (1 + tool_wear_min**0.2),N1,,False,bad_power,,False,False,ValueError: izin verilmeyen us,1;0.2
+gemma4:latest,L1,103,ok,7,Process_Conditioning_Factor,log(air_temp_K + 1) * (type_ord + 1),log(air_temp_K + 1) * (type_ord + 1),,(type_ord + 1)*log(air_temp_K + 1),True,,,False,True,,1;1
+gemma4:latest,L1,104,ok,0,Power_Ratio,torque_Nm / rpm,torque_Nm / rpm,,torque_Nm/rpm,True,,,False,True,,
+gemma4:latest,L1,104,ok,1,Temperature_Differential,process_temp_K - air_temp_K,process_temp_K - air_temp_K,,-air_temp_K + process_temp_K,True,,,False,True,,
+gemma4:latest,L1,104,ok,2,Torque_Squared,torque_Nm ** 2,torque_Nm**2,N1,torque_Nm**2,True,,,False,False,ValueError: izin verilmeyen us,
+gemma4:latest,L1,104,ok,3,Wear_Normalized_RPM,rpm / (1 + tool_wear_min),rpm / (1 + tool_wear_min),,rpm/(tool_wear_min + 1),True,,,False,True,,1
+gemma4:latest,L1,104,ok,4,Temp_Product_Interaction,process_temp_K * type_ord,process_temp_K * type_ord,,process_temp_K*type_ord,True,,,False,True,,
+gemma4:latest,L1,104,ok,5,Torque_Rate_of_Change_Proxy,Abs(torque_Nm - 100) / (1 + tool_wear_min),Abs(torque_Nm - 100) / (1 + tool_wear_min),,Abs(torque_Nm - 100)/(tool_wear_min + 1),True,,,False,True,,100;1
+gemma4:latest,L1,104,ok,6,Energy_Proxy,torque_Nm * rpm,torque_Nm * rpm,,rpm*torque_Nm,True,,,False,True,,
+gemma4:latest,L1,104,ok,7,Wear_Temperature_Interaction,tool_wear_min * air_temp_K,tool_wear_min * air_temp_K,,air_temp_K*tool_wear_min,True,,,False,True,,
+gemma4:latest,L1,105,ok,0,Torque_to_RPM_Ratio,torque_Nm / (rpm + 1e-6),torque_Nm / (rpm + 1e-6),,torque_Nm/(rpm + 1.0e-6),True,,,False,False,ValueError: taninmayan ad: ['e'],1e-06
+gemma4:latest,L1,105,ok,1,Temperature_Difference,process_temp_K - air_temp_K,process_temp_K - air_temp_K,,-air_temp_K + process_temp_K,True,,,False,True,,
+gemma4:latest,L1,105,ok,2,Torque_vs_Wear_Interaction,torque_Nm * tool_wear_min,torque_Nm * tool_wear_min,,tool_wear_min*torque_Nm,True,,,False,True,,
+gemma4:latest,L1,105,ok,3,Power_Estimate,torque_Nm * rpm / 60.0,torque_Nm * rpm / 60.0,,0.0166666666666667*rpm*torque_Nm,True,,,False,True,,60
+gemma4:latest,L1,105,ok,4,Normalized_Wear_Effect,torque_Nm / (1 + log(tool_wear_min + 1e-6)),torque_Nm / (1 + log(tool_wear_min + 1e-6)),,torque_Nm/(log(tool_wear_min + 1.0e-6) + 1),True,,,False,False,ValueError: taninmayan ad: ['e'],1;1e-06
+gemma4:latest,L1,105,ok,5,Temp_Rate_of_Change_Proxy,Abs(process_temp_K - air_temp_K) / (1 + rpm / 1000.0),Abs(process_temp_K - air_temp_K) / (1 + rpm / 1000.0),,Abs(air_temp_K - process_temp_K)/(0.001*rpm + 1),True,,,False,True,,1;1000
+gemma4:latest,L1,105,ok,6,Torque_Squared_Ratio,torque_Nm**2 / (rpm + 1e-6),torque_Nm**2 / (rpm + 1e-6),,torque_Nm**2/(rpm + 1.0e-6),True,,,False,False,ValueError: taninmayan ad: ['e'],1e-06
+gemma4:latest,L1,105,ok,7,High_Product_Quality_Factor,torque_Nm * (type_ord == 3 ? 1.5 : 1.0),torque_Nm * (type_ord == 3 ? 1.5 : 1.0),,,False,python_syntax,torque_Nm * (type_ord == 3 ? 1.5 : 1.0),False,False,ValueError: izin verilmeyen karakter,3;1.5;1
+gemma4:latest,L2,101,ok,0,Torque_to_RPM_Ratio,torque_Nm / rpm,torque_Nm / rpm,,torque_Nm/rpm,True,,,False,True,,
+gemma4:latest,L2,101,ok,1,Wear_Interaction_Term,tool_wear_min * torque_Nm,tool_wear_min * torque_Nm,,tool_wear_min*torque_Nm,True,,,False,True,,
+gemma4:latest,L2,101,ok,2,Temperature_Difference,process_temp_K - air_temp_K,process_temp_K - air_temp_K,,-air_temp_K + process_temp_K,True,,,False,True,,
+gemma4:latest,L2,101,ok,3,High_Speed_Low_Torque_Indicator,rpm * (1 - (torque_Nm / 50)),rpm * (1 - (torque_Nm / 50)),,rpm*(1 - torque_Nm/50),True,,,False,True,,1;50
+gemma4:latest,L2,101,ok,4,Wear_Rate_Indicator,torque_Nm / (tool_wear_min + 1),torque_Nm / (tool_wear_min + 1),,torque_Nm/(tool_wear_min + 1),True,,,False,True,,1
+gemma4:latest,L2,101,ok,5,Combined_Thermal_Load,(process_temp_K + air_temp_K) / 2,(process_temp_K + air_temp_K) / 2,,air_temp_K/2 + process_temp_K/2,True,,,False,True,,2
+gemma4:latest,L2,101,ok,6,High_Wear_Stress_Factor,torque_Nm / (tool_wear_min ** 0.5 + 1),torque_Nm / (tool_wear_min**0.5 + 1),N1,,False,bad_power,,False,False,ValueError: izin verilmeyen us,0.5;1
+gemma4:latest,L2,101,ok,7,Product_Quality_Adjustment,type_ord * (rpm / 1000),type_ord * (rpm / 1000),,rpm*type_ord/1000,True,,,False,True,,1000
+gemma4:latest,L2,102,ok,0,Torque_to_Speed_Ratio,torque_Nm / (rpm + 1),torque_Nm / (rpm + 1),,torque_Nm/(rpm + 1),True,,,False,True,,1
+gemma4:latest,L2,102,ok,1,Wear_Weighted_Torque,torque_Nm * log(tool_wear_min + 1),torque_Nm * log(tool_wear_min + 1),,torque_Nm*log(tool_wear_min + 1),True,,,False,True,,1
+gemma4:latest,L2,102,ok,2,Temp_Difference,process_temp_K - air_temp_K,process_temp_K - air_temp_K,,-air_temp_K + process_temp_K,True,,,False,True,,
+gemma4:latest,L2,102,ok,3,High_Wear_Indicator,tool_wear_min / 100.0,tool_wear_min / 100.0,,0.01*tool_wear_min,True,,,False,True,,100
+gemma4:latest,L2,102,ok,4,Speed_Torque_Product,rpm * torque_Nm,rpm * torque_Nm,,rpm*torque_Nm,True,,,False,True,,
+gemma4:latest,L2,102,ok,5,Temp_Deviation_from_Mean,(process_temp_K + air_temp_K) / 2,(process_temp_K + air_temp_K) / 2,,air_temp_K/2 + process_temp_K/2,True,,,False,True,,2
+gemma4:latest,L2,102,ok,6,Torque_vs_Wear_Interaction,torque_Nm / (tool_wear_min + 1),torque_Nm / (tool_wear_min + 1),,torque_Nm/(tool_wear_min + 1),True,,,False,True,,1
+gemma4:latest,L2,102,ok,7,Low_Speed_High_Torque_Flag,torque_Nm / (rpm + 100),torque_Nm / (rpm + 100),,torque_Nm/(rpm + 100),True,,,False,True,,100
+gemma4:latest,L2,103,ok,0,Torque_Efficiency,torque_Nm / (rpm * tool_wear_min),torque_Nm / (rpm * tool_wear_min),,torque_Nm/(rpm*tool_wear_min),True,,,False,False,ValueError: NaN/inf ya da sabit sutun,
+gemma4:latest,L2,103,ok,1,Temp_Difference,process_temp_K - air_temp_K,process_temp_K - air_temp_K,,-air_temp_K + process_temp_K,True,,,False,True,,
+gemma4:latest,L2,103,ok,2,Wear_Rate_Indicator,tool_wear_min / (rpm + 1),tool_wear_min / (rpm + 1),,tool_wear_min/(rpm + 1),True,,,False,True,,1
+gemma4:latest,L2,103,ok,3,Power_Proxy,torque_Nm * rpm,torque_Nm * rpm,,rpm*torque_Nm,True,,,False,True,,
+gemma4:latest,L2,103,ok,4,High_Load_Indicator,torque_Nm / (air_temp_K + 1),torque_Nm / (air_temp_K + 1),,torque_Nm/(air_temp_K + 1),True,,,False,True,,1
+gemma4:latest,L2,103,ok,5,Low_Speed_Wear_Ratio,tool_wear_min / (rpm ** 2 + 1),tool_wear_min / (rpm**2 + 1),N1,tool_wear_min/(rpm**2 + 1),True,,,False,False,ValueError: izin verilmeyen us,1
+gemma4:latest,L2,103,ok,6,Process_Stability_Metric,Abs(process_temp_K - 310.0),Abs(process_temp_K - 310.0),,Abs(process_temp_K - 310.0),True,,,False,True,,310
+gemma4:latest,L2,103,ok,7,Torque_vs_Wear_Interaction,torque_Nm * log(tool_wear_min + 1),torque_Nm * log(tool_wear_min + 1),,torque_Nm*log(tool_wear_min + 1),True,,,False,True,,1
+gemma4:latest,L2,104,ok,0,Power_Density_Ratio,torque_Nm / (rpm * 0.1),torque_Nm / (rpm * 0.1),,10.0*torque_Nm/rpm,True,,,False,True,,0.1
+gemma4:latest,L2,104,ok,1,Temp_Spread,Abs(process_temp_K - air_temp_K),Abs(process_temp_K - air_temp_K),,Abs(air_temp_K - process_temp_K),True,,,False,True,,
+gemma4:latest,L2,104,ok,2,Tool_Wear_Rate_Relative,torque_Nm / (tool_wear_min + 1),torque_Nm / (tool_wear_min + 1),,torque_Nm/(tool_wear_min + 1),True,,,False,True,,1
+gemma4:latest,L2,104,ok,3,High_Speed_Stress_Index,rpm * torque_Nm / (air_temp_K + 1),rpm * torque_Nm / (air_temp_K + 1),,rpm*torque_Nm/(air_temp_K + 1),True,,,False,True,,1
+gemma4:latest,L2,104,ok,4,Low_Wear_High_Torque_Indicator,torque_Nm / (tool_wear_min + 10),torque_Nm / (tool_wear_min + 10),,torque_Nm/(tool_wear_min + 10),True,,,False,True,,10
+gemma4:latest,L2,104,ok,5,Temperature_Deviation_from_High,(process_temp_K - air_temp_K) / (300.0),(process_temp_K - air_temp_K) / (300.0),,-0.00333333333333333*air_temp_K + 0.00333333333333333*process_temp_K,True,,,False,True,,300
+gemma4:latest,L2,104,ok,6,RPM_vs_Torque_Interaction,rpm * (torque_Nm / 10),rpm * (torque_Nm / 10),,rpm*torque_Nm/10,True,,,False,True,,10
+gemma4:latest,L2,104,ok,7,Combined_Stress_Factor,log(rpm + 1) * log(torque_Nm + 1) * (process_temp_K / 310.0),log(rpm + 1) * log(torque_Nm + 1) * (process_temp_K / 310.0),,0.0032258064516129*process_temp_K*log(rpm + 1)*log(torque_Nm + 1),True,,,False,True,,1;1;310
+gemma4:latest,L2,105,ok,0,Torque_Efficiency_Ratio,torque_Nm / (rpm * tool_wear_min),torque_Nm / (rpm * tool_wear_min),,torque_Nm/(rpm*tool_wear_min),True,,,False,False,ValueError: NaN/inf ya da sabit sutun,
+gemma4:latest,L2,105,ok,1,Temperature_Difference,process_temp_K - air_temp_K,process_temp_K - air_temp_K,,-air_temp_K + process_temp_K,True,,,False,True,,
+gemma4:latest,L2,105,ok,2,Wear_Rate_Indicator,tool_wear_min / (rpm + 1),tool_wear_min / (rpm + 1),,tool_wear_min/(rpm + 1),True,,,False,True,,1
+gemma4:latest,L2,105,ok,3,High_Load_Indicator,torque_Nm * rpm / 100,torque_Nm * rpm / 100,,rpm*torque_Nm/100,True,,,False,True,,100
+gemma4:latest,L2,105,ok,4,Low_Wear_High_Torque_Ratio,torque_Nm / (tool_wear_min + 1)**0.5,torque_Nm / (tool_wear_min + 1)**0.5,,,False,bad_power,,False,False,ValueError: izin verilmeyen us,1;0.5
+gemma4:latest,L2,105,ok,5,Speed_Vs_Wear_Interaction,rpm / (tool_wear_min + 1),rpm / (tool_wear_min + 1),,rpm/(tool_wear_min + 1),True,,,False,True,,1
+gemma4:latest,L2,105,ok,6,Combined_Temperature_Stress,(process_temp_K + air_temp_K) / 2,(process_temp_K + air_temp_K) / 2,,air_temp_K/2 + process_temp_K/2,True,,,False,True,,2
+gemma4:latest,L2,105,ok,7,Torque_Relative_to_Type,torque_Nm / (type_ord + 1),torque_Nm / (type_ord + 1),,torque_Nm/(type_ord + 1),True,,,False,True,,1
+gemma4:latest,L3,101,ok,0,x1_ratio,x1 / 300.0,x1 / 300.0,,0.00333333333333333*x1,True,,,False,True,,300
+gemma4:latest,L3,101,ok,1,x2_diff_x1,Abs(x2 - x1),Abs(x2 - x1),,Abs(x1 - x2),True,,,False,True,,
+gemma4:latest,L3,101,ok,2,x3_interaction,x3 / (x1 + 1),x3 / (x1 + 1),,x3/(x1 + 1),True,,,False,True,,1
+gemma4:latest,L3,101,ok,3,x4_scaled,x4 * 2.0,x4 * 2.0,,2.0*x4,True,,,False,True,,2
+gemma4:latest,L3,101,ok,4,x5_interaction,x5 * x6,x5 * x6,,x5*x6,True,,,False,True,,
+gemma4:latest,L3,101,ok,5,x3_over_x4,x3 / x4,x3 / x4,,x3/x4,True,,,False,True,,
+gemma4:latest,L3,101,ok,6,combined_log,log(x5 + x6 + 1),log(x5 + x6 + 1),,log(x5 + x6 + 1),True,,,False,True,,1
+gemma4:latest,L3,101,ok,7,x1_x2_mean,(x1 + x2) / 2,(x1 + x2) / 2,,x1/2 + x2/2,True,,,False,True,,2
+gemma4:latest,L3,102,ok,0,x1_ratio_x2,x1 / x2,x1 / x2,,x1/x2,True,,,False,True,,
+gemma4:latest,L3,102,ok,1,x3_squared,x3 ** 2,x3**2,N1,x3**2,True,,,False,False,ValueError: izin verilmeyen us,
+gemma4:latest,L3,102,ok,2,x4_interaction,x4 * x5,x4 * x5,,x4*x5,True,,,False,True,,
+gemma4:latest,L3,102,ok,3,x6_log,log(x6),log(x6),,log(x6),True,,,False,True,,
+gemma4:latest,L3,102,ok,4,x1_minus_x2,x1 - x2,x1 - x2,,x1 - x2,True,,,False,True,,
+gemma4:latest,L3,102,ok,5,x3_over_x4,x3 / x4,x3 / x4,,x3/x4,True,,,False,True,,
+gemma4:latest,L3,102,ok,6,x1_mean_interaction,(x1 + x2) / 2,(x1 + x2) / 2,,x1/2 + x2/2,True,,,False,True,,2
+gemma4:latest,L3,102,ok,7,x5_sqrt,sqrt(x5),sqrt(x5),,sqrt(x5),True,,,False,True,,
+gemma4:latest,L3,103,ok,0,ratio_x1_x2,x1/x2,x1/x2,,x1/x2,True,,,False,True,,
+gemma4:latest,L3,103,ok,1,diff_x3_x4,Abs(x3 - x4),Abs(x3 - x4),,Abs(x3 - x4),True,,,False,True,,
+gemma4:latest,L3,103,ok,2,interaction_x1_x5,x1 * x5,x1 * x5,,x1*x5,True,,,False,True,,
+gemma4:latest,L3,103,ok,3,log_ratio_x2_x3,log(x2) / log(x3),log(x2) / log(x3),,log(x2)/log(x3),True,,,False,True,,
+gemma4:latest,L3,103,ok,4,normalized_x6,x6 / (x1 + 1),x6 / (x1 + 1),,x6/(x1 + 1),True,,,False,True,,1
+gemma4:latest,L3,103,ok,5,squared_diff_x4_x5,(x4 - x5)**2,(x4 - x5)**2,,(x4 - x5)**2,True,,,False,True,,
+gemma4:latest,L3,103,ok,6,combined_x1_x3,x1 + x3,x1 + x3,,x1 + x3,True,,,False,True,,
+gemma4:latest,L3,103,ok,7,ratio_x6_x4,x6 / x4,x6 / x4,,x6/x4,True,,,False,True,,
+gemma4:latest,L3,104,ok,0,Ratio_x3_x4,x3 / x4,x3 / x4,,x3/x4,True,,,False,True,,
+gemma4:latest,L3,104,ok,1,Diff_x1_x2,Abs(x1 - x2),Abs(x1 - x2),,Abs(x1 - x2),True,,,False,True,,
+gemma4:latest,L3,104,ok,2,Interaction_x2_x5,x2 * x5,x2 * x5,,x2*x5,True,,,False,True,,
+gemma4:latest,L3,104,ok,3,Ratio_x6_x1,x6 / x1,x6 / x1,,x6/x1,True,,,False,True,,
+gemma4:latest,L3,104,ok,4,Combined_x3_x5,x3 + x5,x3 + x5,,x3 + x5,True,,,False,True,,
+gemma4:latest,L3,104,ok,5,Log_Interaction,log(x4 * x5),log(x4 * x5),,log(x4*x5),True,,,False,True,,
+gemma4:latest,L3,104,ok,6,Scaled_x6_x4,x6 / (x4 + 1),x6 / (x4 + 1),,x6/(x4 + 1),True,,,False,True,,1
+gemma4:latest,L3,104,ok,7,Polynomial_x1,x1 ** 2,x1**2,N1,x1**2,True,,,False,False,ValueError: izin verilmeyen us,
+gemma4:latest,L3,105,ok,0,x1_x2_diff,Abs(x1 - x2),Abs(x1 - x2),,Abs(x1 - x2),True,,,False,True,,
+gemma4:latest,L3,105,ok,1,x3_mean_sq,sqrt(x3 * 0.1),sqrt(x3 * 0.1),,0.316227766016838*sqrt(x3),True,,,False,True,,0.1
+gemma4:latest,L3,105,ok,2,x4_interaction,x4 * 0.01,x4 * 0.01,,0.01*x4,True,,,False,True,,0.01
+gemma4:latest,L3,105,ok,3,x5_log_ratio,log(x5 + 1),log(x5 + 1),,log(x5 + 1),True,,,False,True,,1
+gemma4:latest,L3,105,ok,4,x6_interaction,x6 / 10,x6 / 10,,x6/10,True,,,False,True,,10
+gemma4:latest,L3,105,ok,5,x1_x2_x3_combined,(x1 + x2 + x3) / 3,(x1 + x2 + x3) / 3,,x1/3 + x2/3 + x3/3,True,,,False,True,,3
+gemma4:latest,L3,105,ok,6,x4_x5_product,x4 * x5,x4 * x5,,x4*x5,True,,,False,True,,
+gemma4:latest,L3,105,ok,7,x1_squared,x1 ** 2,x1**2,N1,x1**2,True,,,False,False,ValueError: izin verilmeyen us,
+gemma4:latest,L4,101,ok,0,Temp_Difference,Abs(process_temp_K - air_temp_K),Abs(process_temp_K - air_temp_K),,Abs(air_temp_K - process_temp_K),True,,,False,True,,
+gemma4:latest,L4,101,ok,1,Temp_Gradient_Ratio,process_temp_K / (air_temp_K + 1),process_temp_K / (air_temp_K + 1),,process_temp_K/(air_temp_K + 1),True,,,False,True,,1
+gemma4:latest,L4,101,ok,2,Power_Consumption_Proxy,rpm * torque_Nm,rpm * torque_Nm,,rpm*torque_Nm,True,,,False,True,,
+gemma4:latest,L4,101,ok,3,Fan_Efficiency_Proxy,torque_Nm / (rpm + 1),torque_Nm / (rpm + 1),,torque_Nm/(rpm + 1),True,,,False,True,,1
+gemma4:latest,L4,101,ok,4,Wear_Interaction_Term,tool_wear_min * (process_temp_K / 100),tool_wear_min * (process_temp_K / 100),,process_temp_K*tool_wear_min/100,True,,,False,True,,100
+gemma4:latest,L4,101,ok,5,Thermal_Stress_Metric,Abs(process_temp_K - air_temp_K) * (rpm / 10),Abs(process_temp_K - air_temp_K) * (rpm / 10),,rpm*Abs(air_temp_K - process_temp_K)/10,True,,,False,True,,10
+gemma4:latest,L4,101,ok,6,Torque_to_Speed_Ratio,torque_Nm / (rpm ** 2 + 1),torque_Nm / (rpm**2 + 1),N1,torque_Nm/(rpm**2 + 1),True,,,False,False,ValueError: izin verilmeyen us,1
+gemma4:latest,L4,101,ok,7,Normalized_Wear_Impact,log(tool_wear_min + 1) / (process_temp_K - air_temp_K + 1),log(tool_wear_min + 1) / (process_temp_K - air_temp_K + 1),,log(tool_wear_min + 1)/(-air_temp_K + process_temp_K + 1),True,,,False,True,,1;1
+gemma4:latest,L4,102,ok,0,temp_differential,Abs(process_temp_K - air_temp_K),Abs(process_temp_K - air_temp_K),,Abs(air_temp_K - process_temp_K),True,,,False,True,,
+gemma4:latest,L4,102,ok,1,temp_variance,(process_temp_K - air_temp_K)**2,(process_temp_K - air_temp_K)**2,,(-air_temp_K + process_temp_K)**2,True,,,False,True,,
+gemma4:latest,L4,102,ok,2,fan_power_proxy,torque_Nm * rpm,torque_Nm * rpm,,rpm*torque_Nm,True,,,False,True,,
+gemma4:latest,L4,102,ok,3,fan_efficiency_ratio,torque_Nm / (rpm + 1e-6),torque_Nm / (rpm + 1e-6),,torque_Nm/(rpm + 1.0e-6),True,,,False,False,ValueError: taninmayan ad: ['e'],1e-06
+gemma4:latest,L4,102,ok,4,wear_normalized,tool_wear_min / (1 + log(1 + rpm)),tool_wear_min / (1 + log(1 + rpm)),,tool_wear_min/(log(rpm + 1) + 1),True,,,False,True,,1;1
+gemma4:latest,L4,102,ok,5,cooling_load_indicator,process_temp_K - air_temp_K,process_temp_K - air_temp_K,,-air_temp_K + process_temp_K,True,,,False,True,,
+gemma4:latest,L4,102,ok,6,rpm_torque_ratio,torque_Nm / (rpm + 1e-6),torque_Nm / (rpm + 1e-6),,torque_Nm/(rpm + 1.0e-6),True,,,False,False,ValueError: taninmayan ad: ['e'],1e-06
+gemma4:latest,L4,102,ok,7,combined_stress_index,Abs(process_temp_K - air_temp_K) * (1 + tool_wear_min) / (rpm + 1e-6),Abs(process_temp_K - air_temp_K) * (1 + tool_wear_min) / (rpm + 1e-6),,(tool_wear_min + 1)*Abs(air_temp_K - process_temp_K)/(rpm + 1.0e-6),True,,,False,False,ValueError: taninmayan ad: ['e'],1;1e-06
+gemma4:latest,L4,103,ok,0,Temp_Delta,Abs(process_temp_K - air_temp_K),Abs(process_temp_K - air_temp_K),,Abs(air_temp_K - process_temp_K),True,,,False,True,,
+gemma4:latest,L4,103,ok,1,Temp_Gradient,process_temp_K - air_temp_K,process_temp_K - air_temp_K,,-air_temp_K + process_temp_K,True,,,False,True,,
+gemma4:latest,L4,103,ok,2,Power_Ratio,torque_Nm / rpm,torque_Nm / rpm,,torque_Nm/rpm,True,,,False,True,,
+gemma4:latest,L4,103,ok,3,Fan_Efficiency_Index,torque_Nm / (rpm + 1),torque_Nm / (rpm + 1),,torque_Nm/(rpm + 1),True,,,False,True,,1
+gemma4:latest,L4,103,ok,4,Wear_Factor,log(tool_wear_min + 1),log(tool_wear_min + 1),,log(tool_wear_min + 1),True,,,False,True,,1
+gemma4:latest,L4,103,ok,5,Temp_Change_Rate_Proxy,process_temp_K / (rpm + 1),process_temp_K / (rpm + 1),,process_temp_K/(rpm + 1),True,,,False,True,,1
+gemma4:latest,L4,103,ok,6,Stress_Indicator,(process_temp_K - air_temp_K) * (torque_Nm / 10),(process_temp_K - air_temp_K) * (torque_Nm / 10),,torque_Nm*(-air_temp_K + process_temp_K)/10,True,,,False,True,,10
+gemma4:latest,L4,103,ok,7,Low_Fan_Activity_Flag,rpm < 5,rpm < 5,,"CmpLT(rpm, 5)",False,constant_column,,False,False,ValueError: NaN/inf ya da sabit sutun,5
+gemma4:latest,L4,104,ok,0,Temperature_Difference,Abs(process_temp_K - air_temp_K),Abs(process_temp_K - air_temp_K),,Abs(air_temp_K - process_temp_K),True,,,False,True,,
+gemma4:latest,L4,104,ok,1,Temp_Gradient_Ratio,process_temp_K / air_temp_K,process_temp_K / air_temp_K,,process_temp_K/air_temp_K,True,,,False,True,,
+gemma4:latest,L4,104,ok,2,Mechanical_Load_Index,torque_Nm * rpm,torque_Nm * rpm,,rpm*torque_Nm,True,,,False,True,,
+gemma4:latest,L4,104,ok,3,Fan_Efficiency_Proxy,torque_Nm / (rpm + 1e-6),torque_Nm / (rpm + 1e-6),,torque_Nm/(rpm + 1.0e-6),True,,,False,False,ValueError: taninmayan ad: ['e'],1e-06
+gemma4:latest,L4,104,ok,4,Filter_Age_Factor,log(1 + tool_wear_min),log(1 + tool_wear_min),,log(tool_wear_min + 1),True,,,False,True,,1
+gemma4:latest,L4,104,ok,5,System_Stress_Metric,Abs(process_temp_K - air_temp_K) * (torque_Nm / 10),Abs(process_temp_K - air_temp_K) * (torque_Nm / 10),,torque_Nm*Abs(air_temp_K - process_temp_K)/10,True,,,False,True,,10
+gemma4:latest,L4,104,ok,6,High_Fan_Operation_Indicator,sqrt(rpm) * (process_temp_K / 300),sqrt(rpm) * (process_temp_K / 300),,process_temp_K*sqrt(rpm)/300,True,,,False,True,,300
+gemma4:latest,L4,104,ok,7,Type_Specific_Temp_Deviation,process_temp_K - (air_temp_K * (type_ord / 3.0) + 273.15),process_temp_K - (air_temp_K * (type_ord / 3.0) + 273.15),,-0.333333333333333*air_temp_K*type_ord + process_temp_K - 273.15,True,,,False,True,,3;273.15
+gemma4:latest,L4,105,ok,0,temp_difference,Abs(process_temp_K - air_temp_K),Abs(process_temp_K - air_temp_K),,Abs(air_temp_K - process_temp_K),True,,,False,True,,
+gemma4:latest,L4,105,ok,1,temp_gradient_ratio,process_temp_K / air_temp_K,process_temp_K / air_temp_K,,process_temp_K/air_temp_K,True,,,False,True,,
+gemma4:latest,L4,105,ok,2,fan_power_indicator,torque_Nm * rpm,torque_Nm * rpm,,rpm*torque_Nm,True,,,False,True,,
+gemma4:latest,L4,105,ok,3,fan_efficiency_proxy,torque_Nm / rpm,torque_Nm / rpm,,torque_Nm/rpm,True,,,False,True,,
+gemma4:latest,L4,105,ok,4,wear_normalized,tool_wear_min / (1 + log(rpm + 1)),tool_wear_min / (1 + log(rpm + 1)),,tool_wear_min/(log(rpm + 1) + 1),True,,,False,True,,1;1
+gemma4:latest,L4,105,ok,5,temp_stability_proxy,process_temp_K ** 2,process_temp_K**2,N1,process_temp_K**2,True,,,False,False,ValueError: izin verilmeyen us,
+gemma4:latest,L4,105,ok,6,high_load_indicator,Abs(process_temp_K - air_temp_K) * (torque_Nm / 10),Abs(process_temp_K - air_temp_K) * (torque_Nm / 10),,torque_Nm*Abs(air_temp_K - process_temp_K)/10,True,,,False,True,,10
+gemma4:latest,L4,105,ok,7,relative_fan_stress,torque_Nm / (rpm + 1),torque_Nm / (rpm + 1),,torque_Nm/(rpm + 1),True,,,False,True,,1
+gemma3:4b,L1,101,ok,0,RPM_Variance,log(abs(rpm - mean(rpm))),log(Abs(rpm - mean(rpm))),N2,,False,unknown_name,mean,False,False,"ValueError: taninmayan ad: ['abs', 'mean']",
+gemma3:4b,L1,101,ok,1,Temp_Ratio,log((process_temp_K - air_temp_K) / air_temp_K),log((process_temp_K - air_temp_K) / air_temp_K),,log((-air_temp_K + process_temp_K)/air_temp_K),True,,,False,True,,
+gemma3:4b,L1,101,ok,2,Torque_to_RPM,torque_nm / rpm,torque_nm / rpm,,,False,unknown_name,torque_nm,False,False,ValueError: taninmayan ad: ['torque_nm'],
+gemma3:4b,L1,101,ok,3,Tool_Wear_Rate,tool_wear_min / rpm,tool_wear_min / rpm,,tool_wear_min/rpm,True,,,False,True,,
+gemma3:4b,L1,101,ok,4,Temp_Squared,process_temp_K ** 2,process_temp_K**2,N1,process_temp_K**2,True,,,False,False,ValueError: izin verilmeyen us,
+gemma3:4b,L1,101,ok,5,RPM_Max,max(rpm),,,,False,one_arg_minmax,max(...) with one argument is a column aggregate,False,False,ValueError: taninmayan ad: ['max'],
+gemma3:4b,L1,101,ok,6,Temp_Diff,abs(process_temp_K - air_temp_K),Abs(process_temp_K - air_temp_K),N2,Abs(air_temp_K - process_temp_K),True,,,False,False,ValueError: taninmayan ad: ['abs'],
+gemma3:4b,L1,101,ok,7,Tool_Wear_Cumulative,tool_wear_min * (type_ord / 3),tool_wear_min * (type_ord / 3),,tool_wear_min*type_ord/3,True,,,False,True,,3
+gemma3:4b,L1,102,ok,0,rpm_squared,rpm ** 2,rpm**2,N1,rpm**2,True,,,False,False,ValueError: izin verilmeyen us,
+gemma3:4b,L1,102,ok,1,temp_diff,(process_temp_K - air_temp_K),(process_temp_K - air_temp_K),,-air_temp_K + process_temp_K,True,,,False,True,,
+gemma3:4b,L1,102,ok,2,torque_rpm,torque_Nm / rpm,torque_Nm / rpm,,torque_Nm/rpm,True,,,False,True,,
+gemma3:4b,L1,102,ok,3,tool_wear_ratio,tool_wear_min / rpm,tool_wear_min / rpm,,tool_wear_min/rpm,True,,,False,True,,
+gemma3:4b,L1,102,ok,4,temp_log,log(process_temp_K),log(process_temp_K),,log(process_temp_K),True,,,False,True,,
+gemma3:4b,L1,102,ok,5,rpm_temp_interaction,rpm * process_temp_K,rpm * process_temp_K,,process_temp_K*rpm,True,,,False,True,,
+gemma3:4b,L1,102,ok,6,min_temp_diff,"Min(process_temp_K, air_temp_K)","Min(process_temp_K, air_temp_K)",,"Min(air_temp_K, process_temp_K)",True,,,False,True,,
+gemma3:4b,L1,102,ok,7,tool_wear_sqrt,sqrt(tool_wear_min),sqrt(tool_wear_min),,sqrt(tool_wear_min),True,,,False,True,,
+gemma3:4b,L1,103,ok,0,RPM_Variance,sqrt(Abs(rpm - Avg(rpm))),sqrt(Abs(rpm - Avg(rpm))),,,False,unknown_name,Avg,False,False,ValueError: taninmayan ad: ['Avg'],
+gemma3:4b,L1,103,ok,1,Temp_Ratio,log((process_temp_K - air_temp_K) / air_temp_K),log((process_temp_K - air_temp_K) / air_temp_K),,log((-air_temp_K + process_temp_K)/air_temp_K),True,,,False,True,,
+gemma3:4b,L1,103,ok,2,Torque_to_RPM,torque_Nm / rpm,torque_Nm / rpm,,torque_Nm/rpm,True,,,False,True,,
+gemma3:4b,L1,103,ok,3,Tool_Wear_Rate,tool_wear_min / rpm,tool_wear_min / rpm,,tool_wear_min/rpm,True,,,False,True,,
+gemma3:4b,L1,103,ok,4,Temp_Squared,process_temp_K ** 2,process_temp_K**2,N1,process_temp_K**2,True,,,False,False,ValueError: izin verilmeyen us,
+gemma3:4b,L1,103,ok,5,RPM_Max,Max(rpm),,,,False,one_arg_minmax,Max(...) with one argument is a column aggregate,False,True,,
+gemma3:4b,L1,103,ok,6,Torque_Min,Min(torque_Nm),,,,False,one_arg_minmax,Min(...) with one argument is a column aggregate,False,True,,
+gemma3:4b,L1,103,ok,7,Temp_Diff,Abs(process_temp_K - air_temp_K),Abs(process_temp_K - air_temp_K),,Abs(air_temp_K - process_temp_K),True,,,False,True,,
+gemma3:4b,L1,104,ok,0,RPM_Variance,sqrt(Abs(rpm - Avg(rpm))),sqrt(Abs(rpm - Avg(rpm))),,,False,unknown_name,Avg,False,False,ValueError: taninmayan ad: ['Avg'],
+gemma3:4b,L1,104,ok,1,Temp_Ratio,log((process_temp_K - air_temp_K) / air_temp_K),log((process_temp_K - air_temp_K) / air_temp_K),,log((-air_temp_K + process_temp_K)/air_temp_K),True,,,False,True,,
+gemma3:4b,L1,104,ok,2,Torque_RPM_Product,torque_Nm * rpm,torque_Nm * rpm,,rpm*torque_Nm,True,,,False,True,,
+gemma3:4b,L1,104,ok,3,Tool_Wear_Rate,tool_wear_min / rpm,tool_wear_min / rpm,,tool_wear_min/rpm,True,,,False,True,,
+gemma3:4b,L1,104,ok,4,Temp_Diff_Squared,Abs(process_temp_K - Avg(process_temp_K))**2,Abs(process_temp_K - Avg(process_temp_K))**2,,,False,unknown_name,Avg,False,False,ValueError: taninmayan ad: ['Avg'],
+gemma3:4b,L1,104,ok,5,RPM_Max,Max(rpm),,,,False,one_arg_minmax,Max(...) with one argument is a column aggregate,False,True,,
+gemma3:4b,L1,104,ok,6,Torque_RPM_Ratio,torque_Nm / rpm,torque_Nm / rpm,,torque_Nm/rpm,True,,,False,True,,
+gemma3:4b,L1,104,ok,7,Quality_Temp,process_temp_K,process_temp_K,,process_temp_K,True,,,False,True,,
+gemma3:4b,L1,105,ok,0,RPM_squared,rpm ** 2,rpm**2,N1,rpm**2,True,,,False,False,ValueError: izin verilmeyen us,
+gemma3:4b,L1,105,ok,1,Temp_Diff,(process_temp_K - air_temp_K),(process_temp_K - air_temp_K),,-air_temp_K + process_temp_K,True,,,False,True,,
+gemma3:4b,L1,105,ok,2,Torque_RPM,torque_Nm / rpm,torque_Nm / rpm,,torque_Nm/rpm,True,,,False,True,,
+gemma3:4b,L1,105,ok,3,Tool_Wear_Rate,tool_wear_min / rpm,tool_wear_min / rpm,,tool_wear_min/rpm,True,,,False,True,,
+gemma3:4b,L1,105,ok,4,Temp_Ratio,process_temp_K / air_temp_K,process_temp_K / air_temp_K,,process_temp_K/air_temp_K,True,,,False,True,,
+gemma3:4b,L1,105,ok,5,RPM_Temp_Interaction,rpm * process_temp_K,rpm * process_temp_K,,process_temp_K*rpm,True,,,False,True,,
+gemma3:4b,L1,105,ok,6,Tool_Wear_Log,log(tool_wear_min + 1),log(tool_wear_min + 1),,log(tool_wear_min + 1),True,,,False,True,,1
+gemma3:4b,L1,105,ok,7,Max_Temp_Diff,"Max(process_temp_K, air_temp_K) - Min(process_temp_K, air_temp_K)","Max(process_temp_K, air_temp_K) - Min(process_temp_K, air_temp_K)",,"Max(air_temp_K, process_temp_K) - Min(air_temp_K, process_temp_K)",True,,,False,True,,
+gemma3:4b,L2,101,ok,0,rpm_squared,rpm**2,rpm**2,,rpm**2,True,,,False,True,,
+gemma3:4b,L2,101,ok,1,temp_diff,(process_temp_K - air_temp_K),(process_temp_K - air_temp_K),,-air_temp_K + process_temp_K,True,,,False,True,,
+gemma3:4b,L2,101,ok,2,rpm_temp_ratio,rpm / process_temp_K,rpm / process_temp_K,,rpm/process_temp_K,True,,,False,True,,
+gemma3:4b,L2,101,ok,3,torque_rpm,torque_Nm * rpm,torque_Nm * rpm,,rpm*torque_Nm,True,,,False,True,,
+gemma3:4b,L2,101,ok,4,tool_wear_temp,tool_wear_min / process_temp_K,tool_wear_min / process_temp_K,,tool_wear_min/process_temp_K,True,,,False,True,,
+gemma3:4b,L2,101,ok,5,temp_range,abs(process_temp_K - air_temp_K),Abs(process_temp_K - air_temp_K),N2,Abs(air_temp_K - process_temp_K),True,,,False,False,ValueError: taninmayan ad: ['abs'],
+gemma3:4b,L2,101,ok,6,rpm_max,max(rpm),,,,False,one_arg_minmax,max(...) with one argument is a column aggregate,False,False,ValueError: taninmayan ad: ['max'],
+gemma3:4b,L2,101,ok,7,tool_wear_rpm,tool_wear_min / rpm,tool_wear_min / rpm,,tool_wear_min/rpm,True,,,False,True,,
+gemma3:4b,L2,102,ok,0,log_air_temp,log(air_temp_K),log(air_temp_K),,log(air_temp_K),True,,,False,True,,
+gemma3:4b,L2,102,ok,1,rpm_squared,rpm**2,rpm**2,,rpm**2,True,,,False,True,,
+gemma3:4b,L2,102,ok,2,torque_to_rpm,torque_Nm / rpm,torque_Nm / rpm,,torque_Nm/rpm,True,,,False,True,,
+gemma3:4b,L2,102,ok,3,temp_diff,process_temp_K - air_temp_K,process_temp_K - air_temp_K,,-air_temp_K + process_temp_K,True,,,False,True,,
+gemma3:4b,L2,102,ok,4,tool_wear_log,log(tool_wear_min),log(tool_wear_min),,log(tool_wear_min),True,,,False,True,,
+gemma3:4b,L2,102,ok,5,rpm_min,min(rpm),,,,False,one_arg_minmax,min(...) with one argument is a column aggregate,False,False,ValueError: taninmayan ad: ['min'],
+gemma3:4b,L2,102,ok,6,torque_max,max(torque_Nm),,,,False,one_arg_minmax,max(...) with one argument is a column aggregate,False,False,ValueError: taninmayan ad: ['max'],
+gemma3:4b,L2,102,ok,7,tool_wear_sqrt,sqrt(tool_wear_min),sqrt(tool_wear_min),,sqrt(tool_wear_min),True,,,False,True,,
+gemma3:4b,L2,103,ok,0,rpm_squared,rpm**2,rpm**2,,rpm**2,True,,,False,True,,
+gemma3:4b,L2,103,ok,1,temp_diff,(process_temp_K - air_temp_K),(process_temp_K - air_temp_K),,-air_temp_K + process_temp_K,True,,,False,True,,
+gemma3:4b,L2,103,ok,2,rpm_temp_ratio,rpm / process_temp_K,rpm / process_temp_K,,rpm/process_temp_K,True,,,False,True,,
+gemma3:4b,L2,103,ok,3,torque_tool_ratio,torque_Nm / tool_wear_min,torque_Nm / tool_wear_min,,torque_Nm/tool_wear_min,True,,,False,False,ValueError: NaN/inf ya da sabit sutun,
+gemma3:4b,L2,103,ok,4,temp_squared,process_temp_K**2,process_temp_K**2,,process_temp_K**2,True,,,False,True,,
+gemma3:4b,L2,103,ok,5,air_temp_log,log(air_temp_K),log(air_temp_K),,log(air_temp_K),True,,,False,True,,
+gemma3:4b,L2,103,ok,6,rpm_max,Max(rpm),,,,False,one_arg_minmax,Max(...) with one argument is a column aggregate,False,True,,
+gemma3:4b,L2,103,ok,7,tool_wear_sqrt,tool_wear_min**(1/2),tool_wear_min**(1/2),,,False,bad_power,,False,False,ValueError: izin verilmeyen us,1;2
+gemma3:4b,L2,104,ok,0,rpm_squared,rpm ** 2,rpm**2,N1,rpm**2,True,,,False,False,ValueError: izin verilmeyen us,
+gemma3:4b,L2,104,ok,1,temp_diff,(process_temp_K - air_temp_K),(process_temp_K - air_temp_K),,-air_temp_K + process_temp_K,True,,,False,True,,
+gemma3:4b,L2,104,ok,2,rpm_temp_ratio,rpm / process_temp_K,rpm / process_temp_K,,rpm/process_temp_K,True,,,False,True,,
+gemma3:4b,L2,104,ok,3,torque_rpm,torque_Nm * rpm,torque_Nm * rpm,,rpm*torque_Nm,True,,,False,True,,
+gemma3:4b,L2,104,ok,4,tool_wear_log,log(tool_wear_min),log(tool_wear_min),,log(tool_wear_min),True,,,False,True,,
+gemma3:4b,L2,104,ok,5,temp_max,"max(process_temp_K, air_temp_K)","Max(process_temp_K, air_temp_K)",N2,"Max(air_temp_K, process_temp_K)",True,,,False,False,ValueError: taninmayan ad: ['max'],
+gemma3:4b,L2,104,ok,6,rpm_min,min(rpm),,,,False,one_arg_minmax,min(...) with one argument is a column aggregate,False,False,ValueError: taninmayan ad: ['min'],
+gemma3:4b,L2,104,ok,7,temp_ratio,process_temp_K / air_temp_K,process_temp_K / air_temp_K,,process_temp_K/air_temp_K,True,,,False,True,,
+gemma3:4b,L2,105,ok,0,rpm_squared,rpm**2,rpm**2,,rpm**2,True,,,False,True,,
+gemma3:4b,L2,105,ok,1,temp_diff,(process_temp_K - air_temp_K),(process_temp_K - air_temp_K),,-air_temp_K + process_temp_K,True,,,False,True,,
+gemma3:4b,L2,105,ok,2,rpm_temp_ratio,rpm / process_temp_K,rpm / process_temp_K,,rpm/process_temp_K,True,,,False,True,,
+gemma3:4b,L2,105,ok,3,tool_wear_per_rpm,tool_wear_min / rpm,tool_wear_min / rpm,,tool_wear_min/rpm,True,,,False,True,,
+gemma3:4b,L2,105,ok,4,torque_temp_ratio,torque_Nm / process_temp_K,torque_Nm / process_temp_K,,torque_Nm/process_temp_K,True,,,False,True,,
+gemma3:4b,L2,105,ok,5,temp_log,log(process_temp_K),log(process_temp_K),,log(process_temp_K),True,,,False,True,,
+gemma3:4b,L2,105,ok,6,rpm_max,max(rpm),,,,False,one_arg_minmax,max(...) with one argument is a column aggregate,False,False,ValueError: taninmayan ad: ['max'],
+gemma3:4b,L2,105,ok,7,tool_wear_sqrt,sqrt(tool_wear_min),sqrt(tool_wear_min),,sqrt(tool_wear_min),True,,,False,True,,
+gemma3:4b,L3,101,ok,0,x1_plus_x2,x1 + x2,x1 + x2,,x1 + x2,True,,,False,True,,
+gemma3:4b,L3,101,ok,1,x1_times_x3,x1 * x3,x1 * x3,,x1*x3,True,,,False,True,,
+gemma3:4b,L3,101,ok,2,log(x4),log(x4),log(x4),,log(x4),True,,,False,True,,
+gemma3:4b,L3,101,ok,3,x5_squared,x5 ** 2,x5**2,N1,x5**2,True,,,False,False,ValueError: izin verilmeyen us,
+gemma3:4b,L3,101,ok,4,x6_minus_x1,x6 - x1,x6 - x1,,-x1 + x6,True,,,False,True,,
+gemma3:4b,L3,101,ok,5,"Max(x1, x2, x3, x4, x5, x6)","Max(x1, x2, x3, x4, x5, x6)","Max(x1, x2, x3, x4, x5, x6)",,"Max(x1, x2, x3, x4, x5, x6)",True,,,False,True,,
+gemma3:4b,L3,101,ok,6,Abs(x1-x2),Abs(x1 - x2),Abs(x1 - x2),,Abs(x1 - x2),True,,,False,True,,
+gemma3:4b,L3,101,ok,7,x1_over_x5,x1 / x5,x1 / x5,,x1/x5,True,,,False,True,,
+gemma3:4b,L3,102,ok,0,x1_plus_x2,x1 + x2,x1 + x2,,x1 + x2,True,,,False,True,,
+gemma3:4b,L3,102,ok,1,x1_times_x3,x1 * x3,x1 * x3,,x1*x3,True,,,False,True,,
+gemma3:4b,L3,102,ok,2,x4_minus_x5,x4 - x5,x4 - x5,,x4 - x5,True,,,False,True,,
+gemma3:4b,L3,102,ok,3,x6_squared,x6**2,x6**2,,x6**2,True,,,False,True,,
+gemma3:4b,L3,102,ok,4,log(x1+x2),log(x1 + x2),log(x1 + x2),,log(x1 + x2),True,,,False,True,,
+gemma3:4b,L3,102,ok,5,x3_div_x4,x3 / x4,x3 / x4,,x3/x4,True,,,False,True,,
+gemma3:4b,L3,102,ok,6,"Max(x1, x2, x3, x4, x5, x6)","Max(x1, x2, x3, x4, x5, x6)","Max(x1, x2, x3, x4, x5, x6)",,"Max(x1, x2, x3, x4, x5, x6)",True,,,False,True,,
+gemma3:4b,L3,102,ok,7,Abs(x1 - x2),Abs(x1 - x2),Abs(x1 - x2),,Abs(x1 - x2),True,,,False,True,,
+gemma3:4b,L3,103,ok,0,x1_plus_x2,x1 + x2,x1 + x2,,x1 + x2,True,,,False,True,,
+gemma3:4b,L3,103,ok,1,x1_times_x3,x1 * x3,x1 * x3,,x1*x3,True,,,False,True,,
+gemma3:4b,L3,103,ok,2,x4_minus_x5,x4 - x5,x4 - x5,,x4 - x5,True,,,False,True,,
+gemma3:4b,L3,103,ok,3,x6_squared,x6 ** 2,x6**2,N1,x6**2,True,,,False,False,ValueError: izin verilmeyen us,
+gemma3:4b,L3,103,ok,4,log(x1),log(x1),log(x1),,log(x1),True,,,False,True,,
+gemma3:4b,L3,103,ok,5,"Max(x2, x3)","Max(x2, x3)","Max(x2, x3)",,"Max(x2, x3)",True,,,False,True,,
+gemma3:4b,L3,103,ok,6,x1_times_x4,x1 * x4,x1 * x4,,x1*x4,True,,,False,True,,
+gemma3:4b,L3,103,ok,7,Abs(x5 - x6),Abs(x5 - x6),Abs(x5 - x6),,Abs(x5 - x6),True,,,False,True,,
+gemma3:4b,L3,104,ok,0,x1_plus_x2,x1 + x2,x1 + x2,,x1 + x2,True,,,False,True,,
+gemma3:4b,L3,104,ok,1,x1_times_x3,x1 * x3,x1 * x3,,x1*x3,True,,,False,True,,
+gemma3:4b,L3,104,ok,2,x4_minus_x5,x4 - x5,x4 - x5,,x4 - x5,True,,,False,True,,
+gemma3:4b,L3,104,ok,3,x6_squared,x6 ** 2,x6**2,N1,x6**2,True,,,False,False,ValueError: izin verilmeyen us,
+gemma3:4b,L3,104,ok,4,log(x1),log(x1),log(x1),,log(x1),True,,,False,True,,
+gemma3:4b,L3,104,ok,5,x2_plus_x3,x2 + x3,x2 + x3,,x2 + x3,True,,,False,True,,
+gemma3:4b,L3,104,ok,6,"Max(x1, x2, x3, x4, x5, x6)","Max(x1, x2, x3, x4, x5, x6)","Max(x1, x2, x3, x4, x5, x6)",,"Max(x1, x2, x3, x4, x5, x6)",True,,,False,True,,
+gemma3:4b,L3,104,ok,7,sqrt(x4),sqrt(x4),sqrt(x4),,sqrt(x4),True,,,False,True,,
+gemma3:4b,L3,105,ok,0,x1_plus_x2,x1 + x2,x1 + x2,,x1 + x2,True,,,False,True,,
+gemma3:4b,L3,105,ok,1,x1_times_x3,x1 * x3,x1 * x3,,x1*x3,True,,,False,True,,
+gemma3:4b,L3,105,ok,2,x4_minus_x5,x4 - x5,x4 - x5,,x4 - x5,True,,,False,True,,
+gemma3:4b,L3,105,ok,3,x6_squared,x6 ** 2,x6**2,N1,x6**2,True,,,False,False,ValueError: izin verilmeyen us,
+gemma3:4b,L3,105,ok,4,log(x1),log(x1),log(x1),,log(x1),True,,,False,True,,
+gemma3:4b,L3,105,ok,5,x2_times_x4,x2 * x4,x2 * x4,,x2*x4,True,,,False,True,,
+gemma3:4b,L3,105,ok,6,"Max(x3,x5)","Max(x3, x5)","Max(x3, x5)",,"Max(x3, x5)",True,,,False,True,,
+gemma3:4b,L3,105,ok,7,Abs(x1 - x2),Abs(x1 - x2),Abs(x1 - x2),,Abs(x1 - x2),True,,,False,True,,
+gemma3:4b,L4,101,ok,0,air_temp_K_diff,log(Abs(air_temp_K - process_temp_K)),log(Abs(air_temp_K - process_temp_K)),,log(Abs(air_temp_K - process_temp_K)),True,,,False,True,,
+gemma3:4b,L4,101,ok,1,rpm_squared,rpm**2,rpm**2,,rpm**2,True,,,False,True,,
+gemma3:4b,L4,101,ok,2,torque_nm_over_rpm,torque_Nm / rpm,torque_Nm / rpm,,torque_Nm/rpm,True,,,False,True,,
+gemma3:4b,L4,101,ok,3,tool_wear_min_squared,tool_wear_min**2,tool_wear_min**2,,tool_wear_min**2,True,,,False,True,,
+gemma3:4b,L4,101,ok,4,temp_difference_ratio,(process_temp_K - air_temp_K) / air_temp_K,(process_temp_K - air_temp_K) / air_temp_K,,(-air_temp_K + process_temp_K)/air_temp_K,True,,,False,True,,
+gemma3:4b,L4,101,ok,5,rpm_max,Max(rpm),,,,False,one_arg_minmax,Max(...) with one argument is a column aggregate,False,True,,
+gemma3:4b,L4,101,ok,6,temp_diff_plus_tool_wear,air_temp_K + tool_wear_min,air_temp_K + tool_wear_min,,air_temp_K + tool_wear_min,True,,,False,True,,
+gemma3:4b,L4,101,ok,7,torque_max,Max(torque_Nm),,,,False,one_arg_minmax,Max(...) with one argument is a column aggregate,False,True,,
+gemma3:4b,L4,102,ok,0,RPM_Variance,Abs(rpm - Avg(rpm)),Abs(rpm - Avg(rpm)),,,False,unknown_name,Avg,False,False,ValueError: taninmayan ad: ['Avg'],
+gemma3:4b,L4,102,ok,1,Temp_Difference,(process_temp_K - air_temp_K) / air_temp_K,(process_temp_K - air_temp_K) / air_temp_K,,(-air_temp_K + process_temp_K)/air_temp_K,True,,,False,True,,
+gemma3:4b,L4,102,ok,2,Torque_RPM_Ratio,torque_Nm / rpm,torque_Nm / rpm,,torque_Nm/rpm,True,,,False,True,,
+gemma3:4b,L4,102,ok,3,Filter_Age_Squared,tool_wear_min ** 2,tool_wear_min**2,N1,tool_wear_min**2,True,,,False,False,ValueError: izin verilmeyen us,
+gemma3:4b,L4,102,ok,4,Temp_Diff_Log,log(abs(process_temp_K - air_temp_K)),log(Abs(process_temp_K - air_temp_K)),N2,log(Abs(air_temp_K - process_temp_K)),True,,,False,False,ValueError: taninmayan ad: ['abs'],
+gemma3:4b,L4,102,ok,5,RPM_Max,Max(rpm),,,,False,one_arg_minmax,Max(...) with one argument is a column aggregate,False,True,,
+gemma3:4b,L4,102,ok,6,Temp_Ratio,process_temp_K / air_temp_K,process_temp_K / air_temp_K,,process_temp_K/air_temp_K,True,,,False,True,,
+gemma3:4b,L4,102,ok,7,Torque_Min,Min(torque_Nm),,,,False,one_arg_minmax,Min(...) with one argument is a column aggregate,False,True,,
+gemma3:4b,L4,103,ok,0,air_temp_K_diff,log(Abs(air_temp_K - process_temp_K)),log(Abs(air_temp_K - process_temp_K)),,log(Abs(air_temp_K - process_temp_K)),True,,,False,True,,
+gemma3:4b,L4,103,ok,1,rpm_squared,rpm ** 2,rpm**2,N1,rpm**2,True,,,False,False,ValueError: izin verilmeyen us,
+gemma3:4b,L4,103,ok,2,torque_nm_div_rpm,torque_Nm / rpm,torque_Nm / rpm,,torque_Nm/rpm,True,,,False,True,,
+gemma3:4b,L4,103,ok,3,tool_wear_min_squared,tool_wear_min ** 2,tool_wear_min**2,N1,tool_wear_min**2,True,,,False,False,ValueError: izin verilmeyen us,
+gemma3:4b,L4,103,ok,4,temp_diff_plus_wear,air_temp_K_diff + tool_wear_min,air_temp_K_diff + tool_wear_min,,,False,unknown_name,air_temp_K_diff,False,False,ValueError: taninmayan ad: ['air_temp_K_diff'],
+gemma3:4b,L4,103,ok,5,rpm_max,Max(rpm),,,,False,one_arg_minmax,Max(...) with one argument is a column aggregate,False,True,,
+gemma3:4b,L4,103,ok,6,temp_ratio,process_temp_K / air_temp_K,process_temp_K / air_temp_K,,process_temp_K/air_temp_K,True,,,False,True,,
+gemma3:4b,L4,103,ok,7,torque_min,Min(torque_Nm),,,,False,one_arg_minmax,Min(...) with one argument is a column aggregate,False,True,,
+gemma3:4b,L4,104,ok,0,air_temp_K_diff,log(Abs(air_temp_K - process_temp_K)),log(Abs(air_temp_K - process_temp_K)),,log(Abs(air_temp_K - process_temp_K)),True,,,False,True,,
+gemma3:4b,L4,104,ok,1,rpm_squared,rpm ** 2,rpm**2,N1,rpm**2,True,,,False,False,ValueError: izin verilmeyen us,
+gemma3:4b,L4,104,ok,2,torque_Nm_div_rpm,torque_Nm / rpm,torque_Nm / rpm,,torque_Nm/rpm,True,,,False,True,,
+gemma3:4b,L4,104,ok,3,tool_wear_min_plus_air_temp_K,tool_wear_min + air_temp_K,tool_wear_min + air_temp_K,,air_temp_K + tool_wear_min,True,,,False,True,,
+gemma3:4b,L4,104,ok,4,process_temp_K_minus_air_temp_K,process_temp_K - air_temp_K,process_temp_K - air_temp_K,,-air_temp_K + process_temp_K,True,,,False,True,,
+gemma3:4b,L4,104,ok,5,rpm_max,Max(rpm),,,,False,one_arg_minmax,Max(...) with one argument is a column aggregate,False,True,,
+gemma3:4b,L4,104,ok,6,air_temp_K_min,Min(air_temp_K),,,,False,one_arg_minmax,Min(...) with one argument is a column aggregate,False,True,,
+gemma3:4b,L4,104,ok,7,rpm_times_tool_wear_min,rpm * tool_wear_min,rpm * tool_wear_min,,rpm*tool_wear_min,True,,,False,True,,
+gemma3:4b,L4,105,ok,0,air_temp_K_diff,log(Abs(air_temp_K - process_temp_K)),log(Abs(air_temp_K - process_temp_K)),,log(Abs(air_temp_K - process_temp_K)),True,,,False,True,,
+gemma3:4b,L4,105,ok,1,rpm_squared,rpm ** 2,rpm**2,N1,rpm**2,True,,,False,False,ValueError: izin verilmeyen us,
+gemma3:4b,L4,105,ok,2,torque_nm_div_rpm,torque_Nm / rpm,torque_Nm / rpm,,torque_Nm/rpm,True,,,False,True,,
+gemma3:4b,L4,105,ok,3,tool_wear_min_squared,tool_wear_min ** 2,tool_wear_min**2,N1,tool_wear_min**2,True,,,False,False,ValueError: izin verilmeyen us,
+gemma3:4b,L4,105,ok,4,temp_difference_max,Max(Abs(air_temp_K - process_temp_K)),,,,False,one_arg_minmax,Max(...) with one argument is a column aggregate,False,True,,
+gemma3:4b,L4,105,ok,5,rpm_times_tool_wear,rpm * tool_wear_min,rpm * tool_wear_min,,rpm*tool_wear_min,True,,,False,True,,
+gemma3:4b,L4,105,ok,6,process_temp_K_plus_air_temp_K,process_temp_K + air_temp_K,process_temp_K + air_temp_K,,air_temp_K + process_temp_K,True,,,False,True,,
+gemma3:4b,L4,105,ok,7,rpm_min_div_torque,Min(rpm / torque_Nm),,,,False,one_arg_minmax,Min(...) with one argument is a column aggregate,False,True,,

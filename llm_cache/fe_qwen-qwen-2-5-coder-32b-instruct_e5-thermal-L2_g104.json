@@ -1,0 +1,58 @@
+{
+  "condition": "e5-thermal-L2",
+  "gen_seed": 104,
+  "prompt_sha256": "cf07c5da2e7ca1c13143c27657c1785385fb345ac0611700410b7e43795743c3",
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "request": {
+    "model": "qwen/qwen-2.5-coder-32b-instruct",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced machine-tool design and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the records of precision machine spindles, whether the spindle will fail during the next run. Very little labelled data is available.\n\nColumns:\n  material        shaft material (1 = carbon steel, 2 = stainless steel, 3 = aluminium alloy)\n  length_mm       free length of the shaft between its bearings [mm]\n  op_temp_C       shaft operating temperature [degC]\n  amb_temp_C      ambient (housing) temperature [degC]\n  clearance_um    axial clearance at assembly, cold [micrometres]\n  speed_rpm       spindle speed [rev/min]\n\n10 rows from the training data (failure = 1 means a failure occurred):\n   material  length_mm  op_temp_C  amb_temp_C  clearance_um  speed_rpm    failure\n          1        459         66        27.6           280       4062          0\n          1        543       44.5          12           267       5029          0\n          3        691       64.1        20.7            73       4100          1\n          1        323       66.1          30           251       3804          0\n          3        654       56.3        21.4            51       3302          1\n          1        106       51.8          22            60       2997          0\n          3        423       91.8        18.1            64       1653          1\n          3        523       77.1        22.8            67       1710          1\n          1        185       70.4        21.6           190       3778          0\n          3        546       94.2        10.6           263       5824          1\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal runs.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 104
+  },
+  "response": "[\n  {\"name\": \"temp_diff\", \"formula\": \"Abs(op_temp_C - amb_temp_C)\", \"reason\": \"Temperature difference may indicate thermal stress.\"},\n  {\"name\": \"speed_temp_ratio\", \"formula\": \"speed_rpm / op_temp_C\", \"reason\": \"Higher speed at higher temperatures might correlate with failure.\"},\n  {\"name\": \"clearance_ratio\", \"formula\": \"clearance_um / length_mm\", \"reason\": \"Proportional clearance might affect bearing wear.\"},\n  {\"name\": \"material_thermal_stress\", \"formula\": \"(material == 1) * (op_temp_C > 70) + (material == 2) * (op_temp_C > 80) + (material == 3) * (op_temp_C > 90)\",reason: \"Different materials have different thermal limits.\"},\n  {\"name\": \"high_speed\", \"formula\": \"speed_rpm > 4500\", \"reason\": \"High speeds can lead to increased wear and tear.\"},\n  {name: \"low_clearance\", \"formula\": \"clearance_um < 100\", \"reason\": \"Low clearance can cause excessive friction.\"},\n  {\"name\": \"overheating\", \"formula\": \"op_temp_C > 85\", \"reason\": \"Excessively high temperatures can damage the spindle.\"},\n  {\"name\": \"material_op_temp_interaction\", \"formula\": \"material * op_temp_C\", \"reason\": \"Material properties interact with operating temperature to affect lifespan.\"}\n]",
+  "finish_reason": "stop",
+  "returned_model": "qwen/qwen-2.5-coder-32b-instruct",
+  "provider": "Cloudflare",
+  "usage": {
+    "prompt_tokens": 779,
+    "completion_tokens": 317,
+    "total_tokens": 1096,
+    "cost": 0.00083114,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00083114,
+      "upstream_inference_prompt_cost": 0.00051414,
+      "upstream_inference_completions_cost": 0.000317
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795694705-Y3kTm8M8HS67pslBdkC1",
+  "elapsed_s": 9.91,
+  "created_utc": "2026-11-26T12:05:15+00:00"
+}

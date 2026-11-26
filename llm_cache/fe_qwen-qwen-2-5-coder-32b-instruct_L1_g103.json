@@ -1,0 +1,58 @@
+{
+  "condition": "L1",
+  "gen_seed": 103,
+  "prompt_sha256": "61f28dfc1de1e435444ca688100ee9dbe3e26c206b641f85b38b18082a9addeb",
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "request": {
+    "model": "qwen/qwen-2.5-coder-32b-instruct",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced manufacturing and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the process records of a CNC milling machine, whether the machine will fail in the next operation. Very little labelled data is available.\n\nColumns:\n  type_ord        product quality variant (1 = low, 2 = medium, 3 = high)\n  air_temp_K      ambient air temperature [K]\n  process_temp_K  process temperature [K]\n  rpm             spindle rotational speed [rev/min]\n  torque_Nm       spindle torque [Nm]\n  tool_wear_min   total usage time of the cutting tool [min]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal operations.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 103
+  },
+  "response": "[\n    {\"name\": \"temp_diff\", \"formula\": \"Abs(process_temp_K - air_temp_K)\", \"reason\": \"Temperature difference may indicate thermal stress.\"},\n    {\"name\": \"power_ratio\", \"formula\": \"torque_Nm / rpm\", \"reason\": \"Power ratio can highlight excessive load on the spindle.\"},\n    {\"name\": \"tool_wear_factor\", \"formula\": \"tool_wear_min / rpm\", \"reason\": \"Wear per revolution indicates tool condition.\"},\n    {\"name\": \"high_quality_load\", \"formula\": \"(type_ord > 2) * (rpm > 1000)\", \"reason\": \"High-quality products under high RPM may stress the machine.\"},\n    {\"name\": \"low_temp_stress\", \"formula\": \"(process_temp_K <300) * (rpm > 1500)\", \"reason\": \"Low process temperatures combined with high RPM can cause issues.\"},\n    {\"name\": \"log_torque\", \"formula\": \"log(torque_Nm + 1)\", \"reason\": \"Logarithmic transformation of torque to stabilize variance.\"},\n    {\"name\": \"sqrt_tool_wear\", \"formula\": \"sqrt(tool_wear_min)\", \"reason\": \"Square root of tool wear to reduce skewness.\"},\n    {\"name\": \"rpm_temp_interaction\", \"formula\": \"rpm * (process_temp_K - air_temp_K)\", \"reason\": \"Interaction term to capture combined effect of RPM and temperature difference.\"}\n]",
+  "finish_reason": "stop",
+  "returned_model": "qwen/qwen-2.5-coder-32b-instruct",
+  "provider": "Cloudflare",
+  "usage": {
+    "prompt_tokens": 388,
+    "completion_tokens": 304,
+    "total_tokens": 692,
+    "cost": 0.00056008,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00056008,
+      "upstream_inference_prompt_cost": 0.00025608,
+      "upstream_inference_completions_cost": 0.000304
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795692507-ur9PzvkUzmL40L9NMCBg",
+  "elapsed_s": 9.62,
+  "created_utc": "2026-11-26T11:28:36+00:00"
+}

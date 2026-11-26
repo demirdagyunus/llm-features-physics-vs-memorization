@@ -1,0 +1,44 @@
+{
+  "model": "gemma4:latest",
+  "model_digest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb",
+  "parameter_size": "8.0B",
+  "quantization": "Q4_K_M",
+  "condition": "e5-bearing-L1",
+  "gen_seed": 104,
+  "prompt_sha256": "61d32bd3e7afb4cdd342ddd8f33515aa359e9c012f400b14eef9b1d08bad04bf",
+  "options": {
+    "temperature": 0.7,
+    "seed": 104,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "gemma4:latest",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced rotating-equipment reliability engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the records of centrifugal pumps, whether the pump's rolling bearing will fail before the next service. Very little labelled data is available.\n\nColumns:\n  btype           bearing type (1 = ball bearing, 2 = roller bearing)\n  C_kN            basic dynamic load rating of the bearing [kN]\n  P_kN            equivalent dynamic load on the bearing [kN]\n  speed_rpm       shaft speed [rev/min]\n  hours_h         operating hours since the bearing was installed [h]\n  visc_cSt        lubricant viscosity at operating temperature [cSt]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal service intervals.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 104,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "```json\n[\n  {\n    \"name\": \"Load_to_Rating_Ratio\",\n    \"formula\": \"P_kN / C_kN\",\n    \"reason\": \"A high ratio indicates the operating load is close to or exceeding the basic dynamic load rating, suggesting increased stress.\"\n  },\n  {\n    \"name\": \"Speed_Stress_Metric\",\n    \"formula\": \"speed_rpm ** 2\",\n    \"reason\": \"Bearing stress often increases non-linearly with rotational speed, so squaring the speed captures this trend.\"\n  },\n  {\n    \"name\": \"Usage_Intensity\",\n    \"formula\": \"P_kN * speed_rpm / visc_cSt\",\n    \"reason\": \"This feature combines load, speed, and inversely relates to lubricant viscosity, approximating overall operational severity.\"\n  },\n  {\n    \"name\": \"Operating_Time_Factor\",\n    \"formula\": \"hours_h / (1 + log(visc_cSt))\",\n    \"reason\": \"It normalizes accumulated usage by the lubricant quality (viscosity), suggesting wear accumulation over time relative to lubrication effectiveness.\"\n  },\n  {\n    \"name\": \"Load_Ratio_vs_Bearing_Type\",\n    \"formula\": \"(P_kN / C_kN) * (btype == 2)\",\n    \"reason\": \"This metric specifically flags high load ratios only for roller bearings (btype=2), where failure modes might differ.\"\n  },\n  {\n    \"name\": \"High_Load_Indicator\",\n    \"formula\": \"(P_kN - C_kN) / C_kN\",\n    \"reason\": \"A positive result suggests the operating load exceeds the basic dynamic load rating, a strong indicator of potential failure.\"\n  },\n  {\n    \"name\": \"Speed_Hours_Interaction\",\n    \"formula\": \"speed_rpm * hours_h\",\n    \"reason\": \"This interaction term captures the cumulative effect of high operating speeds over extended periods of service.\"\n  },\n  {\n    \"name\": \"Viscosity_Impact_Factor\",\n    \"formula\": \"sqrt(visc_cSt) * P_kN\",\n    \"reason\": \"It links the severity of the load to the square root of the lubricant viscosity, modeling potential lubrication breakdown.\"\n  }\n]\n```",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 420,
+  "eval_count": 514,
+  "elapsed_s": 15.44,
+  "created_utc": "2026-11-26T12:28:16+00:00"
+}

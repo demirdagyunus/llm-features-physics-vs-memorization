@@ -1,0 +1,58 @@
+{
+  "condition": "L2tr",
+  "gen_seed": 105,
+  "prompt_sha256": "04be5ae76f1c2caed08336a36a3709995f72b2488d3955d1841d75ffc557dd82",
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "request": {
+    "model": "qwen/qwen-2.5-coder-32b-instruct",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Deneyimli bir imalat ve bakım mühendisi ve veri bilimcisisin."
+      },
+      {
+        "role": "user",
+        "content": "Bir CNC freze tezgâhının işlem kayıtlarından, tezgâhın bir sonraki işlemde arızalanıp arızalanmayacağını tahmin eden bir model kuruyoruz. Etiketli veri çok az.\n\nSütunlar:\n  type_ord        ürün kalite tipi (1 = düşük, 2 = orta, 3 = yüksek)\n  air_temp_K      ortam hava sıcaklığı [K]\n  process_temp_K  proses sıcaklığı [K]\n  rpm             iş mili dönüş hızı [dev/dk]\n  torque_Nm       iş mili torku [Nm]\n  tool_wear_min   kesici takımın toplam kullanım süresi [dk]\n\nEğitim verisinden 10 satır (failure = 1 tezgâhın arızalandığı anlamına gelir):\n  type_ord  air_temp_K  process_temp_K       rpm  torque_Nm  tool_wear_min   failure\n         1       297.3           308.5    1456.0       54.2          179.0         0\n         1       298.4           308.3    1433.0       62.3           20.0         1\n         1       303.0           311.3    1365.0       56.2          146.0         1\n         1       302.3           310.9    1377.0       46.8          166.0         1\n         1       296.9           307.8    1400.0       57.1          202.0         1\n         1       301.0           310.9    1570.0       34.0          192.0         0\n         3       298.8           309.9    1439.0       45.2           40.0         1\n         1       297.4           308.3    1366.0       45.5           11.0         0\n         1       297.0           308.3    1399.0       59.0          135.0         0\n         2       300.5           311.6    1658.0       30.4          170.0         0\n\nGörev: Bu sütunlardan türetilen, arızaları normal işlemlerden ayırmaya yardım edecek EN FAZLA 8 yeni özellik öner.\n\nKurallar:\n- Yalnızca şu işlemleri kullan: + - * / ( ) log Abs sqrt Min Max, < ve > karşılaştırmaları ve **2 ya da **3 biçiminde yazılmış üsler\n- Yalnızca yukarıdaki sütun adlarını ve sayıları kullan\n- Her formül bir seferde tek bir satır için, o satırdaki değerlerden hesaplanır. Bir sütunun tamamına ait istatistik kullanma (ortalama ya da toplam yok, tek bir sütunun Min'i ya da Max'ı yok); Min ve Max iki ya da daha fazla değeri karşılaştırmalı, ör. Max(a, b)\n- (a > b) gibi bir karşılaştırma doğruysa 1, yanlışsa 0 verir; koşulları çarparak birleştir, ör. (a > 5) * (b < 3). if/else, and, or, ==, & ya da ?: yazma\n- Karekök için sqrt(...) kullan; **0.5 gibi başka üsler yazma\n- Yanıtın YALNIZCA bir JSON dizisi olsun, başka metin yazma:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"tek cümle\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 105
+  },
+  "response": "[\n    {\"name\": \"temp_diff\", \"formula\": \"process_temp_K - air_temp_K\", \"reason\": \"Proses sıcaklığının ortam sıcaklığından farkı, ısı yönetimi açısından önemlidir.\"},\n    {\"name\": \"torque_per_rpm\", \"formula\": \"torque_Nm / rpm\", \"reason\": \"Dönüş hızına göre tork oranı, motorun etkinliğini gösterir.\"},\n    {\"name\": \"wear_ratio\", \"formula\": \"tool_wear_min / rpm\", \"reason\": \"Kesici takımın kullanım süresinin dönüş hızına göre oranı, takımın dayanımını belirtir.\"},\n    {\"name\": \"temp_product\", \"formula\": \"air_temp_K * process_temp_K\", \"reason\": \"Ortam ve proses sıcaklıklarının çarpımı, ısı etkilerinin bir göstergesi olabilir.\"},\n    {\"name\": \"rpm_squared\", \"formula\": \"rpm **2\", \"reason\": \"Dönüş hızının karesi, motorun enerji tüketimini ve mekanik stresini yansıtır.\"},\n    {\"name\": \"torque_cubed\", \"formula\": \"torque_Nm **3\", \"reason\": \"Torkun kübü, uygulanan kuvvetin etkisini vurgular.\"},\n    {\"name\": \"high_torque_high_temp\", \"formula\": \"(torque_Nm > 50) * (process_temp_K > 309)\", \"reason\": \"Yüksek tork ve proses sıcaklığında arızaların olması beklenir.\"},\n    {\"name\": \"low_air_temp_high_process_temp\", \"formula\": \"(air_temp_K < 300) * (process_temp_K > 310)\", \"reason\": \"Ortam sıcaklığının düşükken proses sıcaklığının yüksek olması potansiyel bir risk oluşturabilir.\"}\n]",
+  "finish_reason": "stop",
+  "returned_model": "qwen/qwen-2.5-coder-32b-instruct",
+  "provider": "Cloudflare",
+  "usage": {
+    "prompt_tokens": 1005,
+    "completion_tokens": 408,
+    "total_tokens": 1413,
+    "cost": 0.0010713,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0010713,
+      "upstream_inference_prompt_cost": 0.0006633,
+      "upstream_inference_completions_cost": 0.000408
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795699442-27cGZKMrHTGgLinGJOSz",
+  "elapsed_s": 13.32,
+  "created_utc": "2026-11-26T13:24:14+00:00"
+}

@@ -1,0 +1,226 @@
+model,dataset,condition,gen_seed,status,n_formulas,provider,finish
+qwen/qwen-2.5-coder-32b-instruct,archard,L1,101,bad_items,0,Cloudflare,stop
+qwen/qwen-2.5-coder-32b-instruct,archard,L1,102,bad_items,0,Cloudflare,stop
+qwen/qwen-2.5-coder-32b-instruct,archard,L1,103,ok,8,Cloudflare,stop
+qwen/qwen-2.5-coder-32b-instruct,archard,L1,104,ok,8,Cloudflare,stop
+qwen/qwen-2.5-coder-32b-instruct,archard,L1,105,bad_items,0,Cloudflare,stop
+qwen/qwen-2.5-coder-32b-instruct,archard,L2,101,bad_items,0,Cloudflare,stop
+qwen/qwen-2.5-coder-32b-instruct,archard,L2,102,bad_items,0,Cloudflare,stop
+qwen/qwen-2.5-coder-32b-instruct,archard,L2,103,bad_items,0,Cloudflare,stop
+qwen/qwen-2.5-coder-32b-instruct,archard,L2,104,ok,8,Cloudflare,stop
+qwen/qwen-2.5-coder-32b-instruct,archard,L2,105,ok,8,Cloudflare,stop
+qwen/qwen-2.5-coder-32b-instruct,archard,L3,101,ok,8,Cloudflare,stop
+qwen/qwen-2.5-coder-32b-instruct,archard,L3,102,ok,8,Cloudflare,stop
+qwen/qwen-2.5-coder-32b-instruct,archard,L3,103,ok,8,Cloudflare,stop
+qwen/qwen-2.5-coder-32b-instruct,archard,L3,104,ok,8,Cloudflare,stop
+qwen/qwen-2.5-coder-32b-instruct,archard,L3,105,ok,8,Cloudflare,stop
+qwen/qwen-2.5-coder-32b-instruct,thermal,L1,101,bad_items,0,Cloudflare,stop
+qwen/qwen-2.5-coder-32b-instruct,thermal,L1,102,bad_items,0,Cloudflare,stop
+qwen/qwen-2.5-coder-32b-instruct,thermal,L1,103,ok,8,Cloudflare,stop
+qwen/qwen-2.5-coder-32b-instruct,thermal,L1,104,bad_items,0,Cloudflare,stop
+qwen/qwen-2.5-coder-32b-instruct,thermal,L1,105,bad_items,0,Cloudflare,stop
+qwen/qwen-2.5-coder-32b-instruct,thermal,L2,101,bad_items,0,Cloudflare,stop
+qwen/qwen-2.5-coder-32b-instruct,thermal,L2,102,bad_items,0,Cloudflare,stop
+qwen/qwen-2.5-coder-32b-instruct,thermal,L2,103,bad_items,0,Cloudflare,stop
+qwen/qwen-2.5-coder-32b-instruct,thermal,L2,104,bad_items,0,Cloudflare,stop
+qwen/qwen-2.5-coder-32b-instruct,thermal,L2,105,bad_items,0,Cloudflare,stop
+qwen/qwen-2.5-coder-32b-instruct,thermal,L3,101,ok,8,Cloudflare,stop
+qwen/qwen-2.5-coder-32b-instruct,thermal,L3,102,bad_items,0,Cloudflare,stop
+qwen/qwen-2.5-coder-32b-instruct,thermal,L3,103,ok,8,Cloudflare,stop
+qwen/qwen-2.5-coder-32b-instruct,thermal,L3,104,ok,8,Cloudflare,stop
+qwen/qwen-2.5-coder-32b-instruct,thermal,L3,105,ok,8,Cloudflare,stop
+qwen/qwen-2.5-coder-32b-instruct,bearing,L1,101,bad_items,0,Cloudflare,stop
+qwen/qwen-2.5-coder-32b-instruct,bearing,L1,102,bad_items,0,Cloudflare,stop
+qwen/qwen-2.5-coder-32b-instruct,bearing,L1,103,bad_items,0,Cloudflare,stop
+qwen/qwen-2.5-coder-32b-instruct,bearing,L1,104,bad_items,0,Cloudflare,stop
+qwen/qwen-2.5-coder-32b-instruct,bearing,L1,105,bad_items,0,Cloudflare,stop
+qwen/qwen-2.5-coder-32b-instruct,bearing,L2,101,bad_items,0,Cloudflare,stop
+qwen/qwen-2.5-coder-32b-instruct,bearing,L2,102,bad_items,0,Cloudflare,stop
+qwen/qwen-2.5-coder-32b-instruct,bearing,L2,103,bad_items,0,Cloudflare,stop
+qwen/qwen-2.5-coder-32b-instruct,bearing,L2,104,bad_items,0,Cloudflare,stop
+qwen/qwen-2.5-coder-32b-instruct,bearing,L2,105,bad_items,0,Cloudflare,stop
+qwen/qwen-2.5-coder-32b-instruct,bearing,L3,101,bad_items,0,Cloudflare,stop
+qwen/qwen-2.5-coder-32b-instruct,bearing,L3,102,ok,8,Cloudflare,stop
+qwen/qwen-2.5-coder-32b-instruct,bearing,L3,103,ok,8,Cloudflare,stop
+qwen/qwen-2.5-coder-32b-instruct,bearing,L3,104,ok,8,Cloudflare,stop
+qwen/qwen-2.5-coder-32b-instruct,bearing,L3,105,ok,8,Cloudflare,stop
+meta-llama/llama-3.3-70b-instruct,archard,L1,101,ok,8,Groq,stop
+meta-llama/llama-3.3-70b-instruct,archard,L1,102,bad_items,0,Groq,stop
+meta-llama/llama-3.3-70b-instruct,archard,L1,103,bad_items,0,Groq,stop
+meta-llama/llama-3.3-70b-instruct,archard,L1,104,ok,8,Groq,stop
+meta-llama/llama-3.3-70b-instruct,archard,L1,105,bad_items,0,CoreWeave,stop
+meta-llama/llama-3.3-70b-instruct,archard,L2,101,bad_items,0,Groq,stop
+meta-llama/llama-3.3-70b-instruct,archard,L2,102,bad_items,0,CoreWeave,stop
+meta-llama/llama-3.3-70b-instruct,archard,L2,103,bad_items,0,CoreWeave,stop
+meta-llama/llama-3.3-70b-instruct,archard,L2,104,ok,8,Groq,stop
+meta-llama/llama-3.3-70b-instruct,archard,L2,105,ok,8,Cloudflare,stop
+meta-llama/llama-3.3-70b-instruct,archard,L3,101,bad_items,0,Groq,stop
+meta-llama/llama-3.3-70b-instruct,archard,L3,102,ok,8,Groq,stop
+meta-llama/llama-3.3-70b-instruct,archard,L3,103,ok,8,Groq,stop
+meta-llama/llama-3.3-70b-instruct,archard,L3,104,bad_items,0,Cloudflare,stop
+meta-llama/llama-3.3-70b-instruct,archard,L3,105,ok,8,Groq,stop
+meta-llama/llama-3.3-70b-instruct,thermal,L1,101,bad_items,0,Groq,stop
+meta-llama/llama-3.3-70b-instruct,thermal,L1,102,bad_items,0,CoreWeave,stop
+meta-llama/llama-3.3-70b-instruct,thermal,L1,103,bad_items,0,Cloudflare,stop
+meta-llama/llama-3.3-70b-instruct,thermal,L1,104,bad_items,0,Groq,stop
+meta-llama/llama-3.3-70b-instruct,thermal,L1,105,ok,8,CoreWeave,stop
+meta-llama/llama-3.3-70b-instruct,thermal,L2,101,ok,8,CoreWeave,stop
+meta-llama/llama-3.3-70b-instruct,thermal,L2,102,ok,8,CoreWeave,stop
+meta-llama/llama-3.3-70b-instruct,thermal,L2,103,ok,8,CoreWeave,stop
+meta-llama/llama-3.3-70b-instruct,thermal,L2,104,ok,8,Parasail,stop
+meta-llama/llama-3.3-70b-instruct,thermal,L2,105,bad_items,0,CoreWeave,stop
+meta-llama/llama-3.3-70b-instruct,thermal,L3,101,bad_items,0,Cloudflare,stop
+meta-llama/llama-3.3-70b-instruct,thermal,L3,102,bad_items,0,Cloudflare,stop
+meta-llama/llama-3.3-70b-instruct,thermal,L3,103,bad_items,0,Groq,stop
+meta-llama/llama-3.3-70b-instruct,thermal,L3,104,ok,8,Groq,stop
+meta-llama/llama-3.3-70b-instruct,thermal,L3,105,bad_items,0,Groq,stop
+meta-llama/llama-3.3-70b-instruct,bearing,L1,101,bad_items,0,Cloudflare,stop
+meta-llama/llama-3.3-70b-instruct,bearing,L1,102,bad_items,0,Cloudflare,stop
+meta-llama/llama-3.3-70b-instruct,bearing,L1,103,ok,8,CoreWeave,stop
+meta-llama/llama-3.3-70b-instruct,bearing,L1,104,ok,8,CoreWeave,stop
+meta-llama/llama-3.3-70b-instruct,bearing,L1,105,ok,8,Parasail,stop
+meta-llama/llama-3.3-70b-instruct,bearing,L2,101,bad_items,0,CoreWeave,stop
+meta-llama/llama-3.3-70b-instruct,bearing,L2,102,ok,8,Groq,stop
+meta-llama/llama-3.3-70b-instruct,bearing,L2,103,bad_items,0,CoreWeave,stop
+meta-llama/llama-3.3-70b-instruct,bearing,L2,104,ok,8,Groq,stop
+meta-llama/llama-3.3-70b-instruct,bearing,L2,105,ok,8,CoreWeave,stop
+meta-llama/llama-3.3-70b-instruct,bearing,L3,101,ok,8,Parasail,stop
+meta-llama/llama-3.3-70b-instruct,bearing,L3,102,bad_items,0,CoreWeave,stop
+meta-llama/llama-3.3-70b-instruct,bearing,L3,103,ok,8,Groq,stop
+meta-llama/llama-3.3-70b-instruct,bearing,L3,104,bad_items,0,Cloudflare,stop
+meta-llama/llama-3.3-70b-instruct,bearing,L3,105,ok,8,Groq,stop
+deepseek/deepseek-chat-v3-0324,archard,L1,101,ok,8,Featherless,stop
+deepseek/deepseek-chat-v3-0324,archard,L1,102,ok,8,Featherless,stop
+deepseek/deepseek-chat-v3-0324,archard,L1,103,ok,8,Featherless,stop
+deepseek/deepseek-chat-v3-0324,archard,L1,104,ok,8,Featherless,stop
+deepseek/deepseek-chat-v3-0324,archard,L1,105,ok,8,Featherless,stop
+deepseek/deepseek-chat-v3-0324,archard,L2,101,ok,8,Featherless,stop
+deepseek/deepseek-chat-v3-0324,archard,L2,102,ok,8,Featherless,stop
+deepseek/deepseek-chat-v3-0324,archard,L2,103,ok,8,Featherless,stop
+deepseek/deepseek-chat-v3-0324,archard,L2,104,ok,8,Featherless,stop
+deepseek/deepseek-chat-v3-0324,archard,L2,105,ok,8,Featherless,stop
+deepseek/deepseek-chat-v3-0324,archard,L3,101,ok,8,Featherless,stop
+deepseek/deepseek-chat-v3-0324,archard,L3,102,ok,8,Featherless,stop
+deepseek/deepseek-chat-v3-0324,archard,L3,103,ok,8,Featherless,stop
+deepseek/deepseek-chat-v3-0324,archard,L3,104,ok,8,Featherless,stop
+deepseek/deepseek-chat-v3-0324,archard,L3,105,ok,8,Featherless,stop
+deepseek/deepseek-chat-v3-0324,thermal,L1,101,ok,8,Featherless,stop
+deepseek/deepseek-chat-v3-0324,thermal,L1,102,ok,8,Featherless,stop
+deepseek/deepseek-chat-v3-0324,thermal,L1,103,ok,8,Featherless,stop
+deepseek/deepseek-chat-v3-0324,thermal,L1,104,ok,8,Featherless,stop
+deepseek/deepseek-chat-v3-0324,thermal,L1,105,ok,8,Featherless,stop
+deepseek/deepseek-chat-v3-0324,thermal,L2,101,ok,8,Featherless,stop
+deepseek/deepseek-chat-v3-0324,thermal,L2,102,ok,8,Featherless,stop
+deepseek/deepseek-chat-v3-0324,thermal,L2,103,ok,8,Featherless,stop
+deepseek/deepseek-chat-v3-0324,thermal,L2,104,ok,8,Featherless,stop
+deepseek/deepseek-chat-v3-0324,thermal,L2,105,ok,8,Featherless,stop
+deepseek/deepseek-chat-v3-0324,thermal,L3,101,ok,8,Featherless,stop
+deepseek/deepseek-chat-v3-0324,thermal,L3,102,ok,8,Featherless,stop
+deepseek/deepseek-chat-v3-0324,thermal,L3,103,ok,8,Featherless,stop
+deepseek/deepseek-chat-v3-0324,thermal,L3,104,ok,8,Featherless,stop
+deepseek/deepseek-chat-v3-0324,thermal,L3,105,ok,8,Featherless,stop
+deepseek/deepseek-chat-v3-0324,bearing,L1,101,ok,8,Featherless,stop
+deepseek/deepseek-chat-v3-0324,bearing,L1,102,ok,8,Featherless,stop
+deepseek/deepseek-chat-v3-0324,bearing,L1,103,ok,8,Featherless,stop
+deepseek/deepseek-chat-v3-0324,bearing,L1,104,ok,8,Featherless,stop
+deepseek/deepseek-chat-v3-0324,bearing,L1,105,ok,8,Featherless,stop
+deepseek/deepseek-chat-v3-0324,bearing,L2,101,ok,8,Featherless,stop
+deepseek/deepseek-chat-v3-0324,bearing,L2,102,ok,8,Featherless,stop
+deepseek/deepseek-chat-v3-0324,bearing,L2,103,ok,8,Featherless,stop
+deepseek/deepseek-chat-v3-0324,bearing,L2,104,ok,8,Featherless,stop
+deepseek/deepseek-chat-v3-0324,bearing,L2,105,ok,8,Featherless,stop
+deepseek/deepseek-chat-v3-0324,bearing,L3,101,ok,8,Featherless,stop
+deepseek/deepseek-chat-v3-0324,bearing,L3,102,ok,8,Featherless,stop
+deepseek/deepseek-chat-v3-0324,bearing,L3,103,ok,8,Featherless,stop
+deepseek/deepseek-chat-v3-0324,bearing,L3,104,ok,8,Featherless,stop
+deepseek/deepseek-chat-v3-0324,bearing,L3,105,ok,8,Featherless,stop
+openai/gpt-4.1,archard,L1,101,ok,8,OpenAI,stop
+openai/gpt-4.1,archard,L1,102,ok,8,OpenAI,stop
+openai/gpt-4.1,archard,L1,103,ok,8,OpenAI,stop
+openai/gpt-4.1,archard,L1,104,ok,8,OpenAI,stop
+openai/gpt-4.1,archard,L1,105,ok,8,OpenAI,stop
+openai/gpt-4.1,archard,L2,101,ok,8,OpenAI,stop
+openai/gpt-4.1,archard,L2,102,ok,8,OpenAI,stop
+openai/gpt-4.1,archard,L2,103,ok,8,OpenAI,stop
+openai/gpt-4.1,archard,L2,104,ok,8,OpenAI,stop
+openai/gpt-4.1,archard,L2,105,ok,8,OpenAI,stop
+openai/gpt-4.1,archard,L3,101,ok,8,OpenAI,stop
+openai/gpt-4.1,archard,L3,102,ok,8,OpenAI,stop
+openai/gpt-4.1,archard,L3,103,ok,8,OpenAI,stop
+openai/gpt-4.1,archard,L3,104,ok,8,OpenAI,stop
+openai/gpt-4.1,archard,L3,105,ok,8,OpenAI,stop
+openai/gpt-4.1,thermal,L1,101,ok,8,OpenAI,stop
+openai/gpt-4.1,thermal,L1,102,ok,8,OpenAI,stop
+openai/gpt-4.1,thermal,L1,103,ok,8,OpenAI,stop
+openai/gpt-4.1,thermal,L1,104,ok,8,OpenAI,stop
+openai/gpt-4.1,thermal,L1,105,ok,8,OpenAI,stop
+openai/gpt-4.1,thermal,L2,101,ok,8,OpenAI,stop
+openai/gpt-4.1,thermal,L2,102,ok,8,OpenAI,stop
+openai/gpt-4.1,thermal,L2,103,ok,8,OpenAI,stop
+openai/gpt-4.1,thermal,L2,104,ok,8,OpenAI,stop
+openai/gpt-4.1,thermal,L2,105,ok,8,OpenAI,stop
+openai/gpt-4.1,thermal,L3,101,ok,8,OpenAI,stop
+openai/gpt-4.1,thermal,L3,102,ok,8,OpenAI,stop
+openai/gpt-4.1,thermal,L3,103,ok,8,OpenAI,stop
+openai/gpt-4.1,thermal,L3,104,ok,8,OpenAI,stop
+openai/gpt-4.1,thermal,L3,105,ok,8,OpenAI,stop
+openai/gpt-4.1,bearing,L1,101,ok,8,OpenAI,stop
+openai/gpt-4.1,bearing,L1,102,ok,8,OpenAI,stop
+openai/gpt-4.1,bearing,L1,103,ok,8,OpenAI,stop
+openai/gpt-4.1,bearing,L1,104,ok,8,OpenAI,stop
+openai/gpt-4.1,bearing,L1,105,ok,8,OpenAI,stop
+openai/gpt-4.1,bearing,L2,101,ok,8,OpenAI,stop
+openai/gpt-4.1,bearing,L2,102,ok,8,OpenAI,stop
+openai/gpt-4.1,bearing,L2,103,ok,8,OpenAI,stop
+openai/gpt-4.1,bearing,L2,104,ok,8,OpenAI,stop
+openai/gpt-4.1,bearing,L2,105,ok,8,OpenAI,stop
+openai/gpt-4.1,bearing,L3,101,ok,8,OpenAI,stop
+openai/gpt-4.1,bearing,L3,102,ok,8,OpenAI,stop
+openai/gpt-4.1,bearing,L3,103,ok,8,OpenAI,stop
+openai/gpt-4.1,bearing,L3,104,ok,8,OpenAI,stop
+openai/gpt-4.1,bearing,L3,105,ok,8,OpenAI,stop
+anthropic/claude-sonnet-4.5,archard,L1,101,ok,8,Claude Platform on AWS,stop
+anthropic/claude-sonnet-4.5,archard,L1,102,ok,8,Claude Platform on AWS,stop
+anthropic/claude-sonnet-4.5,archard,L1,103,ok,8,Claude Platform on AWS,stop
+anthropic/claude-sonnet-4.5,archard,L1,104,ok,8,Claude Platform on AWS,stop
+anthropic/claude-sonnet-4.5,archard,L1,105,ok,8,Claude Platform on AWS,stop
+anthropic/claude-sonnet-4.5,archard,L2,101,ok,8,Claude Platform on AWS,stop
+anthropic/claude-sonnet-4.5,archard,L2,102,ok,8,Claude Platform on AWS,stop
+anthropic/claude-sonnet-4.5,archard,L2,103,ok,8,Claude Platform on AWS,stop
+anthropic/claude-sonnet-4.5,archard,L2,104,ok,8,Claude Platform on AWS,stop
+anthropic/claude-sonnet-4.5,archard,L2,105,ok,8,Claude Platform on AWS,stop
+anthropic/claude-sonnet-4.5,archard,L3,101,bad_items,0,Claude Platform on AWS,stop
+anthropic/claude-sonnet-4.5,archard,L3,102,extra_text,8,Claude Platform on AWS,stop
+anthropic/claude-sonnet-4.5,archard,L3,103,extra_text,8,Claude Platform on AWS,stop
+anthropic/claude-sonnet-4.5,archard,L3,104,extra_text,8,Claude Platform on AWS,stop
+anthropic/claude-sonnet-4.5,archard,L3,105,extra_text,8,Claude Platform on AWS,stop
+anthropic/claude-sonnet-4.5,thermal,L1,101,ok,8,Claude Platform on AWS,stop
+anthropic/claude-sonnet-4.5,thermal,L1,102,ok,8,Claude Platform on AWS,stop
+anthropic/claude-sonnet-4.5,thermal,L1,103,ok,8,Claude Platform on AWS,stop
+anthropic/claude-sonnet-4.5,thermal,L1,104,ok,8,Claude Platform on AWS,stop
+anthropic/claude-sonnet-4.5,thermal,L1,105,ok,8,Claude Platform on AWS,stop
+anthropic/claude-sonnet-4.5,thermal,L2,101,ok,8,Claude Platform on AWS,stop
+anthropic/claude-sonnet-4.5,thermal,L2,102,ok,8,Claude Platform on AWS,stop
+anthropic/claude-sonnet-4.5,thermal,L2,103,ok,8,Claude Platform on AWS,stop
+anthropic/claude-sonnet-4.5,thermal,L2,104,ok,8,Claude Platform on AWS,stop
+anthropic/claude-sonnet-4.5,thermal,L2,105,ok,8,Claude Platform on AWS,stop
+anthropic/claude-sonnet-4.5,thermal,L3,101,extra_text,8,Claude Platform on AWS,stop
+anthropic/claude-sonnet-4.5,thermal,L3,102,extra_text,8,Claude Platform on AWS,stop
+anthropic/claude-sonnet-4.5,thermal,L3,103,extra_text,8,Claude Platform on AWS,stop
+anthropic/claude-sonnet-4.5,thermal,L3,104,extra_text,8,Claude Platform on AWS,stop
+anthropic/claude-sonnet-4.5,thermal,L3,105,extra_text,8,Claude Platform on AWS,stop
+anthropic/claude-sonnet-4.5,bearing,L1,101,ok,8,Claude Platform on AWS,stop
+anthropic/claude-sonnet-4.5,bearing,L1,102,ok,8,Claude Platform on AWS,stop
+anthropic/claude-sonnet-4.5,bearing,L1,103,ok,8,Claude Platform on AWS,stop
+anthropic/claude-sonnet-4.5,bearing,L1,104,ok,8,Claude Platform on AWS,stop
+anthropic/claude-sonnet-4.5,bearing,L1,105,ok,8,Claude Platform on AWS,stop
+anthropic/claude-sonnet-4.5,bearing,L2,101,ok,8,Claude Platform on AWS,stop
+anthropic/claude-sonnet-4.5,bearing,L2,102,ok,8,Claude Platform on AWS,stop
+anthropic/claude-sonnet-4.5,bearing,L2,103,ok,8,Claude Platform on AWS,stop
+anthropic/claude-sonnet-4.5,bearing,L2,104,ok,8,Claude Platform on AWS,stop
+anthropic/claude-sonnet-4.5,bearing,L2,105,ok,8,Claude Platform on AWS,stop
+anthropic/claude-sonnet-4.5,bearing,L3,101,extra_text,8,Claude Platform on AWS,stop
+anthropic/claude-sonnet-4.5,bearing,L3,102,bad_items,0,Claude Platform on AWS,stop
+anthropic/claude-sonnet-4.5,bearing,L3,103,extra_text,8,Claude Platform on AWS,stop
+anthropic/claude-sonnet-4.5,bearing,L3,104,extra_text,8,Claude Platform on AWS,stop
+anthropic/claude-sonnet-4.5,bearing,L3,105,extra_text,8,Claude Platform on AWS,stop

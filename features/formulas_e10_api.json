@@ -1,0 +1,5151 @@
+{
+ "qwen/qwen-2.5-coder-32b-instruct|L1tr|101": {
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "condition": "L1tr",
+  "gen_seed": 101,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "bad_items",
+  "features": []
+ },
+ "qwen/qwen-2.5-coder-32b-instruct|L1tr|102": {
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "condition": "L1tr",
+  "gen_seed": 102,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "Temp_Difference",
+    "formula": "Abs(air_temp_K - process_temp_K)",
+    "reason": "Ortam ve proses sıcaklıklarının farkı, arızaların oluşmasına neden olabilir."
+   },
+   {
+    "name": "Power_Ratio",
+    "formula": "torque_Nm * rpm / 9549",
+    "reason": "Bu formül motor gücünü verir ve yüksek güç kullanımında arızaların artabileceğini gösterir."
+   },
+   {
+    "name": "Tool_Wear_Rate",
+    "formula": "tool_wear_min / (rpm * process_temp_K ** 0.5)",
+    "reason": "Kesici takımın kullanım hızını gösterir ve bu, arızaların oluşmasına katkıda bulunabilir."
+   },
+   {
+    "name": "High_Torque_Usage",
+    "formula": "(torque_Nm > 150) *1",
+    "reason": "Yüksek tork kullanımı genellikle arızaların oluşmasına yol açabilir."
+   },
+   {
+    "name": "Low_Air_Temp",
+    "formula": "(air_temp_K < 290) *1",
+    "reason": "Çok düşük ambalaj sıcaklıkları, malzemelerin davranışını değiştirebilir ve arızaların oluşmasına neden olabilir."
+   },
+   {
+    "name": "High_Process_Temp",
+    "formula": "(process_temp_K >1200) *1",
+    "reason": "Yüksek proses sıcaklıkları, kesici takımın erimesine ve arızalara yol açabilir."
+   },
+   {
+    "name": "RPM_Per_Quality",
+    "formula": "rpm / type_ord",
+    "reason": "Farklı kaliteli ürünler için uygun olmayan dönme hızları arızalara yol açabilir."
+   },
+   {
+    "name": "Torque_Per_Type",
+    "formula": "torque_Nm / type_ord",
+    "reason": "Farklı kaliteli ürünler için uygun olmayan tork kullanımı arızalara yol açabilir."
+   }
+  ]
+ },
+ "qwen/qwen-2.5-coder-32b-instruct|L1tr|103": {
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "condition": "L1tr",
+  "gen_seed": 103,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "temp_diff",
+    "formula": "Abs(process_temp_K - air_temp_K)",
+    "reason": "Proses ve ortam sıcaklıklarının farkı."
+   },
+   {
+    "name": "torque_per_rpm",
+    "formula": "torque_Nm / rpm",
+    "reason": "Dönüş hızına göre torku hesaplama."
+   },
+   {
+    "name": "rpm_squared",
+    "formula": "rpm **2",
+    "reason": "Dönüş hızının karesi, yüksek hızlı işlemlerde daha fazla enerji kullanımı."
+   },
+   {
+    "name": "wear_over_time",
+    "formula": "tool_wear_min / type_ord",
+    "reason": "Kalite tipine göre kesici takımın kullanım süresi."
+   },
+   {
+    "name": "high_torque_flag",
+    "formula": "(torque_Nm > 50) *1",
+    "reason": "Torkun 50 Nm üzerindeyse 1, değilse 0."
+   },
+   {
+    "name": "high_temp_flag",
+    "formula": "(process_temp_K >1000) *1",
+    "reason": "Proses sıcaklığının 1000 K üzerindeyse 1, değilse 0."
+   },
+   {
+    "name": "low_air_temp_flag",
+    "formula": "(air_temp_K < 300) *1",
+    "reason": "Ortam hava sıcaklığının 300 K altında ise 1, değilse 0."
+   },
+   {
+    "name": "wear_exceeds_threshold",
+    "formula": "(tool_wear_min > 600) *1",
+    "reason": "Kesici takımın kullanım süresinin 600 dk üzerindeyse 1, değilse 0."
+   }
+  ]
+ },
+ "qwen/qwen-2.5-coder-32b-instruct|L1tr|104": {
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "condition": "L1tr",
+  "gen_seed": 104,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "overheating_risk",
+    "formula": "Max(process_temp_K - 400, 0)",
+    "reason": "Proses sıcaklığının 400K üzerinde olması arızaya yol açabilir."
+   },
+   {
+    "name": "torque_stress_ratio",
+    "formula": "torque_Nm / rpm",
+    "reason": "Tork ve dönüş hızı arasındaki ilişki, mekanik stresi gösterir."
+   },
+   {
+    "name": "tool_wear_level",
+    "formula": "Min(tool_wear_min / 300, 1)",
+    "reason": "Kesici takımın kullanım süresi 300 dakika aşımında yıpranmış olabilir."
+   },
+   {
+    "name": "process_air_temp_diff",
+    "formula": "Abs(process_temp_K - air_temp_K)",
+    "reason": "Proses ve hava sıcaklıkları arasındaki fark, ısı yönetimi sorunlarına işaret edebilir."
+   },
+   {
+    "name": "rpm_square",
+    "formula": "rpm **2",
+    "reason": "Dönüş hızının karesi, yüksek hızlarda meydana gelen ek yükü ölçer."
+   },
+   {
+    "name": "torque_air_temp_ratio",
+    "formula": "torque_Nm / air_temp_K",
+    "reason": "Tork ve hava sıcaklığı arasındaki oran, ısı etkilerini gösterir."
+   },
+   {
+    "name": "high_quality_stress",
+    "formula": "(type_ord == 3) * rpm",
+    "reason": "Yüksek kaliteli ürünler için yüksek dönemeş hızı, mekanik strese neden olabilir."
+   },
+   {
+    "name": "temperature_stability",
+    "formula": "log(Abs(process_temp_K - air_temp_K) + 1)",
+    "reason": "Sıcaklık değişimlerinin logaritmik ölçeğindeki ölçüsü, termal istikrarsızlığı gösterir."
+   }
+  ]
+ },
+ "qwen/qwen-2.5-coder-32b-instruct|L1tr|105": {
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "condition": "L1tr",
+  "gen_seed": 105,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "bad_items",
+  "features": []
+ },
+ "qwen/qwen-2.5-coder-32b-instruct|L2tr|101": {
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "condition": "L2tr",
+  "gen_seed": 101,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "Temp_Difference",
+    "formula": "process_temp_K - air_temp_K",
+    "reason": "Proses sıcaklığı ile ortam sıcaklığı arasındaki fark, malzemenin genişlemesini veya gerilemesini gösterebilir."
+   },
+   {
+    "name": "Power_Per_RPM",
+    "formula": "torque_Nm * rpm",
+    "reason": "İş mili başına güç tüketimi, motorun çalışmasını ve mekanik enerjinin ne kadar etkin şekilde kullanılacağını gösterir."
+   },
+   {
+    "name": "Wear_Per_RPM",
+    "formula": "tool_wear_min / rpm",
+    "reason": "Dönüş hızına göre kesici takımın kullanım süresi, takımın dayanımını ve aşırı kullanım riskini belirtir."
+   },
+   {
+    "name": "High_Torque_Indicator",
+    "formula": "(torque_Nm > 60) *1",
+    "reason": "Yüksek tork değerleri, motorun aşırı yüklenmesi veya mekanik sorunlar olabileceğini gösterir."
+   },
+   {
+    "name": "Low_Air_Temp",
+    "formula": "(air_temp_K < 300) *1",
+    "reason": "Çok düşük hava sıcaklıkları, malzemenin düzgün şekilde işlenmemesine ve arızaya yol açabilir."
+   },
+   {
+    "name": "High_Process_Temp",
+    "formula": "(process_temp_K > 315) *1",
+    "reason": "Çok yüksek proses sıcaklıkları, malzemenin erimesini ve arızaya yol açabilir."
+   },
+   {
+    "name": "RPM_Threshold_Exceeded",
+    "formula": "(rpm >2500) *1",
+    "reason": "Dönüş hızı limitinin aşılması, motorun aşırı yüklenmesine ve arızaya yol açabilir."
+   },
+   {
+    "name": "Tool_Wear_Threshold_Exceeded",
+    "formula": "(tool_wear_min > 200) *1",
+    "reason": "Kesici takımın aşırı kullanım süresi, takımın yıpranmasına ve arızaya yol açabilir."
+   }
+  ]
+ },
+ "qwen/qwen-2.5-coder-32b-instruct|L2tr|102": {
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "condition": "L2tr",
+  "gen_seed": 102,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "temp_diff",
+    "formula": "process_temp_K - air_temp_K",
+    "reason": "Proses sıcaklığı ile hava sıcaklığı arasındaki fark, malzemenin genişlemesine ve bu da arızalara yol açabileceğine neden olabilir."
+   },
+   {
+    "name": "torque_per_rpm",
+    "formula": "torque_Nm / rpm",
+    "reason": "Belirli bir dönme hızında torkun ne kadar yüksek olması gerektiği, malzemenin dayanımına bağlıdır."
+   },
+   {
+    "name": "wear_per_rpm",
+    "formula": "tool_wear_min / rpm",
+    "reason": "İş mili başına düşen kullanım süresi, miliyi aşırı yıkmadan çalıştırabileceğiniz süreyi belirler."
+   },
+   {
+    "name": "rpm_squared",
+    "formula": "rpm **2",
+    "reason": "Dönüş hızının karesi, mili üzerindeki stresi ölçmek için kullanılabilir."
+   },
+   {
+    "name": "temp_ratio",
+    "formula": "process_temp_K / air_temp_K",
+    "reason": "Proses sıcaklığının hava sıcaklığına oranını hesaplama, ısıtma sisteminin etkinliğini gösterir."
+   },
+   {
+    "name": "torque_air_temp_ratio",
+    "formula": "torque_Nm / air_temp_K",
+    "reason": "Torkun hava sıcaklığına oranı, sıcaklık değişikliklerinin torkun nasıl etkilendiğini gösterir."
+   },
+   {
+    "name": "high_torque",
+    "formula": "(torque_Nm > 60) *1",
+    "reason": "Torkun belirli bir eşiği aşması, mili aşırı yüklenmiş olabileceği ve bu durumda arızaya yol açabileceği anlamına gelir."
+   },
+   {
+    "name": "high_wear",
+    "formula": "(tool_wear_min > 200) *1",
+    "reason": "Kesici takımın kullanım süresi, takımın aşırı yıkmış olup olmadığına dair bir göstergedir."
+   }
+  ]
+ },
+ "qwen/qwen-2.5-coder-32b-instruct|L2tr|103": {
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "condition": "L2tr",
+  "gen_seed": 103,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "temp_diff",
+    "formula": "process_temp_K - air_temp_K",
+    "reason": "Proses sıcaklığı ile hava sıcaklığı arasındaki fark, malzemenin genişlemesini etkileyebilir."
+   },
+   {
+    "name": "rpm_torque_ratio",
+    "formula": "rpm / torque_Nm",
+    "reason": "Dönüş hızı ile tork arasındaki oran, mekanik yükü gösterir."
+   },
+   {
+    "name": "tool_wear_per_rpm",
+    "formula": "tool_wear_min / rpm",
+    "reason": "Kesici takımın kullanım süresi ile dönüş hızı arasındaki ilişki, takımın yorgunluğunu gösterir."
+   },
+   {
+    "name": "high_temp",
+    "formula": "(process_temp_K > 310) *1",
+    "reason": "Yüksek proses sıcaklıkları, malzeme deformasyonuna neden olabilir."
+   },
+   {
+    "name": "low_torque",
+    "formula": "(torque_Nm < 30) *1",
+    "reason": "Düşük tork değerleri, kesicinin etkinliğini düşürür."
+   },
+   {
+    "name": "type_ord_high",
+    "formula": "(type_ord == 3) *1",
+    "reason": "Yüksek kaliteli ürünler, genellikle daha zor işlemlere ihtiyaç duyar."
+   },
+   {
+    "name": "tool_age",
+    "formula": "log(tool_wear_min)",
+    "reason": "Kesici takımın kullanım süresinin logaritmik değeri, takımın yaşını gösterir."
+   },
+   {
+    "name": "rpm_squared",
+    "formula": "rpm **2",
+    "reason": "Dönüş hızının karesi, mekanik enerjiyi gösterir."
+   }
+  ]
+ },
+ "qwen/qwen-2.5-coder-32b-instruct|L2tr|104": {
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "condition": "L2tr",
+  "gen_seed": 104,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "temp_diff",
+    "formula": "process_temp_K - air_temp_K",
+    "reason": "Proses sıcaklığının ortam sıcaklığından farkı, ısı sorunlarını gösterir."
+   },
+   {
+    "name": "rpm_torque_ratio",
+    "formula": "rpm / torque_Nm",
+    "reason": "Dönüş hızının torka oranı, motorun yetersiz olup olmadığını gösterir."
+   },
+   {
+    "name": "wear_temp_product",
+    "formula": "tool_wear_min * process_temp_K",
+    "reason": "Kesici takımın kullanım süresinin proses sıcaklığını çarpımı, aşırı yırtılmanın göstergesi olabilir."
+   },
+   {
+    "name": "high_quality_high_rpm",
+    "formula": "(type_ord > 2) * (rpm > 1500)",
+    "reason": "Yüksek kaliteli ürünlerde yüksek dönme hızı arızalara yol açabilir."
+   },
+   {
+    "name": "low_quality_low_torque",
+    "formula": "(type_ord < 2) * (torque_Nm < 30)",
+    "reason": "Düşük kaliteli ürünlerde düşük tork, arızalara yol açabilir."
+   },
+   {
+    "name": "rpm_torque_sum",
+    "formula": "rpm + torque_Nm",
+    "reason": "Dönüş hızının ve torkun toplamı, motorun genel yükünü gösterir."
+   },
+   {
+    "name": "temp_ratio",
+    "formula": "process_temp_K / air_temp_K",
+    "reason": "Proses sıcaklığının ortam sıcaklığına oranı, ısı yönetimi sorunlarını gösterir."
+   },
+   {
+    "name": "wear_per_temp",
+    "formula": "tool_wear_min / process_temp_K",
+    "reason": "Kesici takımın kullanım süresinin proses sıcaklığa oranı, ısıya bağlı yırtılımı gösterir."
+   }
+  ]
+ },
+ "qwen/qwen-2.5-coder-32b-instruct|L2tr|105": {
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "condition": "L2tr",
+  "gen_seed": 105,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "temp_diff",
+    "formula": "process_temp_K - air_temp_K",
+    "reason": "Proses sıcaklığının ortam sıcaklığından farkı, ısı yönetimi açısından önemlidir."
+   },
+   {
+    "name": "torque_per_rpm",
+    "formula": "torque_Nm / rpm",
+    "reason": "Dönüş hızına göre tork oranı, motorun etkinliğini gösterir."
+   },
+   {
+    "name": "wear_ratio",
+    "formula": "tool_wear_min / rpm",
+    "reason": "Kesici takımın kullanım süresinin dönüş hızına göre oranı, takımın dayanımını belirtir."
+   },
+   {
+    "name": "temp_product",
+    "formula": "air_temp_K * process_temp_K",
+    "reason": "Ortam ve proses sıcaklıklarının çarpımı, ısı etkilerinin bir göstergesi olabilir."
+   },
+   {
+    "name": "rpm_squared",
+    "formula": "rpm **2",
+    "reason": "Dönüş hızının karesi, motorun enerji tüketimini ve mekanik stresini yansıtır."
+   },
+   {
+    "name": "torque_cubed",
+    "formula": "torque_Nm **3",
+    "reason": "Torkun kübü, uygulanan kuvvetin etkisini vurgular."
+   },
+   {
+    "name": "high_torque_high_temp",
+    "formula": "(torque_Nm > 50) * (process_temp_K > 309)",
+    "reason": "Yüksek tork ve proses sıcaklığında arızaların olması beklenir."
+   },
+   {
+    "name": "low_air_temp_high_process_temp",
+    "formula": "(air_temp_K < 300) * (process_temp_K > 310)",
+    "reason": "Ortam sıcaklığının düşükken proses sıcaklığının yüksek olması potansiyel bir risk oluşturabilir."
+   }
+  ]
+ },
+ "qwen/qwen-2.5-coder-32b-instruct|L3tr|101": {
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "condition": "L3tr",
+  "gen_seed": 101,
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "status": "bad_items",
+  "features": []
+ },
+ "qwen/qwen-2.5-coder-32b-instruct|L3tr|102": {
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "condition": "L3tr",
+  "gen_seed": 102,
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "ratio_x1_x2",
+    "formula": "x1 / x2",
+    "reason": "x1 ile x2'nin oranını incelemek, belirli sınıflar arasındaki farkı vurgulayabilir."
+   },
+   {
+    "name": "sum_x3_x4",
+    "formula": "x3 + x4",
+    "reason": "x3 ve x4'nin toplamı, bu iki değişkenin etkileşimini gösterir ve sınıflandırma yapısında önemli olabilir."
+   },
+   {
+    "name": "log_x5",
+    "formula": "log(x5)",
+    "reason": "x5'in logaritmik değerini almak, bu değişkenin dağılımını normalize etmek için kullanılabilir."
+   },
+   {
+    "name": "sqrt_x6",
+    "formula": "sqrt(x6)",
+    "reason": "x6'nın karekökünü almak, büyük değerlere olan hassasiyeti azaltabilir ve modelin daha stabil olmasını sağlayabilir."
+   },
+   {
+    "name": "interaction_x1_x5",
+    "formula": "x1 * x5",
+    "reason": "x1 ve x5'in etkileşimini ölçmek, belirli sınıfların bu etkileşimi üzerinde ne kadar etkilendiğini anlamamızı sağlar."
+   },
+   {
+    "name": "x4_over_x6",
+    "formula": "x4 / x6",
+    "reason": "x4 ve x6'nin oranını incelemek, bu iki değişken arasındaki ilişkiyi daha iyi anlamamızı sağlar."
+   },
+   {
+    "name": "min_x2_x3",
+    "formula": "Min(x2, x3)",
+    "reason": "x2 ve x3 arasında minimum değeri bulmak, belirli sınıfların bu değişkenler üzerinde nasıl etkilendiğini anlamamızı sağlar."
+   },
+   {
+    "name": "condition_x1_gt_1",
+    "formula": "(x1 > 1)",
+    "reason": "x1'in 1'den büyük olup olmadığını kontrol etmek, belirli sınıfların bu koşulu nasıl karşıladığını anlamamızı sağlar."
+   }
+  ]
+ },
+ "qwen/qwen-2.5-coder-32b-instruct|L3tr|103": {
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "condition": "L3tr",
+  "gen_seed": 103,
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "status": "bad_items",
+  "features": []
+ },
+ "qwen/qwen-2.5-coder-32b-instruct|L3tr|104": {
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "condition": "L3tr",
+  "gen_seed": 104,
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "ratio_x1_x2",
+    "formula": "x1 / x2",
+    "reason": "x1 ile x2 arasındaki oran, x1'nin x2'ye göre büyüklüğünü gösterir."
+   },
+   {
+    "name": "diff_x3_x4",
+    "formula": "x3 - x4",
+    "reason": "x3 ile x4 arasındaki fark, bu iki değişken arasındaki etkileşimi gösterir."
+   },
+   {
+    "name": "log_x5",
+    "formula": "log(x5)",
+    "reason": "x5'in logaritması, büyük değerlerin etkisini azaltarak ölçeği normalleştirir."
+   },
+   {
+    "name": "sqrt_x6",
+    "formula": "sqrt(x6)",
+    "reason": "x6'nın karekökü, küçük değerlerin etkisini arttırmaktadır."
+   },
+   {
+    "name": "x4_over_x5",
+    "formula": "x4 / x5",
+    "reason": "x4 ile x5 arasındaki oran, x4'nin x5'e göre büyüklüğünü gösterir."
+   },
+   {
+    "name": "is_x2_greater_than_300",
+    "formula": "(x2 > 300)",
+    "reason": "x2'nin 300'den büyük olup olmadığına dair ikili gösterge."
+   },
+   {
+    "name": "min_x3_x4",
+    "formula": "Min(x3, x4)",
+    "reason": "x3 ve x4 arasında en düşük değeri seçer."
+   },
+   {
+    "name": "max_x1_x6",
+    "formula": "Max(x1, x6)",
+    "reason": "x1 ve x6 arasında en yüksek değeri seçer."
+   }
+  ]
+ },
+ "qwen/qwen-2.5-coder-32b-instruct|L3tr|105": {
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "condition": "L3tr",
+  "gen_seed": 105,
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "ratio_x2_x5",
+    "formula": "x2 / x5",
+    "reason": "x2 ile x5 arasındaki oran, y=1 sınıfını etkileyebilir."
+   },
+   {
+    "name": "sum_x3_x4",
+    "formula": "x3 + x4",
+    "reason": "x3 ve x4'in toplamı yüksek olabilirse y=1 sınıfını gösterir."
+   },
+   {
+    "name": "diff_x4_x5",
+    "formula": "x4 - x5",
+    "reason": "x4 ile x5 arasındaki fark, y=1 sınıfını belirleyici olabilir."
+   },
+   {
+    "name": "log_x6",
+    "formula": "log(x6)",
+    "reason": "x6'nın logaritması, düşük değerlere sahip x6 değerlerinin etkisini artırabilir."
+   },
+   {
+    "name": "sqrt_x2",
+    "formula": "sqrt(x2)",
+    "reason": "x2'nin karekökü, yüksek değerlerin etkisini azaltabilir."
+   },
+   {
+    "name": "product_x1_x6",
+    "formula": "x1 * x6",
+    "reason": "x1 ile x6 çarpımı, belirli bir sınıflandırmayı destekleyebilir."
+   },
+   {
+    "name": "is_x2_greater_than_x5",
+    "formula": "(x2 > x5)",
+    "reason": "x2'nin x5'ten büyük olup olmadığına bağlı olarak sınıflandırma yapabilir."
+   },
+   {
+    "name": "min_x3_x4",
+    "formula": "Min(x3, x4)",
+    "reason": "x3 ve x4 arasında küçük olan değer, sınıflandırmanın bir göstergesi olabilir."
+   }
+  ]
+ },
+ "qwen/qwen-2.5-coder-32b-instruct|L4tr|101": {
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "condition": "L4tr",
+  "gen_seed": 101,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "bad_items",
+  "features": []
+ },
+ "qwen/qwen-2.5-coder-32b-instruct|L4tr|102": {
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "condition": "L4tr",
+  "gen_seed": 102,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "bad_items",
+  "features": []
+ },
+ "qwen/qwen-2.5-coder-32b-instruct|L4tr|103": {
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "condition": "L4tr",
+  "gen_seed": 103,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "temp_diff",
+    "formula": "process_temp_K - air_temp_K",
+    "reason": "İç ve dış sıcaklık farkını hesaplar."
+   },
+   {
+    "name": "torque_per_rpm",
+    "formula": "torque_Nm / rpm",
+    "reason": "Fan motorunun dönüş hızına göre tork yoğunluğunu hesaplar."
+   },
+   {
+    "name": "wear_over_time",
+    "formula": "tool_wear_min / (rpm * 60)",
+    "reason": "Fanın çalışma süresine göre filtre bozulma hızını ölçer."
+   },
+   {
+    "name": "high_torque",
+    "formula": "(torque_Nm > 100) *1",
+    "reason": "Tork değeri 100 Nm'den yüksekse 1, değilse 0."
+   },
+   {
+    "name": "low_air_temp",
+    "formula": "(air_temp_K <273.15) *1",
+    "reason": "Dış hava sıcaklığı 0°C'dan düşükse 1, değilse 0."
+   },
+   {
+    "name": "rpm_deviation",
+    "formula": "Abs(rpm - 1000)",
+    "reason": "Fanın dönüş hızının ortalama değerinden sapmasını ölçer."
+   },
+   {
+    "name": "temp_ratio",
+    "formula": "process_temp_K / air_temp_K",
+    "reason": "İç ve dış sıcaklık oranını hesaplar."
+   },
+   {
+    "name": "overheating_risk",
+    "formula": "(process_temp_K > 300) *1",
+    "reason": "İç sıcaklığın 27°C'den yüksekse 1, değilse 0."
+   }
+  ]
+ },
+ "qwen/qwen-2.5-coder-32b-instruct|L4tr|104": {
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "condition": "L4tr",
+  "gen_seed": 104,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "bad_items",
+  "features": []
+ },
+ "qwen/qwen-2.5-coder-32b-instruct|L4tr|105": {
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "condition": "L4tr",
+  "gen_seed": 105,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "bad_items",
+  "features": []
+ },
+ "meta-llama/llama-3.3-70b-instruct|L1tr|101": {
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "condition": "L1tr",
+  "gen_seed": 101,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "sıcaklık_farkı",
+    "formula": "process_temp_K - air_temp_K",
+    "reason": "İşlem sıcaklığı ile ortam sıcaklığı arasındaki fark, işlemin zorluğunu ve tezgâhın yükünü gösterir."
+   },
+   {
+    "name": "tork_büyüklüğü",
+    "formula": "torque_Nm > 50",
+    "reason": "Tork büyüklüğü, işlemin zorluğunu ve tezgâhın yükünü gösterir."
+   },
+   {
+    "name": "hız_tork_oranı",
+    "formula": "rpm / torque_Nm",
+    "reason": "Hız ve tork arasındaki oran, işlemin verimliliğini ve tezgâhın performansını gösterir."
+   },
+   {
+    "name": "sıcaklık_karekökü",
+    "formula": "sqrt(process_temp_K)",
+    "reason": "İşlem sıcaklığının karekökü, sıcaklığın etkisini daha iyi gösterir."
+   },
+   {
+    "name": "takım_kullanım_zamanı",
+    "formula": "tool_wear_min > 100",
+    "reason": "Kesici takımın kullanım süresi, takımın aşınmasını ve tezgâhın bakım ihtiyacını gösterir."
+   },
+   {
+    "name": "kalite_tipi_ortalama",
+    "formula": "type_ord * 0.5",
+    "reason": "Ürün kalite tipinin ortalaması, işlemin zorluğunu ve tezgâhın yükünü gösterir."
+   },
+   {
+    "name": "sıcaklık_farkı_karekökü",
+    "formula": "sqrt(process_temp_K - air_temp_K)",
+    "reason": "İşlem sıcaklığı ile ortam sıcaklığı arasındaki farkın karekökü, işlemin zorluğunu ve tezgâhın yükünü gösterir."
+   },
+   {
+    "name": "hız_tork_çarpımı",
+    "formula": "rpm * torque_Nm",
+    "reason": "Hız ve torkun çarpımı, işlemin zorluğunu ve tezgâhın performansını gösterir."
+   }
+  ]
+ },
+ "meta-llama/llama-3.3-70b-instruct|L1tr|102": {
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "condition": "L1tr",
+  "gen_seed": 102,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "sıcaklık_farkı",
+    "formula": "process_temp_K - air_temp_K",
+    "reason": "Proses sıcaklığı ile ortam hava sıcaklığı arasındaki fark, arızaların oluşmasında önemli bir faktör olabilir."
+   },
+   {
+    "name": "rpm_torque_oranı",
+    "formula": "rpm / torque_Nm",
+    "reason": "İş mili dönüş hızı ile iş mili torku arasındaki oran, tezgâhın yüklenme durumunu gösterebilir."
+   },
+   {
+    "name": "yüksek_sıcaklık_durumu",
+    "formula": "(process_temp_K > 300) * (air_temp_K > 280)",
+    "reason": "Hem proses sıcaklığı hem de ortam hava sıcaklığının yüksek olması, arızalara yol açabilir."
+   },
+   {
+    "name": "düşük_rpm_durumu",
+    "formula": "(rpm < 500) * (torque_Nm > 50)",
+    "reason": "Düşük iş mili dönüş hızı ile yüksek iş mili torku, tezgâhın zorlanması sonucu arızalara neden olabilir."
+   },
+   {
+    "name": "tool_wear_hızı",
+    "formula": "tool_wear_min / (process_temp_K - air_temp_K)",
+    "reason": "Kesici takımın toplam kullanım süresinin, proses sıcaklığı ile ortam hava sıcaklığı arasındaki farka oranı, takımın aşınma hızını gösterebilir."
+   },
+   {
+    "name": "sıcaklık_ve_torque_oranı",
+    "formula": "process_temp_K / torque_Nm",
+    "reason": "Proses sıcaklığı ile iş mili torku arasındaki oran, tezgâhın ısınma ve yüklenme durumunu değerlendirmeye yardımcı olabilir."
+   },
+   {
+    "name": "yüksek_torque_durumu",
+    "formula": "(torque_Nm > 100) * (rpm < 1000)",
+    "reason": "Yüksek iş mili torku ile düşük iş mili dönüş hızı, tezgâhın aşırı yüklenmesine ve arızalarına yol açabilir."
+   },
+   {
+    "name": "ortalama_sıcaklık",
+    "formula": "(process_temp_K + air_temp_K) / 2",
+    "reason": "Proses sıcaklığı ve ortam hava sıcaklığının ortalaması, genel sıcaklık durumunu değerlendirmeye yardımcı olabilir."
+   }
+  ]
+ },
+ "meta-llama/llama-3.3-70b-instruct|L1tr|103": {
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "condition": "L1tr",
+  "gen_seed": 103,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "hava_sicaklik_farki",
+    "formula": "Abs(air_temp_K - process_temp_K)",
+    "reason": "Ortam ve proses sıcaklığı arasındaki fark, tezgahın termal dengesini etkileyerek arızalara neden olabilir."
+   },
+   {
+    "name": "rpm_ortalama_torque",
+    "formula": "rpm * torque_Nm",
+    "reason": "İş mili dönüş hızı ve torkun çarpımı, tezgahın mekanik yükünü gösterir ve arızaları öngörmede faydalı olabilir."
+   },
+   {
+    "name": "kesici_takim_yasam_suresi",
+    "formula": "tool_wear_min / (rpm * torque_Nm)",
+    "reason": "Kesici takımın toplam kullanım süresi ve mekanik yük arasındaki ilişki, takımın aşınma hızını ve arızalara eğilimini etkileyebilir."
+   },
+   {
+    "name": "sicaklik_katsayisi",
+    "formula": "air_temp_K / process_temp_K",
+    "reason": "Ortam ve proses sıcaklığı arasındaki oran, tezgahın ısı transferini etkileyerek arızalara neden olabilir."
+   },
+   {
+    "name": "rpm_torque_orani",
+    "formula": "rpm / torque_Nm",
+    "reason": "İş mili dönüş hızı ve tork arasındaki oran, tezgahın enerji verimliliğini gösterir ve arızaları öngörmede faydalı olabilir."
+   },
+   {
+    "name": "uretim_kalitesi_etkisi",
+    "formula": "type_ord * rpm",
+    "reason": "Ürün kalitesi ve iş mili dönüş hızı arasındaki ilişki, tezgahın üretim hızını ve arızalara eğilimini etkileyebilir."
+   },
+   {
+    "name": "is_mili_yukleme",
+    "formula": "torque_Nm / rpm",
+    "reason": "İş mili torku ve dönüş hızı arasındaki oran, tezgahın mekanik yüklenmesini gösterir ve arızaları öngörmede faydalı olabilir."
+   },
+   {
+    "name": "takim_asinma_hizi",
+    "formula": "tool_wear_min / (air_temp_K * process_temp_K)",
+    "reason": "Kesici takımın toplam kullanım süresi ve sıcaklık arasındaki ilişki, takımın aşınma hızını ve arızalara eğilimini etkileyebilir."
+   }
+  ]
+ },
+ "meta-llama/llama-3.3-70b-instruct|L1tr|104": {
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "condition": "L1tr",
+  "gen_seed": 104,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "bad_items",
+  "features": []
+ },
+ "meta-llama/llama-3.3-70b-instruct|L1tr|105": {
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "condition": "L1tr",
+  "gen_seed": 105,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "hava_sicaklik_farki",
+    "formula": "air_temp_K - process_temp_K",
+    "reason": "Hava sıcaklığı ile proses sıcaklığı arasındaki fark işlemin stabilitesini etkileyebilir"
+   },
+   {
+    "name": "rpm_torque_orani",
+    "formula": "rpm / torque_Nm",
+    "reason": "Rpm ve tork arasındaki oran işlemin verimliliğini etkileyebilir"
+   },
+   {
+    "name": "takim_kullanim_orani",
+    "formula": "tool_wear_min / (air_temp_K + process_temp_K)",
+    "reason": "Kesici takımın kullanım süresi ve sıcaklık arasındaki oran işlemin kalitesini etkileyebilir"
+   },
+   {
+    "name": "sicaklik_kareleri_farki",
+    "formula": "air_temp_K**2 - process_temp_K**2",
+    "reason": "Hava sıcaklığı ve proses sıcaklığının kareleri arasındaki fark işlemin stabilitesini etkileyebilir"
+   },
+   {
+    "name": "rpm_kare",
+    "formula": "rpm**2",
+    "reason": "Rpm'nin karesi işlemin hızını etkileyebilir"
+   },
+   {
+    "name": "torque_kare",
+    "formula": "torque_Nm**2",
+    "reason": "Tork'un karesi işlemin gücünü etkileyebilir"
+   },
+   {
+    "name": "hava_sicakligi_ortalama",
+    "formula": "air_temp_K > (process_temp_K + air_temp_K) / 2",
+    "reason": "Hava sıcaklığı işlemin ortalamasını etkileyebilir"
+   },
+   {
+    "name": "rpm_torque_log",
+    "formula": "log(rpm) * log(torque_Nm)",
+    "reason": "Rpm ve tork'un logaritmaları arasındaki ilişki işlemin verimliliğini etkileyebilir"
+   }
+  ]
+ },
+ "meta-llama/llama-3.3-70b-instruct|L2tr|101": {
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "condition": "L2tr",
+  "gen_seed": 101,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "sıcaklık_farkı",
+    "formula": "process_temp_K - air_temp_K",
+    "reason": "Proses sıcaklığı ile ortam sıcaklığı arasındaki fark, tezgâhın arızalanma olasılığını etkileyebilir."
+   },
+   {
+    "name": "rpm_2_kare",
+    "formula": "rpm ** 2",
+    "reason": "İş mili dönüş hızı’nın karesi, tezgâhın arızalanma olasılığını etkileyen bir faktör olabilir."
+   },
+   {
+    "name": "torque_3_kare",
+    "formula": "torque_Nm ** 3",
+    "reason": "İş mili torku’nun küpü, tezgâhın arızalanma olasılığını etkileyen bir faktör olabilir."
+   },
+   {
+    "name": "ortalama_sıcaklık",
+    "formula": "(air_temp_K + process_temp_K) / 2",
+    "reason": "Ortam sıcaklığı ile proses sıcaklığı’nın ortalaması, tezgâhın arızalanma olasılığını etkileyebilir."
+   },
+   {
+    "name": "yüksek_sıcaklık_durumu",
+    "formula": "(process_temp_K > 310) * (air_temp_K > 300)",
+    "reason": "Hem proses sıcaklığı hem de ortam sıcaklığı’nın yüksek olması, tezgâhın arızalanma olasılığını etkileyebilir."
+   },
+   {
+    "name": "yüksek_rpm_durumu",
+    "formula": "(rpm > 1500) * (torque_Nm > 30)",
+    "reason": "Hem iş mili dönüş hızı’nın yüksek olması hem de iş mili torku’nun yüksek olması, tezgâhın arızalanma olasılığını etkileyebilir."
+   },
+   {
+    "name": "kesici_takım_kullanım_süresi_2_kare",
+    "formula": "tool_wear_min ** 2",
+    "reason": "Kesici takım’ın toplam kullanım süresinin karesi, tezgâhın arızalanma olasılığını etkileyen bir faktör olabilir."
+   },
+   {
+    "name": "sıcaklık_ve_tork_orantı",
+    "formula": "process_temp_K / torque_Nm",
+    "reason": "Proses sıcaklığı ile iş mili torku arasındaki orantı, tezgâhın arızalanma olasılığını etkileyebilir."
+   }
+  ]
+ },
+ "meta-llama/llama-3.3-70b-instruct|L2tr|102": {
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "condition": "L2tr",
+  "gen_seed": 102,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "temp_fark",
+    "formula": "process_temp_K - air_temp_K",
+    "reason": "Proses sıcaklığı ile ortam sıcaklığı arasındaki farkın arızalara etkisi olabilir."
+   },
+   {
+    "name": "rpm_torque_oran",
+    "formula": "rpm / torque_Nm",
+    "reason": "Rpm ve tork arasındaki oran arızaları tahmin ederken faydalı olabilir."
+   },
+   {
+    "name": "tool_wear_ortalama",
+    "formula": "tool_wear_min / type_ord",
+    "reason": "Kesici takımın kullanım süresi ve ürün kalite tipi arasındaki ilişki arızalara yol açabilir."
+   },
+   {
+    "name": "air_temp_log",
+    "formula": "log(air_temp_K)",
+    "reason": "Ortam sıcaklığının logaritmasının arızalara etkisi olabilir."
+   },
+   {
+    "name": "rpm_kare",
+    "formula": "rpm **2",
+    "reason": "Rpm'nin karesi arızaları tahmin ederken önemli bir faktör olabilir."
+   },
+   {
+    "name": "torque_kare",
+    "formula": "torque_Nm **2",
+    "reason": "Torkun karesi arızalara yol açan bir faktör olabilir."
+   },
+   {
+    "name": "temp_max",
+    "formula": "Max(air_temp_K, process_temp_K)",
+    "reason": "En yüksek sıcaklık değerinin arızalara etkisi olabilir."
+   },
+   {
+    "name": "rpm_torque_max",
+    "formula": "Max(rpm, torque_Nm)",
+    "reason": "Rpm ve tork arasındaki maksimum değer arızaları tahmin ederken faydalı olabilir."
+   }
+  ]
+ },
+ "meta-llama/llama-3.3-70b-instruct|L2tr|103": {
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "condition": "L2tr",
+  "gen_seed": 103,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "temperature_diff",
+    "formula": "process_temp_K - air_temp_K",
+    "reason": "Proses sıcaklığı ile ortam sıcaklığı arasındaki fark, tezgâhın performansı ve arızalanma olasılığı hakkında bilgi verebilir."
+   },
+   {
+    "name": "rpm_per_torque",
+    "formula": "rpm / torque_Nm",
+    "reason": "Devir hızının torka oranı, tezgâhın verimliliği ve arızalanma eğilimini belirlemede önemlidir."
+   },
+   {
+    "name": "tool_wear_rate",
+    "formula": "tool_wear_min / (process_temp_K - air_temp_K)",
+    "reason": "Kesici takımın aşınma hızı, proses koşullarına bağlı olarak değişebilir ve arızalanma riskini etkileyebilir."
+   },
+   {
+    "name": "high_temp_indicator",
+    "formula": "(process_temp_K > 310) * 1",
+    "reason": "Yüksek proses sıcaklığı, tezgâhın arızalanma olasılığını artırabilir."
+   },
+   {
+    "name": "low_rpm_indicator",
+    "formula": "(rpm < 1400) * 1",
+    "reason": "Düşük devir hızı, tezgâhın verimliliğini ve arızalanma eğilimini etkileyebilir."
+   },
+   {
+    "name": "torque_per_rpm",
+    "formula": "torque_Nm / rpm",
+    "reason": "Torkun devir hızına oranı, tezgâhın performansı ve arızalanma olasılığı hakkında bilgi verebilir."
+   },
+   {
+    "name": "temperature_ratio",
+    "formula": "process_temp_K / air_temp_K",
+    "reason": "Proses sıcaklığının ortam sıcaklığına oranı, tezgâhın performansı ve arızalanma eğilimini belirlemede önemlidir."
+   },
+   {
+    "name": "wear_per_type",
+    "formula": "tool_wear_min / type_ord",
+    "reason": "Kesici takımın aşınma süresi, ürün kalite tipine bağlı olarak değişebilir ve arızalanma riskini etkileyebilir."
+   }
+  ]
+ },
+ "meta-llama/llama-3.3-70b-instruct|L2tr|104": {
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "condition": "L2tr",
+  "gen_seed": 104,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "temp_diff",
+    "formula": "process_temp_K - air_temp_K",
+    "reason": "Proses sıcaklığı ile ortam sıcaklığı arasındaki fark, arızaları tahmin etmeye yardımcı olabilir."
+   },
+   {
+    "name": "rpm_per_torque",
+    "formula": "rpm / torque_Nm",
+    "reason": "İş mili dönüş hızı ile tork arasındaki oran, tezgâhın yükünü ve arızalanma olasılığını gösterebilir."
+   },
+   {
+    "name": "tool_wear_per_temp",
+    "formula": "tool_wear_min / process_temp_K",
+    "reason": "Kesici takımın toplam kullanım süresi ile proses sıcaklığı arasındaki oran, takımın aşınma hızını ve arızalanma riskini etkileyebilir."
+   },
+   {
+    "name": "high_temp_indicator",
+    "formula": "(process_temp_K > 310) * 1",
+    "reason": "Yüksek proses sıcaklığı, arızalanma riskini artırabilir."
+   },
+   {
+    "name": "low_torque_indicator",
+    "formula": "(torque_Nm < 40) * 1",
+    "reason": "Düşük tork, tezgâhın yeterli güç sağlayamadığını ve arızalanma riskini artırabileceğini gösterebilir."
+   },
+   {
+    "name": "rpm_per_tool_wear",
+    "formula": "rpm / tool_wear_min",
+    "reason": "İş mili dönüş hızı ile kesici takımın toplam kullanım süresi arasındaki oran, takımın aşınma hızını ve arızalanma riskini etkileyebilir."
+   },
+   {
+    "name": "temp_ratio",
+    "formula": "air_temp_K / process_temp_K",
+    "reason": "Ortam sıcaklığı ile proses sıcaklığı arasındaki oran, tezgâhın soğutma sisteminin verimini ve arızalanma riskini gösterebilir."
+   },
+   {
+    "name": "wear_per_type",
+    "formula": "tool_wear_min / type_ord",
+    "reason": "Kesici takımın toplam kullanım süresi ile ürün kalite tipi arasındaki oran, takımın aşınma hızını ve arızalanma riskini etkileyebilir."
+   }
+  ]
+ },
+ "meta-llama/llama-3.3-70b-instruct|L2tr|105": {
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "condition": "L2tr",
+  "gen_seed": 105,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "temperature_diff",
+    "formula": "process_temp_K - air_temp_K",
+    "reason": "Proses sıcaklığı ile ortam sıcaklığı arasındaki fark, tezgâhın performansı ve arızalanma olasılığı hakkında bilgi verebilir."
+   },
+   {
+    "name": "rpm_per_torque",
+    "formula": "rpm / torque_Nm",
+    "reason": "Devir dakika başına düşen tork, tezgâhın verimliliği ve arızalanma riski hakkında fikir verebilir."
+   },
+   {
+    "name": "tool_wear_rate",
+    "formula": "tool_wear_min / (air_temp_K - 273.15)",
+    "reason": "Kesici takımın kullanım süresi ve sıcaklık arasındaki ilişki, takımın aşınma hızını belirlemede yardımcı olabilir."
+   },
+   {
+    "name": "torque_per_rpm",
+    "formula": "torque_Nm / rpm",
+    "reason": "Torkun devir sayısıyla ilişkisi, tezgâhın yüklenmesini ve arızalanma olasılığını etkileyebilir."
+   },
+   {
+    "name": "high_temp_flag",
+    "formula": "(process_temp_K > 310) * 1",
+    "reason": "Yüksek proses sıcaklığı, tezgâhın arızalanma riskini artırabilir."
+   },
+   {
+    "name": "low_rpm_flag",
+    "formula": "(rpm < 1400) * 1",
+    "reason": "Düşük devir sayısı, tezgâhın verimsiz çalışması ve arızalanma olasılığıyla ilişkili olabilir."
+   },
+   {
+    "name": "high_torque_flag",
+    "formula": "(torque_Nm > 60) * 1",
+    "reason": "Yüksek tork, tezgâhın aşırı yüklenmesine ve arızalanma riskine neden olabilir."
+   },
+   {
+    "name": "temp_ratio",
+    "formula": "process_temp_K / air_temp_K",
+    "reason": "Proses sıcaklığı ve ortam sıcaklığı arasındaki oran, tezgâhın performansı ve arızalanma olasılığı hakkında bilgi sağlayabilir."
+   }
+  ]
+ },
+ "meta-llama/llama-3.3-70b-instruct|L3tr|101": {
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "condition": "L3tr",
+  "gen_seed": 101,
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "x1_x2_orani",
+    "formula": "x1 / x2",
+    "reason": "x1 ve x2 arasındaki oran, y = 1 ve y = 0 arasındaki farkları ortaya koyabilir."
+   },
+   {
+    "name": "x3_kare",
+    "formula": "x3 ** 2",
+    "reason": "x3'ün karesi, büyük değerlerin etkisini artırarak sınıflandırma performansını artırabilir."
+   },
+   {
+    "name": "x4_x5_farki",
+    "formula": "x4 - x5",
+    "reason": "x4 ve x5 arasındaki fark, sınıflandırma için önemli olabilecek bir özellik olabilir."
+   },
+   {
+    "name": "x6_kok",
+    "formula": "sqrt(x6)",
+    "reason": "x6'nın karekökü, küçük değerlerin etkisini azaltarak sınıflandırma performansını artırabilir."
+   },
+   {
+    "name": "x1_x2_toplam",
+    "formula": "x1 + x2",
+    "reason": "x1 ve x2'nin toplamı, sınıflandırma için önemli olabilecek bir özellik olabilir."
+   },
+   {
+    "name": "x3_x4_orani",
+    "formula": "x3 / x4",
+    "reason": "x3 ve x4 arasındaki oran, y = 1 ve y = 0 arasındaki farkları ortaya koyabilir."
+   },
+   {
+    "name": "x5_buyuk_mu",
+    "formula": "(x5 > 50)",
+    "reason": "x5'nin 50'den büyük olup olmaması, sınıflandırma için önemli olabilecek bir özellik olabilir."
+   },
+   {
+    "name": "x6_kucuk_mu",
+    "formula": "(x6 < 100)",
+    "reason": "x6'nın 100'den küçük olup olmaması, sınıflandırma için önemli olabilecek bir özellik olabilir."
+   }
+  ]
+ },
+ "meta-llama/llama-3.3-70b-instruct|L3tr|102": {
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "condition": "L3tr",
+  "gen_seed": 102,
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "x1_x2_orani",
+    "formula": "x1 / x2",
+    "reason": "x1 ve x2 arasındaki oran, y = 1 ve y = 0 arasındaki farkı ayırmaya yardımcı olabilir."
+   },
+   {
+    "name": "x3_kare",
+    "formula": "x3 ** 2",
+    "reason": "x3'ün karesi, y = 1 ve y = 0 arasındaki farkı ayırmaya yardımcı olabilir."
+   },
+   {
+    "name": "x4_x5_toplami",
+    "formula": "x4 + x5",
+    "reason": "x4 ve x5 arasındaki toplamları, y = 1 ve y = 0 arasındaki farkı ayırmaya yardımcı olabilir."
+   },
+   {
+    "name": "x6_kok",
+    "formula": "sqrt(x6)",
+    "reason": "x6'nın karekökü, y = 1 ve y = 0 arasındaki farkı ayırmaya yardımcı olabilir."
+   },
+   {
+    "name": "x1_x2_farki",
+    "formula": "x1 - x2",
+    "reason": "x1 ve x2 arasındaki fark, y = 1 ve y = 0 arasındaki farkı ayırmaya yardımcı olabilir."
+   },
+   {
+    "name": "x3_x4_orani",
+    "formula": "x3 / x4",
+    "reason": "x3 ve x4 arasındaki oran, y = 1 ve y = 0 arasındaki farkı ayırmaya yardımcı olabilir."
+   },
+   {
+    "name": "x5_buyukse",
+    "formula": "(x5 > 50) * 1",
+    "reason": "x5'ın 50'den büyük olup olmaması, y = 1 ve y = 0 arasındaki farkı ayırmaya yardımcı olabilir."
+   },
+   {
+    "name": "x6_kucukse",
+    "formula": "(x6 < 100) * 1",
+    "reason": "x6'nın 100'den küçük olup olmaması, y = 1 ve y = 0 arasındaki farkı ayırmaya yardımcı olabilir."
+   }
+  ]
+ },
+ "meta-llama/llama-3.3-70b-instruct|L3tr|103": {
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "condition": "L3tr",
+  "gen_seed": 103,
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "status": "bad_items",
+  "features": []
+ },
+ "meta-llama/llama-3.3-70b-instruct|L3tr|104": {
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "condition": "L3tr",
+  "gen_seed": 104,
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "x1_x2_orani",
+    "formula": "x1 / x2",
+    "reason": "x1 ve x2 arasındaki oranın y = 1 ve y = 0 arasındaki farkı ayırmaya yardımcı olabileceği düşünülüyor"
+   },
+   {
+    "name": "x3_kare",
+    "formula": "x3 ** 2",
+    "reason": "x3 değerinin karesinin y = 1 ve y = 0 arasındaki farkı ayırmaya yardımcı olabileceği düşünülüyor"
+   },
+   {
+    "name": "x4_x5_farki",
+    "formula": "x4 - x5",
+    "reason": "x4 ve x5 arasındaki farkın y = 1 ve y = 0 arasındaki farkı ayırmaya yardımcı olabileceği düşünülüyor"
+   },
+   {
+    "name": "x6_kok",
+    "formula": "sqrt(x6)",
+    "reason": "x6 değerinin karekökünün y = 1 ve y = 0 arasındaki farkı ayırmaya yardımcı olabileceği düşünülüyor"
+   },
+   {
+    "name": "x1_x2_toplam",
+    "formula": "x1 + x2",
+    "reason": "x1 ve x2 değerlerinin toplamının y = 1 ve y = 0 arasındaki farkı ayırmaya yardımcı olabileceği düşünülüyor"
+   },
+   {
+    "name": "x3_x4_orani",
+    "formula": "x3 / x4",
+    "reason": "x3 ve x4 arasındaki oranın y = 1 ve y = 0 arasındaki farkı ayırmaya yardımcı olabileceği düşünülüyor"
+   },
+   {
+    "name": "x5_buyuk_mu",
+    "formula": "(x5 > 50) * 1",
+    "reason": "x5 değerinin 50'den büyük olup olmadığının y = 1 ve y = 0 arasındaki farkı ayırmaya yardımcı olabileceği düşünülüyor"
+   },
+   {
+    "name": "x2_kucuk_mu",
+    "formula": "(x2 < 310) * 1",
+    "reason": "x2 değerinin 310'dan küçük olup olmadığının y = 1 ve y = 0 arasındaki farkı ayırmaya yardımcı olabileceği düşünülüyor"
+   }
+  ]
+ },
+ "meta-llama/llama-3.3-70b-instruct|L3tr|105": {
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "condition": "L3tr",
+  "gen_seed": 105,
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "x1_x2_orani",
+    "formula": "x1 / x2",
+    "reason": "x1 ve x2 arasındaki oran, y = 1 ve y = 0 arasındaki farklılıkları ayırmaya yardımcı olabilir."
+   },
+   {
+    "name": "x3_kare",
+    "formula": "x3 ** 2",
+    "reason": "x3 değerlerinin karesi, y = 1 ve y = 0 arasındaki farklılıkları daha belirgin hale getirebilir."
+   },
+   {
+    "name": "x4_x5_toplam",
+    "formula": "x4 + x5",
+    "reason": "x4 ve x5 arasındaki toplam, y = 1 ve y = 0 arasındaki farklılıkları ayırmaya yardımcı olabilir."
+   },
+   {
+    "name": "x6_kok",
+    "formula": "sqrt(x6)",
+    "reason": "x6 değerlerinin karekökü, y = 1 ve y = 0 arasındaki farklılıkları daha belirgin hale getirebilir."
+   },
+   {
+    "name": "x1_x2_fark",
+    "formula": "x1 - x2",
+    "reason": "x1 ve x2 arasındaki fark, y = 1 ve y = 0 arasındaki farklılıkları ayırmaya yardımcı olabilir."
+   },
+   {
+    "name": "x3_x4_orani",
+    "formula": "x3 / x4",
+    "reason": "x3 ve x4 arasındaki oran, y = 1 ve y = 0 arasındaki farklılıkları ayırmaya yardımcı olabilir."
+   },
+   {
+    "name": "x5_buyuk_50",
+    "formula": "(x5 > 50)",
+    "reason": "x5 değerinin 50'den büyük olup olmaması, y = 1 ve y = 0 arasındaki farklılıkları ayırmaya yardımcı olabilir."
+   },
+   {
+    "name": "x6_kucuk_100",
+    "formula": "(x6 < 100)",
+    "reason": "x6 değerinin 100'den küçük olup olmaması, y = 1 ve y = 0 arasındaki farklılıkları ayırmaya yardımcı olabilir."
+   }
+  ]
+ },
+ "meta-llama/llama-3.3-70b-instruct|L4tr|101": {
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "condition": "L4tr",
+  "gen_seed": 101,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "sıcaklık_farkı",
+    "formula": "process_temp_K - air_temp_K",
+    "reason": "Dış ve iç sıcaklık arasındaki fark, sera iklimlendirme sisteminin performansı hakkında bilgi verebilir."
+   },
+   {
+    "name": "fan_yükleme_oranı",
+    "formula": "torque_Nm / (rpm ** 2)",
+    "reason": "Fan motorunun torku ve devir sayısının karesi arasındaki ilişki, fanın yüklenme durumunu gösterebilir."
+   },
+   {
+    "name": "hava_filtre_yaşlılığı_oranı",
+    "formula": "tool_wear_min / (rpm * 60)",
+    "reason": "Hava filtresinin yaşı ve fanın çalıştırılma süresinin ilişkisi, filtrenin etkinliğini değerlendirmeye yardımcı olabilir."
+   },
+   {
+    "name": "sıcaklık_değişim_hızı",
+    "formula": "(process_temp_K - air_temp_K) / (rpm ** 2)",
+    "reason": "Dış ve iç sıcaklık arasındaki farkın, fanın devir sayısının karesine oranı, sera iklimlendirme sisteminin soğutma hızını etkileyebilir."
+   },
+   {
+    "name": "fan_verimliliği",
+    "formula": "(torque_Nm * rpm) / (process_temp_K - air_temp_K)",
+    "reason": "Fan motorunun torku, devir sayısının ve sıcaklık farkının ilişkisi, fanın verimliliğini değerlendirmeye yardımcı olabilir."
+   },
+   {
+    "name": "sera_sıcaklık_seviyesi",
+    "formula": "Max(process_temp_K, air_temp_K)",
+    "reason": "Sera içi ve dış sıcaklığın maksimum değeri, sera iklimlendirme sisteminin sıcaklıkکنتrolünü değerlendirmeye yardımcı olabilir."
+   },
+   {
+    "name": "hava_akışı_hızı",
+    "formula": "rpm * (1 + (torque_Nm / 100))",
+    "reason": "Fanın devir sayısının ve torkunun ilişkisi, hava akış hızını etkileyebilir."
+   },
+   {
+    "name": "sıcaklık_dengesi",
+    "formula": "(process_temp_K > air_temp_K) * (process_temp_K - air_temp_K)",
+    "reason": "Dış ve iç sıcaklık arasındaki farkın, iç sıcaklığın dış sıcaklıktan büyük olması durumunda, sera iklimlendirme sisteminin dengesini değerlendirmeye yardımcı olabilir."
+   }
+  ]
+ },
+ "meta-llama/llama-3.3-70b-instruct|L4tr|102": {
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "condition": "L4tr",
+  "gen_seed": 102,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "sıcaklık_farkı",
+    "formula": "process_temp_K - air_temp_K",
+    "reason": "Sera içi ve dışındaki sıcaklık farkı arızalara neden olabilir"
+   },
+   {
+    "name": "fan_yüksüz_hızı",
+    "formula": "rpm * (1 - (torque_Nm > 0))",
+    "reason": "Fan motoru torku düşükse fanın yüksüz hızını hesaplar"
+   },
+   {
+    "name": "hava_akışı",
+    "formula": "rpm * torque_Nm",
+    "reason": "Havalandırma fanının hava akışını hesaplar"
+   },
+   {
+    "name": "sıcaklık_değişim_hızı",
+    "formula": "process_temp_K / air_temp_K",
+    "reason": "Sera içi sıcaklık değişim hızını hesaplar"
+   },
+   {
+    "name": "filtre_yaşı_norm",
+    "formula": "tool_wear_min / (tool_wear_min + 1)",
+    "reason": "Hava filtresinin yaşını normalize eder"
+   },
+   {
+    "name": "fan_verimi",
+    "formula": "torque_Nm / (rpm ** 2)",
+    "reason": "Fan motorunun verimini hesaplar"
+   },
+   {
+    "name": "sıcaklık_değişim_oranı",
+    "formula": "(process_temp_K - air_temp_K) / air_temp_K",
+    "reason": "Sera içi sıcaklık değişim oranını hesaplar"
+   },
+   {
+    "name": "kritik_sıcaklık_durumu",
+    "formula": "(process_temp_K > 320) * (air_temp_K < 280)",
+    "reason": "Sera içi sıcaklığın kritik seviyede olup olmadığını kontrol eder"
+   }
+  ]
+ },
+ "meta-llama/llama-3.3-70b-instruct|L4tr|103": {
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "condition": "L4tr",
+  "gen_seed": 103,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "temp_diff",
+    "formula": "Abs(air_temp_K - process_temp_K)",
+    "reason": "Dış ve iç sıcaklık arasındaki fark, arızalara yol açabilecek sıcaklık değişimlerini gösterebilir"
+   },
+   {
+    "name": "rpm_ratio",
+    "formula": "rpm / (rpm + 1000)",
+    "reason": "Havalandırma fanı devrinin normalize edilmesi, fanın çalışma durumunu değerlendirmeye yardımcı olur"
+   },
+   {
+    "name": "torque_per_rpm",
+    "formula": "torque_Nm / rpm",
+    "reason": "Fan motoru torkunun devire göre normalize edilmesi, motorun verimliliğini ve olası arızalarını değerlendirmeye yardımcı olur"
+   },
+   {
+    "name": "wear_rate",
+    "formula": "tool_wear_min / (tool_wear_min + 10000)",
+    "reason": "Hava filtresinin yaşı normalize edilmesi, filtre değişim ihtiyacını belirlemeye yardımcı olur"
+   },
+   {
+    "name": "type_ord_weight",
+    "formula": "type_ord * 0.1",
+    "reason": "Sera sınıfının ağırlıklandırılması, sera türüne göre farklı davranışları değerlendirmeye yardımcı olur"
+   },
+   {
+    "name": "temp_diff_per_type",
+    "formula": "Abs(air_temp_K - process_temp_K) * (type_ord > 1)",
+    "reason": "Sera sınıfına göre sıcaklık farkının değerlendirilmesi, farklı sera tiplerinin davranışlarını anlamaya yardımcı olur"
+   },
+   {
+    "name": "rpm_torque_ratio",
+    "formula": "(rpm > 500) * (torque_Nm / rpm)",
+    "reason": "Havalandırma fanı devri ve torkunun birlikte değerlendirilmesi, fanın çalışma durumunu ve olası arızalarını belirlemeye yardımcı olur"
+   },
+   {
+    "name": "wear_temp_ratio",
+    "formula": "(tool_wear_min > 5000) * (Abs(air_temp_K - process_temp_K) / tool_wear_min)",
+    "reason": "Hava filtresinin yaşı ve sıcaklık farkının birlikte değerlendirilmesi, filtre değişim ihtiyacını ve sera içi koşullarını değerlendirmeye yardımcı olur"
+   }
+  ]
+ },
+ "meta-llama/llama-3.3-70b-instruct|L4tr|104": {
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "condition": "L4tr",
+  "gen_seed": 104,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "dıs_ici_sıcaklık_farkı",
+    "formula": "process_temp_K - air_temp_K",
+    "reason": "Dış ve iç sıcaklık arasındaki fark, sera iklimlendirme sisteminin performansı hakkında bilgi verebilir."
+   },
+   {
+    "name": "havalandırma_değeri",
+    "formula": "rpm * torque_Nm",
+    "reason": "Havalandırma fanının devri ve torkunun çarpımı, fanın performansı hakkında bilgi verebilir."
+   },
+   {
+    "name": "filtre_yaşı_norm",
+    "formula": "tool_wear_min / (tool_wear_min + 1)",
+    "reason": "Hava filtresinin yaşı, norm hale getirilerek modelde kullanılabilir."
+   },
+   {
+    "name": "sıcaklık_ve_devir_oran",
+    "formula": "(process_temp_K >300) * (rpm > 500)",
+    "reason": "Sera içi sıcaklığı ve havalandırma fanı devri arasındaki ilişki, sistemin performansı hakkında bilgi verebilir."
+   },
+   {
+    "name": "tork_ve_sıcaklık_oran",
+    "formula": "torque_Nm / process_temp_K",
+    "reason": "Fan motoru torku ve sera içi sıcaklığı arasındaki oran, sistemin performansı hakkında bilgi verebilir."
+   },
+   {
+    "name": "hava_filtresi_kullanım_oran",
+    "formula": "tool_wear_min / (air_temp_K + 1)",
+    "reason": "Hava filtresinin yaşı ve dış hava sıcaklığı arasındaki oran, hava filtresinin kullanım oranını gösterebilir."
+   },
+   {
+    "name": "sıcaklık_farkı_karekökü",
+    "formula": "sqrt((process_temp_K - air_temp_K) ** 2)",
+    "reason": "Dış ve iç sıcaklık arasındaki farkın karekökü, sera iklimlendirme sisteminin performansı hakkında bilgi verebilir."
+   },
+   {
+    "name": "fan_performans_değeri",
+    "formula": "rpm ** 2 * torque_Nm",
+    "reason": "Havalandırma fanının devri ve torkunun karesi, fanın performansı hakkında bilgi verebilir."
+   }
+  ]
+ },
+ "meta-llama/llama-3.3-70b-instruct|L4tr|105": {
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "condition": "L4tr",
+  "gen_seed": 105,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "sıcaklık_farkı",
+    "formula": "process_temp_K - air_temp_K",
+    "reason": "Sera içi ve dışı sıcaklık farkı arızaları tahmin etmede yardımcı olabilir."
+   },
+   {
+    "name": "fan_yükü",
+    "formula": "torque_Nm / rpm",
+    "reason": "Fan motorunun yükü, arızalanma ihtimalini belirlemede önemlidir."
+   },
+   {
+    "name": "filtre_yaşı_norm",
+    "formula": "tool_wear_min / (tool_wear_min + 1)",
+    "reason": "Hava filtresinin yaşı, normalize edilmiş halde arızalara karşı duyarlılık sağlar."
+   },
+   {
+    "name": "sıcaklık_oranı",
+    "formula": "process_temp_K / air_temp_K",
+    "reason": "Sera içi ve dışı sıcaklık oranı, sistemin dengesizliğini gösterebilir."
+   },
+   {
+    "name": "fan_verimliliği",
+    "formula": "(rpm ** 2) / torque_Nm",
+    "reason": "Fan verimliliği, motorun performansı hakkında bilgi verir ve arızaları öngörmede yardımcıdır."
+   },
+   {
+    "name": "yüksek_sıcaklık_işareti",
+    "formula": "(process_temp_K > 308) * 1",
+    "reason": "Yüksek sıcaklık değerleri, sistem arızalarına işaret edebilir."
+   },
+   {
+    "name": "düşük_rpm_işareti",
+    "formula": "(rpm < 500) * 1",
+    "reason": "Düşük devir değerleri, fan motoru arızalarına işaret edebilir."
+   },
+   {
+    "name": "yüksek_tork_işareti",
+    "formula": "(torque_Nm > 50) * 1",
+    "reason": "Yüksek tork değerleri, fan motoru arızalarına işaret edebilir."
+   }
+  ]
+ },
+ "deepseek/deepseek-chat-v3-0324|L1tr|101": {
+  "model": "deepseek/deepseek-chat-v3-0324",
+  "condition": "L1tr",
+  "gen_seed": 101,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "temp_difference_K",
+    "formula": "Abs(air_temp_K - process_temp_K)",
+    "reason": "Ortam ve proses sıcaklığı arasındaki fark arıza riskini artırabilir."
+   },
+   {
+    "name": "torque_per_rpm",
+    "formula": "torque_Nm / rpm",
+    "reason": "Torkun devire oranı anormal yüklenmeyi gösterebilir."
+   },
+   {
+    "name": "excessive_tool_wear",
+    "formula": "(tool_wear_min > 200) * (type_ord < 3)",
+    "reason": "Uzun takım kullanımı ve düşük kalite tipi arıza sinyali olabilir."
+   },
+   {
+    "name": "heat_load_factor",
+    "formula": "process_temp_K * rpm / 1000",
+    "reason": "Yüksek sıcaklık ve devir kombinasyonu termal strese işaret eder."
+   },
+   {
+    "name": "torque_to_tool_wear_ratio",
+    "formula": "torque_Nm / (tool_wear_min + 1)",
+    "reason": "Torkun aşınmaya oranı mekanik stresi yansıtır."
+   },
+   {
+    "name": "rpm_squared_to_temp_ratio",
+    "formula": "(rpm**2) / process_temp_K",
+    "reason": "Devirin karesinin sıcaklığa oranı aşırı enerji birikimini gösterir."
+   },
+   {
+    "name": "low_quality_high_temp_flag",
+    "formula": "(type_ord == 1) * (process_temp_K > 350)",
+    "reason": "Düşük kalite tipiyle yüksek sıcaklık arıza olasılığını artırır."
+   },
+   {
+    "name": "tool_wear_torque_interaction",
+    "formula": "sqrt(tool_wear_min) * torque_Nm / 100",
+    "reason": "Aşınma ve tork etkileşimi bozulma riskini temsil eder."
+   }
+  ]
+ },
+ "deepseek/deepseek-chat-v3-0324|L1tr|102": {
+  "model": "deepseek/deepseek-chat-v3-0324",
+  "condition": "L1tr",
+  "gen_seed": 102,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "temp_diff_K",
+    "formula": "process_temp_K - air_temp_K",
+    "reason": "Proses ve ortam sıcaklığı farkı arızayla ilişkili olabilir"
+   },
+   {
+    "name": "power_W",
+    "formula": "torque_Nm * rpm * (2 * 3.14159 / 60)",
+    "reason": "İş mili gücü aşırı yüklenmeyi gösterir"
+   },
+   {
+    "name": "tool_wear_ratio",
+    "formula": "tool_wear_min / (rpm + 1)",
+    "reason": "Takım aşınmasının dönüş hızına oranı"
+   },
+   {
+    "name": "overheat_risk",
+    "formula": "(process_temp_K > 350) * (temp_diff_K > 50)",
+    "reason": "Yüksek sıcaklık ve büyük fark arıza riskini artırır"
+   },
+   {
+    "name": "torque_to_rpm_ratio",
+    "formula": "torque_Nm / (rpm + 1)",
+    "reason": "Dengesiz tork-devir oranı mekanik stresi gösterir"
+   },
+   {
+    "name": "type_low_high_wear",
+    "formula": "(type_ord == 1) * (tool_wear_min > 120)",
+    "reason": "Düşük kaliteli işlemlerde yüksek takım aşınması"
+   },
+   {
+    "name": "thermal_stress",
+    "formula": "power_W * temp_diff_K",
+    "reason": "Termal stres göstergesi"
+   },
+   {
+    "name": "critical_rpm_torque",
+    "formula": "(rpm > 3000) * (torque_Nm > 40)",
+    "reason": "Yüksek devir ve tork kombinasyonu tehlikeli olabilir"
+   }
+  ]
+ },
+ "deepseek/deepseek-chat-v3-0324|L1tr|103": {
+  "model": "deepseek/deepseek-chat-v3-0324",
+  "condition": "L1tr",
+  "gen_seed": 103,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "temp_difference",
+    "formula": "process_temp_K - air_temp_K",
+    "reason": "Proses ve ortam sıcaklığı farkı arıza belirtisi olabilir"
+   },
+   {
+    "name": "thermal_stress",
+    "formula": "(process_temp_K - air_temp_K) * rpm",
+    "reason": "Termal gerilme ve dönüş hızı etkileşimi arızayı tetikleyebilir"
+   },
+   {
+    "name": "power_usage",
+    "formula": "torque_Nm * rpm",
+    "reason": "Güç tüketimi arıza öngörüsü için önemli bir gösterge"
+   },
+   {
+    "name": "tool_wear_effect",
+    "formula": "tool_wear_min * (torque_Nm > Max(30, 40 * (type_ord < 2)))",
+    "reason": "Takım aşınması ve yüksek tork kombinasyonu arıza riskini artırır"
+   },
+   {
+    "name": "temp_ratio",
+    "formula": "process_temp_K / Max(air_temp_K, 1)",
+    "reason": "Sıcaklık oranı anormal proses koşullarını gösterebilir"
+   },
+   {
+    "name": "speed_load_ratio",
+    "formula": "rpm / Max(torque_Nm, 1)",
+    "reason": "Hız-yük oranı makine stres seviyesini yansıtır"
+   },
+   {
+    "name": "wear_per_temp",
+    "formula": "tool_wear_min * process_temp_K",
+    "reason": "Takım aşınması ve yüksek sıcaklık birlikte arızaya işaret edebilir"
+   },
+   {
+    "name": "quality_thermal_factor",
+    "formula": "(type_ord < 3) * (process_temp_K > 350)",
+    "reason": "Düşük kalite tipi ve yüksek sıcaklık arıza olasılığını artırır"
+   }
+  ]
+ },
+ "deepseek/deepseek-chat-v3-0324|L1tr|104": {
+  "model": "deepseek/deepseek-chat-v3-0324",
+  "condition": "L1tr",
+  "gen_seed": 104,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "temp_diff_K",
+    "formula": "process_temp_K - air_temp_K",
+    "reason": "Proses ve ortam sıcaklık farkı ısıl gerilimleri gösterir"
+   },
+   {
+    "name": "temp_ratio",
+    "formula": "process_temp_K / Max(air_temp_K, 1)",
+    "reason": "Sıcaklık oranı prosesin termal stabilitesini yansıtır"
+   },
+   {
+    "name": "power_estimate_W",
+    "formula": "torque_Nm * rpm * 0.10472",
+    "reason": "İş mili güç tahmini mekanik yükü gösterir"
+   },
+   {
+    "name": "tool_wear_heat",
+    "formula": "tool_wear_min * process_temp_K",
+    "reason": "Takım aşınması ve sıcaklık etkileşimi"
+   },
+   {
+    "name": "rpm_torque_ratio",
+    "formula": "rpm / Max(torque_Nm, 1)",
+    "reason": "Hız-tork oranı operasyon rejimini karakterize eder"
+   },
+   {
+    "name": "thermal_stress",
+    "formula": "temp_diff_K * rpm",
+    "reason": "Termal ve mekanik stres kombinasyonu"
+   },
+   {
+    "name": "wear_speed_factor",
+    "formula": "tool_wear_min * sqrt(rpm)",
+    "reason": "Takım aşınmasının hızla bileşik etkisi"
+   },
+   {
+    "name": "quality_temp_interaction",
+    "formula": "type_ord * process_temp_K",
+    "reason": "Ürün kalitesi ile proses sıcaklığı etkileşimi"
+   }
+  ]
+ },
+ "deepseek/deepseek-chat-v3-0324|L1tr|105": {
+  "model": "deepseek/deepseek-chat-v3-0324",
+  "condition": "L1tr",
+  "gen_seed": 105,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "temp_diff",
+    "formula": "process_temp_K - air_temp_K",
+    "reason": "Proses ve ortam sıcaklığı farkı makinenin termal yükünü gösterir."
+   },
+   {
+    "name": "torque_to_rpm_ratio",
+    "formula": "torque_Nm / rpm",
+    "reason": "Tork-devir oranı makinenin mekanik yükünü yansıtır."
+   },
+   {
+    "name": "tool_wear_thermal_effect",
+    "formula": "tool_wear_min * temp_diff",
+    "reason": "Takım aşınması ve termal farkın etkileşimi arıza riskini artırabilir."
+   },
+   {
+    "name": "torque_rpm_product",
+    "formula": "torque_Nm * rpm",
+    "reason": "Tork ve devir çarpımı güç tüketimini gösterir."
+   },
+   {
+    "name": "thermal_overload_risk",
+    "formula": "(process_temp_K > 350) * (temp_diff > 50)",
+    "reason": "Yüksek proses sıcaklığı ve büyük termal fark arıza riskini artırır."
+   },
+   {
+    "name": "tool_wear_rpm_effect",
+    "formula": "tool_wear_min * (rpm > 2000)",
+    "reason": "Yüksek devirde takım aşınması daha kritik hale gelir."
+   },
+   {
+    "name": "relative_torque",
+    "formula": "torque_Nm / Max(1, rpm)",
+    "reason": "Devir başına düşen tork makinenin zorlanma seviyesini gösterir."
+   },
+   {
+    "name": "quality_thermal_interaction",
+    "formula": "type_ord * temp_diff",
+    "reason": "Ürün kalitesi ile termal farkın etkileşimi arıza belirtisi olabilir."
+   }
+  ]
+ },
+ "deepseek/deepseek-chat-v3-0324|L2tr|101": {
+  "model": "deepseek/deepseek-chat-v3-0324",
+  "condition": "L2tr",
+  "gen_seed": 101,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "temp_diff",
+    "formula": "process_temp_K - air_temp_K",
+    "reason": "Proses ve ortam sıcaklığı farkı arıza durumunu etkileyebilir"
+   },
+   {
+    "name": "power",
+    "formula": "torque_Nm * rpm / 9549",
+    "reason": "Hesaplanan güç değeri makine yükünü gösterir"
+   },
+   {
+    "name": "temp_ratio",
+    "formula": "process_temp_K / air_temp_K",
+    "reason": "Sıcaklık oranı ısı dengesizliğini yansıtır"
+   },
+   {
+    "name": "wear_rpm_ratio",
+    "formula": "tool_wear_min / rpm",
+    "reason": "Takım aşınmasının devir sayısına oranı"
+   },
+   {
+    "name": "high_temp_flag",
+    "formula": "(process_temp_K > 310) * (air_temp_K > 300)",
+    "reason": "Yüksek sıcaklık kombinasyonu işareti"
+   },
+   {
+    "name": "torque_square",
+    "formula": "torque_Nm**2",
+    "reason": "Torkun karesi mekanik strese işaret edebilir"
+   },
+   {
+    "name": "rpm_temp_interaction",
+    "formula": "rpm * (process_temp_K - 300)",
+    "reason": "Devir sayısı ve artan proses sıcaklığı etkileşimi"
+   },
+   {
+    "name": "type_tool_interaction",
+    "formula": "type_ord * tool_wear_min",
+    "reason": "Ürün tipi ile takım aşınması kombinasyonu"
+   }
+  ]
+ },
+ "deepseek/deepseek-chat-v3-0324|L2tr|102": {
+  "model": "deepseek/deepseek-chat-v3-0324",
+  "condition": "L2tr",
+  "gen_seed": 102,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "temp_diff",
+    "formula": "process_temp_K - air_temp_K",
+    "reason": "Proses ve ortam sıcaklığı farkı arızayı tetikleyebilir"
+   },
+   {
+    "name": "power",
+    "formula": "torque_Nm * rpm",
+    "reason": "Güç tüketimi arıza ile ilişkili olabilir"
+   },
+   {
+    "name": "tool_wear_squared",
+    "formula": "tool_wear_min**2",
+    "reason": "Takım aşınmasının karesi arızayı tahmin edebilir"
+   },
+   {
+    "name": "high_temp_rpm",
+    "formula": "(process_temp_K > 310) * rpm",
+    "reason": "Yüksek sıcaklıkta rpm arızayı artırabilir"
+   },
+   {
+    "name": "torque_to_rpm_ratio",
+    "formula": "torque_Nm / rpm",
+    "reason": "Tork-devir oranı mekanik stresi gösterir"
+   },
+   {
+    "name": "thermal_stress",
+    "formula": "temp_diff * rpm",
+    "reason": "Termal ve mekanik stres kombinasyonu"
+   },
+   {
+    "name": "tool_wear_temp_interaction",
+    "formula": "tool_wear_min * process_temp_K",
+    "reason": "Takım aşınması ve sıcaklık etkileşimi"
+   },
+   {
+    "name": "critical_condition",
+    "formula": "(tool_wear_min > 150) * (torque_Nm > 50)",
+    "reason": "Yüksek aşınma ve tork kombinasyonu"
+   }
+  ]
+ },
+ "deepseek/deepseek-chat-v3-0324|L2tr|103": {
+  "model": "deepseek/deepseek-chat-v3-0324",
+  "condition": "L2tr",
+  "gen_seed": 103,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "temp_difference",
+    "formula": "process_temp_K - air_temp_K",
+    "reason": "Proses ve ortam sıcaklığı farkı arıza durumunu etkileyebilir"
+   },
+   {
+    "name": "torque_to_rpm_ratio",
+    "formula": "torque_Nm / rpm",
+    "reason": "Tork-devir oranı makine yükünü gösterir"
+   },
+   {
+    "name": "tool_wear_per_rpm",
+    "formula": "tool_wear_min / rpm",
+    "reason": "Devir başına takım aşınması verimliliği yansıtır"
+   },
+   {
+    "name": "high_temp_high_torque",
+    "formula": "(process_temp_K > 310) * (torque_Nm > 50)",
+    "reason": "Yüksek sıcaklık ve tork kombinasyonu arıza riskini artırır"
+   },
+   {
+    "name": "thermal_overload_risk",
+    "formula": "(process_temp_K - air_temp_K) * torque_Nm",
+    "reason": "Termal ve mekanik yük kombinasyonu"
+   },
+   {
+    "name": "wear_speed_factor",
+    "formula": "tool_wear_min * (rpm / 1000)",
+    "reason": "Takım aşınması ve hız etkileşimi"
+   },
+   {
+    "name": "low_quality_high_wear",
+    "formula": "(type_ord == 1) * (tool_wear_min > 150)",
+    "reason": "Düşük kalite malzeme ve yüksek takım aşınması riski"
+   },
+   {
+    "name": "rpm_torque_imbalance",
+    "formula": "Abs(rpm - 1500) * Abs(torque_Nm - 40)",
+    "reason": "Nominal değerlerden sapma ölçüsü"
+   }
+  ]
+ },
+ "deepseek/deepseek-chat-v3-0324|L2tr|104": {
+  "model": "deepseek/deepseek-chat-v3-0324",
+  "condition": "L2tr",
+  "gen_seed": 104,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "temp_diff",
+    "formula": "process_temp_K - air_temp_K",
+    "reason": "Proses ve ortam sıcaklığı farkı arızayla ilişkili olabilir"
+   },
+   {
+    "name": "torque_rpm_ratio",
+    "formula": "torque_Nm / rpm",
+    "reason": "Tork-devir oranı mekanik stresi gösterir"
+   },
+   {
+    "name": "tool_wear_norm",
+    "formula": "tool_wear_min / (1 + rpm)",
+    "reason": "Normalize takım aşınması yüksek devirde etkisini azaltır"
+   },
+   {
+    "name": "overheat_risk",
+    "formula": "(process_temp_K > 310) * (rpm > 1400)",
+    "reason": "Yüksek sıcaklık ve devir kombinasyonu riski artırır"
+   },
+   {
+    "name": "torque_squared",
+    "formula": "torque_Nm**2",
+    "reason": "Torkun karesi mekanik yükü temsil eder"
+   },
+   {
+    "name": "low_quality_high_wear",
+    "formula": "(type_ord == 1) * (tool_wear_min > 150)",
+    "reason": "Düşük kalite malzeme + yüksek takım aşınması riski"
+   },
+   {
+    "name": "rpm_temp_ratio",
+    "formula": "rpm / process_temp_K",
+    "reason": "Devir/sıcaklık oranı termal dengede önemli"
+   },
+   {
+    "name": "stress_factor",
+    "formula": "torque_Nm * sqrt(rpm) / Max(1, tool_wear_min)",
+    "reason": "Tork, devir ve aşınmanın birleşik stres etkisi"
+   }
+  ]
+ },
+ "deepseek/deepseek-chat-v3-0324|L2tr|105": {
+  "model": "deepseek/deepseek-chat-v3-0324",
+  "condition": "L2tr",
+  "gen_seed": 105,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "temp_diff_K",
+    "formula": "process_temp_K - air_temp_K",
+    "reason": "Proses ve ortam sıcaklık farkı arızayı tetikleyebilir"
+   },
+   {
+    "name": "power_estimate",
+    "formula": "torque_Nm * rpm / 9549",
+    "reason": "Tahmini güç tüketimi arıza ile ilişkili olabilir"
+   },
+   {
+    "name": "temp_tool_interaction",
+    "formula": "process_temp_K * tool_wear_min / 100",
+    "reason": "Sıcaklık ve takım aşınması etkileşimi"
+   },
+   {
+    "name": "torque_to_rpm_ratio",
+    "formula": "torque_Nm / rpm",
+    "reason": "Tork-devir oranı anormal durumları gösterebilir"
+   },
+   {
+    "name": "high_temp_risk",
+    "formula": "(process_temp_K > 310) * (tool_wear_min > 100)",
+    "reason": "Yüksek sıcaklık ve takım aşınması kombinasyonu"
+   },
+   {
+    "name": "wear_speed_risk",
+    "formula": "(tool_wear_min > 150) * (rpm > 1400)",
+    "reason": "Yüksek hızda aşınmış takım kullanımı"
+   },
+   {
+    "name": "type_high_risk",
+    "formula": "(type_ord == 1) * (process_temp_K > 308)",
+    "reason": "Düşük kaliteli ürünlerde yüksek sıcaklık riski"
+   },
+   {
+    "name": "thermal_stress",
+    "formula": "Abs(process_temp_K - 308) * torque_Nm",
+    "reason": "Termal stres ve mekanik yük kombinasyonu"
+   }
+  ]
+ },
+ "deepseek/deepseek-chat-v3-0324|L3tr|101": {
+  "model": "deepseek/deepseek-chat-v3-0324",
+  "condition": "L3tr",
+  "gen_seed": 101,
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "x1_x2_ratio",
+    "formula": "x1 / x2",
+    "reason": "x1 ve x2 arasındaki oranın hedefle ilişkisi olabilir."
+   },
+   {
+    "name": "x3_x4_diff",
+    "formula": "x3 - x4",
+    "reason": "x3 ile x4 arasındaki fark sınıf ayrımı yapabilir."
+   },
+   {
+    "name": "x5_squared",
+    "formula": "x5 ** 2",
+    "reason": "x5'in karesi hedef değişkeni ayırt edebilir."
+   },
+   {
+    "name": "x6_gt_100",
+    "formula": "(x6 > 100)",
+    "reason": "x6'nın 100'den büyük olması y'yi etkileyebilir."
+   },
+   {
+    "name": "x2_x3_product",
+    "formula": "x2 * x3",
+    "reason": "x2 ve x3'ün çarpımı anlamlı bir özellik olabilir."
+   },
+   {
+    "name": "x4_div_x5",
+    "formula": "x4 / x5",
+    "reason": "x4'ün x5'e oranı sınıflandırmaya yardımcı olabilir."
+   },
+   {
+    "name": "x1_log",
+    "formula": "log(Abs(x1) + 1)",
+    "reason": "x1'in log dönüşümü veriyi normalize edebilir."
+   },
+   {
+    "name": "x6_sqrt",
+    "formula": "sqrt(Abs(x6))",
+    "reason": "x6'nın karekökü dağılımı düzeltebilir."
+   }
+  ]
+ },
+ "deepseek/deepseek-chat-v3-0324|L3tr|102": {
+  "model": "deepseek/deepseek-chat-v3-0324",
+  "condition": "L3tr",
+  "gen_seed": 102,
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "x1_x2_interaction",
+    "formula": "x1 * x2",
+    "reason": "x1 ve x2'nin etkileşimi yüksek önem taşıyabilir"
+   },
+   {
+    "name": "x4_x5_ratio",
+    "formula": "x4 / x5",
+    "reason": "x4'ün x5'e oranı sınıf ayrımı yapabilir"
+   },
+   {
+    "name": "x3_minus_x2",
+    "formula": "x3 - x2",
+    "reason": "x3 ile x2 arasındaki fark anlamlı olabilir"
+   },
+   {
+    "name": "x6_squared",
+    "formula": "x6 **2",
+    "reason": "x6'nın karesi non-lineer ilişki yakalayabilir"
+   },
+   {
+    "name": "x4_gt_1500",
+    "formula": "(x4 > 1500)",
+    "reason": "x4'ün 1500'den büyük olması sınıf belirleyici olabilir"
+   },
+   {
+    "name": "x5_log",
+    "formula": "log(x5)",
+    "reason": "x5'in logaritması ölçek farkını azaltabilir"
+   },
+   {
+    "name": "x1_x6_combined",
+    "formula": "x1 * x6",
+    "reason": "x1 ve x6'nın çarpımı bileşik etki gösterebilir"
+   },
+   {
+    "name": "x2_x3_avg",
+    "formula": "(x2 + x3) / 2",
+    "reason": "x2 ve x3'ün ortalaması dengeli bir özellik sağlar"
+   }
+  ]
+ },
+ "deepseek/deepseek-chat-v3-0324|L3tr|103": {
+  "model": "deepseek/deepseek-chat-v3-0324",
+  "condition": "L3tr",
+  "gen_seed": 103,
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "ratio_x2_x3",
+    "formula": "x2 / x3",
+    "reason": "x2 ve x3 arasındaki oran hedef değişkenle ilişkili olabilir"
+   },
+   {
+    "name": "x4_x5_interaction",
+    "formula": "x4 * x5",
+    "reason": "x4 ve x5'in çarpımı yüksek etkileşim gösterebilir"
+   },
+   {
+    "name": "x1_cubed",
+    "formula": "x1**3",
+    "reason": "x1'in küpü non-lineer ilişkiyi yakalayabilir"
+   },
+   {
+    "name": "x6_gt_100",
+    "formula": "(x6 > 100)",
+    "reason": "x6'nın 100'den büyük olması y=1 ile ilişkili olabilir"
+   },
+   {
+    "name": "sqrt_x4_minus_x5",
+    "formula": "sqrt(Abs(x4 - x5))",
+    "reason": "x4 ve x5 farkının karekökü önemli olabilir"
+   },
+   {
+    "name": "x3_x6_combined",
+    "formula": "x3 * (x6 > 150)",
+    "reason": "x3 ile x6'nın koşullu etkileşimi"
+   },
+   {
+    "name": "complex_ratio",
+    "formula": "(x1**2) * (x4 / Max(x5, 1))",
+    "reason": "x1'in karesi ile x4/x5 oranının kombinasyonu"
+   },
+   {
+    "name": "temp_diff",
+    "formula": "(x2 - x3)**2",
+    "reason": "x2 ve x3 arasındaki sıcaklık farkının karesi"
+   }
+  ]
+ },
+ "deepseek/deepseek-chat-v3-0324|L3tr|104": {
+  "model": "deepseek/deepseek-chat-v3-0324",
+  "condition": "L3tr",
+  "gen_seed": 104,
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "x3_x4_ratio",
+    "formula": "x3 / x4",
+    "reason": "x3 ve x4 arasındaki oran y=1 sınıfını ayırt edebilir"
+   },
+   {
+    "name": "x5_squared",
+    "formula": "x5 ** 2",
+    "reason": "x5'in karesi hedef değişkenle ilişkili olabilir"
+   },
+   {
+    "name": "x2_minus_x3",
+    "formula": "x2 - x3",
+    "reason": "x2 ve x3 arasındaki fark sınıflandırmaya yardımcı olabilir"
+   },
+   {
+    "name": "x6_gt_100",
+    "formula": "(x6 > 100)",
+    "reason": "x6'nın 100'den büyük olup olmaması bilgi taşıyabilir"
+   },
+   {
+    "name": "x1_x6_interaction",
+    "formula": "x1 * x6",
+    "reason": "x1 ve x6'nın çarpımı önemli bir özellik olabilir"
+   },
+   {
+    "name": "x4_log",
+    "formula": "log(x4)",
+    "reason": "x4'ün logaritması verinin ölçeğini düzeltebilir"
+   },
+   {
+    "name": "x5_x6_combined",
+    "formula": "(x5 + x6) / 2",
+    "reason": "x5 ve x6'nın ortalaması yararlı bilgi içerebilir"
+   },
+   {
+    "name": "x3_high_indicator",
+    "formula": "(x3 > 1500)",
+    "reason": "x3'ün 1500'den büyük olması y=1 ile ilişkili olabilir"
+   }
+  ]
+ },
+ "deepseek/deepseek-chat-v3-0324|L3tr|105": {
+  "model": "deepseek/deepseek-chat-v3-0324",
+  "condition": "L3tr",
+  "gen_seed": 105,
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "x3_x4_ratio",
+    "formula": "x3 / x4",
+    "reason": "x3 ile x4 arasındaki oran y'nin ayrımında faydalı olabilir"
+   },
+   {
+    "name": "x2_minus_x3",
+    "formula": "x2 - x3",
+    "reason": "x2 ve x3 arasındaki fark sınıf ayrımını destekleyebilir"
+   },
+   {
+    "name": "x5_times_x6",
+    "formula": "x5 * x6",
+    "reason": "x5 ve x6'nın çarpımı y için bilgilendirici olabilir"
+   },
+   {
+    "name": "x1_pow3",
+    "formula": "x1**3",
+    "reason": "x1'in küpü non-lineer bir ilişki yakalayabilir"
+   },
+   {
+    "name": "x4_gt_1400",
+    "formula": "(x4 > 1400)",
+    "reason": "x4'ün 1400'den büyük olması y'yi ayırt edebilir"
+   },
+   {
+    "name": "sqrt_x6",
+    "formula": "sqrt(x6)",
+    "reason": "x6'nın karekökü verinin ölçeğini düzeltebilir"
+   },
+   {
+    "name": "x2_x5_interaction",
+    "formula": "x2 * x5",
+    "reason": "x2 ve x5'in etkileşimi y'nin tahminine katkı sağlayabilir"
+   },
+   {
+    "name": "conditional_feature",
+    "formula": "(x1 > 1) * (x6 < 100)",
+    "reason": "x1 > 1 ve x6 < 100 koşullarının kombinasyonu y'nin ayrımında etkili olabilir"
+   }
+  ]
+ },
+ "deepseek/deepseek-chat-v3-0324|L4tr|101": {
+  "model": "deepseek/deepseek-chat-v3-0324",
+  "condition": "L4tr",
+  "gen_seed": 101,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "temp_diff_K",
+    "formula": "process_temp_K - air_temp_K",
+    "reason": "Sera içi ve dışı sıcaklık farkı sistem yükünü gösterir"
+   },
+   {
+    "name": "torque_to_rpm_ratio",
+    "formula": "torque_Nm / rpm",
+    "reason": "Motor verimliliği veya anormal yük belirtisi"
+   },
+   {
+    "name": "temp_ratio",
+    "formula": "process_temp_K / air_temp_K",
+    "reason": "Sıcaklık oranı termal dengesizlikleri yansıtır"
+   },
+   {
+    "name": "wear_to_rpm_ratio",
+    "formula": "tool_wear_min / rpm",
+    "reason": "Filtre yaşının fan hızına oranı tıkanma belirtisi olabilir"
+   },
+   {
+    "name": "overheat_condition",
+    "formula": "(process_temp_K > 310) * (temp_diff_K > 15)",
+    "reason": "Aşırı ısınma ve büyük sıcaklık farkı kombinasyonu"
+   },
+   {
+    "name": "mechanical_stress",
+    "formula": "torque_Nm * rpm / 1000",
+    "reason": "Mekanik stresin basitleştirilmiş göstergesi"
+   },
+   {
+    "name": "wear_effect",
+    "formula": "tool_wear_min * (temp_diff_K ** 2)",
+    "reason": "Eski filtrelerin sıcaklık farkına etkisi"
+   },
+   {
+    "name": "type3_high_temp_risk",
+    "formula": "(type_ord == 3) * (process_temp_K > 308)",
+    "reason": "Tip 3 seralarda yüksek sıcaklık riski"
+   }
+  ]
+ },
+ "deepseek/deepseek-chat-v3-0324|L4tr|102": {
+  "model": "deepseek/deepseek-chat-v3-0324",
+  "condition": "L4tr",
+  "gen_seed": 102,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "temp_difference_K",
+    "formula": "process_temp_K - air_temp_K",
+    "reason": "Sera içi ve dış sıcaklık farkı sistem yükünü gösterir"
+   },
+   {
+    "name": "temp_ratio",
+    "formula": "process_temp_K / air_temp_K",
+    "reason": "Sıcaklık oranı ısı transfer verimliliğini yansıtır"
+   },
+   {
+    "name": "power_estimate",
+    "formula": "torque_Nm * rpm",
+    "reason": "Motor gücünün kaba tahmini mekanik stresi gösterir"
+   },
+   {
+    "name": "wear_per_rpm",
+    "formula": "tool_wear_min / (rpm + 0.001)",
+    "reason": "Devir başına filtre aşınması bakım gereksinimini yansıtır"
+   },
+   {
+    "name": "thermal_overload_risk",
+    "formula": "(process_temp_K > 310) * (torque_Nm > 50)",
+    "reason": "Yüksek sıcaklık ve tork kombinasyonu arıza riskini artırır"
+   },
+   {
+    "name": "speed_temp_ratio",
+    "formula": "rpm / process_temp_K",
+    "reason": "Devir-sıcaklık oranı sistem dengesizliğini gösterir"
+   },
+   {
+    "name": "wear_effectiveness",
+    "formula": "tool_wear_min * (1 - (process_temp_K - air_temp_K)/100)",
+    "reason": "Filtre yaşının ısı transferi üzerindeki etkisi"
+   },
+   {
+    "name": "type_temp_interaction",
+    "formula": "type_ord * process_temp_K",
+    "reason": "Sera tipi ve sıcaklık etkileşimi tasarım sınırlarını gösterir"
+   }
+  ]
+ },
+ "deepseek/deepseek-chat-v3-0324|L4tr|103": {
+  "model": "deepseek/deepseek-chat-v3-0324",
+  "condition": "L4tr",
+  "gen_seed": 103,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "temp_diff",
+    "formula": "process_temp_K - air_temp_K",
+    "reason": "Sera içi ve dış sıcaklık farkı arızayı tetikleyebilir."
+   },
+   {
+    "name": "torque_rpm_ratio",
+    "formula": "torque_Nm / rpm",
+    "reason": "Motor yükünün devirle oranı anormal çalışmayı gösterir."
+   },
+   {
+    "name": "tool_wear_squared",
+    "formula": "tool_wear_min**2",
+    "reason": "Filtre yaşının karesi aşınmanın etkisini artırır."
+   },
+   {
+    "name": "temp_ratio",
+    "formula": "process_temp_K / air_temp_K",
+    "reason": "Sıcaklık oranı sistem stresini yansıtır."
+   },
+   {
+    "name": "high_temp_flag",
+    "formula": "(process_temp_K > 300) * (air_temp_K > 290)",
+    "reason": "Yüksek sıcaklık kombinasyonu arıza riskini artırır."
+   },
+   {
+    "name": "rpm_torque_product",
+    "formula": "rpm * torque_Nm",
+    "reason": "Motor güç çıkışının göstergesi."
+   },
+   {
+    "name": "wear_temp_interaction",
+    "formula": "tool_wear_min * process_temp_K",
+    "reason": "Filtre aşınması ve sıcaklık etkileşimi."
+   },
+   {
+    "name": "torque_deviation",
+    "formula": "Abs(torque_Nm - (rpm / 10))",
+    "reason": "Beklenen tork-devir ilişkisinden sapma."
+   }
+  ]
+ },
+ "deepseek/deepseek-chat-v3-0324|L4tr|104": {
+  "model": "deepseek/deepseek-chat-v3-0324",
+  "condition": "L4tr",
+  "gen_seed": 104,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "temp_diff_K",
+    "formula": "process_temp_K - air_temp_K",
+    "reason": "İç ve dış sıcaklık farkı sistem stresini yansıtır"
+   },
+   {
+    "name": "torque_to_rpm_ratio",
+    "formula": "torque_Nm / rpm",
+    "reason": "Anormal tork/devir oranı mekanik arızaları gösterebilir"
+   },
+   {
+    "name": "temp_ratio",
+    "formula": "process_temp_K / air_temp_K",
+    "reason": "Sıcaklık oranı seranın izolasyon verimliliğini gösterir"
+   },
+   {
+    "name": "wear_squared",
+    "formula": "tool_wear_min**2",
+    "reason": "Filtre yaşının karesi doğrusal olmayan aşınmayı yakalar"
+   },
+   {
+    "name": "rpm_temp_interaction",
+    "formula": "rpm * process_temp_K",
+    "reason": "Fan devri ve iç sıcaklık etkileşimi performansı etkiler"
+   },
+   {
+    "name": "overheat_risk",
+    "formula": "(process_temp_K > 310) * (temp_diff_K > 15)",
+    "reason": "Yüksek iç sıcaklık ve büyük fark arıza riskini artırır"
+   },
+   {
+    "name": "wear_temp_penalty",
+    "formula": "tool_wear_min * process_temp_K",
+    "reason": "Eski filtre ve yüksek sıcaklık kombinasyonu tehlikelidir"
+   },
+   {
+    "name": "torque_wear_ratio",
+    "formula": "torque_Nm / Max(1, tool_wear_min)",
+    "reason": "Torkun aşınmaya oranı mekanik direnci gösterir"
+   }
+  ]
+ },
+ "deepseek/deepseek-chat-v3-0324|L4tr|105": {
+  "model": "deepseek/deepseek-chat-v3-0324",
+  "condition": "L4tr",
+  "gen_seed": 105,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "temp_diff",
+    "formula": "process_temp_K - air_temp_K",
+    "reason": "Sera içi ve dış sıcaklık farkı sistem yükünü gösterir"
+   },
+   {
+    "name": "torque_rpm_ratio",
+    "formula": "torque_Nm / rpm",
+    "reason": "Motor torkunun devre oranı mekanik stresi yansıtır"
+   },
+   {
+    "name": "temp_over_rpm",
+    "formula": "process_temp_K / rpm",
+    "reason": "Sıcaklığın fan devrine oranı soğutma verimliliğini gösterir"
+   },
+   {
+    "name": "wear_temp_interaction",
+    "formula": "tool_wear_min * process_temp_K",
+    "reason": "Filtre yaşı ve sıcaklık etkileşimi kirlilik birikimini temsil eder"
+   },
+   {
+    "name": "torque_square",
+    "formula": "torque_Nm**2",
+    "reason": "Torkun karesi mekanik yorgunlukla ilişkilidir"
+   },
+   {
+    "name": "rpm_temp_deviation",
+    "formula": "(rpm - 1500) * (process_temp_K - 300)",
+    "reason": "Fan devri ve sıcaklık sapmasının çarpımı anormal çalışmayı gösterir"
+   },
+   {
+    "name": "wear_vs_temp",
+    "formula": "(tool_wear_min > 1000) * (process_temp_K > 310)",
+    "reason": "Yüksek filtre yaşı ve sıcaklık kombinasyonu arıza riskini artırır"
+   },
+   {
+    "name": "type_temp_effect",
+    "formula": "type_ord * (process_temp_K - air_temp_K)",
+    "reason": "Sera tipi ve sıcaklık farkı etkileşimi tasarım sınırlarını zorlayabilir"
+   }
+  ]
+ },
+ "openai/gpt-4.1|L1tr|101": {
+  "model": "openai/gpt-4.1",
+  "condition": "L1tr",
+  "gen_seed": 101,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "temp_diff",
+    "formula": "process_temp_K - air_temp_K",
+    "reason": "Proses ve ortam sıcaklığı farkı, aşırı ısınma veya soğutma sorunlarına işaret edebilir."
+   },
+   {
+    "name": "torque_rpm_ratio",
+    "formula": "torque_Nm / rpm",
+    "reason": "Torkun devire oranı, iş mili zorlanmasını ve anormal yük durumlarını gösterebilir."
+   },
+   {
+    "name": "wear_per_rpm",
+    "formula": "tool_wear_min / rpm",
+    "reason": "Takım aşınmasının iş mili hızına oranı, aşırı takım yıpranmasına işaret edebilir."
+   },
+   {
+    "name": "high_temp_flag",
+    "formula": "(process_temp_K > 350)",
+    "reason": "Kritik eşik üzerindeki yüksek sıcaklıklar arızayla ilişkili olabilir."
+   },
+   {
+    "name": "rpm_torque_product",
+    "formula": "rpm * torque_Nm",
+    "reason": "İşlem gücünü temsil eder; aşırı değerler mekanik sorunlara yol açabilir."
+   },
+   {
+    "name": "wear_torque_ratio",
+    "formula": "tool_wear_min / torque_Nm",
+    "reason": "Aşınmanın torka oranı, takım değişim gereksinimini gösterebilir."
+   },
+   {
+    "name": "sqrt_wear",
+    "formula": "sqrt(tool_wear_min)",
+    "reason": "Takım aşınmasının karekökü, arıza olasılığındaki doğrusal olmayan artışları yakalayabilir."
+   },
+   {
+    "name": "type_high_torque_flag",
+    "formula": "(type_ord == 3) * (torque_Nm > 40)",
+    "reason": "Yüksek kalite işlerde aşırı torkun arıza riskiyle ilişkisi olabilir."
+   }
+  ]
+ },
+ "openai/gpt-4.1|L1tr|102": {
+  "model": "openai/gpt-4.1",
+  "condition": "L1tr",
+  "gen_seed": 102,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "temp_diff",
+    "formula": "process_temp_K - air_temp_K",
+    "reason": "Proses ve ortam sıcaklığı arasındaki fark anormal ısınma veya soğuma ile arıza eğilimini gösterebilir."
+   },
+   {
+    "name": "torque_rpm_ratio",
+    "formula": "torque_Nm / rpm",
+    "reason": "Torkun devir sayısına oranı mekanik zorlanma ve yüklenmeyi gösterebilir."
+   },
+   {
+    "name": "wear_per_rpm",
+    "formula": "tool_wear_min / rpm",
+    "reason": "Takım aşınma süresinin devir sayısına oranı aşırı aşınma veya yanlış parametreyi işaret edebilir."
+   },
+   {
+    "name": "rpm_above_critical",
+    "formula": "(rpm > 10000)",
+    "reason": "Kritik devir üstündeki işlemler arıza riskini artırabilir."
+   },
+   {
+    "name": "temp_above_critical",
+    "formula": "(process_temp_K > 350)",
+    "reason": "Proses sıcaklığı çok yüksekse termal arıza riski artar."
+   },
+   {
+    "name": "torque_temp_product",
+    "formula": "torque_Nm * process_temp_K",
+    "reason": "Tork ve sıcaklığın beraber yükselmesi mekanik ve termal zorlanmayı birlikte gösterebilir."
+   },
+   {
+    "name": "wear_temp_ratio",
+    "formula": "tool_wear_min / process_temp_K",
+    "reason": "Takımın sıcaklığa göre aşınma miktarı, anormal yıpranmayı gösterebilir."
+   },
+   {
+    "name": "rpm_type_product",
+    "formula": "rpm * type_ord",
+    "reason": "Ürün kalite tipiyle ilişkili olarak yüksek devirde çalışmak bazı ürün tiplerinde daha riskli olabilir."
+   }
+  ]
+ },
+ "openai/gpt-4.1|L1tr|103": {
+  "model": "openai/gpt-4.1",
+  "condition": "L1tr",
+  "gen_seed": 103,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "temp_diff",
+    "formula": "process_temp_K - air_temp_K",
+    "reason": "Proses ve ortam sıcaklığı farkı aşırı ısınmayı gösterebilir."
+   },
+   {
+    "name": "rpm_torque_ratio",
+    "formula": "rpm / (torque_Nm + 1)",
+    "reason": "İş mili hızı ve tork oranı yük dengesizliği gösterebilir."
+   },
+   {
+    "name": "wear_per_rpm",
+    "formula": "tool_wear_min / (rpm + 1)",
+    "reason": "Aşınmanın devir başına dağılımı anormal kullanım tespitine yardımcı olur."
+   },
+   {
+    "name": "power_indicator",
+    "formula": "rpm * torque_Nm",
+    "reason": "Güç benzeri bir gösterge olarak mekanik yükü temsil eder."
+   },
+   {
+    "name": "high_temp_flag",
+    "formula": "(process_temp_K > 350)",
+    "reason": "Proses sıcaklığı çok yüksekse arıza riski artabilir."
+   },
+   {
+    "name": "wear_temp_product",
+    "formula": "tool_wear_min * process_temp_K",
+    "reason": "Aşınma ile sıcaklık birlikte anormal yıpranmaya işaret edebilir."
+   },
+   {
+    "name": "torque_temp_ratio",
+    "formula": "torque_Nm / (process_temp_K + 1)",
+    "reason": "Tork ve sıcaklık ilişkisi sürtünme ve yağlama problemlerini gösterebilir."
+   },
+   {
+    "name": "type_high_load",
+    "formula": "(type_ord == 1) * (torque_Nm > 50)",
+    "reason": "Düşük kalite üründe yüksek tork arıza riskini artırabilir."
+   }
+  ]
+ },
+ "openai/gpt-4.1|L1tr|104": {
+  "model": "openai/gpt-4.1",
+  "condition": "L1tr",
+  "gen_seed": 104,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "temp_diff",
+    "formula": "process_temp_K - air_temp_K",
+    "reason": "Proses ve ortam sıcaklığı farkı, aşırı ısınma veya soğutma sorunlarını gösterebilir."
+   },
+   {
+    "name": "rpm_torque_ratio",
+    "formula": "rpm / (torque_Nm + 1)",
+    "reason": "Dönüş hızı ve tork oranı, mekanik yük ve verimlilikteki anormallikleri yakalayabilir."
+   },
+   {
+    "name": "tool_wear_per_rpm",
+    "formula": "tool_wear_min / (rpm + 1)",
+    "reason": "Takım aşınmasının iş mili hızına oranı, aşırı yüklenmeyi veya anormal aşınmayı gösterebilir."
+   },
+   {
+    "name": "process_temp_rpm_product",
+    "formula": "process_temp_K * rpm",
+    "reason": "Yüksek sıcaklık ve devir kombinasyonu, aşırı çalışma koşullarında arızaları tetikleyebilir."
+   },
+   {
+    "name": "torque_tool_wear_product",
+    "formula": "torque_Nm * tool_wear_min",
+    "reason": "Tork ve takım aşınmasının çarpımı, mekanik zorlanmayla ilgili riskleri gösterebilir."
+   },
+   {
+    "name": "high_temp_flag",
+    "formula": "(process_temp_K > 350) * (air_temp_K > 300)",
+    "reason": "Hem proses hem ortam sıcaklığı yüksekse, arıza riski artabilir."
+   },
+   {
+    "name": "rpm_squared_minus_torque",
+    "formula": "rpm**2 - torque_Nm",
+    "reason": "Dönüş hızının karesi ile tork arasındaki fark, dinamik yüklenme anormalliklerini işaret edebilir."
+   },
+   {
+    "name": "wear_to_type_ratio",
+    "formula": "tool_wear_min / (type_ord + 1)",
+    "reason": "Takım aşınmasının kalite tipiyle oranı, düşük kalite tiplerinde yıpranma riskini yakalayabilir."
+   }
+  ]
+ },
+ "openai/gpt-4.1|L1tr|105": {
+  "model": "openai/gpt-4.1",
+  "condition": "L1tr",
+  "gen_seed": 105,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "excess_process_temp",
+    "formula": "process_temp_K - air_temp_K",
+    "reason": "Proses sıcaklığının ortam sıcaklığından fazla olması aşırı ısınma ve arıza riski gösterebilir."
+   },
+   {
+    "name": "torque_per_rpm",
+    "formula": "torque_Nm / rpm",
+    "reason": "Birim devir başına tork, mekanik zorlanma ve anormal yükleri gösterebilir."
+   },
+   {
+    "name": "wear_temp_product",
+    "formula": "tool_wear_min * process_temp_K",
+    "reason": "Yüksek takım aşınması ve yüksek sıcaklık birlikte arıza riskini artırabilir."
+   },
+   {
+    "name": "rpm_temp_ratio",
+    "formula": "rpm / process_temp_K",
+    "reason": "Dönüş hızının sıcaklığa oranı, aşırı ısınmanın iş mili hızına etkisini gösterir."
+   },
+   {
+    "name": "wear_rpm_ratio",
+    "formula": "tool_wear_min / rpm",
+    "reason": "Aşınmanın iş mili hızına oranı, takım ömrünün operasyonel zorlanmaya göre değerlendirilmesini sağlar."
+   },
+   {
+    "name": "high_load_condition",
+    "formula": "(torque_Nm > 50) * (rpm > 1200)",
+    "reason": "Yüksek tork ve devir kombinasyonu tezgâhı zorlayabilir, arıza ihtimalini artırır."
+   },
+   {
+    "name": "temp_gap_high_quality",
+    "formula": "(type_ord == 3) * (process_temp_K - air_temp_K)",
+    "reason": "Yüksek kaliteli ürünlerde aşırı sıcaklık farkı üretim hatasına ve arızaya sebep olabilir."
+   },
+   {
+    "name": "stress_indicator",
+    "formula": "torque_Nm * sqrt(tool_wear_min)",
+    "reason": "Tork ve takım aşınmasının birleşimi, mekanik zorlanma ve arıza riskini özetleyebilir."
+   }
+  ]
+ },
+ "openai/gpt-4.1|L2tr|101": {
+  "model": "openai/gpt-4.1",
+  "condition": "L2tr",
+  "gen_seed": 101,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "delta_temp",
+    "formula": "process_temp_K - air_temp_K",
+    "reason": "Proses ve ortam arasındaki sıcaklık farkı arıza riskini etkileyebilir."
+   },
+   {
+    "name": "rpm_torque_ratio",
+    "formula": "rpm / (torque_Nm + 1)",
+    "reason": "Düşük tork ve yüksek devir, mekanik zorlanma göstergesi olabilir."
+   },
+   {
+    "name": "wear_to_rpm",
+    "formula": "tool_wear_min / (rpm + 1)",
+    "reason": "Aşınma süresi ve devir ilişkisi, aşırı kullanım veya yanlış ayarları gösterebilir."
+   },
+   {
+    "name": "torque_wear_product",
+    "formula": "torque_Nm * tool_wear_min",
+    "reason": "Yüksek torkta uzun süreli takım kullanımı arıza riskini artırır."
+   },
+   {
+    "name": "temp_over_wear",
+    "formula": "(process_temp_K + air_temp_K) / (tool_wear_min + 1)",
+    "reason": "Yüksek sıcaklık ve düşük aşınma birlikte arıza habercisi olabilir."
+   },
+   {
+    "name": "rpm_squared_minus_torque",
+    "formula": "rpm**2 - torque_Nm",
+    "reason": "Devirdeki ani yükselişler ve düşük tork anormallikleri gösterebilir."
+   },
+   {
+    "name": "high_temp_flag",
+    "formula": "(process_temp_K > 311) * (air_temp_K > 301)",
+    "reason": "Yüksek proses ve ortam sıcaklığı birlikte arıza riskini artırır."
+   },
+   {
+    "name": "low_quality_risk",
+    "formula": "(type_ord == 1) * (torque_Nm > 60) * (tool_wear_min > 100)",
+    "reason": "Düşük kalite üründe yüksek tork ve uzun takım kullanımı arızaya sebep olabilir."
+   }
+  ]
+ },
+ "openai/gpt-4.1|L2tr|102": {
+  "model": "openai/gpt-4.1",
+  "condition": "L2tr",
+  "gen_seed": 102,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "tool_wear_ratio",
+    "formula": "tool_wear_min / (rpm + 1)",
+    "reason": "Yüksek takım aşınmasının düşük devirle birleşmesi arıza riskini artırabilir."
+   },
+   {
+    "name": "temp_diff",
+    "formula": "process_temp_K - air_temp_K",
+    "reason": "Proses ve ortam sıcaklığı farkı aşırı ısınmaya işaret edebilir."
+   },
+   {
+    "name": "torque_per_rpm",
+    "formula": "torque_Nm / (rpm + 1)",
+    "reason": "Düşük devirde yüksek tork mekanik zorlanmaya işaret edebilir."
+   },
+   {
+    "name": "wear_times_torque",
+    "formula": "tool_wear_min * torque_Nm",
+    "reason": "Aynı anda yüksek tork ve aşınma arıza riskini yükseltebilir."
+   },
+   {
+    "name": "rpm_over_temp",
+    "formula": "rpm / (process_temp_K + 1)",
+    "reason": "Yüksek devirde yüksek sıcaklık arıza riskini artırabilir."
+   },
+   {
+    "name": "temp_stress",
+    "formula": "(process_temp_K - air_temp_K) * torque_Nm",
+    "reason": "Isı farkı ile torkun çarpımı termal-mekanik stresi gösterir."
+   },
+   {
+    "name": "high_wear_flag",
+    "formula": "(tool_wear_min > 150)",
+    "reason": "Aşırı takım kullanımı arıza olasılığını artırır."
+   },
+   {
+    "name": "low_quality_stress",
+    "formula": "(type_ord == 1) * (torque_Nm > 50)",
+    "reason": "Düşük kalite ürünlerde yüksek tork, arıza riskine işaret edebilir."
+   }
+  ]
+ },
+ "openai/gpt-4.1|L2tr|103": {
+  "model": "openai/gpt-4.1",
+  "condition": "L2tr",
+  "gen_seed": 103,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "temp_diff",
+    "formula": "process_temp_K - air_temp_K",
+    "reason": "Proses ve ortam sıcaklığı farkı, aşırı ısınma ya da soğuma durumlarını gösterebilir."
+   },
+   {
+    "name": "torque_per_rpm",
+    "formula": "torque_Nm / rpm",
+    "reason": "Birim devir başına tork, yükün normal olup olmadığını gösterebilir."
+   },
+   {
+    "name": "wear_per_torque",
+    "formula": "tool_wear_min / (torque_Nm + 1)",
+    "reason": "Kesici takım aşınmasının torka oranı, takımın zorlandığını gösterebilir."
+   },
+   {
+    "name": "rpm_temp_ratio",
+    "formula": "rpm / process_temp_K",
+    "reason": "Dönüş hızı ile proses sıcaklığı oranı, anormal koşulları gösterebilir."
+   },
+   {
+    "name": "is_high_torque",
+    "formula": "(torque_Nm > 50)",
+    "reason": "Yüksek tork anında arıza riski artabilir."
+   },
+   {
+    "name": "wear_temp_product",
+    "formula": "tool_wear_min * process_temp_K",
+    "reason": "Aşınma ile sıcaklık çarpımı, ısınan ve aşınan takımı yakalayabilir."
+   },
+   {
+    "name": "rpm_wear_ratio",
+    "formula": "rpm / (tool_wear_min + 1)",
+    "reason": "Dönüş hızının aşınma süresine oranı, takım ömrünü ve yükünü gösterebilir."
+   },
+   {
+    "name": "is_critical",
+    "formula": "(tool_wear_min > 150) * (torque_Nm > 50)",
+    "reason": "Çok aşınmış ve yüksek torkta çalışmak kritik arıza riski göstergesidir."
+   }
+  ]
+ },
+ "openai/gpt-4.1|L2tr|104": {
+  "model": "openai/gpt-4.1",
+  "condition": "L2tr",
+  "gen_seed": 104,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "temp_diff",
+    "formula": "process_temp_K - air_temp_K",
+    "reason": "Proses ve ortam sıcaklığı farkı anormal ısınmayı gösterebilir."
+   },
+   {
+    "name": "rpm_per_torque",
+    "formula": "rpm / (torque_Nm + 1)",
+    "reason": "Tork başına devir oranı, yüklenme değişimlerini gösterebilir."
+   },
+   {
+    "name": "wear_temp_prod",
+    "formula": "tool_wear_min * process_temp_K",
+    "reason": "Takım aşınması ve sıcaklık çarpımı yorulma ve arıza riskini artırabilir."
+   },
+   {
+    "name": "torque_rpm_prod",
+    "formula": "torque_Nm * rpm",
+    "reason": "Tork ve devir çarpımı mekanik zorlanmayı gösterebilir."
+   },
+   {
+    "name": "wear_vs_torque",
+    "formula": "tool_wear_min / (torque_Nm + 1)",
+    "reason": "Takım aşınmasının torka oranı iş mili zorlanmasını yansıtabilir."
+   },
+   {
+    "name": "is_high_temp",
+    "formula": "(process_temp_K > 310)",
+    "reason": "Yüksek proses sıcaklığı arıza riskini artırabilir."
+   },
+   {
+    "name": "is_high_rpm",
+    "formula": "(rpm > 1500)",
+    "reason": "Yüksek devir arızaya neden olabilecek bir koşuldur."
+   },
+   {
+    "name": "torque_temp_ratio",
+    "formula": "torque_Nm / (process_temp_K + 1)",
+    "reason": "Torkun sıcaklığa oranı sürtünme veya yağlama sorununu yansıtabilir."
+   }
+  ]
+ },
+ "openai/gpt-4.1|L2tr|105": {
+  "model": "openai/gpt-4.1",
+  "condition": "L2tr",
+  "gen_seed": 105,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "temp_diff",
+    "formula": "process_temp_K - air_temp_K",
+    "reason": "Proses ve ortam sıcaklığı arasındaki fark anormal ısınmaları gösterebilir."
+   },
+   {
+    "name": "torque_per_rpm",
+    "formula": "torque_Nm / rpm",
+    "reason": "Düşük devirde yüksek tork arızaya işaret edebilir."
+   },
+   {
+    "name": "wear_per_rpm",
+    "formula": "tool_wear_min / rpm",
+    "reason": "Aşırı takım aşınması ve düşük devir arızalara yol açabilir."
+   },
+   {
+    "name": "torque_wear_product",
+    "formula": "torque_Nm * tool_wear_min",
+    "reason": "Yüksek tork ve takım aşınmasının çarpımı riskli durumu gösterebilir."
+   },
+   {
+    "name": "process_power",
+    "formula": "torque_Nm * rpm",
+    "reason": "İş mili güç yükü aşırı ise arıza riski artabilir."
+   },
+   {
+    "name": "high_temp_process",
+    "formula": "(process_temp_K > 310) * 1",
+    "reason": "Proses sıcaklığının aşırı yüksek olup olmadığını vurgular."
+   },
+   {
+    "name": "wear_temp_ratio",
+    "formula": "tool_wear_min / process_temp_K",
+    "reason": "Takım aşınmasının sıcaklığa oranı kritik durumu gösterebilir."
+   },
+   {
+    "name": "rpm_to_temp_diff",
+    "formula": "rpm / (process_temp_K - air_temp_K + 1)",
+    "reason": "Devir/sıcaklık farkı, zorlanma durumlarını ayırt edebilir."
+   }
+  ]
+ },
+ "openai/gpt-4.1|L3tr|101": {
+  "model": "openai/gpt-4.1",
+  "condition": "L3tr",
+  "gen_seed": 101,
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "x4_x5_ratio",
+    "formula": "x4 / (x5 + 1)",
+    "reason": "y=1 olanlarda x4 genellikle daha yüksek ve x5 daha düşük görünüyor, oran ayrım sağlayabilir."
+   },
+   {
+    "name": "x1_x6_interaction",
+    "formula": "x1 * x6",
+    "reason": "x1 ve x6'nın çarpımı, iki değişkenin birlikteki etkisini yakalayabilir."
+   },
+   {
+    "name": "x3_minus_x4",
+    "formula": "x3 - x4",
+    "reason": "x3 ile x4 arasındaki fark y=1 ve y=0 için farklılık gösterebilir."
+   },
+   {
+    "name": "x2_x5_ratio",
+    "formula": "x2 / (x5 + 1)",
+    "reason": "x2'nin x5'e oranı y=1 ve y=0 arasında ayırt edici olabilir."
+   },
+   {
+    "name": "x6_log",
+    "formula": "log(x6 + 1)",
+    "reason": "x6'nın log dönüşümü, büyük değişimleri daha ayrıştırıcı yapabilir."
+   },
+   {
+    "name": "x4_gt_50",
+    "formula": "(x4 > 50)",
+    "reason": "x4 değeri 50'den büyükse 1, değilse 0; y=1'de daha sık olabilir."
+   },
+   {
+    "name": "sqrt_x3_x5",
+    "formula": "sqrt(x3 * x5)",
+    "reason": "x3 ve x5'in çarpımının karekökü, birlikteki büyüklük etkisini gösterebilir."
+   },
+   {
+    "name": "x2_x3_diff_sign",
+    "formula": "(x2 > x3)",
+    "reason": "x2'nin x3'ten büyük olup olmaması y açısından ayrım yaratabilir."
+   }
+  ]
+ },
+ "openai/gpt-4.1|L3tr|102": {
+  "model": "openai/gpt-4.1",
+  "condition": "L3tr",
+  "gen_seed": 102,
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "x5_x4_ratio",
+    "formula": "x5 / x4",
+    "reason": "Çünkü y=1 olanlarda x5 genellikle x4'e göre daha yüksek görünüyor."
+   },
+   {
+    "name": "x6_x5_diff",
+    "formula": "x6 - x5",
+    "reason": "y=1 olanlarda x6 ile x5 arasındaki fark genellikle daha fazla."
+   },
+   {
+    "name": "x1_x4_interaction",
+    "formula": "x1 * x4",
+    "reason": "x1 ve x4 çarpımı y=1 olanlarda ayırt edici olabilir."
+   },
+   {
+    "name": "x2_x3_sum",
+    "formula": "x2 + x3",
+    "reason": "x2 ve x3 toplamı y=1 ve y=0 sınıfları arasında ayrım sağlayabilir."
+   },
+   {
+    "name": "x4_over_x3",
+    "formula": "x4 / x3",
+    "reason": "x4'ün x3'e oranı sınıfları ayırmada yardımcı olabilir."
+   },
+   {
+    "name": "x5_threshold",
+    "formula": "(x5 > 50)",
+    "reason": "x5 değeri 50'den büyük olduğunda y=1 olma ihtimali artabilir."
+   },
+   {
+    "name": "sqrt_x6",
+    "formula": "sqrt(x6)",
+    "reason": "x6'nın kökü, değerlerin dağılımını daha ayırt edici yapabilir."
+   },
+   {
+    "name": "x4_minus_x2",
+    "formula": "x4 - x2",
+    "reason": "x4 ve x2 arasındaki fark y=1 ve y=0 arasında farklılık gösterebilir."
+   }
+  ]
+ },
+ "openai/gpt-4.1|L3tr|103": {
+  "model": "openai/gpt-4.1",
+  "condition": "L3tr",
+  "gen_seed": 103,
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "x4_x5_ratio",
+    "formula": "x4 / (x5 + 1e-5)",
+    "reason": "y=1 olanlarda x4/x5 oranı farklılık gösterebilir."
+   },
+   {
+    "name": "x6_minus_x5",
+    "formula": "x6 - x5",
+    "reason": "x6 ve x5 arasındaki fark sınıfları ayırabilir."
+   },
+   {
+    "name": "x3_gt_2000",
+    "formula": "(x3 > 2000)",
+    "reason": "x3'ün 2000'den büyük olup olmaması y=1'de belirleyici olabilir."
+   },
+   {
+    "name": "x1_eq_1_and_x5_lt_100",
+    "formula": "(x1 == 1) * (x5 < 100)",
+    "reason": "x1=1 ve x5<100 durumları birlikte y=1'i işaretleyebilir."
+   },
+   {
+    "name": "x2_plus_x3",
+    "formula": "x2 + x3",
+    "reason": "x2 ve x3'ün toplamı sınıflar arasında farklılık gösterebilir."
+   },
+   {
+    "name": "sqrt_x4_times_x6",
+    "formula": "sqrt(x4 * x6)",
+    "reason": "x4 ve x6'nın çarpımının karekökü sınıf ayrımında etkili olabilir."
+   },
+   {
+    "name": "x1_times_x3_over_x5",
+    "formula": "x1 * x3 / (x5 + 1e-5)",
+    "reason": "x1 ile x3'ün çarpımının x5'e oranı ayrım gücüne sahip olabilir."
+   },
+   {
+    "name": "log_x6_plus1",
+    "formula": "log(x6 + 1)",
+    "reason": "x6'nın logaritması ile sınıflar ayrılabilir."
+   }
+  ]
+ },
+ "openai/gpt-4.1|L3tr|104": {
+  "model": "openai/gpt-4.1",
+  "condition": "L3tr",
+  "gen_seed": 104,
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "x4_bol_x5",
+    "formula": "x4 / x5",
+    "reason": "y=1 olanlarda x4 ve x5 oranı dikkat çekici biçimde daha yüksek veya düşük olabilir."
+   },
+   {
+    "name": "x6_kare",
+    "formula": "x6 ** 2",
+    "reason": "x6'nın karesi, özellikle büyük ya da küçük değerlerde y'nin ayrımına yardımcı olabilir."
+   },
+   {
+    "name": "x5_kucuk_40",
+    "formula": "(x5 < 40)",
+    "reason": "x5’in 40’tan küçük olduğu durumlar y=1 ve y=0 için farklılık gösterebilir."
+   },
+   {
+    "name": "x3_eksi_x2",
+    "formula": "x3 - x2",
+    "reason": "x3 ve x2 arasındaki fark y=1 ve y=0 arasında ayrıştırıcı olabilir."
+   },
+   {
+    "name": "x4_carp_x1",
+    "formula": "x4 * x1",
+    "reason": "x1’in 1 veya 2 olması ile x4’ün çarpımı, gruplar arasında farklılık yaratabilir."
+   },
+   {
+    "name": "log_x6",
+    "formula": "log(x6)",
+    "reason": "x6'nın logaritması ile dağılımı sıkıştırıp, ayrım kolaylaştırılabilir."
+   },
+   {
+    "name": "max_x5_x6",
+    "formula": "Max(x5, x6)",
+    "reason": "x5 ve x6'nın büyük olanı y için anlamlı bir işaret olabilir."
+   },
+   {
+    "name": "sqrt_x4",
+    "formula": "sqrt(x4)",
+    "reason": "x4’ün karekökü ile değerler arasındaki fark daha belirgin hale gelebilir."
+   }
+  ]
+ },
+ "openai/gpt-4.1|L3tr|105": {
+  "model": "openai/gpt-4.1",
+  "condition": "L3tr",
+  "gen_seed": 105,
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "x4_x5_ratio",
+    "formula": "x4 / (x5 + 1)",
+    "reason": "y=1 olanlarda x4 ile x5'in oranı farklılık gösterebilir."
+   },
+   {
+    "name": "x2_x3_diff",
+    "formula": "Abs(x2 - x3)",
+    "reason": "x2 ve x3'ün yakınlığı veya uzaklığı sınıfları ayırabilir."
+   },
+   {
+    "name": "x5_gt_50",
+    "formula": "(x5 > 50)",
+    "reason": "x5'in 50'den büyük olup olmaması y ile ilişkili olabilir."
+   },
+   {
+    "name": "x6_x5_product",
+    "formula": "x6 * x5",
+    "reason": "x6 ile x5'in çarpımı bazı sınıflarda daha yüksek olabilir."
+   },
+   {
+    "name": "x4_sqrt_x3",
+    "formula": "x4 / sqrt(x3 + 1)",
+    "reason": "x4'ün x3'ün kareköküne oranı ile ayrım yapılabilir."
+   },
+   {
+    "name": "x1_x4_sum",
+    "formula": "x1 + x4",
+    "reason": "x1 ve x4'ün toplamı sınıflar arasında ayrım gösterebilir."
+   },
+   {
+    "name": "x2_plus_x3_minus_x4",
+    "formula": "x2 + x3 - x4",
+    "reason": "Bu kombinasyon y'nin 0 veya 1 oluşunda farklılık gösterebilir."
+   },
+   {
+    "name": "x6_log",
+    "formula": "log(x6 + 1)",
+    "reason": "x6'nın logaritması y ile ilişkili olabilir."
+   }
+  ]
+ },
+ "openai/gpt-4.1|L4tr|101": {
+  "model": "openai/gpt-4.1",
+  "condition": "L4tr",
+  "gen_seed": 101,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "temp_diff",
+    "formula": "process_temp_K - air_temp_K",
+    "reason": "Sera ile dış ortam arasındaki sıcaklık farkı, ısıtma/soğutma yükünü ve sistem zorlanmasını gösterir."
+   },
+   {
+    "name": "fan_power_indicator",
+    "formula": "rpm * torque_Nm",
+    "reason": "Fanın mekanik güç göstergesi; aşırı güç çekimi arıza belirtisi olabilir."
+   },
+   {
+    "name": "wear_performance_ratio",
+    "formula": "tool_wear_min / Max(rpm, 1)",
+    "reason": "Filtre yaşı ile fan devri oranı, aşınmış filtrenin havalandırmayı zorlayıp zorlamadığını gösterir."
+   },
+   {
+    "name": "torque_per_temp_diff",
+    "formula": "torque_Nm / Max(Abs(process_temp_K - air_temp_K), 1)",
+    "reason": "Sıcaklık farkına göre motorun harcadığı tork; verimsizlik ya da sıkışma sinyali olabilir."
+   },
+   {
+    "name": "overheating_flag",
+    "formula": "(process_temp_K > 310) * 1",
+    "reason": "Sera içinde 37°C üstünde sıcaklık olup olmadığını belirtir; aşırı ısınma arızaya yol açabilir."
+   },
+   {
+    "name": "age_stress_score",
+    "formula": "tool_wear_min * (rpm + torque_Nm)",
+    "reason": "Fan ve filtre yaşının birlikte yüksek olduğu durumlar, sistemin arıza riskini artırabilir."
+   },
+   {
+    "name": "rpm_temp_ratio",
+    "formula": "rpm / Max(process_temp_K, 1)",
+    "reason": "Fan devrinin sera sıcaklığına oranı, havalandırma etkinliğinin anomaliye kayıp kaymadığını gösterir."
+   },
+   {
+    "name": "class_temp_stress",
+    "formula": "type_ord * (process_temp_K - air_temp_K)",
+    "reason": "Sera sınıfının sıcaklık farkıyla çarpımı, daha üst sınıf seralarda farklı arıza dinamiklerini yakalayabilir."
+   }
+  ]
+ },
+ "openai/gpt-4.1|L4tr|102": {
+  "model": "openai/gpt-4.1",
+  "condition": "L4tr",
+  "gen_seed": 102,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "fan_load_ratio",
+    "formula": "torque_Nm / rpm",
+    "reason": "Fan motorunun zorlanma düzeyini yansıtarak mekanik arıza ihtimalini gösterebilir."
+   },
+   {
+    "name": "temp_diff",
+    "formula": "process_temp_K - air_temp_K",
+    "reason": "Sera içi/dışı sıcaklık farkı iklimlendirme yükünü ve sistem zorlanmasını gösterir."
+   },
+   {
+    "name": "filter_stress",
+    "formula": "tool_wear_min * rpm",
+    "reason": "Aynı anda hem eski hem de yüksek hızda çalışan filtrenin arıza riski yükselir."
+   },
+   {
+    "name": "temp_rpm_ratio",
+    "formula": "process_temp_K / rpm",
+    "reason": "Sıcaklığın fan devrine oranı, havalandırmanın ısıya tepkisini ölçer."
+   },
+   {
+    "name": "high_torque_flag",
+    "formula": "(torque_Nm > 10)",
+    "reason": "Fan motoru torkunun tehlikeli düzeye çıkıp çıkmadığını işaret eder."
+   },
+   {
+    "name": "wear_temp_product",
+    "formula": "tool_wear_min * process_temp_K",
+    "reason": "Filtre yaşıyla sıcaklık çarpımı, bakım ihtiyacı ve ısısal yükün birleşik etkisini verebilir."
+   },
+   {
+    "name": "rpm_temp_diff",
+    "formula": "rpm - (process_temp_K - air_temp_K)",
+    "reason": "Fan devrinin sıcaklık farkına göre aşırı olup olmadığını gösterir."
+   },
+   {
+    "name": "type_temp_flag",
+    "formula": "(type_ord == 3) * (process_temp_K > 305)",
+    "reason": "Yüksek sınıf serada aşırı sıcaklık uyarısı için kullanılabilir."
+   }
+  ]
+ },
+ "openai/gpt-4.1|L4tr|103": {
+  "model": "openai/gpt-4.1",
+  "condition": "L4tr",
+  "gen_seed": 103,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "temp_diff",
+    "formula": "process_temp_K - air_temp_K",
+    "reason": "Sera ile dış ortam arasındaki sıcaklık farkı anormal yükleri gösterebilir."
+   },
+   {
+    "name": "fan_power_index",
+    "formula": "rpm * torque_Nm",
+    "reason": "Fanın mekanik gücünü gösterir, aşırı değerler arıza riski taşıyabilir."
+   },
+   {
+    "name": "wear_performance_ratio",
+    "formula": "tool_wear_min / Max(1, rpm)",
+    "reason": "Filtre yaşı ile fan hızı oranı, tıkanıklık veya verimsizlik göstergesi olabilir."
+   },
+   {
+    "name": "relative_motor_stress",
+    "formula": "torque_Nm / Max(1, rpm)",
+    "reason": "Düşük devirde yüksek tork, mekanik sıkışma veya aşınmaya işaret edebilir."
+   },
+   {
+    "name": "rpm_temp_diff_product",
+    "formula": "(process_temp_K - air_temp_K) * rpm",
+    "reason": "Sıcaklık farkı ve fan devrinin birleşimi, soğutma yükünü gösterir."
+   },
+   {
+    "name": "torque_temp_ratio",
+    "formula": "torque_Nm / Max(1, (process_temp_K - air_temp_K))",
+    "reason": "Torkun sıcaklık farkına oranı, anormal yükleri tespit edebilir."
+   },
+   {
+    "name": "wear_stress_product",
+    "formula": "tool_wear_min * torque_Nm",
+    "reason": "Yaşlı filtreyle yüksek tork, fan zorlanmasına işaret edebilir."
+   },
+   {
+    "name": "type_high_load",
+    "formula": "(type_ord > 2) * (torque_Nm > 5)",
+    "reason": "Yüksek sınıf serada aşırı tork; bu kombinasyon arıza olasılığını artırabilir."
+   }
+  ]
+ },
+ "openai/gpt-4.1|L4tr|104": {
+  "model": "openai/gpt-4.1",
+  "condition": "L4tr",
+  "gen_seed": 104,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "temp_diff",
+    "formula": "process_temp_K - air_temp_K",
+    "reason": "İç ve dış sıcaklık farkı sistem yükünü ve dengesini gösterir."
+   },
+   {
+    "name": "fan_load",
+    "formula": "torque_Nm * rpm",
+    "reason": "Fanın toplam mekanik iş yükü ani zorlanmaları gösterebilir."
+   },
+   {
+    "name": "filter_stress",
+    "formula": "tool_wear_min / Max(1, rpm)",
+    "reason": "Filtre yaşının fan devrine oranı tıkanma riskini gösterebilir."
+   },
+   {
+    "name": "relative_torque",
+    "formula": "torque_Nm / Max(1, rpm)",
+    "reason": "Motor torkunun devre oranı anormal yüklenmeyi gösterebilir."
+   },
+   {
+    "name": "overheat_flag",
+    "formula": "(process_temp_K > air_temp_K) * (process_temp_K > 310)",
+    "reason": "İç sıcaklık hem dıştan yüksek hem de 310K üzerinde ise aşırı ısınma riski vardır."
+   },
+   {
+    "name": "filter_age_flag",
+    "formula": "(tool_wear_min > 1200)",
+    "reason": "Filtre yaşı 1200 dakikadan fazlaysa tıkanma riski yüksektir."
+   },
+   {
+    "name": "temp_gradient",
+    "formula": "(process_temp_K - air_temp_K) / Max(1, rpm)",
+    "reason": "Sıcaklık farkının fan devrine oranı havalandırmanın etkisizliğini gösterebilir."
+   },
+   {
+    "name": "stress_indicator",
+    "formula": "log(Max(1, torque_Nm * rpm * tool_wear_min))",
+    "reason": "Fan yükü ve filtre yaşının birleşik logaritması stres altında arızaya yatkınlığı gösterebilir."
+   }
+  ]
+ },
+ "openai/gpt-4.1|L4tr|105": {
+  "model": "openai/gpt-4.1",
+  "condition": "L4tr",
+  "gen_seed": 105,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "temp_diff",
+    "formula": "process_temp_K - air_temp_K",
+    "reason": "Sera ile dış ortam arasındaki sıcaklık farkı iklimlendirme sisteminin yükünü gösterir ve arıza riskini etkileyebilir."
+   },
+   {
+    "name": "rpm_torque_ratio",
+    "formula": "rpm / (torque_Nm + 1)",
+    "reason": "Fan devri ile torkun oranı, mekanik zorlanmayı ve dengesizlikleri gösterebilir."
+   },
+   {
+    "name": "wear_rpm_product",
+    "formula": "tool_wear_min * rpm",
+    "reason": "Filtre yaşının fan devriyle çarpımı, yıpranmış filtrede yüksek fan hızının arıza riskini artırabileceğini yansıtabilir."
+   },
+   {
+    "name": "torque_increase_flag",
+    "formula": "(torque_Nm > (rpm / 100))",
+    "reason": "Torka göre yüksek değerler mekanik sıkışma veya aşırı yük belirtisi olabilir."
+   },
+   {
+    "name": "temp_gradient_per_rpm",
+    "formula": "(process_temp_K - air_temp_K) / (rpm + 1)",
+    "reason": "Sıcaklık farkının fan devrine oranı, havalandırma etkinliğini ve olası sorunları işaret eder."
+   },
+   {
+    "name": "high_temp_and_wear_flag",
+    "formula": "(process_temp_K > 310) * (tool_wear_min > 300)",
+    "reason": "Hem yüksek iç sıcaklık hem de eski filtre bir arada ise arıza riski artabilir."
+   },
+   {
+    "name": "fan_power_proxy",
+    "formula": "rpm * torque_Nm",
+    "reason": "Fan gücünün bir göstergesi olarak kullanılabilir; aşırı güç tüketimi arızaya işaret edebilir."
+   },
+   {
+    "name": "stressed_fan_flag",
+    "formula": "(rpm > 1500) * (torque_Nm > 5)",
+    "reason": "Hem yüksek devir hem de yüksek tork fanın zorlandığını ve arıza olasılığını gösterebilir."
+   }
+  ]
+ },
+ "anthropic/claude-sonnet-4.5|L1tr|101": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "condition": "L1tr",
+  "gen_seed": 101,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "power_kW",
+    "formula": "(torque_Nm * rpm * 2 * 3.14159) / 60000",
+    "reason": "Güç talebi arıza riskinin doğrudan göstergesidir ve yüksek güç motor ve rulman arızalarına yol açar."
+   },
+   {
+    "name": "temp_difference_K",
+    "formula": "process_temp_K - air_temp_K",
+    "reason": "Proses ve ortam sıcaklığı farkı soğutma yeterliliğini gösterir ve yüksek fark termal arızaları işaret eder."
+   },
+   {
+    "name": "specific_torque",
+    "formula": "torque_Nm / (type_ord + 1)",
+    "reason": "Ürün kalitesine göre normalize edilmiş tork, malzeme direncine göre aşırı yüklenmeyi tespit eder."
+   },
+   {
+    "name": "wear_torque_interaction",
+    "formula": "tool_wear_min * torque_Nm",
+    "reason": "Yüksek aşınma ve yüksek tork kombinasyonu kesici kırılması ve yüzey kalite bozulması riskini artırır."
+   },
+   {
+    "name": "thermal_stress_index",
+    "formula": "(process_temp_K * torque_Nm) / (air_temp_K * 100)",
+    "reason": "Termal ve mekanik stresin birleşimi malzeme yorulması ve deformasyona neden olur."
+   },
+   {
+    "name": "critical_wear_flag",
+    "formula": "(tool_wear_min > 200) * (torque_Nm > 40)",
+    "reason": "Kritik aşınma eşiğini aşan takımlar yüksek tork altında ani arızaya eğilimlidir."
+   },
+   {
+    "name": "speed_torque_ratio",
+    "formula": "rpm / (torque_Nm + 1)",
+    "reason": "Düşük tork ile yüksek hız ya da yüksek tork ile düşük hız anormal çalışma koşullarını gösterir."
+   },
+   {
+    "name": "overheating_risk",
+    "formula": "(process_temp_K > 310) * (temp_difference_K > 10) * torque_Nm",
+    "reason": "Aşırı ısınma koşullarında yüksek tork termal genleşme ve sıkışma arızalarına yol açar."
+   }
+  ]
+ },
+ "anthropic/claude-sonnet-4.5|L1tr|102": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "condition": "L1tr",
+  "gen_seed": 102,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "power_kW",
+    "formula": "(torque_Nm * rpm * 2 * 3.14159) / 60000",
+    "reason": "Güç tüketimi arıza öncesi anormal yüklenmeyi gösterir"
+   },
+   {
+    "name": "temp_delta_K",
+    "formula": "process_temp_K - air_temp_K",
+    "reason": "Proses ve ortam sıcaklık farkı aşırı sürtünme ve ısınmayı işaret eder"
+   },
+   {
+    "name": "specific_load",
+    "formula": "torque_Nm / (rpm + 1)",
+    "reason": "Düşük hızda yüksek tork takım kırılması riskini artırır"
+   },
+   {
+    "name": "wear_rate",
+    "formula": "tool_wear_min * rpm / 10000",
+    "reason": "Yüksek hızda aşınmış takım kullanımı arıza olasılığını yükseltir"
+   },
+   {
+    "name": "thermal_stress",
+    "formula": "(process_temp_K / 300) * (torque_Nm / 40)",
+    "reason": "Yüksek sıcaklık ve tork kombinasyonu termal gerilim yaratır"
+   },
+   {
+    "name": "quality_risk",
+    "formula": "(4 - type_ord) * tool_wear_min / 100",
+    "reason": "Düşük kalite ürünlerde aşınmış takım kullanımı daha risklidir"
+   },
+   {
+    "name": "critical_wear_flag",
+    "formula": "(tool_wear_min > 200) * (torque_Nm > 45)",
+    "reason": "Kritik aşınma seviyesinde yüksek tork arıza tetikleyicisidir"
+   },
+   {
+    "name": "speed_torque_ratio",
+    "formula": "sqrt(rpm) / (torque_Nm + 1)",
+    "reason": "Dengesiz hız-tork oranı anormal kesme koşullarını yansıtır"
+   }
+  ]
+ },
+ "anthropic/claude-sonnet-4.5|L1tr|103": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "condition": "L1tr",
+  "gen_seed": 103,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "power_kW",
+    "formula": "(torque_Nm * rpm * 2 * 3.14159) / 60000",
+    "reason": "Mekanik güç hesabı; yüksek güç talebi arıza riskini artırır."
+   },
+   {
+    "name": "temp_delta_K",
+    "formula": "process_temp_K - air_temp_K",
+    "reason": "Proses ve ortam sıcaklığı farkı; anormal ısınma arıza göstergesidir."
+   },
+   {
+    "name": "specific_load",
+    "formula": "(torque_Nm * tool_wear_min) / (rpm + 1)",
+    "reason": "Aşınmış takımla düşük hızda yüksek tork uygulanması kritik durumdur."
+   },
+   {
+    "name": "thermal_stress",
+    "formula": "(process_temp_K * torque_Nm) / (air_temp_K + 273)",
+    "reason": "Termal ve mekanik stresin birleşimi malzeme yorulmasına yol açar."
+   },
+   {
+    "name": "wear_intensity",
+    "formula": "tool_wear_min / (type_ord * 100 + 1)",
+    "reason": "Düşük kalite ürünlerde yüksek aşınma oranı arıza sinyalidir."
+   },
+   {
+    "name": "torque_rpm_ratio",
+    "formula": "torque_Nm / (rpm / 1000 + 0.1)",
+    "reason": "Düşük hızda yüksek tork oranı tezgah üzerinde aşırı yük oluşturur."
+   },
+   {
+    "name": "overload_indicator",
+    "formula": "(torque_Nm > 50) * (rpm < 1500) * (tool_wear_min > 150)",
+    "reason": "Aşınmış takımla düşük hız ve yüksek tork kombinasyonu kritik arıza koşuludur."
+   },
+   {
+    "name": "efficiency_factor",
+    "formula": "(rpm * type_ord) / (torque_Nm * sqrt(tool_wear_min + 1))",
+    "reason": "Verimlilik düşüşü; yüksek kalitede düşük verim anormal durum gösterir."
+   }
+  ]
+ },
+ "anthropic/claude-sonnet-4.5|L1tr|104": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "condition": "L1tr",
+  "gen_seed": 104,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "power_kW",
+    "formula": "(torque_Nm * rpm * 2 * 3.14159) / 60000",
+    "reason": "Güç talebi arıza riskinin doğrudan göstergesidir çünkü yüksek güç yük ve aşınma artışına işaret eder"
+   },
+   {
+    "name": "temp_delta_K",
+    "formula": "Proses ve ortam sıcaklık farkı termal stres ve soğutma yetersizliğini gösterir",
+    "reason": ""
+   },
+   {
+    "name": "specific_load",
+    "formula": "torque_Nm / (rpm + 1)",
+    "reason": "Düşük hızda yüksek tork anormal yük koşullarını ve takım sıkışmasını işaret eder"
+   },
+   {
+    "name": "wear_stress_index",
+    "formula": "tool_wear_min * torque_Nm / 100",
+    "reason": "Aşınmış takımla yüksek tork kombinasyonu kırılma riskini katlanarak artırır"
+   },
+   {
+    "name": "thermal_load_factor",
+    "formula": "(process_temp_K * torque_Nm) / (air_temp_K * 100)",
+    "reason": "Yüksek sıcaklık ve yük kombinasyonu malzeme yorulması ve termal genleşme sorunlarına yol açar"
+   },
+   {
+    "name": "critical_wear_flag",
+    "formula": "(tool_wear_min > 180) * (torque_Nm > 40)",
+    "reason": "Kritik aşınma seviyesinde yüksek tork arıza olasılığını dramatik şekilde artırır"
+   },
+   {
+    "name": "speed_torque_ratio",
+    "formula": "rpm / (torque_Nm + 0.1)",
+    "reason": "Anormal düşük oran ağır kesim ve tıkanma durumlarını, çok yüksek oran ise boşta çalışma anomalilerini gösterir"
+   },
+   {
+    "name": "quality_adjusted_power",
+    "formula": "((torque_Nm * rpm) / 1000) * type_ord",
+    "reason": "Yüksek kalite ürünlerde güç sapmaları daha kritiktir çünkü toleranslar daha dar ve spesifikasyonlar daha katıdır"
+   }
+  ]
+ },
+ "anthropic/claude-sonnet-4.5|L1tr|105": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "condition": "L1tr",
+  "gen_seed": 105,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "temp_delta",
+    "formula": "process_temp_K - air_temp_K",
+    "reason": "Proses ve ortam sıcaklığı farkı, anormal ısınmayı veya soğutma problemlerini gösterir."
+   },
+   {
+    "name": "power_proxy",
+    "formula": "(torque_Nm * rpm) / 9550",
+    "reason": "Yaklaşık güç tüketimi, aşırı yüklenme veya motor zorlanmasını tespit eder."
+   },
+   {
+    "name": "specific_torque",
+    "formula": "torque_Nm / (rpm + 1)",
+    "reason": "Düşük devirde yüksek tork, takım kırılması veya malzeme sertlik anomalilerini işaret eder."
+   },
+   {
+    "name": "thermal_stress",
+    "formula": "(process_temp_K * torque_Nm) / (air_temp_K + 273)",
+    "reason": "Yüksek sıcaklık ve yüksek tork kombinasyonu, termal ve mekanik stres birleşimini gösterir."
+   },
+   {
+    "name": "wear_intensity",
+    "formula": "tool_wear_min * torque_Nm * rpm / 10000",
+    "reason": "Takım aşınması, tork ve devir çarpımı, takımın kritik yorulma durumunu yansıtır."
+   },
+   {
+    "name": "quality_load_factor",
+    "formula": "type_ord * torque_Nm * (process_temp_K / 300)",
+    "reason": "Yüksek kalite ürünlerde yüksek yük ve sıcaklık, hassas işlem sırasında arıza riskini artırır."
+   },
+   {
+    "name": "rpm_torque_imbalance",
+    "formula": "Abs(rpm / 100 - torque_Nm) / (torque_Nm + 1)",
+    "reason": "Devir ve tork arasındaki dengesizlik, optimal çalışma noktasından sapma ve titreşim gösterir."
+   },
+   {
+    "name": "critical_wear_flag",
+    "formula": "(tool_wear_min > 150) * (torque_Nm > 40) * (rpm > 1500)",
+    "reason": "Yüksek aşınma, yüksek tork ve yüksek devir kombinasyonu, ani takım kırılması riski taşır."
+   }
+  ]
+ },
+ "anthropic/claude-sonnet-4.5|L2tr|101": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "condition": "L2tr",
+  "gen_seed": 101,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "power_kW",
+    "formula": "(torque_Nm * rpm * 2 * 3.14159) / 60000",
+    "reason": "Güç talebi arıza riskini gösterir; yüksek güç bileşenlere stres uygular."
+   },
+   {
+    "name": "temp_diff_K",
+    "formula": "process_temp_K - air_temp_K",
+    "reason": "Proses ve ortam sıcaklığı farkı termal stres ve soğutma problemlerini işaret eder."
+   },
+   {
+    "name": "specific_torque",
+    "formula": "torque_Nm / (rpm + 1)",
+    "reason": "Düşük hızda yüksek tork anormal yük ve tıkanma belirtisidir."
+   },
+   {
+    "name": "wear_torque_interaction",
+    "formula": "tool_wear_min * torque_Nm",
+    "reason": "Aşınmış takımla yüksek tork kombinasyonu kırılma riskini artırır."
+   },
+   {
+    "name": "thermal_load",
+    "formula": "process_temp_K * torque_Nm / 1000",
+    "reason": "Yüksek sıcaklık ve yüksek tork birlikte termal aşırı yüklenmeye neden olur."
+   },
+   {
+    "name": "extreme_rpm_flag",
+    "formula": "(rpm < 1400) + (rpm > 2600)",
+    "reason": "Çok düşük veya çok yüksek devir anormal çalışma koşullarını gösterir."
+   },
+   {
+    "name": "quality_wear_risk",
+    "formula": "type_ord * tool_wear_min",
+    "reason": "Yüksek kalite ürünlerde aşınmış takım kullanımı arıza riskini artırır."
+   },
+   {
+    "name": "torque_temp_ratio",
+    "formula": "torque_Nm / (process_temp_K - 273)",
+    "reason": "Düşük sıcaklıkta yüksek tork malzeme sertliği ve kırılma sorunlarını işaret eder."
+   }
+  ]
+ },
+ "anthropic/claude-sonnet-4.5|L2tr|102": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "condition": "L2tr",
+  "gen_seed": 102,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "power_kW",
+    "formula": "(torque_Nm * rpm * 2 * 3.14159) / 60000",
+    "reason": "Güç talebi arıza riskini gösterir, yüksek güç aşırı yüklenmeye işaret eder."
+   },
+   {
+    "name": "temp_delta_K",
+    "formula": "process_temp_K - air_temp_K",
+    "reason": "Proses ve ortam sıcaklığı farkı, anormal ısı birikimini ve soğutma problemlerini gösterir."
+   },
+   {
+    "name": "specific_torque",
+    "formula": "torque_Nm / Max(rpm, 1)",
+    "reason": "Düşük hızda yüksek tork, takım sıkışması veya aşırı yüklenme belirtisidir."
+   },
+   {
+    "name": "wear_risk_index",
+    "formula": "tool_wear_min * torque_Nm / Max(rpm, 1)",
+    "reason": "Aşınmış takımla yüksek tork kombinasyonu kritik arıza riskini artırır."
+   },
+   {
+    "name": "thermal_stress",
+    "formula": "(process_temp_K - 273) * torque_Nm / 100",
+    "reason": "Yüksek sıcaklık ve tork birleşimi malzeme ve bileşenlerde termal stresi artırır."
+   },
+   {
+    "name": "extreme_load_flag",
+    "formula": "(torque_Nm > 50) * (rpm < 1400) * (tool_wear_min > 100)",
+    "reason": "Düşük hız, yüksek tork ve aşınmış takım kombinasyonu kritik arıza koşuludur."
+   },
+   {
+    "name": "quality_adjusted_wear",
+    "formula": "tool_wear_min * type_ord / 2",
+    "reason": "Yüksek kalite ürünlerde takım aşınması daha kritiktir ve hassasiyet kaybı arızaya yol açar."
+   },
+   {
+    "name": "rpm_torque_ratio",
+    "formula": "rpm / Max(torque_Nm, 1)",
+    "reason": "Düşük oran anormal yük durumunu, yüksek oran ise boşta çalışma veya takım kopmasını gösterir."
+   }
+  ]
+ },
+ "anthropic/claude-sonnet-4.5|L2tr|103": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "condition": "L2tr",
+  "gen_seed": 103,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "power_kW",
+    "formula": "(torque_Nm * rpm * 2 * 3.14159) / 60000",
+    "reason": "Güç tüketimi anormal yük durumlarını ve arıza öncesi aşırı yüklenmeyi gösterir."
+   },
+   {
+    "name": "temp_diff_K",
+    "formula": "process_temp_K - air_temp_K",
+    "reason": "Proses ile ortam sıcaklığı farkı aşırı sürtünme ve termal stresi işaret eder."
+   },
+   {
+    "name": "specific_load",
+    "formula": "(torque_Nm * rpm) / (tool_wear_min + 1)",
+    "reason": "Takım aşınmasına göre normalize edilmiş yük, aşınmış takımda aşırı zorlanmayı gösterir."
+   },
+   {
+    "name": "thermal_stress_index",
+    "formula": "(process_temp_K - air_temp_K) * torque_Nm / rpm",
+    "reason": "Düşük hızda yüksek tork ve sıcaklık birleşimi kritik termal stres oluşturur."
+   },
+   {
+    "name": "extreme_rpm_flag",
+    "formula": "(rpm > 2500) * torque_Nm + (rpm < 1300) * torque_Nm",
+    "reason": "Aşırı yüksek veya düşük devir hızlarında tork kombinasyonu anormal çalışma koşulunu gösterir."
+   },
+   {
+    "name": "wear_torque_interaction",
+    "formula": "tool_wear_min * torque_Nm / (rpm + 100)",
+    "reason": "Yüksek aşınma ve yüksek tork kombinasyonu düşük hızda arıza riskini artırır."
+   },
+   {
+    "name": "quality_adjusted_stress",
+    "formula": "type_ord * torque_Nm * (process_temp_K - 308) / sqrt(rpm)",
+    "reason": "Düşük kalite ürünlerde yüksek tork ve sıcaklık kombinasyonu arıza riskini artırır."
+   },
+   {
+    "name": "critical_wear_zone",
+    "formula": "(tool_wear_min > 150) * torque_Nm * (process_temp_K - air_temp_K)",
+    "reason": "Yüksek aşınma seviyesinde tork ve termal yük kombinasyonu kritik arıza bölgesini işaret eder."
+   }
+  ]
+ },
+ "anthropic/claude-sonnet-4.5|L2tr|104": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "condition": "L2tr",
+  "gen_seed": 104,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "power_kW",
+    "formula": "(torque_Nm * rpm * 2 * 3.14159) / 60000",
+    "reason": "Güç tüketimi arıza riskinin doğrudan göstergesidir çünkü aşırı yük durumlarını yansıtır."
+   },
+   {
+    "name": "temp_delta_K",
+    "formula": "process_temp_K - air_temp_K",
+    "reason": "Proses ve ortam sıcaklığı farkı, anormal ısınma ve soğutma problemlerini gösterir."
+   },
+   {
+    "name": "specific_load",
+    "formula": "(torque_Nm * tool_wear_min) / (rpm + 1)",
+    "reason": "Aşınmış takımla yüksek tork ve düşük hız kombinasyonu kritik arıza senaryolarını işaret eder."
+   },
+   {
+    "name": "thermal_stress",
+    "formula": "(process_temp_K * torque_Nm) / (rpm + 100)",
+    "reason": "Yüksek sıcaklık ve tork ile düşük hız kombinasyonu termal stres ve arıza riskini artırır."
+   },
+   {
+    "name": "wear_torque_ratio",
+    "formula": "tool_wear_min / (torque_Nm + 1)",
+    "reason": "Yüksek aşınma ile düşük tork anormal kesme koşullarını ve takım hasarını gösterir."
+   },
+   {
+    "name": "critical_wear_flag",
+    "formula": "(tool_wear_min > 180) * (torque_Nm > 45) * (rpm < 1500)",
+    "reason": "Yüksek aşınma, yüksek tork ve düşük hız kombinasyonu kritik arıza bölgesini tanımlar."
+   },
+   {
+    "name": "speed_torque_imbalance",
+    "formula": "Abs(rpm / 100 - torque_Nm) / (rpm / 100 + torque_Nm + 1)",
+    "reason": "Hız ve tork arasındaki dengesizlik anormal işlem koşullarını ve arıza potansiyelini gösterir."
+   },
+   {
+    "name": "quality_stress_index",
+    "formula": "type_ord * torque_Nm * temp_delta_K / (rpm + 100)",
+    "reason": "Düşük kalite ürünlerde yüksek tork ve ısı artışı kombinasyonu arıza riskini artırır."
+   }
+  ]
+ },
+ "anthropic/claude-sonnet-4.5|L2tr|105": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "condition": "L2tr",
+  "gen_seed": 105,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "power_kW",
+    "formula": "(torque_Nm * rpm * 2 * 3.14159) / 60000",
+    "reason": "Mekanik güç hesabı; yüksek güç talebi arıza riskini artırır."
+   },
+   {
+    "name": "temp_delta_K",
+    "formula": "process_temp_K - air_temp_K",
+    "reason": "Proses ile ortam arasındaki sıcaklık farkı, termal stres göstergesidir."
+   },
+   {
+    "name": "specific_load",
+    "formula": "torque_Nm / (rpm + 1)",
+    "reason": "Düşük devirde yüksek tork, aşırı yüklenme ve arıza sinyalidir."
+   },
+   {
+    "name": "wear_power_interaction",
+    "formula": "(tool_wear_min * torque_Nm * rpm) / 100000",
+    "reason": "Aşınmış takımda yüksek güç, arıza olasılığını katlanarak artırır."
+   },
+   {
+    "name": "thermal_stress_index",
+    "formula": "(process_temp_K - 273) * torque_Nm / 100",
+    "reason": "Yüksek sıcaklık ve tork kombinasyonu malzeme yorulmasına yol açar."
+   },
+   {
+    "name": "critical_wear_flag",
+    "formula": "(tool_wear_min > 150) * (torque_Nm > 50)",
+    "reason": "Kritik aşınma seviyesinde yüksek tork, acil arıza riski taşır."
+   },
+   {
+    "name": "torque_rpm_ratio",
+    "formula": "(torque_Nm * 1000) / (rpm + 1)",
+    "reason": "Tork-devir oranı, işlem stabilitesi ve aşırı yüklenme göstergesidir."
+   },
+   {
+    "name": "quality_adjusted_load",
+    "formula": "(torque_Nm * tool_wear_min) / (type_ord * 100)",
+    "reason": "Düşük kalite tipinde yüksek yük ve aşınma, arıza riskini artırır."
+   }
+  ]
+ },
+ "anthropic/claude-sonnet-4.5|L3tr|101": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "condition": "L3tr",
+  "gen_seed": 101,
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "temp_spread",
+    "formula": "x2 - x3",
+    "reason": "İki sıcaklık değişkeni arasındaki fark, sınıflar arasında sistematik bir ayrım gösterebilir."
+   },
+   {
+    "name": "x4_x5_ratio",
+    "formula": "x4 / (x5 + 1)",
+    "reason": "x4 yüksek ve x5 düşük olduğunda y=1 eğilimi görünüyor, bu oran bu ilişkiyi yakalar."
+   },
+   {
+    "name": "x6_temp_interaction",
+    "formula": "x6 * x2",
+    "reason": "x6 yüksek değerleri y=1 ile ilişkili görünüyor ve sıcaklık ile etkileşimi ayırt edici olabilir."
+   },
+   {
+    "name": "x4_threshold",
+    "formula": "(x4 > 2000) * x5",
+    "reason": "Yüksek x4 değerlerinde x5'in düşük olması y=1 işaret ediyor, bu eşik tabanlı özellik bunu yakalar."
+   },
+   {
+    "name": "x5_x6_product",
+    "formula": "x5 * x6",
+    "reason": "Her iki değişkenin birlikte yüksek olması y=1 için güçlü bir sinyal olabilir."
+   },
+   {
+    "name": "normalized_x4",
+    "formula": "x4 / (x2 + x3)",
+    "reason": "x4'ün sıcaklık toplamına normalize edilmesi, sınıflar arası varyansı azaltabilir."
+   },
+   {
+    "name": "low_x5_high_x6",
+    "formula": "(x5 < 50) * (x6 > 100)",
+    "reason": "x5 düşük ve x6 yüksek kombinasyonu y=1 için karakteristik bir patern olabilir."
+   },
+   {
+    "name": "temp_x4_interaction",
+    "formula": "(x2 - 300) * (x4 / 1000)",
+    "reason": "Sıcaklık sapması ve ölçeklenmiş x4'ün çarpımı, kompleks doğrusal olmayan ilişkileri yakalayabilir."
+   }
+  ]
+ },
+ "anthropic/claude-sonnet-4.5|L3tr|102": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "condition": "L3tr",
+  "gen_seed": 102,
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "temp_humidity_interaction",
+    "formula": "x2 * x5",
+    "reason": "Sıcaklık ve nem arasındaki etkileşim, y=1 için yüksek değerler gösteriyor."
+   },
+   {
+    "name": "pressure_ratio",
+    "formula": "x3 / x4",
+    "reason": "Basınç oranı, düşük x4 değerlerinde y=1 ile ilişkili görünüyor."
+   },
+   {
+    "name": "high_humidity_high_x6",
+    "formula": "(x5 > 50) * (x6 > 150)",
+    "reason": "Yüksek nem ve yüksek x6 birlikte y=1 sınıfını işaret ediyor."
+   },
+   {
+    "name": "temp_diff_scaled",
+    "formula": "(x2 - x3) * x5",
+    "reason": "Sıcaklık farkı ve nem kombinasyonu sınıfları ayırt edebilir."
+   },
+   {
+    "name": "x4_inverse_weighted",
+    "formula": "x6 / (x4 + 1)",
+    "reason": "Düşük x4 ve yüksek x6 oranı y=1 için karakteristik."
+   },
+   {
+    "name": "humidity_threshold",
+    "formula": "(x5 > 45) * x2",
+    "reason": "Belirli nem eşiğinin üzerinde sıcaklık y=1 için ayırıcı."
+   },
+   {
+    "name": "x4_x5_product",
+    "formula": "x4 * x5",
+    "reason": "x4 ve x5 çarpımı, y=1 için düşük x4 yüksek x5 paternini yakalar."
+   },
+   {
+    "name": "complex_ratio",
+    "formula": "(x2 * x6) / (x4 + 100)",
+    "reason": "Sıcaklık ve x6'nın x4'e oranı sınıflar arası varyansı artırır."
+   }
+  ]
+ },
+ "anthropic/claude-sonnet-4.5|L3tr|103": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "condition": "L3tr",
+  "gen_seed": 103,
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "temp_ratio",
+    "formula": "x2 / x3",
+    "reason": "İki sıcaklık değişkeni arasındaki oran, sınıflar arasında farklı fiziksel durumları yansıtabilir."
+   },
+   {
+    "name": "x4_per_x5",
+    "formula": "x4 / (x5 + 1)",
+    "reason": "x4'ün x5'e göre oranı, y=1 için daha yüksek görünüyor (örn. satır 8: 2639/12)."
+   },
+   {
+    "name": "x5_x6_interaction",
+    "formula": "x5 * x6",
+    "reason": "x5 ve x6'nın çarpımı, bu iki değişkenin birlikte etkisini yakalayarak sınıfları ayırabilir."
+   },
+   {
+    "name": "temp_diff",
+    "formula": "x3 - x2",
+    "reason": "İki sıcaklık arasındaki fark, sistemin termal durumunu karakterize edebilir."
+   },
+   {
+    "name": "x4_x6_ratio",
+    "formula": "x4 / (x6 + 1)",
+    "reason": "x4'ün x6'ya oranı, y=1 örneklerinde farklı bir patern gösterebilir."
+   },
+   {
+    "name": "low_x5_high_x4",
+    "formula": "(x5 < 30) * (x4 > 2000)",
+    "reason": "Düşük x5 ve yüksek x4 kombinasyonu, y=1 için karakteristik olabilir (satır 8 gibi)."
+   },
+   {
+    "name": "x5_x4_product_norm",
+    "formula": "x5 * x4 / 100000",
+    "reason": "x5 ve x4'ün normalize edilmiş çarpımı, bu iki önemli değişkenin birleşik etkisini ölçer."
+   },
+   {
+    "name": "high_x5_indicator",
+    "formula": "(x5 > 50) * x6 / 100",
+    "reason": "Yüksek x5 değerleri y=0 ve y=1 arasında farklı dağılım gösteriyor, x6 ile etkileşimi önemli olabilir."
+   }
+  ]
+ },
+ "anthropic/claude-sonnet-4.5|L3tr|104": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "condition": "L3tr",
+  "gen_seed": 104,
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "temp_pressure_ratio",
+    "formula": "(x2 - x3) / x3",
+    "reason": "Sıcaklık farkının basınca oranı, sınıflar arasında termal dengesizliği gösterebilir."
+   },
+   {
+    "name": "humidity_temp_interaction",
+    "formula": "x5 * x2 / 1000",
+    "reason": "Nem ve sıcaklık etkileşimi, y=1 için daha yüksek nem değerleriyle ilişkili görünüyor."
+   },
+   {
+    "name": "wind_per_pressure",
+    "formula": "x6 / x4",
+    "reason": "Rüzgar hızının basınca oranı, atmosferik dinamikleri karakterize edebilir."
+   },
+   {
+    "name": "high_humidity_low_wind",
+    "formula": "(x5 > 50) * (x6 < 100)",
+    "reason": "Yüksek nem ve düşük rüzgar kombinasyonu y=1 örneklerinde sık görünüyor."
+   },
+   {
+    "name": "pressure_humidity_product",
+    "formula": "x4 * x5 / 10000",
+    "reason": "Basınç ve nem çarpımı, atmosferik koşulların birleşik etkisini yakalar."
+   },
+   {
+    "name": "temp_variance",
+    "formula": "Abs(x2 - x3)",
+    "reason": "İki sıcaklık ölçümü arasındaki mutlak fark, sistem kararsızlığını gösterebilir."
+   },
+   {
+    "name": "extreme_pressure_flag",
+    "formula": "(x4 > 1800) * x5",
+    "reason": "Aşırı yüksek basınç durumlarında nem değeri, nadir olayları ayırt edebilir."
+   },
+   {
+    "name": "humidity_wind_ratio",
+    "formula": "x5 / (x6 + 1)",
+    "reason": "Nemin rüzgara oranı, y=1 için yüksek nem düşük rüzgar paternini yakalar."
+   }
+  ]
+ },
+ "anthropic/claude-sonnet-4.5|L3tr|105": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "condition": "L3tr",
+  "gen_seed": 105,
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "temp_diff",
+    "formula": "x3 - x2",
+    "reason": "Sıcaklık farkı y=1 için daha yüksek görünüyor (ortalama ~3 vs ~1.5)."
+   },
+   {
+    "name": "x6_low_flag",
+    "formula": "(x6 < 100)",
+    "reason": "Düşük x6 değerleri y=1 ile güçlü ilişkili (20, 40, 11 değerleri y=1'de)."
+   },
+   {
+    "name": "x5_high_flag",
+    "formula": "(x5 > 50)",
+    "reason": "Yüksek x5 değerleri y=1 vakalarında daha sık (62.3, 56.2, 57.1)."
+   },
+   {
+    "name": "x4_low_flag",
+    "formula": "(x4 < 1420)",
+    "reason": "Düşük x4 değerleri y=1 ile ilişkili (1433, 1365, 1377, 1400, 1439, 1366)."
+   },
+   {
+    "name": "ratio_x5_x4",
+    "formula": "x5 / x4",
+    "reason": "x5'in x4'e oranı y=1 için daha yüksek olabilir (normalize edilmiş enerji göstergesi)."
+   },
+   {
+    "name": "interaction_temp_x6",
+    "formula": "x3 * x6",
+    "reason": "Sıcaklık ve x6 etkileşimi sınıfları ayırmada yardımcı olabilir."
+   },
+   {
+    "name": "combined_flag",
+    "formula": "(x6 < 150) * (x4 < 1450)",
+    "reason": "Düşük x6 ve düşük x4 kombinasyonu y=1'i güçlü şekilde işaret ediyor."
+   },
+   {
+    "name": "x2_x3_product",
+    "formula": "x2 * x3",
+    "reason": "İki sıcaklık değişkeninin çarpımı doğrusal olmayan ilişkileri yakalayabilir."
+   }
+  ]
+ },
+ "anthropic/claude-sonnet-4.5|L4tr|101": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "condition": "L4tr",
+  "gen_seed": 101,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "temp_delta_K",
+    "formula": "process_temp_K - air_temp_K",
+    "reason": "Sera içi-dışı sıcaklık farkı, ısıtma sisteminin yükünü ve anormal ısınmayı gösterir."
+   },
+   {
+    "name": "fan_power_proxy",
+    "formula": "torque_Nm * rpm / 1000",
+    "reason": "Fan gücü göstergesi; aşırı güç tüketimi mekanik arızaların habercisidir."
+   },
+   {
+    "name": "specific_torque",
+    "formula": "torque_Nm / (rpm + 1)",
+    "reason": "Düşük devirde yüksek tork, fan rulmanı ya da motor arızasını işaret eder."
+   },
+   {
+    "name": "wear_stress_index",
+    "formula": "tool_wear_min * rpm / 10000",
+    "reason": "Filtre yaşı ile fan devri çarpımı, biriken mekanik stresi temsil eder."
+   },
+   {
+    "name": "thermal_load_ratio",
+    "formula": "temp_delta_K / (air_temp_K + 0.1)",
+    "reason": "Normalize edilmiş ısıl yük, dış sıcaklığa göre sistemin ne kadar zorlandığını gösterir."
+   },
+   {
+    "name": "overload_flag",
+    "formula": "(rpm > 1500) * (torque_Nm > 40) * (temp_delta_K > 10)",
+    "reason": "Yüksek devir, tork ve sıcaklık farkının eş zamanlı olması kritik yük durumunu işaretler."
+   },
+   {
+    "name": "efficiency_loss",
+    "formula": "torque_Nm**2 / (rpm + 10)",
+    "reason": "Tork karesi/devir oranı, enerji verimliliği düşüşünü ve sürtünme artışını yansıtır."
+   },
+   {
+    "name": "filter_clog_indicator",
+    "formula": "tool_wear_min * temp_delta_K / (rpm + 1)",
+    "reason": "Filtre yaşı ve sıcaklık farkının düşük devirle kombinasyonu, tıkanma ve hava akış sorununu gösterir."
+   }
+  ]
+ },
+ "anthropic/claude-sonnet-4.5|L4tr|102": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "condition": "L4tr",
+  "gen_seed": 102,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "temp_delta",
+    "formula": "process_temp_K - air_temp_K",
+    "reason": "Sera içi ve dış sıcaklık farkı, iklimlendirme sisteminin yük altında çalışma durumunu gösterir."
+   },
+   {
+    "name": "fan_power_proxy",
+    "formula": "rpm * torque_Nm / 1000",
+    "reason": "Fan motorunun güç tüketimi tahmini, anormal yük veya sürtünme arızalarını işaret edebilir."
+   },
+   {
+    "name": "specific_torque",
+    "formula": "torque_Nm / (rpm + 1)",
+    "reason": "Düşük devirde yüksek tork, rulman arızası veya tıkanma belirtisi olabilir."
+   },
+   {
+    "name": "thermal_stress",
+    "formula": "process_temp_K * tool_wear_min / 10000",
+    "reason": "Yüksek sıcaklık ve yaşlı filtre kombinasyonu sistem üzerinde termal stres oluşturur."
+   },
+   {
+    "name": "wear_rpm_interaction",
+    "formula": "tool_wear_min * rpm / 100000",
+    "reason": "Eski filtre ile yüksek devir, hava akışı kısıtlanması ve motor aşırı zorlanmasına neden olur."
+   },
+   {
+    "name": "temp_ratio",
+    "formula": "process_temp_K / (air_temp_K + 0.1)",
+    "reason": "Sera içi ve dış sıcaklık oranı, ısıtma/soğutma sisteminin verimliliğini yansıtır."
+   },
+   {
+    "name": "overload_indicator",
+    "formula": "(torque_Nm > 50) * (rpm > 1500) * (tool_wear_min > 100)",
+    "reason": "Yüksek tork, yüksek devir ve eski filtrenin eşzamanlı varlığı aşırı yük durumunu işaret eder."
+   },
+   {
+    "name": "filter_efficiency_loss",
+    "formula": "tool_wear_min / (rpm + 100) * torque_Nm",
+    "reason": "Filtre yaşlanması ile tork ve devir ilişkisi, filtrenin tıkanma derecesini gösterir."
+   }
+  ]
+ },
+ "anthropic/claude-sonnet-4.5|L4tr|103": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "condition": "L4tr",
+  "gen_seed": 103,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "bad_items",
+  "features": []
+ },
+ "anthropic/claude-sonnet-4.5|L4tr|104": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "condition": "L4tr",
+  "gen_seed": 104,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "temp_delta",
+    "formula": "process_temp_K - air_temp_K",
+    "reason": "Sera içi ve dış sıcaklık farkı, ısıtma sisteminin yükünü ve anormal iklim durumlarını gösterir."
+   },
+   {
+    "name": "fan_power",
+    "formula": "rpm * torque_Nm / 9550",
+    "reason": "Fan gücü, motorun çalışma yükünü ve aşırı yüklenme durumlarını tespit eder."
+   },
+   {
+    "name": "specific_torque",
+    "formula": "torque_Nm / (rpm + 1)",
+    "reason": "Devir başına tork, fan direncini ve filtre tıkanıklığını yansıtır."
+   },
+   {
+    "name": "wear_rate",
+    "formula": "tool_wear_min * rpm / 100000",
+    "reason": "Filtre yaşı ve fan devrinin çarpımı, bakım gereksinimi ve arıza riskini gösterir."
+   },
+   {
+    "name": "thermal_stress",
+    "formula": "Abs(process_temp_K - air_temp_K) * rpm / 1000",
+    "reason": "Sıcaklık farkı ve havalandırma hızının kombinasyonu, sistemin termal stresini ölçer."
+   },
+   {
+    "name": "overload_indicator",
+    "formula": "(torque_Nm > 50) * (rpm > 1500) * torque_Nm * rpm / 100000",
+    "reason": "Yüksek tork ve devir kombinasyonu, motor aşırı yüklenmesini tespit eder."
+   },
+   {
+    "name": "efficiency_ratio",
+    "formula": "Abs(temp_delta) / (torque_Nm * rpm / 1000 + 1)",
+    "reason": "Sıcaklık kontrolünün enerji verimliliği, sistem performans düşüşünü gösterir."
+   },
+   {
+    "name": "critical_wear",
+    "formula": "(tool_wear_min > 200) * tool_wear_min * torque_Nm / 1000",
+    "reason": "Yüksek filtre yaşında tork artışı, bakım gerekliliği ve arıza öncesi sinyaldir."
+   }
+  ]
+ },
+ "anthropic/claude-sonnet-4.5|L4tr|105": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "condition": "L4tr",
+  "gen_seed": 105,
+  "column_map": {
+   "type_ord": "type_ord",
+   "air_temp_K": "air_temp_K",
+   "process_temp_K": "process_temp_K",
+   "rpm": "rpm",
+   "torque_Nm": "torque_Nm",
+   "tool_wear_min": "tool_wear_min"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "temp_delta",
+    "formula": "process_temp_K - air_temp_K",
+    "reason": "Sera içi ve dış sıcaklık farkı, ısıtma/soğutma sisteminin ne kadar zorlandığını gösterir ve arıza öncesi anormal çalışmayı yansıtabilir."
+   },
+   {
+    "name": "fan_power_proxy",
+    "formula": "rpm * torque_Nm / 1000",
+    "reason": "Fan gücünün yaklaşık göstergesi olup, motor aşırı yüklenme veya verimsiz çalışma durumlarını tespit eder."
+   },
+   {
+    "name": "specific_load",
+    "formula": "torque_Nm / (rpm + 1)",
+    "reason": "Düşük devirde yüksek tork, mekanik direnç veya tıkanma gibi arıza belirtilerini gösterir."
+   },
+   {
+    "name": "wear_temp_interaction",
+    "formula": "tool_wear_min * process_temp_K / 1000",
+    "reason": "Filtre yaşının yüksek sıcaklıkla etkileşimi, bakım gereksinimi ve sistem zorlanmasının birleşik etkisini yakalar."
+   },
+   {
+    "name": "thermal_efficiency",
+    "formula": "temp_delta / (rpm + 100)",
+    "reason": "Birim fan devri başına sıcaklık farkı, sistemin termal verimliliğini gösterir ve düşük verimlilik arıza işaretidir."
+   },
+   {
+    "name": "torque_temp_stress",
+    "formula": "torque_Nm * process_temp_K / 100",
+    "reason": "Yüksek tork ve sıcaklığın kombinasyonu, motor ve sistem üzerindeki termal-mekanik stresi temsil eder."
+   },
+   {
+    "name": "wear_severity",
+    "formula": "(tool_wear_min > 10000) * (torque_Nm / (rpm + 1))",
+    "reason": "Eski filtre ve yüksek özgül yük kombinasyonu, kritik bakım ihtiyacını ve arıza riskini işaret eder."
+   },
+   {
+    "name": "abnormal_operation",
+    "formula": "(temp_delta > 15) * (rpm < 1000) * type_ord",
+    "reason": "Büyük sıcaklık farkına rağmen düşük fan devri, sera sınıfıyla ağırlıklandırılarak anormal çalışma modunu gösterir."
+   }
+  ]
+ }
+}

@@ -1,0 +1,28 @@
+{
+  "condition": "L3",
+  "gen_seed": 102,
+  "system": "You are a data scientist.",
+  "user": "Binary classification problem. Columns: x1, x2, x3, x4, x5, x6. Target: y (0/1). Very little labelled data is available.\n\n10 rows from the training data:\n        x1        x2        x3        x4        x5        x6         y\n         2     302.9     311.2    1330.0      53.7     200.0         1\n         1     297.7     309.1    1477.0      38.3      60.0         0\n         2     298.6     309.9    1818.0      24.9       9.0         0\n         1     297.8     308.9    1871.0      25.6     200.0         1\n         1     301.9     310.5    1340.0      55.7     204.0         1\n         2     300.4     309.3    1467.0      40.3     166.0         0\n         1     302.0     310.8    2143.0      17.3     227.0         0\n         1     302.4     310.2    1346.0      62.4     106.0         1\n         1     303.5     311.9    1344.0      49.3      93.0         1\n         1     298.2     309.1    1568.0      36.3     166.0         0\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate y = 1 from y = 0.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]",
+  "row_indices": [
+    4632,
+    693,
+    8444,
+    9174,
+    4117,
+    2832,
+    4030,
+    4510,
+    4770,
+    1488
+  ],
+  "row_failures": 5,
+  "column_map": {
+    "type_ord": "x1",
+    "air_temp_K": "x2",
+    "process_temp_K": "x3",
+    "rpm": "x4",
+    "torque_Nm": "x5",
+    "tool_wear_min": "x6"
+  },
+  "sha256": "9cb8be89a00cef10fe13021ca8d443cc3a425e00afd979d69b50c31f41a0a1d8"
+}

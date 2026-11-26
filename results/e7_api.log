@@ -1,0 +1,15 @@
+qwen/qwen-2.5-coder-32b-instruct real done
+qwen/qwen-2.5-coder-32b-instruct twin done
+usage this run: 0.045 USD
+meta-llama/llama-3.3-70b-instruct real done
+meta-llama/llama-3.3-70b-instruct twin done
+usage this run: 0.072 USD
+deepseek/deepseek-chat-v3-0324 real done
+deepseek/deepseek-chat-v3-0324 twin done
+usage this run: 0.133 USD
+openai/gpt-4.1 real done
+openai/gpt-4.1 twin done
+usage this run: 0.230 USD
+anthropic/claude-sonnet-4.5 real done
+anthropic/claude-sonnet-4.5 twin done
+usage this run: 0.476 USD

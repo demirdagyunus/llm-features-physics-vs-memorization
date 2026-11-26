@@ -1,0 +1,44 @@
+{
+  "model": "gemma3:4b",
+  "model_digest": "a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a",
+  "parameter_size": "4.3B",
+  "quantization": "Q4_K_M",
+  "condition": "e9-L2",
+  "gen_seed": 102,
+  "prompt_sha256": "934a5c4e1b25966a199516d8c15f6ab4f29f87fc8f46ba78b767b32cca20366d",
+  "options": {
+    "temperature": 0.7,
+    "seed": 102,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "gemma3:4b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced aircraft propulsion and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from instantaneous engine sensor readings of a commercial turbofan engine, whether the engine is near failure (within its last few cycles). Very little labelled data is available.\n\nColumns:\n  T24_R         total temperature at low-pressure compressor (LPC) outlet [degR]\n  T30_R         total temperature at high-pressure compressor (HPC) outlet [degR]\n  T50_R         total temperature at low-pressure turbine (LPT) outlet [degR]\n  P30_psia      total pressure at high-pressure compressor (HPC) outlet [psia]\n  Nf_rpm        physical fan speed [rev/min]\n  Nc_rpm        physical core speed [rev/min]\n  Ps30_psia     static pressure at high-pressure compressor (HPC) outlet [psia]\n  phi_pps_psi   ratio of fuel flow to Ps30 [pps/psi]\n\n10 rows from the training data (failure = 1 means the engine is near failure):\n       T24_R       T30_R       T50_R    P30_psia      Nf_rpm      Nc_rpm   Ps30_psia  phi_pps_psi     failure\n      643.86     1603.43     1421.77      552.17     2388.14     9157.66       47.96       520.34           1\n      642.49     1589.31     1409.30      553.25     2387.98     9090.79       47.38       521.81           0\n      642.18     1588.60     1401.53      554.20     2388.00     9056.60       47.47       522.13           0\n      643.90     1598.11     1424.08      552.29     2388.26     9058.62       48.23       519.83           1\n      643.50     1604.22     1425.67      551.64     2388.16     9120.62       48.19       520.37           1\n      642.65     1583.39     1403.43      554.83     2388.06     9060.00       47.15       522.07           0\n      642.22     1589.19     1406.79      553.44     2388.13     9048.79       47.47       521.47           0\n      643.70     1603.89     1427.77      551.33     2388.27     9055.61       48.17       519.96           1\n      644.30     1601.47     1430.45      550.93     2388.31     9046.45       48.15       519.43           1\n      642.30     1590.38     1412.85      552.59     2388.10     9044.67       47.39       521.82           0\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate near-failure states from normal operation.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 102,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "```json\n[\n  {\"name\": \"T24_T30_Diff\", \"formula\": \"Abs(T24_R - T30_R)\", \"reason\": \"A significant temperature difference between the LPC and HPC outlets can indicate compressor stall or surge.\"},\n  {\"name\": \"T50_T30_Diff\", \"formula\": \"Abs(T50_R - T30_R)\", \"reason\": \"Similar to the above, a large difference suggests a problem in the turbine section.\"},\n  {\"name\": \"P30_Nf_Ratio\", \"formula\": \"P30_psia / Nf_rpm\", \"reason\": \"The ratio of static pressure to fan speed can indicate engine load and potential instability.\"},\n  {\"name\": \"T24_T50_Ratio\", \"formula\": \"T24_R / T50_R\", \"reason\": \"The ratio of low-pressure to high-pressure turbine outlet temperatures can highlight imbalances in the core temperature.\"},\n  {\"name\": \"Nc_Nf_Diff\", \"formula\": \"Abs(Nc_rpm - Nf_rpm)\", \"reason\": \"A large difference in core and fan speeds may indicate a core surge or stall.\"},\n  {\"name\": \"Phi_T50\", \"formula\": \"phi_pps_psi * T50_R\", \"reason\": \"Fuel flow rate multiplied by the LPT outlet temperature provides an estimate of core heat input which could be a key indicator of abnormal operation.\"},\n  {\"name\": \"T24_Nf_Product\", \"formula\": \"T24_R * Nf_rpm\", \"reason\": \"Combining temperature and fan speed can capture the overall engine speed and heat load.\"},\n  {\"name\": \"T30_Phi_Ratio\", \"formula\": \"T30_R / phi_pps_psi\", \"reason\": \"The ratio of HPC outlet temperature to fuel flow ratio may indicate a feedback loop in the engine's control system.\"}\n]\n```",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 1186,
+  "eval_count": 436,
+  "elapsed_s": 13.33,
+  "created_utc": "2026-11-26T15:23:10+00:00"
+}

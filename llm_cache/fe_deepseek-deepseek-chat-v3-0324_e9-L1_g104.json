@@ -1,0 +1,58 @@
+{
+  "condition": "e9-L1",
+  "gen_seed": 104,
+  "prompt_sha256": "9a645e0f5e09803520147c12995c4ac09a48f4d75e09bf4b73d40b6a203b2b16",
+  "model": "deepseek/deepseek-chat-v3-0324",
+  "request": {
+    "model": "deepseek/deepseek-chat-v3-0324",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced aircraft propulsion and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from instantaneous engine sensor readings of a commercial turbofan engine, whether the engine is near failure (within its last few cycles). Very little labelled data is available.\n\nColumns:\n  T24_R         total temperature at low-pressure compressor (LPC) outlet [degR]\n  T30_R         total temperature at high-pressure compressor (HPC) outlet [degR]\n  T50_R         total temperature at low-pressure turbine (LPT) outlet [degR]\n  P30_psia      total pressure at high-pressure compressor (HPC) outlet [psia]\n  Nf_rpm        physical fan speed [rev/min]\n  Nc_rpm        physical core speed [rev/min]\n  Ps30_psia     static pressure at high-pressure compressor (HPC) outlet [psia]\n  phi_pps_psi   ratio of fuel flow to Ps30 [pps/psi]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate near-failure states from normal operation.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 104
+  },
+  "response": "```json\n[\n    {\"name\": \"T50_to_T24_ratio\", \"formula\": \"T50_R / T24_R\", \"reason\": \"Abnormal temperature ratio across turbine stages indicates efficiency loss near failure.\"},\n    {\"name\": \"P30_to_Ps30_ratio\", \"formula\": \"P30_psia / Ps30_psia\", \"reason\": \"Pressure ratio deviation signals compressor stall or flow separation.\"},\n    {\"name\": \"Nf_Nc_speed_diff\", \"formula\": \"Abs(Nf_rpm - Nc_rpm)\", \"reason\": \"Unusual speed difference between fan and core suggests mechanical degradation.\"},\n    {\"name\": \"phi_pps_psi_sqrt\", \"formula\": \"sqrt(phi_pps_psi)\", \"reason\": \"Nonlinear fuel flow-to-pressure scaling captures combustion instability.\"},\n    {\"name\": \"T30_overspeed_condition\", \"formula\": \"(T30_R > 1500) * (Nc_rpm > 12000)\", \"reason\": \"High core speed with elevated HPC outlet temperature indicates overstress.\"},\n    {\"name\": \"T24_T30_diff_log\", \"formula\": \"log(Abs(T30_R - T24_R) + 1)\", \"reason\": \"Log-scaled LPC-HPC delta-T highlights abnormal heat accumulation.\"},\n    {\"name\": \"P30_phi_interaction\", \"formula\": \"P30_psia * phi_pps_psi\", \"reason\": \"Pressure-fuel flow product detects abnormal combustion dynamics.\"},\n    {\"name\": \"Nc_mechanical_stress\", \"formula\": \"Nc_rpm**2 / 1e6\", \"reason\": \"Squared core speed approximates centrifugal stress on rotors.\"}\n]\n```",
+  "finish_reason": "stop",
+  "returned_model": "deepseek/deepseek-chat-v3-0324",
+  "provider": "Featherless",
+  "usage": {
+    "prompt_tokens": 460,
+    "completion_tokens": 383,
+    "total_tokens": 843,
+    "cost": 0.001465375,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.001465375,
+      "upstream_inference_prompt_cost": 0.00046,
+      "upstream_inference_completions_cost": 0.001005375
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795706122-EdtyOchtgpzyZesvyYQP",
+  "elapsed_s": 13.03,
+  "created_utc": "2026-11-26T15:15:35+00:00"
+}

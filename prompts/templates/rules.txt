@@ -1,0 +1,8 @@
+Rules:
+- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3
+- Use only the column names above and numbers
+- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)
+- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:
+- For a square root use sqrt(...); do not write other powers such as **0.5
+- Your answer must be ONLY a JSON array, with no other text:
+  [{"name": "...", "formula": "...", "reason": "one sentence"}]

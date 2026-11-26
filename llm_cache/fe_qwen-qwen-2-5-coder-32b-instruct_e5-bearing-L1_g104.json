@@ -1,0 +1,58 @@
+{
+  "condition": "e5-bearing-L1",
+  "gen_seed": 104,
+  "prompt_sha256": "61d32bd3e7afb4cdd342ddd8f33515aa359e9c012f400b14eef9b1d08bad04bf",
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "request": {
+    "model": "qwen/qwen-2.5-coder-32b-instruct",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced rotating-equipment reliability engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the records of centrifugal pumps, whether the pump's rolling bearing will fail before the next service. Very little labelled data is available.\n\nColumns:\n  btype           bearing type (1 = ball bearing, 2 = roller bearing)\n  C_kN            basic dynamic load rating of the bearing [kN]\n  P_kN            equivalent dynamic load on the bearing [kN]\n  speed_rpm       shaft speed [rev/min]\n  hours_h         operating hours since the bearing was installed [h]\n  visc_cSt        lubricant viscosity at operating temperature [cSt]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal service intervals.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 104
+  },
+  "response": "[\n    {\"name\": \"load_ratio\", \"formula\": \"P_kN / C_kN\", \"reason\": \"High load ratio indicates higher stress on the bearing, increasing failure risk.\"},\n    {\"name\": \"speed_load_product\", \"formula\": \"speed_rpm * P_kN\", \"reason\": \"Higher product suggests increased mechanical stress on the bearing.\"},\n    {name: \"viscosity_temperature_effect\", \"formula\": \"visc_cSt * sqrt(hours_h)\", \"reason\": \"Viscosity changes over time can affect bearing performance.\"},\n    {\"name\": \"bearing_life_estimation\", \"formula\": \"(C_kN / P_kN)**3 / speed_rpm\", \"reason\": \"Estimates remaining life based on load and speed.\"},\n    {\"name\": \"operating_intensity\", \"formula\": \"hours_h / speed_rpm\", \"reason\": \"Higher intensity may correlate with increased wear.\"},\n    {\"name\": \"high_speed_flag\", \"formula\": \"(speed_rpm >3000) *1\", \"reason\": \"Flag high-speed operation which could lead to higher failure rates.\"},\n    {\"name\": \"overload_flag\", \"formula\": \"(P_kN >0.9 * C_kN) *1\", \"reason\": \"Flag when bearing operates near its capacity, indicating potential overload.\"},\n    {name: \"viscosity_stability_check\", \"formula\": \"Max(visc_cSt, 10) / Min(visc_cSt, 10)\", \"reason\": \"Checks for significant changes in viscosity that might affect lubrication.\"}\n]",
+  "finish_reason": "stop",
+  "returned_model": "qwen/qwen-2.5-coder-32b-instruct",
+  "provider": "Cloudflare",
+  "usage": {
+    "prompt_tokens": 401,
+    "completion_tokens": 329,
+    "total_tokens": 730,
+    "cost": 0.00059366,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00059366,
+      "upstream_inference_prompt_cost": 0.00026466,
+      "upstream_inference_completions_cost": 0.000329
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795694814-UALw26pee4DQO0thxeaK",
+  "elapsed_s": 10.42,
+  "created_utc": "2026-11-26T12:07:04+00:00"
+}

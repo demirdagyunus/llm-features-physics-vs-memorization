@@ -1,0 +1,58 @@
+{
+  "condition": "e5-thermal-L1",
+  "gen_seed": 105,
+  "prompt_sha256": "527c98451968c618328c23af8ba22a9d1930fdda89abdd375765f7e77b74c6e7",
+  "model": "openai/gpt-4.1",
+  "request": {
+    "model": "openai/gpt-4.1",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced machine-tool design and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the records of precision machine spindles, whether the spindle will fail during the next run. Very little labelled data is available.\n\nColumns:\n  material        shaft material (1 = carbon steel, 2 = stainless steel, 3 = aluminium alloy)\n  length_mm       free length of the shaft between its bearings [mm]\n  op_temp_C       shaft operating temperature [degC]\n  amb_temp_C      ambient (housing) temperature [degC]\n  clearance_um    axial clearance at assembly, cold [micrometres]\n  speed_rpm       spindle speed [rev/min]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal runs.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 105
+  },
+  "response": "[\n  {\"name\": \"temp_rise_C\", \"formula\": \"op_temp_C - amb_temp_C\", \"reason\": \"Captures abnormal temperature increases indicating excessive friction or cooling failure.\"},\n  {\"name\": \"thermal_expansion_factor\", \"formula\": \"(op_temp_C - amb_temp_C) * length_mm\", \"reason\": \"Estimates total shaft expansion which may affect bearing fit and clearance.\"},\n  {\"name\": \"clearance_to_length_ratio\", \"formula\": \"clearance_um / length_mm\", \"reason\": \"Normalizes clearance by shaft length to reveal potential misalignment or over-tight fitting.\"},\n  {\"name\": \"speed_to_clearance\", \"formula\": \"speed_rpm / Max(clearance_um, 1)\", \"reason\": \"Highlights high-speed operation with low clearance, a risk for seizure or wear.\"},\n  {\"name\": \"thermal_stress_indicator\", \"formula\": \"(op_temp_C - amb_temp_C) / Max(clearance_um, 1)\", \"reason\": \"Shows how much thermal load is present relative to assembly clearance.\"},\n  {\"name\": \"material_is_aluminium\", \"formula\": \"(material == 3)\", \"reason\": \"Flags aluminium alloy shafts which may have different thermal/mechanical failure modes.\"},\n  {\"name\": \"shaft_slenderness\", \"formula\": \"length_mm / (clearance_um + 1)\", \"reason\": \"Captures risk of bending or instability for long, finely-fitted shafts.\"},\n  {\"name\": \"speed_times_length\", \"formula\": \"speed_rpm * length_mm\", \"reason\": \"Combines two key factors in dynamic instability and vibration risk.\"}\n]",
+  "finish_reason": "stop",
+  "returned_model": "openai/gpt-4.1",
+  "provider": "OpenAI",
+  "usage": {
+    "prompt_tokens": 400,
+    "completion_tokens": 343,
+    "total_tokens": 743,
+    "cost": 0.003544,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.003544,
+      "upstream_inference_prompt_cost": 0.0008,
+      "upstream_inference_completions_cost": 0.002744
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795695810-IvXL79QQ9ERYqViJ1sD0",
+  "elapsed_s": 2.85,
+  "created_utc": "2026-11-26T12:23:32+00:00"
+}

@@ -1,0 +1,58 @@
+{
+  "condition": "e9-L1",
+  "gen_seed": 102,
+  "prompt_sha256": "9a645e0f5e09803520147c12995c4ac09a48f4d75e09bf4b73d40b6a203b2b16",
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "request": {
+    "model": "qwen/qwen-2.5-coder-32b-instruct",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced aircraft propulsion and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from instantaneous engine sensor readings of a commercial turbofan engine, whether the engine is near failure (within its last few cycles). Very little labelled data is available.\n\nColumns:\n  T24_R         total temperature at low-pressure compressor (LPC) outlet [degR]\n  T30_R         total temperature at high-pressure compressor (HPC) outlet [degR]\n  T50_R         total temperature at low-pressure turbine (LPT) outlet [degR]\n  P30_psia      total pressure at high-pressure compressor (HPC) outlet [psia]\n  Nf_rpm        physical fan speed [rev/min]\n  Nc_rpm        physical core speed [rev/min]\n  Ps30_psia     static pressure at high-pressure compressor (HPC) outlet [psia]\n  phi_pps_psi   ratio of fuel flow to Ps30 [pps/psi]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate near-failure states from normal operation.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 102
+  },
+  "response": "[\n    {\"name\": \"T30_T24_Diff\", \"formula\": \"T30_R - T24_R\", \"reason\": \"Difference in temperature between HPC and LPC outlets can indicate stress on the HPC.\"},\n    {\"name\": \"P30_Ps30_Ratio\", \"formula\": \"P30_psia / Ps30_psia\", \"reason\": \"Ratio of total to static pressure at HPC outlet can highlight efficiency issues.\"},\n    {\"name\": \"Nf_Nc_Ratio\", \"formula\": \"Nf_rpm / Nc_rpm\", \"reason: Ratio of fan speed to core speed can reveal anomalies in power distribution.\"},\n    {\"name\": \"Phi_Ps30_Product\", \"formula\": \"phi_pps_psi * Ps30_psia\", \"reason\": \"Product of fuel flow ratio and static pressure indicates overall combustion efficiency.\"},\n    {\"name\": \"T50_T30_Diff\", \"formula\": \"T50_R - T30_R\", \"reason\": \"Temperature difference between LPT and HPC outlets can signal issues in turbine performance.\"},\n    {\"name\": \"Temp_Range_HPC_LPT\", \"formula\": \"Max(T30_R, T50_R) - Min(T30_R, T50_R)\", \"reason\": \"Range of temperatures between HPC and LPT outlets can indicate thermal stability.\"},\n    {\"name\": \"Fan_Core_Speed_Log_Ratio\", \"formula\": \"log(Nf_rpm) - log(Nc_rpm)\", \"reason\": \"Logarithmic difference in speeds can help in identifying subtle changes in engine dynamics.\"},\n    {\"name\": \"High_Temperature_Flag\", \"formula\": \"(T30_R > 1700) * (T50_R > 900)\", \"reason\": \"Flag indicating if both HPC and LPT outlet temperatures exceed critical thresholds.\"}\n]",
+  "finish_reason": "stop",
+  "returned_model": "qwen/qwen-2.5-coder-32b-instruct",
+  "provider": "Cloudflare",
+  "usage": {
+    "prompt_tokens": 471,
+    "completion_tokens": 404,
+    "total_tokens": 875,
+    "cost": 0.00071486,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00071486,
+      "upstream_inference_prompt_cost": 0.00031086,
+      "upstream_inference_completions_cost": 0.000404
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795705838-A4HnCbRBfCQS0leETObj",
+  "elapsed_s": 12.81,
+  "created_utc": "2026-11-26T15:10:51+00:00"
+}

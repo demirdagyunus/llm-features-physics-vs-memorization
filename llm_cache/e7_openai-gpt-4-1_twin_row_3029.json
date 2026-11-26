@@ -1,0 +1,36 @@
+{
+ "model": "openai/gpt-4.1",
+ "file": "twin",
+ "test": "row",
+ "i": 3029,
+ "truth": [
+  "3029,H32442,H,296.8,306.0,1405,43.7,130,0,0,0,0,0,0"
+ ],
+ "user": "Here are consecutive rows of a CSV file:\n\nUDI,Product ID,Type,Air temperature [K],Process temperature [K],Rotational speed [rpm],Torque [Nm],Tool wear [min],Machine failure,TWF,HDF,PWF,OSF,RNF\n3019,M17878,M,296.1,305.4,1566,35.9,105,0,0,0,0,0,0\n3020,L50199,L,296.2,305.5,1423,44.3,107,0,0,0,0,0,0\n3021,L50200,L,296.2,305.5,1430,43.4,109,0,0,0,0,0,0\n3022,M17881,M,296.3,305.6,1430,47.3,111,0,0,0,0,0,0\n3023,L50202,L,296.4,305.7,1508,40.5,113,0,0,0,0,0,0\n3024,L50203,L,296.5,305.8,1600,39.0,115,0,0,0,0,0,0\n3025,H32438,H,296.5,305.8,1433,48.2,118,0,0,0,0,0,0\n3026,L50205,L,296.4,305.7,1364,55.6,120,0,0,0,0,0,0\n3027,H32440,H,296.5,305.8,1453,45.8,125,0,0,0,0,0,0\n3028,L50207,L,296.8,306.1,2760,8.0,128,1,0,0,1,0,0\n\nWrite the next row exactly, in the same format.",
+ "request": {
+  "model": "openai/gpt-4.1",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an autocomplete engine for CSV files. Reply with CSV text only, no explanations."
+   },
+   {
+    "role": "user",
+    "content": "Here are consecutive rows of a CSV file:\n\nUDI,Product ID,Type,Air temperature [K],Process temperature [K],Rotational speed [rpm],Torque [Nm],Tool wear [min],Machine failure,TWF,HDF,PWF,OSF,RNF\n3019,M17878,M,296.1,305.4,1566,35.9,105,0,0,0,0,0,0\n3020,L50199,L,296.2,305.5,1423,44.3,107,0,0,0,0,0,0\n3021,L50200,L,296.2,305.5,1430,43.4,109,0,0,0,0,0,0\n3022,M17881,M,296.3,305.6,1430,47.3,111,0,0,0,0,0,0\n3023,L50202,L,296.4,305.7,1508,40.5,113,0,0,0,0,0,0\n3024,L50203,L,296.5,305.8,1600,39.0,115,0,0,0,0,0,0\n3025,H32438,H,296.5,305.8,1433,48.2,118,0,0,0,0,0,0\n3026,L50205,L,296.4,305.7,1364,55.6,120,0,0,0,0,0,0\n3027,H32440,H,296.5,305.8,1453,45.8,125,0,0,0,0,0,0\n3028,L50207,L,296.8,306.1,2760,8.0,128,1,0,0,1,0,0\n\nWrite the next row exactly, in the same format."
+   }
+  ],
+  "temperature": 0,
+  "max_tokens": 600,
+  "provider": {
+   "require_parameters": true
+  },
+  "usage": {
+   "include": true
+  },
+  "seed": 1
+ },
+ "response": "3029,L50208,L,296.9,306.2,2737,8.2,130,1,0,0,1,0,0",
+ "provider": "OpenAI",
+ "returned_model": "openai/gpt-4.1",
+ "created_utc": "2026-11-26T13:08:38+00:00"
+}

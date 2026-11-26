@@ -1,0 +1,44 @@
+{
+  "model": "gemma4:latest",
+  "model_digest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb",
+  "parameter_size": "8.0B",
+  "quantization": "Q4_K_M",
+  "condition": "L3tr",
+  "gen_seed": 105,
+  "prompt_sha256": "58acd87ccdd85d5dc4ab9fcc90687c0f307406c2662e4ca65fd277c97997a870",
+  "options": {
+    "temperature": 0.7,
+    "seed": 105,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "gemma4:latest",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Bir veri bilimcisisin."
+      },
+      {
+        "role": "user",
+        "content": "İkili sınıflandırma problemi. Sütunlar: x1, x2, x3, x4, x5, x6. Hedef: y (0/1). Etiketli veri çok az.\n\nEğitim verisinden 10 satır:\n        x1        x2        x3        x4        x5        x6         y\n         1     297.3     308.5    1456.0      54.2     179.0         0\n         1     298.4     308.3    1433.0      62.3      20.0         1\n         1     303.0     311.3    1365.0      56.2     146.0         1\n         1     302.3     310.9    1377.0      46.8     166.0         1\n         1     296.9     307.8    1400.0      57.1     202.0         1\n         1     301.0     310.9    1570.0      34.0     192.0         0\n         3     298.8     309.9    1439.0      45.2      40.0         1\n         1     297.4     308.3    1366.0      45.5      11.0         0\n         1     297.0     308.3    1399.0      59.0     135.0         0\n         2     300.5     311.6    1658.0      30.4     170.0         0\n\nGörev: Bu sütunlardan türetilen, y = 1'i y = 0'dan ayırmaya yardım edecek EN FAZLA 8 yeni özellik öner.\n\nKurallar:\n- Yalnızca şu işlemleri kullan: + - * / ( ) log Abs sqrt Min Max, < ve > karşılaştırmaları ve **2 ya da **3 biçiminde yazılmış üsler\n- Yalnızca yukarıdaki sütun adlarını ve sayıları kullan\n- Her formül bir seferde tek bir satır için, o satırdaki değerlerden hesaplanır. Bir sütunun tamamına ait istatistik kullanma (ortalama ya da toplam yok, tek bir sütunun Min'i ya da Max'ı yok); Min ve Max iki ya da daha fazla değeri karşılaştırmalı, ör. Max(a, b)\n- (a > b) gibi bir karşılaştırma doğruysa 1, yanlışsa 0 verir; koşulları çarparak birleştir, ör. (a > 5) * (b < 3). if/else, and, or, ==, & ya da ?: yazma\n- Karekök için sqrt(...) kullan; **0.5 gibi başka üsler yazma\n- Yanıtın YALNIZCA bir JSON dizisi olsun, başka metin yazma:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"tek cümle\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 105,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "```json\n[\n  {\n    \"name\": \"x2_x3_interaction\",\n    \"formula\": \"x2 * x3\",\n    \"reason\": \"İki temel değişken arasındaki potansiyel etkileşimi yakalamak için çarpım kullanıldı.\"\n  },\n  {\n    \"name\": \"x1_diff_from_x2\",\n    \"formula\": \"Abs(x1 - x2)\",\n    \"reason\": \"Birbirine yakın olabilecek iki değişken arasındaki farkın büyüklüğünü ölçer.\"\n  },\n  {\n    \"name\": \"x4_squared\",\n    \"formula\": \"x4 ** 2\",\n    \"reason\": \"x4'ün varyansını veya eğimini yakalamak için kare alma işlemi uygulandı.\"\n  },\n  {\n    \"name\": \"x5_log_ratio\",\n    \"formula\": \"log(x5 + 1) / (x6 + 1)\",\n    \"reason\": \"İki değişkenin logaritmik oranını alarak normalize edilmiş bir ilişki oluşturulması hedeflendi.\"\n  },\n  {\n    \"name\": \"x3_over_x1\",\n    \"formula\": \"x3 / x1\",\n    \"reason\": \"x3'ün x1'e göre oranını hesaplayarak ölçek farklılıklarını azaltmak amaçlandı.\"\n  },\n  {\n    \"name\": \"x2_greater_than_threshold\",\n    \"formula\": \"(x2 > 309.0) * (x2 < 312.0)\",\n    \"reason\": \"x2'nin belirli bir aralıkta (309-312) olma koşulunu birleştirerek ikili bir özellik oluşturuldu.\"\n  },\n  {\n    \"name\": \"x6_squared_diff\",\n    \"formula\": \"Abs(x6 - 150.0) ** 2\",\n    \"reason\": \"x6'nin 150.0 değerinden sapmasının karesini alarak merkezden uzaklığı ölçüldü.\"\n  },\n  {\n    \"name\": \"x1_x4_interaction_with_condition\",\n    \"formula\": \"(x1 > 297.0) * (x4 > 50.0) * (x1 * x4)\",\n    \"reason\": \"x1 ve x4'ün belirli koşullarda (x1>297 ve x4>50) etkileşimini çarpımsal olarak güçlendirildi.\"\n  }\n]\n```",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 754,
+  "eval_count": 583,
+  "elapsed_s": 18.72,
+  "created_utc": "2026-11-26T13:36:21+00:00"
+}

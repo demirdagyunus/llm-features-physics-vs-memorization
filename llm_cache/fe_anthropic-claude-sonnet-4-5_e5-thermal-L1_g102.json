@@ -1,0 +1,57 @@
+{
+  "condition": "e5-thermal-L1",
+  "gen_seed": 102,
+  "prompt_sha256": "527c98451968c618328c23af8ba22a9d1930fdda89abdd375765f7e77b74c6e7",
+  "model": "anthropic/claude-sonnet-4.5",
+  "request": {
+    "model": "anthropic/claude-sonnet-4.5",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced machine-tool design and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the records of precision machine spindles, whether the spindle will fail during the next run. Very little labelled data is available.\n\nColumns:\n  material        shaft material (1 = carbon steel, 2 = stainless steel, 3 = aluminium alloy)\n  length_mm       free length of the shaft between its bearings [mm]\n  op_temp_C       shaft operating temperature [degC]\n  amb_temp_C      ambient (housing) temperature [degC]\n  clearance_um    axial clearance at assembly, cold [micrometres]\n  speed_rpm       spindle speed [rev/min]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal runs.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    }
+  },
+  "response": "```json\n[\n  {\n    \"name\": \"thermal_expansion_stress\",\n    \"formula\": \"(op_temp_C - amb_temp_C) * length_mm / clearance_um\",\n    \"reason\": \"Captures thermal expansion mismatch between shaft and housing that can consume clearance and cause binding or premature bearing failure.\"\n  },\n  {\n    \"name\": \"critical_speed_ratio\",\n    \"formula\": \"speed_rpm * sqrt(length_mm**3) / (1000 * (material < 2.5)*(material > 0.5) + 500)\",\n    \"reason\": \"Approximates how close operating speed is to first critical speed which depends on shaft length and stiffness, where resonance causes catastrophic vibration.\"\n  },\n  {\n    \"name\": \"dn_factor\",\n    \"formula\": \"speed_rpm * length_mm / 10\",\n    \"reason\": \"The DN factor (speed times diameter proxy) indicates bearing stress and heat generation, with higher values risking lubrication breakdown.\"\n  },\n  {\n    \"name\": \"clearance_consumption\",\n    \"formula\": \"length_mm * (op_temp_C - amb_temp_C) / (clearance_um + 1)\",\n    \"reason\": \"Estimates how much thermal growth consumes available clearance, where values near or above 1 indicate potential seizure risk.\"\n  },\n  {\n    \"name\": \"material_temp_risk\",\n    \"formula\": \"(material == 3) * (op_temp_C > 150) + (material == 1) * (op_temp_C > 400) + (material == 2) * (op_temp_C > 500)\",\n    \"reason\": \"Flags operation beyond safe temperature limits for each material type where strength and dimensional stability degrade.\"\n  },\n  {\n    \"name\": \"slenderness_speed\",\n    \"formula\": \"(length_mm**2) * speed_rpm / 1000000\",\n    \"reason\": \"Combines shaft slenderness with rotational speed to identify flexible shafts at high speed prone to whirl and dynamic instability.\"\n  },\n  {\n    \"name\": \"thermal_gradient\",\n    \"formula\": \"Abs(op_temp_C - amb_temp_C) / (length_mm / 100 + 1)\",\n    \"reason\": \"High temperature gradients over short lengths cause non-uniform expansion leading to bending stress and misalignment.\"\n  },\n  {\n    \"name\": \"inadequate_clearance\",\n    \"formula\": \"(clearance_um < 10) * (op_temp_C - amb_temp_C > 20) * length_mm\",\n    \"reason\": \"Identifies critical combination of tight clearance, significant thermal delta, and length that together predict thermal seizure.\"\n  }\n]\n```",
+  "finish_reason": "stop",
+  "returned_model": "anthropic/claude-sonnet-4.5",
+  "provider": "Claude Platform on AWS",
+  "usage": {
+    "prompt_tokens": 446,
+    "completion_tokens": 670,
+    "total_tokens": 1116,
+    "cost": 0.011388,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.011388,
+      "upstream_inference_prompt_cost": 0.001338,
+      "upstream_inference_completions_cost": 0.01005
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795696071-a53EbXytkXwa21RWCdv7",
+  "elapsed_s": 13.73,
+  "created_utc": "2026-11-26T12:28:04+00:00"
+}

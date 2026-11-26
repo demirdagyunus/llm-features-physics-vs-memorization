@@ -1,0 +1,44 @@
+{
+  "model": "gemma4:latest",
+  "model_digest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb",
+  "parameter_size": "8.0B",
+  "quantization": "Q4_K_M",
+  "condition": "L4tr",
+  "gen_seed": 101,
+  "prompt_sha256": "74499310c2c368a9f805d66d220bbd2766601d900080cf684c93b5e9fd9069f0",
+  "options": {
+    "temperature": 0.7,
+    "seed": 101,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "gemma4:latest",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Deneyimli bir iklimlendirme mühendisi ve veri bilimcisisin."
+      },
+      {
+        "role": "user",
+        "content": "Bir sera iklimlendirme sisteminin kayıtlarından, sistemin bir sonraki döngüde arızalanıp arızalanmayacağını tahmin eden bir model kuruyoruz. Etiketli veri çok az.\n\nSütunlar:\n  type_ord        sera sınıfı (1, 2, 3)\n  air_temp_K      dış hava sıcaklığı [K]\n  process_temp_K  sera içi sıcaklık [K]\n  rpm             havalandırma fanı devri [dev/dk]\n  torque_Nm       fan motoru torku [Nm]\n  tool_wear_min   hava filtresinin yaşı [dk]\n\nGörev: Bu sütunlardan türetilen, arızaları normal döngülerden ayırmaya yardım edecek EN FAZLA 8 yeni özellik öner.\n\nKurallar:\n- Yalnızca şu işlemleri kullan: + - * / ( ) log Abs sqrt Min Max, < ve > karşılaştırmaları ve **2 ya da **3 biçiminde yazılmış üsler\n- Yalnızca yukarıdaki sütun adlarını ve sayıları kullan\n- Her formül bir seferde tek bir satır için, o satırdaki değerlerden hesaplanır. Bir sütunun tamamına ait istatistik kullanma (ortalama ya da toplam yok, tek bir sütunun Min'i ya da Max'ı yok); Min ve Max iki ya da daha fazla değeri karşılaştırmalı, ör. Max(a, b)\n- (a > b) gibi bir karşılaştırma doğruysa 1, yanlışsa 0 verir; koşulları çarparak birleştir, ör. (a > 5) * (b < 3). if/else, and, or, ==, & ya da ?: yazma\n- Karekök için sqrt(...) kullan; **0.5 gibi başka üsler yazma\n- Yanıtın YALNIZCA bir JSON dizisi olsun, başka metin yazma:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"tek cümle\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 101,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "```json\n[\n  {\n    \"name\": \"Sıcaklık Gradyenti\",\n    \"formula\": \"Abs(process_temp_K - air_temp_K)\",\n    \"reason\": \"Sera içi ve dış hava sıcaklıkları arasındaki fark, ısı transferindeki potansiyel bir sorunu gösterebilir.\"\n  },\n  {\n    \"name\": \"Fan Verimlilik Oranı (Basitleştirilmiş)\",\n    \"formula\": \"torque_Nm / (rpm + 1e-6)\",\n    \"reason\": \"Torkun fan devrine oranı, motorun mevcut yük altında ne kadar verimli çalıştığını tahmin etmeye yardımcı olabilir.\"\n  },\n  {\n    \"name\": \"Fan Yük Oranı\",\n    \"formula\": \"torque_Nm / (rpm * 0.1 + 1e-6)\",\n    \"reason\": \"Motor torkunun, fan devrinin beklenen bir baz yüküne oranlanması, aşırı yüklenmeyi gösterebilir.\"\n  },\n  {\n    \"name\": \"Filtrasyon Yoğunluğu\",\n    \"formula\": \"tool_wear_min * (rpm > 5) * (air_temp_K > 273.15)\",\n    \"reason\": \"Filtre yaşı ve fan devrinin belirli eşik değerlerinin aynı anda varlığı, sistemin zorlandığı bir durumu işaret edebilir.\"\n  },\n  {\n    \"name\": \"Sıcaklık ve Tork Korelasyonu\",\n    \"formula\": \"process_temp_K * torque_Nm\",\n    \"reason\": \"Sera içi sıcaklık ile motor torkunun çarpımı, termal yük ile mekanik yük arasındaki etkileşimi yakalayabilir.\"\n  },\n  {\n    \"name\": \"Devir Değişim Hızı (İşaretli)\",\n    \"formula\": \"Abs(rpm - (rpm * 0.95))\",\n    \"reason\": \"Fan devrindeki ani düşüşleri veya değişimleri yakalamak için, bir sonraki döngüye göre bir değişim tahmini olabilir (basit bir sapma).\",\n    \"reason\": \"Bu özellik, fan devrindeki beklenmedik bir sapmayı veya düşüşü yakalamaya çalışır.\"\n  },\n  {\n    \"name\": \"Sınıf Bazlı Fan Sapması\",\n    \"formula\": \"(type_ord == 1) * (rpm < 50) + (type_ord == 3) * (rpm > 120)\",\n    \"reason\": \"Sınıfa özgü normal çalışma aralığı dışındaki fan devirlerini işaretlemek için bir gösterge oluşturur.\"\n  },\n  {\n    \"name\": \"Yoğunlaştırılmış Durum Endeksi\",\n    \"formula\": \"sqrt(Abs(process_temp_K - air_temp_K) + torque_Nm) / (rpm + 1e-6)\",\n    \"reason\": \"Sıcaklık farkı, tork ve devrin karekök kombinasyonunu, devire göre normalize ederek tek bir karmaşıklık puanı oluşturur.\"\n  }\n]\n```",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 478,
+  "eval_count": 701,
+  "elapsed_s": 22.92,
+  "created_utc": "2026-11-26T13:36:44+00:00"
+}

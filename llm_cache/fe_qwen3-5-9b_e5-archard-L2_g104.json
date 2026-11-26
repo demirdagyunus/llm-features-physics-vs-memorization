@@ -1,0 +1,44 @@
+{
+  "model": "qwen3.5:9b",
+  "model_digest": "6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7",
+  "parameter_size": "9.7B",
+  "quantization": "Q4_K_M",
+  "condition": "e5-archard-L2",
+  "gen_seed": 104,
+  "prompt_sha256": "1990136886e251a12775c00c1306b3400378feda3d9efb62dc6f036b705371df",
+  "options": {
+    "temperature": 0.7,
+    "seed": 104,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "qwen3.5:9b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced tribology and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the records of a plain-bearing (bushing) test rig, whether the bushing will fail at the next inspection. Very little labelled data is available.\n\nColumns:\n  grade           bushing material grade (1 = soft bronze, 2 = hard bronze, 3 = hardened steel)\n  load_N          normal contact load on the bushing [N]\n  speed_m_s       sliding speed at the contact [m/s]\n  runtime_h       operating time since the bushing was installed [h]\n  oil_temp_C      lubricant temperature [degC]\n  humidity_pct    ambient relative humidity [%]\n\n10 rows from the training data (failure = 1 means a failure occurred):\n      grade     load_N  speed_m_s  runtime_h  oil_temp_C  humidity_pct    failure\n          1       2368       0.23        764        60.6            43          0\n          3       1981       1.14        634          49            59          0\n          2       2442          3       1408          67            63          1\n          1        937       2.27        767        49.8            21          0\n          1       3260       2.23       1717        62.9            40          1\n          2       1219        2.7       1720        51.7            56          0\n          3       3058       2.67        670        62.6            67          1\n          1       4706        2.6       1507        50.1            42          1\n          2       1918       1.94       1941        68.2            61          0\n          2       3805       2.89        675        63.7            35          1\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal inspections.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 104,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "[{\"name\": \"pv_ratio\", \"formula\": \"(load_N * speed_m_s) / (oil_temp_C + 1)\", \"reason\": \"Calculates the pressure-velocity product normalized by temperature to capture the combined effect of load, speed, and thermal conditions on wear.\"}, {\"name\": \"temp_humidity_index\", \"formula\": \"Abs(oil_temp_C - humidity_pct)\", \"reason\": \"Measures the deviation between operating temperature and ambient humidity to identify extreme environmental mismatches that might accelerate failure.\"}, {\"name\": \"load_speed_product\", \"formula\": \"load_N * speed_m_s\", \"reason\": \"Represents the frictional power input at the contact interface, a primary driver of thermal buildup and material degradation.\"}, {\"name\": \"runtime_normalized\", \"formula\": \"runtime_h / (load_N ** 0.5)\", \"reason\": \"Adjusts operating time by the square root of load to account for the fact that higher loads significantly reduce expected service life.\"}, {\"name\": \"severity_index\", \"formula\": \"(load_N - 1000) * (speed_m_s - 0.2) / 10\", \"reason\": \"Creates a composite severity score by weighting deviations of load and speed from typical low-stress baseline values.\"}, {\"name\": \"thermal_stress_factor\", \"formula\": \"(oil_temp_C - 45) * (humidity_pct > 60)\", \"reason\": \"Detects high-temperature conditions combined with high humidity, which can indicate poor lubrication or condensation risks leading to failure.\"}, {\"name\": \"material_load_interaction\", \"formula\": \"grade * load_N / speed_m_s\", \"reason\": \"Combines material hardness (grade) with the specific load-to-speed ratio to differentiate how soft bronze vs. hardened steel react to different operating points.\"}]",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 795,
+  "eval_count": 382,
+  "elapsed_s": 21.91,
+  "created_utc": "2026-11-26T12:04:41+00:00"
+}

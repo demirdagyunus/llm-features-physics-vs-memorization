@@ -1,0 +1,58 @@
+{
+  "condition": "e9-L3",
+  "gen_seed": 104,
+  "prompt_sha256": "5288d9d3d4350db8d7b928a43df8b700d998459a10156a0f0abf60e5e4914a5b",
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "request": {
+    "model": "qwen/qwen-2.5-coder-32b-instruct",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a data scientist."
+      },
+      {
+        "role": "user",
+        "content": "Binary classification problem. Columns: x1, x2, x3, x4, x5, x6, x7, x8. Target: y (0/1). Very little labelled data is available.\n\n10 rows from the training data:\n          x1          x2          x3          x4          x5          x6          x7          x8           y\n      642.32     1599.58     1419.51      552.87     2388.18     9095.75       47.64      520.89           0\n      642.41     1585.02     1394.96      554.63     2388.06     9058.31       47.16      522.43           0\n      644.02     1597.34     1430.78      551.02     2388.26     9056.11       48.35      518.83           1\n      642.02     1597.42     1409.56      552.98     2388.12     9054.93       47.67      521.94           0\n      643.84     1601.44     1426.63      551.22     2388.32     9024.42       48.09      519.19           1\n      642.47     1589.46     1406.96      553.69     2388.04     9057.46       47.41      522.26           0\n      643.93     1595.92     1422.20      551.66     2388.31     9064.58       48.12      520.14           1\n      643.52     1598.52     1420.29      551.27     2388.25     9046.30       48.08      520.06           1\n      642.41     1594.89     1404.82      553.57     2388.10     9063.32       47.56      521.69           0\n      643.42     1603.95     1429.48      551.77     2388.12     9166.16       47.96      520.55           1\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate y = 1 from y = 0.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 104
+  },
+  "response": "[\n    {\"name\": \"ratio_x1_x2\", \"formula\": \"x1 / x2\", \"reason\": \"Ratio between x1 and x2 might highlight differences in their relative scales.\"},\n    {\"name\": \"sum_x3_x4\", \"formula\": \"x3 + x4\", \"reason\": \"Sum of x3 and x4 could capture combined effects of these variables.\"},\n    {\"name\": \"log_x5\", \"formula\": \"log(x5)\", \"reason\": \"Logarithm of x5 can help in reducing skewness and making it easier to separate classes.\"},\n    {\"name\": \"sqrt_x6\", \"formula\": \"sqrt(x6)\", \"reason\": \"Square root of x6 can reduce the impact of extreme values and help in feature scaling.\"},\n    {\"name\": \"interaction_x7_x8\", \"formula\": \"x7 * x8\", \"reason\": \"Interaction term between x7 and x8 may reveal patterns not visible in individual features.\"},\n    {\"name\": \"diff_x1_x3\", \"formula\": \"Abs(x1 - x3)\", \"reason\": \"Absolute difference between x1 and x3 can capture how much these features deviate from each other.\"},\n    {\"name\": \"threshold_x4\", \"formula\": \"(x4> 552) *1\", \"reason\": \"Binary threshold on x4 to see if values above a certain point are indicative of class 1.\"},\n    {\"name\": \"min_x2_x5\", \"formula\": \"Min(x2, x5)\", \"reason\": \"Minimum value between x2 and x5 can highlight which feature is smaller and potentially more influential.\"}\n]",
+  "finish_reason": "stop",
+  "returned_model": "qwen/qwen-2.5-coder-32b-instruct",
+  "provider": "Cloudflare",
+  "usage": {
+    "prompt_tokens": 1061,
+    "completion_tokens": 346,
+    "total_tokens": 1407,
+    "cost": 0.00104626,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00104626,
+      "upstream_inference_prompt_cost": 0.00070026,
+      "upstream_inference_completions_cost": 0.000346
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795705982-NxpJwNGDQLMn1vohN3hU",
+  "elapsed_s": 11.05,
+  "created_utc": "2026-11-26T15:13:13+00:00"
+}

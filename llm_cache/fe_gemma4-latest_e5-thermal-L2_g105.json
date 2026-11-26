@@ -1,0 +1,44 @@
+{
+  "model": "gemma4:latest",
+  "model_digest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb",
+  "parameter_size": "8.0B",
+  "quantization": "Q4_K_M",
+  "condition": "e5-thermal-L2",
+  "gen_seed": 105,
+  "prompt_sha256": "61203dcde509856dc9b04efc746a076150f436133d1208f994cfa0f1d332f1fc",
+  "options": {
+    "temperature": 0.7,
+    "seed": 105,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "gemma4:latest",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced machine-tool design and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the records of precision machine spindles, whether the spindle will fail during the next run. Very little labelled data is available.\n\nColumns:\n  material        shaft material (1 = carbon steel, 2 = stainless steel, 3 = aluminium alloy)\n  length_mm       free length of the shaft between its bearings [mm]\n  op_temp_C       shaft operating temperature [degC]\n  amb_temp_C      ambient (housing) temperature [degC]\n  clearance_um    axial clearance at assembly, cold [micrometres]\n  speed_rpm       spindle speed [rev/min]\n\n10 rows from the training data (failure = 1 means a failure occurred):\n   material  length_mm  op_temp_C  amb_temp_C  clearance_um  speed_rpm    failure\n          3        535       65.8        30.9           352       2799          0\n          1        604       93.6        20.7           218       5237          1\n          1        693       91.2          19            88       4402          1\n          2        540       90.8        23.6            65       1736          1\n          1        236       90.7        15.3           331       5796          1\n          1        438       75.3        22.5           130       4698          0\n          3        711       44.3        15.6            53       3097          1\n          1        265       71.5        18.6           226       2351          0\n          2        704       29.1        24.6           278       1298          0\n          3        758         54        26.4           111       4602          0\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal runs.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 105,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "```json\n[\n  {\n    \"name\": \"Temp_Difference\",\n    \"formula\": \"Abs(op_temp_C - amb_temp_C)\",\n    \"reason\": \"The absolute difference between operating and ambient temperature might indicate thermal stress levels.\"\n  },\n  {\n    \"name\": \"Speed_to_Clearance_Ratio\",\n    \"formula\": \"speed_rpm / (clearance_um + 1)\",\n    \"reason\": \"High rotational speed combined with small axial clearance could indicate excessive dynamic loading.\"\n  },\n  {\n    \"name\": \"Length_to_Speed_Ratio\",\n    \"formula\": \"length_mm / (speed_rpm + 1)\",\n    \"reason\": \"This ratio might capture how long the shaft is relative to the operational speed, affecting vibration modes.\"\n  },\n  {\n    \"name\": \"High_Temp_Indicator\",\n    \"formula\": \"(op_temp_C > 85) * (speed_rpm > 4000)\",\n    \"reason\": \"A failure might be correlated with the combination of high operating temperature and high speed.\"\n  },\n  {\n    \"name\": \"Clearance_vs_Material_Interaction\",\n    \"formula\": \"clearance_um / (material + 1)\",\n    \"reason\": \"The effect of mechanical clearance might change depending on the shaft material used.\"\n  },\n  {\n    \"name\": \"Combined_Stress_Factor\",\n    \"formula\": \"sqrt(op_temp_C * speed_rpm)\",\n    \"reason\": \"A combination of high temperature and high speed often implies increased mechanical stress.\"\n  },\n  {\n    \"name\": \"Relative_Temperature_Margin\",\n    \"formula\": \"(amb_temp_C - op_temp_C) / (amb_temp_C + 1)\",\n    \"reason\": \"A large negative result here (or small positive) could indicate the spindle is running much hotter than expected given the environment.\"\n  },\n  {\n    \"name\": \"Length_vs_Clearance_Interaction\",\n    \"formula\": \"length_mm * clearance_um\",\n    \"reason\": \"The product of shaft length and assembly clearance might highlight geometric stress points.\"\n  }\n]\n```",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 746,
+  "eval_count": 502,
+  "elapsed_s": 15.7,
+  "created_utc": "2026-11-26T12:25:51+00:00"
+}

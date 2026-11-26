@@ -1,0 +1,44 @@
+{
+  "model": "qwen3.5:9b",
+  "model_digest": "6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7",
+  "parameter_size": "9.7B",
+  "quantization": "Q4_K_M",
+  "condition": "e9-L2",
+  "gen_seed": 102,
+  "prompt_sha256": "934a5c4e1b25966a199516d8c15f6ab4f29f87fc8f46ba78b767b32cca20366d",
+  "options": {
+    "temperature": 0.7,
+    "seed": 102,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "qwen3.5:9b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced aircraft propulsion and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from instantaneous engine sensor readings of a commercial turbofan engine, whether the engine is near failure (within its last few cycles). Very little labelled data is available.\n\nColumns:\n  T24_R         total temperature at low-pressure compressor (LPC) outlet [degR]\n  T30_R         total temperature at high-pressure compressor (HPC) outlet [degR]\n  T50_R         total temperature at low-pressure turbine (LPT) outlet [degR]\n  P30_psia      total pressure at high-pressure compressor (HPC) outlet [psia]\n  Nf_rpm        physical fan speed [rev/min]\n  Nc_rpm        physical core speed [rev/min]\n  Ps30_psia     static pressure at high-pressure compressor (HPC) outlet [psia]\n  phi_pps_psi   ratio of fuel flow to Ps30 [pps/psi]\n\n10 rows from the training data (failure = 1 means the engine is near failure):\n       T24_R       T30_R       T50_R    P30_psia      Nf_rpm      Nc_rpm   Ps30_psia  phi_pps_psi     failure\n      643.86     1603.43     1421.77      552.17     2388.14     9157.66       47.96       520.34           1\n      642.49     1589.31     1409.30      553.25     2387.98     9090.79       47.38       521.81           0\n      642.18     1588.60     1401.53      554.20     2388.00     9056.60       47.47       522.13           0\n      643.90     1598.11     1424.08      552.29     2388.26     9058.62       48.23       519.83           1\n      643.50     1604.22     1425.67      551.64     2388.16     9120.62       48.19       520.37           1\n      642.65     1583.39     1403.43      554.83     2388.06     9060.00       47.15       522.07           0\n      642.22     1589.19     1406.79      553.44     2388.13     9048.79       47.47       521.47           0\n      643.70     1603.89     1427.77      551.33     2388.27     9055.61       48.17       519.96           1\n      644.30     1601.47     1430.45      550.93     2388.31     9046.45       48.15       519.43           1\n      642.30     1590.38     1412.85      552.59     2388.10     9044.67       47.39       521.82           0\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate near-failure states from normal operation.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 102,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "[{\"name\": \"temp_ratio_hplp\",\"formula\":\"T30_R / T24_R\",\"reason\":\"The ratio of HPC outlet temperature to LPC outlet temperature often increases as compressor efficiency degrades in a failing engine, providing a dimensionless indicator of thermodynamic deviation.\"},{\"name\": \"core_fan_speed_diff\",\"formula\":\"Nc_rpm - Nf_rpm * 0.95\",\"reason\":\"A significant deviation between core and fan speeds relative to their typical ratio can indicate mechanical imbalance or surge precursor associated with failure.\"},{\"name\": \"fuel_pressure_efficiency_drop\",\"formula\":\"(phi_pps_psi * Ps30_psia) / T30_R\",\"reason\":\"This normalized fuel flow metric helps isolate efficiency losses due to component degradation from normal operational variations in pressure and temperature.\"},{\"name\": \"pressure_recovery_indicator\",\"formula\":\"P30_psia / T50_R\",\"reason\":\"The ratio of compressor outlet pressure to turbine outlet temperature correlates with overall engine health; a drop suggests increased cooling loads or leakage typical of failure states.\"},{\"name\": \"thermal_stress_gradient\",\"formula\":\"(T30_R - T24_R) / (Nc_rpm ** 2)\",\"reason\":\"Normalizing the temperature gradient across the compressor by the square of core speed accounts for speed-dependent thermal stresses that spike near failure.\"},{\"name\": \"fuel_temp_sensitivity\",\"formula\":\"phi_pps_psi / sqrt(T50_R)\",\"reason\":\"Dividing fuel flow ratio by the square root of turbine temperature provides a stability metric that often diverges when the engine approaches a surge or flameout condition.\"},{\"name\": \"low_pressure_turbine_efficiency\",\"formula\":\"T50_R / (Nc_rpm * P30_psia)\",\"reason\":\"This derived metric attempts to capture the thermodynamic efficiency of the low-pressure turbine section, which typically deteriorates before catastrophic failure.\"},{\"name\": \"compressor_temperature_delta\",\"formula\":\"(T30_R - 1600.0)\",\"reason\":\"A direct deviation from a baseline core temperature (e.g., 1600 degR) serves as a simple threshold-based feature to flag anomalous heating patterns indicative of imminent failure.\"}]",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 1265,
+  "eval_count": 459,
+  "elapsed_s": 23.97,
+  "created_utc": "2026-11-26T15:14:03+00:00"
+}

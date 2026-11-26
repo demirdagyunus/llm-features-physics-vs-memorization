@@ -1,0 +1,44 @@
+{
+  "model": "qwen3.5:9b",
+  "model_digest": "6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7",
+  "parameter_size": "9.7B",
+  "quantization": "Q4_K_M",
+  "condition": "L1",
+  "gen_seed": 101,
+  "prompt_sha256": "61f28dfc1de1e435444ca688100ee9dbe3e26c206b641f85b38b18082a9addeb",
+  "options": {
+    "temperature": 0.7,
+    "seed": 101,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "qwen3.5:9b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced manufacturing and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the process records of a CNC milling machine, whether the machine will fail in the next operation. Very little labelled data is available.\n\nColumns:\n  type_ord        product quality variant (1 = low, 2 = medium, 3 = high)\n  air_temp_K      ambient air temperature [K]\n  process_temp_K  process temperature [K]\n  rpm             spindle rotational speed [rev/min]\n  torque_Nm       spindle torque [Nm]\n  tool_wear_min   total usage time of the cutting tool [min]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal operations.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 101,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "[\n  {\"name\": \"tool_wear_normalized\", \"formula\": \"tool_wear_min / (rpm * torque_Nm)\", \"reason\": \"Normalizes tool wear against the mechanical load to detect accelerated degradation independent of operating conditions.\"},\n  {\"name\": \"thermal_efficiency_ratio\", \"formula\": \"(process_temp_K - air_temp_K) / rpm\", \"reason\": \"Measures heat generation per unit of speed, highlighting potential friction issues or coolant failure.\"},\n  {\"name\": \"high_stress_zone\", \"formula\": \"(rpm > 2000) * (torque_Nm > 50)\", \"reason\": \"Identifies high-load operational states where the probability of immediate tool fracture is significantly elevated.\"},\n  {\"name\": \"thermal_derivative_proxy\", \"formula\": \"process_temp_K / air_temp_K\", \"reason\": \"Acts as a proxy for heat dissipation efficiency; values approaching or exceeding 1.0 indicate critical overheating relative to ambient conditions.\"},\n  {\"name\": \"wear_intensity_factor\", \"formula\": \"(tool_wear_min ** 2) / rpm\", \"reason\": \"Emphasizes the impact of high tool usage time on older tools while penalizing very low RPM scenarios where wear might be negligible.\"},\n  {\"name\": \"stability_index\", \"formula\": \"torque_Nm * rpm / process_temp_K\", \"reason\": \"Combines power input and temperature to create a stability metric; deviations suggest inconsistent machining conditions leading to failures.\"},\n  {\"name\": \"ambient_corrected_wear\", \"formula\": \"(tool_wear_min - (air_temp_K > 300))\", \"reason\": \"Adjusts tool wear expectation based on ambient temperature thresholds, as higher temperatures can accelerate material softening and premature failure.\"}\n]",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 404,
+  "eval_count": 378,
+  "elapsed_s": 20.27,
+  "created_utc": "2026-11-25T14:45:29+00:00"
+}

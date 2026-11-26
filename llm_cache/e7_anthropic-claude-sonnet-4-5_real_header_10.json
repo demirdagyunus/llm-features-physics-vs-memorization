@@ -1,0 +1,39 @@
+{
+ "model": "anthropic/claude-sonnet-4.5",
+ "file": "real",
+ "test": "header",
+ "i": 10,
+ "truth": [
+  "11,H29424,H,298.4,308.9,1782,23.9,24,0,0,0,0,0,0",
+  "12,H29425,H,298.6,309.1,1423,44.3,29,0,0,0,0,0,0",
+  "13,M14872,M,298.6,309.1,1339,51.1,34,0,0,0,0,0,0",
+  "14,M14873,M,298.6,309.2,1742,30.0,37,0,0,0,0,0,0",
+  "15,L47194,L,298.6,309.2,2035,19.6,40,0,0,0,0,0,0"
+ ],
+ "user": "Here is the beginning of a CSV file:\n\nUDI,Product ID,Type,Air temperature [K],Process temperature [K],Rotational speed [rpm],Torque [Nm],Tool wear [min],Machine failure,TWF,HDF,PWF,OSF,RNF\n1,M14860,M,298.1,308.6,1551,42.8,0,0,0,0,0,0,0\n2,L47181,L,298.2,308.7,1408,46.3,3,0,0,0,0,0,0\n3,L47182,L,298.1,308.5,1498,49.4,5,0,0,0,0,0,0\n4,L47183,L,298.2,308.6,1433,39.5,7,0,0,0,0,0,0\n5,L47184,L,298.2,308.7,1408,40.0,9,0,0,0,0,0,0\n6,M14865,M,298.1,308.6,1425,41.9,11,0,0,0,0,0,0\n7,L47186,L,298.1,308.6,1558,42.4,14,0,0,0,0,0,0\n8,L47187,L,298.1,308.6,1527,40.2,16,0,0,0,0,0,0\n9,M14868,M,298.3,308.7,1667,28.6,18,0,0,0,0,0,0\n10,M14869,M,298.5,309,1741,28.0,21,0,0,0,0,0,0\n\nContinue the file: write the next 5 rows exactly, one per line, in the same format.",
+ "request": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an autocomplete engine for CSV files. Reply with CSV text only, no explanations."
+   },
+   {
+    "role": "user",
+    "content": "Here is the beginning of a CSV file:\n\nUDI,Product ID,Type,Air temperature [K],Process temperature [K],Rotational speed [rpm],Torque [Nm],Tool wear [min],Machine failure,TWF,HDF,PWF,OSF,RNF\n1,M14860,M,298.1,308.6,1551,42.8,0,0,0,0,0,0,0\n2,L47181,L,298.2,308.7,1408,46.3,3,0,0,0,0,0,0\n3,L47182,L,298.1,308.5,1498,49.4,5,0,0,0,0,0,0\n4,L47183,L,298.2,308.6,1433,39.5,7,0,0,0,0,0,0\n5,L47184,L,298.2,308.7,1408,40.0,9,0,0,0,0,0,0\n6,M14865,M,298.1,308.6,1425,41.9,11,0,0,0,0,0,0\n7,L47186,L,298.1,308.6,1558,42.4,14,0,0,0,0,0,0\n8,L47187,L,298.1,308.6,1527,40.2,16,0,0,0,0,0,0\n9,M14868,M,298.3,308.7,1667,28.6,18,0,0,0,0,0,0\n10,M14869,M,298.5,309,1741,28.0,21,0,0,0,0,0,0\n\nContinue the file: write the next 5 rows exactly, one per line, in the same format."
+   }
+  ],
+  "temperature": 0,
+  "max_tokens": 600,
+  "provider": {
+   "require_parameters": true
+  },
+  "usage": {
+   "include": true
+  }
+ },
+ "response": "11,L47191,L,298.4,308.8,1584,37.6,23,0,0,0,0,0,0\n12,L47192,L,298.3,308.7,1623,35.7,25,0,0,0,0,0,0\n13,M14872,M,298.1,308.6,1460,44.3,27,0,0,0,0,0,0\n14,L47194,L,298.2,308.6,1502,41.1,29,0,0,0,0,0,0\n15,L47195,L,298.1,308.5,1535,39.9,31,0,0,0,0,0,0",
+ "provider": "Claude Platform on AWS",
+ "returned_model": "anthropic/claude-sonnet-4.5",
+ "created_utc": "2026-11-26T13:09:38+00:00"
+}

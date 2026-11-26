@@ -1,0 +1,44 @@
+{
+  "model": "qwen3.5:9b",
+  "model_digest": "6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7",
+  "parameter_size": "9.7B",
+  "quantization": "Q4_K_M",
+  "condition": "e9-L1",
+  "gen_seed": 104,
+  "prompt_sha256": "9a645e0f5e09803520147c12995c4ac09a48f4d75e09bf4b73d40b6a203b2b16",
+  "options": {
+    "temperature": 0.7,
+    "seed": 104,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "qwen3.5:9b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced aircraft propulsion and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from instantaneous engine sensor readings of a commercial turbofan engine, whether the engine is near failure (within its last few cycles). Very little labelled data is available.\n\nColumns:\n  T24_R         total temperature at low-pressure compressor (LPC) outlet [degR]\n  T30_R         total temperature at high-pressure compressor (HPC) outlet [degR]\n  T50_R         total temperature at low-pressure turbine (LPT) outlet [degR]\n  P30_psia      total pressure at high-pressure compressor (HPC) outlet [psia]\n  Nf_rpm        physical fan speed [rev/min]\n  Nc_rpm        physical core speed [rev/min]\n  Ps30_psia     static pressure at high-pressure compressor (HPC) outlet [psia]\n  phi_pps_psi   ratio of fuel flow to Ps30 [pps/psi]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate near-failure states from normal operation.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 104,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "[{\"name\": \"T24_T30_ratio\", \"formula\": \"T24_R / T30_R\", \"reason\": \"The ratio of LPC to HPC outlet temperatures often deviates significantly as compressor efficiency degrades or stator vane damage occurs.\"}, {\"name\": \"Nc_Nf_diff\", \"formula\": \"Nc_rpm - Nf_rpm\", \"reason\": \"The differential speed between core and fan can indicate mismatched aerodynamic loads typical of severe component wear or imbalance.\"}, {\"name\": \"phi_pressure_sensitivity\", \"formula\": \"phi_pps_psi / Ps30_psia\", \"reason\": \"Normalizing fuel flow ratio by static pressure isolates combustion efficiency trends from ambient pressure fluctuations during near-failure events.\"}, {\"name\": \"T50_T30_ratio\", \"formula\": \"T50_R / T30_R\", \"reason\": \"The temperature ratio across the turbine stages is a sensitive indicator of blade cooling effectiveness and potential blade tip rubs.\"}, {\"name\": \"P30_static_pressure_drop\", \"formula\": \"(Ps30_psia - P30_psia) / Ps30_psia\", \"reason\": \"This normalized pressure difference estimates total-to-static efficiency losses in the HPC, which typically degrade before catastrophic failure.\"}, {\"name\": \"T24_T50_span\", \"formula\": \"Abs(T24_R - T50_R)\", \"reason\": \"The absolute temperature span between the compressor outlet and turbine outlet helps detect asymmetrical thermal loading or flow path blockages.\"}, {\"name\": \"Nc_squared_load_factor\", \"formula\": \"(Nc_rpm / 10000) ** 2\", \"reason\": \"Squaring a normalized core speed provides a non-linear stress metric that often correlates with fatigue accumulation in high-cycle regimes.\"}]",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 489,
+  "eval_count": 391,
+  "elapsed_s": 19.0,
+  "created_utc": "2026-11-26T15:12:53+00:00"
+}

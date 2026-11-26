@@ -1,0 +1,44 @@
+{
+  "model": "gemma4:latest",
+  "model_digest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb",
+  "parameter_size": "8.0B",
+  "quantization": "Q4_K_M",
+  "condition": "L2v2",
+  "gen_seed": 103,
+  "prompt_sha256": "bab4a31159e1ec13c18f625407a2f8a0c11d09b0446bb3906bbc0ec28e377147",
+  "options": {
+    "temperature": 0.7,
+    "seed": 103,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "gemma4:latest",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a reliability engineer who designs predictive-maintenance models for machine tools."
+      },
+      {
+        "role": "user",
+        "content": "Below are the columns of an operation log from a CNC milling machine. For each operation we want to estimate whether it ends in a machine failure. Only a few labelled operations exist.\n\nColumns:\n  type_ord        product quality variant (1 = low, 2 = medium, 3 = high)\n  air_temp_K      ambient air temperature [K]\n  process_temp_K  process temperature [K]\n  rpm             spindle rotational speed [rev/min]\n  torque_Nm       spindle torque [Nm]\n  tool_wear_min   total usage time of the cutting tool [min]\n\n10 labelled operations (failure = 1 means the machine failed):\n  type_ord  air_temp_K  process_temp_K       rpm  torque_Nm  tool_wear_min   failure\n         1       298.3           309.2    1562.0       37.6          137.0         0\n         2       300.7           309.7    1397.0       51.3          155.0         0\n         2       298.9           309.8    1353.0       53.7           71.0         0\n         1       301.8           310.3    1341.0       50.5           64.0         1\n         2       302.2           311.2    1663.0       29.6          115.0         0\n         3       302.0           309.8    1280.0       57.3          147.0         1\n         1       296.9           307.8    1400.0       57.1          202.0         1\n         2       301.5           310.4    2639.0       12.0           21.0         1\n         1       303.7           312.3    1375.0       46.2           98.0         0\n         1       302.3           310.1    1321.0       52.7          134.0         1\n\nTask: suggest UP TO 8 derived features, each a formula over these columns, that make failed operations easier to tell apart from normal ones.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 103,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "```json\n[\n  {\n    \"name\": \"High Torque Indicator\",\n    \"formula\": \"torque_Nm / (rpm + 1)\",\n    \"reason\": \"Higher torque relative to spindle speed might indicate increased cutting resistance near failure.\"\n  },\n  {\n    \"name\": \"Wear Rate Proxy\",\n    \"formula\": \"tool_wear_min / (air_temp_K + 1)\",\n    \"reason\": \"A higher ratio of tool wear to ambient temperature might correlate with stress accumulation preceding failure.\"\n  },\n  {\n    \"name\": \"Thermal Stress Index\",\n    \"formula\": \"(process_temp_K - air_temp_K) / (rpm + 100)\",\n    \"reason\": \"This ratio estimates the temperature gradient relative to spindle speed, potentially flagging thermal overload.\"\n  },\n  {\n    \"name\": \"High Speed Low Torque Flag\",\n    \"formula\": \"(rpm > 2000) * (torque_Nm < 30)\",\n    \"reason\": \"Operations running very fast with unusually low torque might indicate a different failure mode or process instability.\"\n  },\n  {\n    \"name\": \"Product Type Interaction\",\n    \"formula\": \"type_ord * (torque_Nm / 10)\",\n    \"reason\": \"Scaling torque by product type suggests that certain product grades require different torque tolerances.\"\n  },\n  {\n    \"name\": \"High Wear High Temp Interaction\",\n    \"formula\": \"tool_wear_min * (process_temp_K / 310)\",\n    \"reason\": \"A product of wear time and normalized process temperature captures accumulated thermal stress.\"\n  },\n  {\n    \"name\": \"Speed Deviation Indicator\",\n    \"formula\": \"(rpm - 1300) ** 2 / (torque_Nm + 1)\",\n    \"reason\": \"This feature penalizes deviations from a nominal speed (1300 rev/min) weighted by torque, highlighting unusual operating points.\"\n  },\n  {\n    \"name\": \"Relative Temperature Difference\",\n    \"formula\": \"Abs(process_temp_K - 310.0) * (torque_Nm / 50.0)\",\n    \"reason\": \"It quantifies how far the process temperature is from an average, modulated by the torque applied.\"\n  }\n]\n```",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 814,
+  "eval_count": 520,
+  "elapsed_s": 14.89,
+  "created_utc": "2026-11-25T16:28:07+00:00"
+}

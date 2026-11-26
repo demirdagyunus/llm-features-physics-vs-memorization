@@ -1,0 +1,44 @@
+{
+  "model": "gemma3:4b",
+  "model_digest": "a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a",
+  "parameter_size": "4.3B",
+  "quantization": "Q4_K_M",
+  "condition": "L1",
+  "gen_seed": 101,
+  "prompt_sha256": "4a5048cb9842d358bb496eacccca287eab64895f3b02b61673a2e9ce8f492ca5",
+  "options": {
+    "temperature": 0.7,
+    "seed": 101,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "gemma3:4b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced manufacturing and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the process records of a CNC milling machine, whether the machine will fail in the next operation. Very little labelled data is available.\n\nColumns:\n  type_ord        product quality variant (1 = low, 2 = medium, 3 = high)\n  air_temp_K      ambient air temperature [K]\n  process_temp_K  process temperature [K]\n  rpm             spindle rotational speed [rev/min]\n  torque_Nm       spindle torque [Nm]\n  tool_wear_min   total usage time of the cutting tool [min]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal operations.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 101,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "```json\n[\n  {\"name\": \"RPM_Variance\", \"formula\": \"log(abs(rpm - mean(rpm)))\", \"reason\": \"Variations in spindle speed can indicate abnormal process behavior leading to tool wear or machine issues.\"},\n  {\"name\": \"Temp_Ratio\", \"formula\": \"log((process_temp_K - air_temp_K) / air_temp_K)\", \"reason\": \"The temperature difference between the process and ambient air can be a strong indicator of process instability.\"},\n  {\"name\": \"Torque_to_RPM\", \"formula\": \"torque_nm / rpm\", \"reason\": \"The ratio of torque to RPM can highlight potential overloading or inefficiencies in the milling process.\"},\n  {\"name\": \"Tool_Wear_Rate\", \"formula\": \"tool_wear_min / rpm\", \"reason\": \"Calculating the tool wear rate per RPM helps quantify the impact of the milling process on tool life.\"},\n  {\"name\": \"Temp_Squared\", \"formula\": \"process_temp_K ** 2\", \"reason\": \"Temperature squared can amplify the influence of temperature variations on failure risk.\"},\n  {\"name\": \"RPM_Max\", \"formula\": \"max(rpm)\", \"reason\": \"Maximum RPM observed during the operation could signify a deviation from normal operation.\"},\n  {\"name\": \"Temp_Diff\", \"formula\": \"abs(process_temp_K - air_temp_K)\", \"reason\": \"Absolute difference in temperature provides a direct measure of the temperature deviation.\"},\n  {\"name\": \"Tool_Wear_Cumulative\", \"formula\": \"tool_wear_min * (type_ord / 3)\", \"reason\": \"Scaling tool wear by product quality variant allows the model to differentiate between expected wear for low, medium, and high quality products.\"}\n]\n```",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 268,
+  "eval_count": 385,
+  "elapsed_s": 10.85,
+  "created_utc": "2026-11-25T13:26:13+00:00"
+}

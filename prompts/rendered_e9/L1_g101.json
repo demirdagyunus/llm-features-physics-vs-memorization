@@ -1,0 +1,18 @@
+{
+ "condition": "L1",
+ "gen_seed": 101,
+ "system": "You are an experienced aircraft propulsion and maintenance engineer and data scientist.",
+ "user": "We are building a model that predicts, from instantaneous engine sensor readings of a commercial turbofan engine, whether the engine is near failure (within its last few cycles). Very little labelled data is available.\n\nColumns:\n  T24_R         total temperature at low-pressure compressor (LPC) outlet [degR]\n  T30_R         total temperature at high-pressure compressor (HPC) outlet [degR]\n  T50_R         total temperature at low-pressure turbine (LPT) outlet [degR]\n  P30_psia      total pressure at high-pressure compressor (HPC) outlet [psia]\n  Nf_rpm        physical fan speed [rev/min]\n  Nc_rpm        physical core speed [rev/min]\n  Ps30_psia     static pressure at high-pressure compressor (HPC) outlet [psia]\n  phi_pps_psi   ratio of fuel flow to Ps30 [pps/psi]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate near-failure states from normal operation.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]",
+ "row_indices": [],
+ "column_map": {
+  "T24_R": "T24_R",
+  "T30_R": "T30_R",
+  "T50_R": "T50_R",
+  "P30_psia": "P30_psia",
+  "Nf_rpm": "Nf_rpm",
+  "Nc_rpm": "Nc_rpm",
+  "Ps30_psia": "Ps30_psia",
+  "phi_pps_psi": "phi_pps_psi"
+ },
+ "sha256": "9a645e0f5e09803520147c12995c4ac09a48f4d75e09bf4b73d40b6a203b2b16"
+}

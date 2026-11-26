@@ -1,0 +1,44 @@
+{
+  "model": "gemma3:4b",
+  "model_digest": "a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a",
+  "parameter_size": "4.3B",
+  "quantization": "Q4_K_M",
+  "condition": "L1v2",
+  "gen_seed": 105,
+  "prompt_sha256": "18a2d8716d96b151ae1171b1dd0f48b4ead34b188e73c0c4dc495a7f4dc2a303",
+  "options": {
+    "temperature": 0.7,
+    "seed": 105,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "gemma3:4b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a reliability engineer who designs predictive-maintenance models for machine tools."
+      },
+      {
+        "role": "user",
+        "content": "Below are the columns of an operation log from a CNC milling machine. For each operation we want to estimate whether it ends in a machine failure. Only a few labelled operations exist.\n\nColumns:\n  type_ord        product quality variant (1 = low, 2 = medium, 3 = high)\n  air_temp_K      ambient air temperature [K]\n  process_temp_K  process temperature [K]\n  rpm             spindle rotational speed [rev/min]\n  torque_Nm       spindle torque [Nm]\n  tool_wear_min   total usage time of the cutting tool [min]\n\nTask: suggest UP TO 8 derived features, each a formula over these columns, that make failed operations easier to tell apart from normal ones.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 105,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "```json\n[\n  {\n    \"name\": \"Tool Wear Rate\",\n    \"formula\": \"tool_wear_min / rpm\",\n    \"reason\": \"A higher tool wear rate per RPM suggests increased cutting forces and potential tool failure.\"\n  },\n  {\n    \"name\": \"Torque to RPM Ratio\",\n    \"formula\": \"torque_Nm / rpm\",\n    \"reason\": \"This ratio indicates the load on the spindle, and unusually high values might precede a failure.\"\n  },\n  {\n    \"name\": \"Temperature Difference\",\n    \"formula\": \"abs(process_temp_K - air_temp_K)\",\n    \"reason\": \"Large temperature differences can stress the machine and contribute to component failure.\"\n  },\n  {\n    \"name\": \"Spindle Torque Squared\",\n    \"formula\": \"torque_Nm ** 2\",\n    \"reason\": \"Increased torque squared represents a significantly higher load and stress on the spindle.\"\n  },\n  {\n    \"name\": \"RPM Squared\",\n    \"formula\": \"rpm ** 2\",\n    \"reason\": \"Higher speeds can increase vibration and stress on the machine.\"\n  },\n  {\n    \"name\": \"Quality Factor\",\n    \"formula\": \"product quality * (air_temp_K - process_temp_K)\",\n    \"reason\": \"Combining quality with temperature difference might reveal interactions leading to failure.\"\n  },\n  {\n    \"name\": \"Tool Wear and Temperature\",\n    \"formula\": \"tool_wear_min * (process_temp_K - air_temp_K)\",\n    \"reason\": \"The combined effect of tool wear and temperature can accelerate tool degradation and increase failure risk.\"\n  },\n  {\n    \"name\": \"RPM and Torque Product\",\n    \"formula\": \"rpm * torque_Nm\",\n    \"reason\": \"This captures the overall power being delivered by the spindle, potentially indicating overload.\"\n  }\n]\n```",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 424,
+  "eval_count": 432,
+  "elapsed_s": 9.7,
+  "created_utc": "2026-11-25T16:32:42+00:00"
+}

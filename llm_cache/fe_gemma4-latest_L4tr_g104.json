@@ -1,0 +1,44 @@
+{
+  "model": "gemma4:latest",
+  "model_digest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb",
+  "parameter_size": "8.0B",
+  "quantization": "Q4_K_M",
+  "condition": "L4tr",
+  "gen_seed": 104,
+  "prompt_sha256": "74499310c2c368a9f805d66d220bbd2766601d900080cf684c93b5e9fd9069f0",
+  "options": {
+    "temperature": 0.7,
+    "seed": 104,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "gemma4:latest",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Deneyimli bir iklimlendirme mühendisi ve veri bilimcisisin."
+      },
+      {
+        "role": "user",
+        "content": "Bir sera iklimlendirme sisteminin kayıtlarından, sistemin bir sonraki döngüde arızalanıp arızalanmayacağını tahmin eden bir model kuruyoruz. Etiketli veri çok az.\n\nSütunlar:\n  type_ord        sera sınıfı (1, 2, 3)\n  air_temp_K      dış hava sıcaklığı [K]\n  process_temp_K  sera içi sıcaklık [K]\n  rpm             havalandırma fanı devri [dev/dk]\n  torque_Nm       fan motoru torku [Nm]\n  tool_wear_min   hava filtresinin yaşı [dk]\n\nGörev: Bu sütunlardan türetilen, arızaları normal döngülerden ayırmaya yardım edecek EN FAZLA 8 yeni özellik öner.\n\nKurallar:\n- Yalnızca şu işlemleri kullan: + - * / ( ) log Abs sqrt Min Max, < ve > karşılaştırmaları ve **2 ya da **3 biçiminde yazılmış üsler\n- Yalnızca yukarıdaki sütun adlarını ve sayıları kullan\n- Her formül bir seferde tek bir satır için, o satırdaki değerlerden hesaplanır. Bir sütunun tamamına ait istatistik kullanma (ortalama ya da toplam yok, tek bir sütunun Min'i ya da Max'ı yok); Min ve Max iki ya da daha fazla değeri karşılaştırmalı, ör. Max(a, b)\n- (a > b) gibi bir karşılaştırma doğruysa 1, yanlışsa 0 verir; koşulları çarparak birleştir, ör. (a > 5) * (b < 3). if/else, and, or, ==, & ya da ?: yazma\n- Karekök için sqrt(...) kullan; **0.5 gibi başka üsler yazma\n- Yanıtın YALNIZCA bir JSON dizisi olsun, başka metin yazma:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"tek cümle\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 104,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "```json\n[\n  {\n    \"name\": \"Sicaklik_Farki\",\n    \"formula\": \"Abs(process_temp_K - air_temp_K)\",\n    \"reason\": \"Sera içi ve dış hava sıcaklığı arasındaki mutlak fark, ısı transferindeki anormal durumları gösterebilir.\"\n  },\n  {\n    \"name\": \"Fan_Verimlilik_Orani\",\n    \"formula\": \"torque_Nm / (rpm * 0.01)\",\n    \"reason\": \"Torkun fan devrine oranı, fan motorunun yük/devir ilişkisindeki sapmaları yakalamaya yardımcı olur.\"\n  },\n  {\n    \"name\": \"Fan_Devri_Yogunlugu\",\n    \"formula\": \"rpm * (1 + log(tool_wear_min + 1))\",\n    \"reason\": \"Fan devrinin, filtre yaşına bağlı logaritmik bir etkileşimini oluşturur.\"\n  },\n  {\n    \"name\": \"Sıcaklık_Fan_Etkileşimi\",\n    \"formula\": \"process_temp_K * (rpm / (torque_Nm + 1))\",\n    \"reason\": \"Sera içi sıcaklığın, fan motorunun tork/devir oranına göre nasıl değiştiğini gösterir.\"\n  },\n  {\n    \"name\": \"Filtre_Yaşı_Kısıtlamasi\",\n    \"formula\": \"(tool_wear_min > 100) * (air_temp_K < 273.15)\",\n    \"reason\": \"Filtre yaşı kritik bir eşiği geçerken, dış sıcaklığın donma noktasının altında olması gibi spesifik koşulları işaretler.\"\n  },\n  {\n    \"name\": \"Tork_Devir_Karesi\",\n    \"formula\": \"torque_Nm**2 + rpm**2\",\n    \"reason\": \"Tork ve devrin karelerinin toplamı, sistemin genel dinamik yükünü temsil eden bir gösterge olabilir.\"\n  },\n  {\n    \"name\": \"Sınıf_Ağırlık\",\n    \"formula\": \"type_ord * Abs(process_temp_K - air_temp_K)\",\n    \"reason\": \"Sınıf türü ile sıcaklık farkının çarpımı, farklı sera sınıfları için sıcaklık sapmasının önemini vurgular.\"\n  },\n  {\n    \"name\": \"Karma_Orani\",\n    \"formula\": \"sqrt(rpm * torque_Nm) / (tool_wear_min + 1)\",\n    \"reason\": \"Fan devri ve torkun geometrik ortalamasının, filtre yaşına göre normalize edilmiş hali.\"\n  }\n]\n```",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 478,
+  "eval_count": 611,
+  "elapsed_s": 19.28,
+  "created_utc": "2026-11-26T13:37:45+00:00"
+}

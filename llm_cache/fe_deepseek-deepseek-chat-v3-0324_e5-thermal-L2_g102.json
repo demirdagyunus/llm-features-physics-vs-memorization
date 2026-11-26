@@ -1,0 +1,58 @@
+{
+  "condition": "e5-thermal-L2",
+  "gen_seed": 102,
+  "prompt_sha256": "06af2c85e75f13205e7fa5b3b5a25dd8cabeaf0f34c6853234315d602c430cb3",
+  "model": "deepseek/deepseek-chat-v3-0324",
+  "request": {
+    "model": "deepseek/deepseek-chat-v3-0324",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced machine-tool design and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the records of precision machine spindles, whether the spindle will fail during the next run. Very little labelled data is available.\n\nColumns:\n  material        shaft material (1 = carbon steel, 2 = stainless steel, 3 = aluminium alloy)\n  length_mm       free length of the shaft between its bearings [mm]\n  op_temp_C       shaft operating temperature [degC]\n  amb_temp_C      ambient (housing) temperature [degC]\n  clearance_um    axial clearance at assembly, cold [micrometres]\n  speed_rpm       spindle speed [rev/min]\n\n10 rows from the training data (failure = 1 means a failure occurred):\n   material  length_mm  op_temp_C  amb_temp_C  clearance_um  speed_rpm    failure\n          3        581       92.2        19.3            70       2428          1\n          2        159       84.1        20.9           389       3794          0\n          1        512       67.5        14.1           112       2855          0\n          2        759       88.9          24            67       1346          1\n          1        646        100          14           135       4448          1\n          2        160       86.5        21.2            63       2356          0\n          3        498       58.3        18.6            92       4276          0\n          3        240         98        20.8            99       5251          1\n          3        717       74.3        16.7            53       1871          1\n          2        103       70.4        23.4           228        712          0\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal runs.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 102
+  },
+  "response": "```json\n[\n    {\"name\": \"thermal_expansion_clearance\", \"formula\": \"clearance_um + (op_temp_C - amb_temp_C) * length_mm * 0.000011 * 1000\", \"reason\": \"Estimates increased clearance due to thermal expansion of the shaft.\"},\n    {\"name\": \"speed_length_ratio\", \"formula\": \"speed_rpm / length_mm\", \"reason\": \"High speed relative to shaft length may increase vibration risk.\"},\n    {\"name\": \"temp_gradient\", \"formula\": \"op_temp_C - amb_temp_C\", \"reason\": \"Large temperature differentials may indicate overheating or poor cooling.\"},\n    {\"name\": \"material_strength_factor\", \"formula\": \"(material == 1) * 1 + (material == 2) * 0.8 + (material == 3) * 0.5\", \"reason\": \"Carbon steel is strongest, aluminium alloy weakest; approximates material strength.\"},\n    {\"name\": \"critical_speed_proximity\", \"formula\": \"Abs(speed_rpm - (500000 / length_mm))\", \"reason\": \"Estimates how close operating speed is to a simple critical speed approximation.\"},\n    {\"name\": \"high_temp_high_speed_risk\", \"formula\": \"(op_temp_C > 80) * (speed_rpm > 4000)\", \"reason\": \"Flags combined high temperature and high speed as high-risk conditions.\"},\n    {\"name\": \"clearance_to_length_ratio\", \"formula\": \"clearance_um / length_mm\", \"reason\": \"Normalizes clearance by shaft length to detect excessive play.\"},\n    {\"name\": \"thermal_stress_parameter\", \"formula\": \"(op_temp_C - amb_temp_C) * speed_rpm / 1000\", \"reason\": \"Combines thermal and mechanical load into a stress indicator.\"}\n]\n```",
+  "finish_reason": "stop",
+  "returned_model": "deepseek/deepseek-chat-v3-0324",
+  "provider": "Featherless",
+  "usage": {
+    "prompt_tokens": 629,
+    "completion_tokens": 411,
+    "total_tokens": 1040,
+    "cost": 0.001707875,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.001707875,
+      "upstream_inference_prompt_cost": 0.000629,
+      "upstream_inference_completions_cost": 0.001078875
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795695437-VA8pNfp43g6tpAQ6DXib",
+  "elapsed_s": 17.13,
+  "created_utc": "2026-11-26T12:17:34+00:00"
+}

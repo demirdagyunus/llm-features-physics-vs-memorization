@@ -1,0 +1,44 @@
+{
+  "model": "gemma4:latest",
+  "model_digest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb",
+  "parameter_size": "8.0B",
+  "quantization": "Q4_K_M",
+  "condition": "L4",
+  "gen_seed": 102,
+  "prompt_sha256": "0e2ee4d452269e5586ae83f58021daf2053b8e18e68c2f77aafed0d36e1ff527",
+  "options": {
+    "temperature": 0.7,
+    "seed": 102,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "gemma4:latest",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced climate-control engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the records of a greenhouse climate-control system, whether the system will fail in the next cycle. Very little labelled data is available.\n\nColumns:\n  type_ord        greenhouse class (1, 2, 3)\n  air_temp_K      outside air temperature [K]\n  process_temp_K  greenhouse interior temperature [K]\n  rpm             ventilation fan speed [rev/min]\n  torque_Nm       fan motor torque [Nm]\n  tool_wear_min   age of the air filter [min]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal cycles.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 102,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "```json\n[\n  {\n    \"name\": \"Temperature Differential\",\n    \"formula\": \"Abs(process_temp_K - air_temp_K)\",\n    \"reason\": \"A large, sustained difference between inside and outside temperature might indicate a failing HVAC component.\"\n  },\n  {\n    \"name\": \"Fan Efficiency Index\",\n    \"formula\": \"torque_Nm / (rpm + 1e-6)\",\n    \"reason\": \"This ratio estimates the mechanical work per unit of speed, which could degrade before total failure.\"\n  },\n  {\n    \"name\": \"Temperature Stability Indicator\",\n    \"formula\": \"Abs(process_temp_K - (air_temp_K + 5))\",\n    \"reason\": \"This checks if the system is maintaining the expected temperature offset, which is critical for plant health.\"\n  },\n  {\n    \"name\": \"High Load Indicator\",\n    \"formula\": \"(torque_Nm / 10) * (1 - (tool_wear_min / 1000))\",\n    \"reason\": \"It measures torque relative to wear, expecting a decline in effective torque capability over time.\"\n  },\n  {\n    \"name\": \"Ventilation Power Proxy\",\n    \"formula\": \"rpm * torque_Nm\",\n    \"reason\": \"The product of speed and torque is a proxy for the power being exerted by the fan motor.\"\n  },\n  {\n    \"name\": \"Extreme Temp Stress\",\n    \"formula\": \"(air_temp_K < 273) * (process_temp_K > 300)\",\n    \"reason\": \"This flags conditions where the outside temperature is critically low while the interior is unusually high, stressing the system.\"\n  },\n  {\n    \"name\": \"Wear vs. Activity Ratio\",\n    \"formula\": \"tool_wear_min / (rpm + 1e-6)\",\n    \"reason\": \"A high ratio suggests that significant wear is occurring even during low operational periods.\"\n  },\n  {\n    \"name\": \"Temperature Rate of Change Proxy\",\n    \"formula\": \"Abs(process_temp_K - air_temp_K) / (rpm + 1e-6)\",\n    \"reason\": \"This attempts to model the rate of heat transfer relative to fan activity, which might spike before failure.\"\n  }\n]\n```",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 408,
+  "eval_count": 524,
+  "elapsed_s": 13.86,
+  "created_utc": "2026-11-25T14:56:08+00:00"
+}

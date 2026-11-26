@@ -1,0 +1,58 @@
+{
+  "condition": "e5-archard-L2",
+  "gen_seed": 101,
+  "prompt_sha256": "2042857c624b6731d020425fc40c89d2cc3b6c41d39670f16fb031456329240e",
+  "model": "openai/gpt-4.1",
+  "request": {
+    "model": "openai/gpt-4.1",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced tribology and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the records of a plain-bearing (bushing) test rig, whether the bushing will fail at the next inspection. Very little labelled data is available.\n\nColumns:\n  grade           bushing material grade (1 = soft bronze, 2 = hard bronze, 3 = hardened steel)\n  load_N          normal contact load on the bushing [N]\n  speed_m_s       sliding speed at the contact [m/s]\n  runtime_h       operating time since the bushing was installed [h]\n  oil_temp_C      lubricant temperature [degC]\n  humidity_pct    ambient relative humidity [%]\n\n10 rows from the training data (failure = 1 means a failure occurred):\n      grade     load_N  speed_m_s  runtime_h  oil_temp_C  humidity_pct    failure\n          1       5083        1.9       1987          44            53          1\n          2       1552       2.47        584        66.7            30          0\n          1       3519       2.95       1344        53.9            43          1\n          1       2591       1.01        512        72.7            54          0\n          1       1865       0.71        147        50.7            22          0\n          1       3806       2.66        463        65.6            40          1\n          2       1208       0.92        327        46.6            61          0\n          3       3349       2.36       1623        68.2            67          1\n          1       5642       1.88         86        62.5            79          1\n          2       2314       1.07       1907        35.2            30          0\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal inspections.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 101
+  },
+  "response": "[\n  {\"name\": \"pv_value\", \"formula\": \"load_N * speed_m_s\", \"reason\": \"PV value is a classic indicator of wear and thermal stress in plain bearings.\"},\n  {\"name\": \"runtime_per_load\", \"formula\": \"runtime_h / load_N\", \"reason\": \"Represents accumulated operating time per unit load, highlighting prolonged stress.\"},\n  {\"name\": \"oil_temp_per_speed\", \"formula\": \"oil_temp_C / speed_m_s\", \"reason\": \"Elevated oil temperature per unit sliding speed can indicate poor lubrication or overheating risk.\"},\n  {\"name\": \"humidity_temp_ratio\", \"formula\": \"humidity_pct / (oil_temp_C + 1)\", \"reason\": \"Combines ambient humidity and oil temperature, both affecting corrosion and lubricant properties.\"},\n  {\"name\": \"high_temp_flag\", \"formula\": \"(oil_temp_C > 65)\", \"reason\": \"Flags operation in regimes where lubricant degradation or thermal failure is more likely.\"},\n  {\"name\": \"grade_load_interaction\", \"formula\": \"grade * load_N\", \"reason\": \"Captures interaction between material grade and applied load, which affects failure risk.\"},\n  {\"name\": \"sqrt_runtime_speed\", \"formula\": \"sqrt(runtime_h * speed_m_s)\", \"reason\": \"Combines accumulated sliding distance and time for wear estimation in a non-linear way.\"},\n  {\"name\": \"high_humidity_and_temp\", \"formula\": \"(humidity_pct > 50) * (oil_temp_C > 60)\", \"reason\": \"Flags simultaneous high humidity and high temperature, which may accelerate failure due to corrosion and lubricant breakdown.\"}\n]",
+  "finish_reason": "stop",
+  "returned_model": "openai/gpt-4.1",
+  "provider": "OpenAI",
+  "usage": {
+    "prompt_tokens": 711,
+    "completion_tokens": 340,
+    "total_tokens": 1051,
+    "cost": 0.004142,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.004142,
+      "upstream_inference_prompt_cost": 0.001422,
+      "upstream_inference_completions_cost": 0.00272
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795695768-AArzldNLWkl7pbgygjbH",
+  "elapsed_s": 2.69,
+  "created_utc": "2026-11-26T12:22:51+00:00"
+}

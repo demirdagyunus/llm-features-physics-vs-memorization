@@ -1,0 +1,58 @@
+{
+  "condition": "e9-L2",
+  "gen_seed": 101,
+  "prompt_sha256": "293992493ded2317152ff394bc802ea8744d212e10efdc89a04f2f221e594d45",
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "request": {
+    "model": "qwen/qwen-2.5-coder-32b-instruct",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced aircraft propulsion and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from instantaneous engine sensor readings of a commercial turbofan engine, whether the engine is near failure (within its last few cycles). Very little labelled data is available.\n\nColumns:\n  T24_R         total temperature at low-pressure compressor (LPC) outlet [degR]\n  T30_R         total temperature at high-pressure compressor (HPC) outlet [degR]\n  T50_R         total temperature at low-pressure turbine (LPT) outlet [degR]\n  P30_psia      total pressure at high-pressure compressor (HPC) outlet [psia]\n  Nf_rpm        physical fan speed [rev/min]\n  Nc_rpm        physical core speed [rev/min]\n  Ps30_psia     static pressure at high-pressure compressor (HPC) outlet [psia]\n  phi_pps_psi   ratio of fuel flow to Ps30 [pps/psi]\n\n10 rows from the training data (failure = 1 means the engine is near failure):\n       T24_R       T30_R       T50_R    P30_psia      Nf_rpm      Nc_rpm   Ps30_psia  phi_pps_psi     failure\n      643.89     1597.72     1424.50      551.78     2388.19     9162.31       48.09       520.77           1\n      642.95     1586.11     1409.39      553.36     2388.15     9051.41       47.91       521.02           0\n      643.97     1599.82     1432.46      551.51     2388.14     9172.75       48.06       520.22           1\n      643.00     1588.58     1406.92      553.91     2388.06     9066.43       47.29       522.20           0\n      642.47     1603.53     1421.98      552.18     2388.20     9055.78       47.76       520.34           0\n      643.73     1602.28     1430.87      552.20     2388.18     9162.15       48.14       520.54           1\n      643.03     1593.30     1411.09      552.88     2388.13     9086.58       47.64       521.21           0\n      643.63     1594.21     1422.89      551.84     2388.24     9101.42       48.12       519.91           1\n      643.82     1607.15     1427.47      552.50     2388.13     9159.54       47.90       520.48           1\n      642.85     1588.81     1405.82      552.79     2388.10     9064.70       47.63       521.19           0\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate near-failure states from normal operation.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 101
+  },
+  "response": "[\n  {\"name\": \"T30_T50_ratio\", \"formula\": \"T30_R / T50_R\", \"reason\": \"Ratio of HPC outlet temperature to LPT outlet temperature can indicate thermal efficiency degradation.\"},\n  {\"name\": \"P30_Ps30_diff\", \"formula\": \"P30_psia - Ps30_psia\", \"reason\": \"Difference between total and static pressures at HPC outlet may indicate changes in flow dynamics.\"},\n  {\"name\": \"phi_scaled\", \"formula\": \"phi_pps_psi * Ps30_psia\", \"reason\": \"Scaled fuel flow can provide insights into fuel efficiency changes.\"},\n  {\"name\": \"Nf_Nc_ratio\", \"formula\": \"Nf_rpm / Nc_rpm\", \"reason: Ratio of fan speed to core speed helps identify potential imbalances or inefficiencies.\"},\n  {\"name\": \"T24_T30_diff\", \"formula\": \"T24_R - T30_R\", \"reason\": \"Temperature difference between LPC outlet and HPC outlet can highlight changes in heat transfer characteristics.\"},\n  {\"name\": \"log_phi\", \"formula\": \"log(phi_pps_psi)\", \"reason\": \"Logarithmic transformation of fuel flow to pressure ratio can stabilize variance and highlight subtle changes.\"},\n  {\"name\": \"sqrt_P30\", \"formula\": \"sqrt(P30_psia)\", \"reason\": \"Square root of total pressure at HPC outlet can help normalize the pressure values.\"},\n  {\"name\": \"temp_diff_indicator\", \"formula\": \"(T30_R - T50_R) > 50\",reason: \"Indicator variable for significant temperature difference, which might correlate with near-failure states.\"}\n]",
+  "finish_reason": "stop",
+  "returned_model": "qwen/qwen-2.5-coder-32b-instruct",
+  "provider": "Cloudflare",
+  "usage": {
+    "prompt_tokens": 1246,
+    "completion_tokens": 365,
+    "total_tokens": 1611,
+    "cost": 0.00118736,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00118736,
+      "upstream_inference_prompt_cost": 0.00082236,
+      "upstream_inference_completions_cost": 0.000365
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795705886-8YCKmub7vI8qKO1oUXDv",
+  "elapsed_s": 13.01,
+  "created_utc": "2026-11-26T15:11:39+00:00"
+}

@@ -1,0 +1,44 @@
+{
+  "model": "gemma4:latest",
+  "model_digest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb",
+  "parameter_size": "8.0B",
+  "quantization": "Q4_K_M",
+  "condition": "e5-archard-L1",
+  "gen_seed": 102,
+  "prompt_sha256": "3accfe5e1d04dcf0b67e3fedacd6ca08c319e0a249f8149974d286405c131815",
+  "options": {
+    "temperature": 0.7,
+    "seed": 102,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "gemma4:latest",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced tribology and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the records of a plain-bearing (bushing) test rig, whether the bushing will fail at the next inspection. Very little labelled data is available.\n\nColumns:\n  grade           bushing material grade (1 = soft bronze, 2 = hard bronze, 3 = hardened steel)\n  load_N          normal contact load on the bushing [N]\n  speed_m_s       sliding speed at the contact [m/s]\n  runtime_h       operating time since the bushing was installed [h]\n  oil_temp_C      lubricant temperature [degC]\n  humidity_pct    ambient relative humidity [%]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal inspections.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 102,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "```json\n[\n  {\n    \"name\": \"Load_Speed_Interaction\",\n    \"formula\": \"load_N * speed_m_s\",\n    \"reason\": \"This product approximates the instantaneous power dissipated at the contact, which is a key indicator of operational stress.\"\n  },\n  {\n    \"name\": \"Equivalent_Wear_Stress_Metric\",\n    \"formula\": \"load_N / (speed_m_s * sqrt(1 + runtime_h * 0.01))\",\n    \"reason\": \"This attempts to normalize the load by a combination of speed and accumulated runtime, suggesting wear accumulation.\"\n  },\n  {\n    \"name\": \"Thermal_Load_Factor\",\n    \"formula\": \"oil_temp_C * load_N / 100\",\n    \"reason\": \"This feature combines the current operating temperature with the load, suggesting thermal stress intensity.\"\n  },\n  {\n    \"name\": \"Environmental_Stress_Index\",\n    \"formula\": \"humidity_pct * (1 + (oil_temp_C / 50))\",\n    \"reason\": \"This models how environmental humidity interacts with operating temperature, which can affect lubrication performance.\"\n  },\n  {\n    \"name\": \"High_Load_Warning\",\n    \"formula\": \"(load_N > 1500) * (speed_m_s > 0.1)\",\n    \"reason\": \"This flags instances where both the load and speed are simultaneously high, indicating peak stress conditions.\"\n  },\n  {\n    \"name\": \"Low_Runtime_Stress\",\n    \"formula\": \"(runtime_h < 1) * (load_N / 1000)\",\n    \"reason\": \"This highlights high relative stress when the bushing has seen very little operating time, perhaps indicating initial bedding-in issues.\"\n  },\n  {\n    \"name\": \"Material_Grade_Factor\",\n    \"formula\": \"grade * (load_N / 100)\",\n    \"reason\": \"This scales the load by the material grade, hypothesizing that material choice dictates susceptibility to load-induced failure.\"\n  },\n  {\n    \"name\": \"Operational_Ratio\",\n    \"formula\": \"speed_m_s / (1 + runtime_h * 0.001)\",\n    \"reason\": \"This ratio captures the relative speed against the operating history, which can indicate changes in operational regime.\"\n  }\n]\n```",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 427,
+  "eval_count": 546,
+  "elapsed_s": 16.72,
+  "created_utc": "2026-11-26T12:19:37+00:00"
+}

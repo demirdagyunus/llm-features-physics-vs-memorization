@@ -1,0 +1,44 @@
+{
+  "model": "gemma4:latest",
+  "model_digest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb",
+  "parameter_size": "8.0B",
+  "quantization": "Q4_K_M",
+  "condition": "e5-bearing-L1",
+  "gen_seed": 101,
+  "prompt_sha256": "61d32bd3e7afb4cdd342ddd8f33515aa359e9c012f400b14eef9b1d08bad04bf",
+  "options": {
+    "temperature": 0.7,
+    "seed": 101,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "gemma4:latest",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced rotating-equipment reliability engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the records of centrifugal pumps, whether the pump's rolling bearing will fail before the next service. Very little labelled data is available.\n\nColumns:\n  btype           bearing type (1 = ball bearing, 2 = roller bearing)\n  C_kN            basic dynamic load rating of the bearing [kN]\n  P_kN            equivalent dynamic load on the bearing [kN]\n  speed_rpm       shaft speed [rev/min]\n  hours_h         operating hours since the bearing was installed [h]\n  visc_cSt        lubricant viscosity at operating temperature [cSt]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal service intervals.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 101,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "```json\n[\n  {\n    \"name\": \"Load_to_Speed_Ratio\",\n    \"formula\": \"P_kN / (speed_rpm * sqrt(C_kN))\",\n    \"reason\": \"This feature combines the applied load with the bearing's inherent load capacity relative to speed.\"\n  },\n  {\n    \"name\": \"Operating_Time_Factor\",\n    \"formula\": \"hours_h / (C_kN * visc_cSt)\",\n    \"reason\": \"This estimates cumulative wear by normalizing operating time against load rating and lubricant effectiveness.\"\n  },\n  {\n    \"name\": \"Load_Severity_Index\",\n    \"formula\": \"P_kN / C_kN\",\n    \"reason\": \"It quantifies how close the actual operating load is to the bearing's basic dynamic load rating.\"\n  },\n  {\n    \"name\": \"Viscosity_Impact_Ratio\",\n    \"formula\": \"visc_cSt / (P_kN + 1)\",\n    \"reason\": \"This measures the relative impact of lubricant viscosity given the operating load, assuming a non-zero load.\"\n  },\n  {\n    \"name\": \"Speed_Stress_Indicator\",\n    \"formula\": \"speed_rpm ** 2 / C_kN\",\n    \"reason\": \"This introduces a non-linear term for rotational speed relative to the bearing's rated capacity.\"\n  },\n  {\n    \"name\": \"Load_vs_Rating_Difference\",\n    \"formula\": \"Abs(P_kN - C_kN)\",\n    \"reason\": \"A simple measure of the magnitude of difference between operating load and rated load, which could indicate unexpected transients.\"\n  },\n  {\n    \"name\": \"Time_Degradation_Metric\",\n    \"formula\": \"hours_h * (P_kN / C_kN)\",\n    \"reason\": \"This scales the accumulated operating time by the load severity, suggesting higher wear rate for higher loads.\"\n  },\n  {\n    \"name\": \"Combined_Stress_Factor\",\n    \"formula\": \"P_kN * speed_rpm / visc_cSt\",\n    \"reason\": \"This attempts to capture a holistic stress factor combining load, speed, and the damping effect of the lubricant.\"\n  }\n]\n```",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 420,
+  "eval_count": 508,
+  "elapsed_s": 15.58,
+  "created_utc": "2026-11-26T12:27:27+00:00"
+}

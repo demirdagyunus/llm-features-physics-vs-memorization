@@ -1,0 +1,44 @@
+{
+  "model": "gemma4:latest",
+  "model_digest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb",
+  "parameter_size": "8.0B",
+  "quantization": "Q4_K_M",
+  "condition": "L1",
+  "gen_seed": 104,
+  "prompt_sha256": "4a5048cb9842d358bb496eacccca287eab64895f3b02b61673a2e9ce8f492ca5",
+  "options": {
+    "temperature": 0.7,
+    "seed": 104,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "gemma4:latest",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced manufacturing and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the process records of a CNC milling machine, whether the machine will fail in the next operation. Very little labelled data is available.\n\nColumns:\n  type_ord        product quality variant (1 = low, 2 = medium, 3 = high)\n  air_temp_K      ambient air temperature [K]\n  process_temp_K  process temperature [K]\n  rpm             spindle rotational speed [rev/min]\n  torque_Nm       spindle torque [Nm]\n  tool_wear_min   total usage time of the cutting tool [min]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal operations.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 104,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "```json\n[\n  {\n    \"name\": \"Power_Ratio\",\n    \"formula\": \"torque_Nm / rpm\",\n    \"reason\": \"Torque normalized by speed can indicate increased resistance or binding issues.\"\n  },\n  {\n    \"name\": \"Temperature_Differential\",\n    \"formula\": \"process_temp_K - air_temp_K\",\n    \"reason\": \"A large deviation between process and ambient temperature might signal abnormal energy dissipation or cooling failure.\"\n  },\n  {\n    \"name\": \"Torque_Squared\",\n    \"formula\": \"torque_Nm ** 2\",\n    \"reason\": \"The square of torque can emphasize non-linear increases in cutting forces leading up to failure.\"\n  },\n  {\n    \"name\": \"Wear_Normalized_RPM\",\n    \"formula\": \"rpm / (1 + tool_wear_min)\",\n    \"reason\": \"This feature scales the operational speed by tool wear, potentially highlighting performance degradation at high wear levels.\"\n  },\n  {\n    \"name\": \"Temp_Product_Interaction\",\n    \"formula\": \"process_temp_K * type_ord\",\n    \"reason\": \"Interacting process temperature with product quality variant might reveal process windows sensitive to thermal stress.\"\n  },\n  {\n    \"name\": \"Torque_Rate_of_Change_Proxy\",\n    \"formula\": \"Abs(torque_Nm - 100) / (1 + tool_wear_min)\",\n    \"reason\": \"Using a proxy for the rate of change of torque relative to wear can capture sudden changes indicative of impending failure.\"\n  },\n  {\n    \"name\": \"Energy_Proxy\",\n    \"formula\": \"torque_Nm * rpm\",\n    \"reason\": \"The product of torque and RPM is a proxy for mechanical power being consumed by the cutting process.\"\n  },\n  {\n    \"name\": \"Wear_Temperature_Interaction\",\n    \"formula\": \"tool_wear_min * air_temp_K\",\n    \"reason\": \"This interaction term captures how cumulative wear affects the thermal environment of the machine.\"\n  }\n]\n```",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 266,
+  "eval_count": 472,
+  "elapsed_s": 12.47,
+  "created_utc": "2026-11-25T13:22:29+00:00"
+}

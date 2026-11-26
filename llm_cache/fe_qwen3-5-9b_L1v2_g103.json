@@ -1,0 +1,44 @@
+{
+  "model": "qwen3.5:9b",
+  "model_digest": "6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7",
+  "parameter_size": "9.7B",
+  "quantization": "Q4_K_M",
+  "condition": "L1v2",
+  "gen_seed": 103,
+  "prompt_sha256": "18a2d8716d96b151ae1171b1dd0f48b4ead34b188e73c0c4dc495a7f4dc2a303",
+  "options": {
+    "temperature": 0.7,
+    "seed": 103,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "qwen3.5:9b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a reliability engineer who designs predictive-maintenance models for machine tools."
+      },
+      {
+        "role": "user",
+        "content": "Below are the columns of an operation log from a CNC milling machine. For each operation we want to estimate whether it ends in a machine failure. Only a few labelled operations exist.\n\nColumns:\n  type_ord        product quality variant (1 = low, 2 = medium, 3 = high)\n  air_temp_K      ambient air temperature [K]\n  process_temp_K  process temperature [K]\n  rpm             spindle rotational speed [rev/min]\n  torque_Nm       spindle torque [Nm]\n  tool_wear_min   total usage time of the cutting tool [min]\n\nTask: suggest UP TO 8 derived features, each a formula over these columns, that make failed operations easier to tell apart from normal ones.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 103,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "[\n  {\n    \"name\": \"thermal_stress_ratio\",\n    \"formula\": \"(process_temp_K - air_temp_K) / (rpm ** 2)\",\n    \"reason\": \"High spindle speed combined with large temperature differentials often indicates excessive friction and heat generation preceding failure.\"\n  },\n  {\n    \"name\": \"torque_efficiency_drop\",\n    \"formula\": \"Min(torque_Nm, rpm * 0.5) / Max(rpm, 1000)\",\n    \"reason\": \"This compares actual torque to an expected linear relationship with speed; a significant drop suggests tool wear or broken teeth.\"\n  },\n  {\n    \"name\": \"wear_intensity\",\n    \"formula\": \"tool_wear_min ** -2 * rpm\",\n    \"reason\": \"Normalizing tool usage time by the inverse square of speed highlights operations where the tool degrades rapidly under high load.\"\n  },\n  {\n    \"name\": \"overheat_flag\",\n    \"formula\": \"(process_temp_K > 400) * (air_temp_K < 300)\",\n    \"reason\": \"Identifies specific scenarios where the process overheats significantly above ambient conditions, a common precursor to catastrophic failure.\"\n  },\n  {\n    \"name\": \"load_shock_index\",\n    \"formula\": \"(torque_Nm - rpm * 1.5) ** 2\",\n    \"reason\": \"Measures the squared deviation of torque from a baseline speed-dependent load, capturing sudden shock loads that damage machinery.\"\n  },\n  {\n    \"name\": \"thermal_stability\",\n    \"formula\": \"Max(0, process_temp_K - air_temp_K - 50)\",\n    \"reason\": \"Calculates the excess temperature beyond a safety threshold of 50K relative to ambient, filtering out normal operating variations.\"\n  },\n  {\n    \"name\": \"high_wear_high_speed\",\n    \"formula\": \"(tool_wear_min > 100) * (rpm > 8000)\",\n    \"reason\": \"Flags operations occurring at very high speeds with significant tool usage, which statistically correlate with higher failure probabilities.\"\n  }\n]",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 413,
+  "eval_count": 477,
+  "elapsed_s": 23.27,
+  "created_utc": "2026-11-25T16:17:41+00:00"
+}

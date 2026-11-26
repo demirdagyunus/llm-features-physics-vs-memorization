@@ -1,0 +1,58 @@
+{
+  "condition": "e5-archard-L2",
+  "gen_seed": 104,
+  "prompt_sha256": "1990136886e251a12775c00c1306b3400378feda3d9efb62dc6f036b705371df",
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "request": {
+    "model": "meta-llama/llama-3.3-70b-instruct",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced tribology and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the records of a plain-bearing (bushing) test rig, whether the bushing will fail at the next inspection. Very little labelled data is available.\n\nColumns:\n  grade           bushing material grade (1 = soft bronze, 2 = hard bronze, 3 = hardened steel)\n  load_N          normal contact load on the bushing [N]\n  speed_m_s       sliding speed at the contact [m/s]\n  runtime_h       operating time since the bushing was installed [h]\n  oil_temp_C      lubricant temperature [degC]\n  humidity_pct    ambient relative humidity [%]\n\n10 rows from the training data (failure = 1 means a failure occurred):\n      grade     load_N  speed_m_s  runtime_h  oil_temp_C  humidity_pct    failure\n          1       2368       0.23        764        60.6            43          0\n          3       1981       1.14        634          49            59          0\n          2       2442          3       1408          67            63          1\n          1        937       2.27        767        49.8            21          0\n          1       3260       2.23       1717        62.9            40          1\n          2       1219        2.7       1720        51.7            56          0\n          3       3058       2.67        670        62.6            67          1\n          1       4706        2.6       1507        50.1            42          1\n          2       1918       1.94       1941        68.2            61          0\n          2       3805       2.89        675        63.7            35          1\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal inspections.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 104
+  },
+  "response": "[\n  {\"name\": \"load_speed_ratio\", \"formula\": \"load_N / speed_m_s\", \"reason\": \"This feature helps to identify the relationship between load and speed, which can be critical in determining bushing failure.\"},\n  {\"name\": \"runtime_per_grade\", \"formula\": \"runtime_h / grade\", \"reason\": \"This feature allows us to account for the effect of bushing material grade on its operating time.\"},\n  {\"name\": \"oil_temp_humidity_ratio\", \"formula\": \"oil_temp_C / humidity_pct\", \"reason\": \"This feature helps to understand the interaction between lubricant temperature and ambient humidity, which can impact bushing performance.\"},\n  {\"name\": \"high_load_indicator\", \"formula\": \"(load_N > 2500) * 1\", \"reason\": \"This feature identifies instances where the load exceeds a certain threshold, potentially leading to increased stress on the bushing.\"},\n  {\"name\": \"speed_load_product\", \"formula\": \"speed_m_s * load_N\", \"reason\": \"This feature represents the combined effect of speed and load on the bushing, which can contribute to wear and failure.\"},\n  {\"name\": \"runtime_squared\", \"formula\": \"runtime_h **2\", \"reason\": \"This feature helps to model the potential non-linear relationship between operating time and bushing failure.\"},\n  {\"name\": \"grade_speed_ratio\", \"formula\": \"grade / speed_m_s\", \"reason\": \"This feature allows us to examine the interaction between bushing material grade and sliding speed, which can influence failure likelihood.\"},\n  {\"name\": \"high_runtime_indicator\", \"formula\": \"(runtime_h > 1500) * 1\", \"reason\": \"This feature identifies instances where the operating time exceeds a certain threshold, potentially indicating increased wear and tear on the bushing.\"}\n]",
+  "finish_reason": "stop",
+  "returned_model": "meta-llama/llama-3.3-70b-instruct",
+  "provider": "Groq",
+  "usage": {
+    "prompt_tokens": 732,
+    "completion_tokens": 373,
+    "total_tokens": 1105,
+    "cost": 0.00072655,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00072655,
+      "upstream_inference_prompt_cost": 0.00043188,
+      "upstream_inference_completions_cost": 0.00029467
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795694961-0oYceLK8s0MYQTHfJqE7",
+  "elapsed_s": 1.43,
+  "created_utc": "2026-11-26T12:09:22+00:00"
+}

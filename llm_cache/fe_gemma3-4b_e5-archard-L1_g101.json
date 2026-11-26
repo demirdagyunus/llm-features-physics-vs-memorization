@@ -1,0 +1,44 @@
+{
+  "model": "gemma3:4b",
+  "model_digest": "a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a",
+  "parameter_size": "4.3B",
+  "quantization": "Q4_K_M",
+  "condition": "e5-archard-L1",
+  "gen_seed": 101,
+  "prompt_sha256": "3accfe5e1d04dcf0b67e3fedacd6ca08c319e0a249f8149974d286405c131815",
+  "options": {
+    "temperature": 0.7,
+    "seed": 101,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "gemma3:4b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced tribology and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the records of a plain-bearing (bushing) test rig, whether the bushing will fail at the next inspection. Very little labelled data is available.\n\nColumns:\n  grade           bushing material grade (1 = soft bronze, 2 = hard bronze, 3 = hardened steel)\n  load_N          normal contact load on the bushing [N]\n  speed_m_s       sliding speed at the contact [m/s]\n  runtime_h       operating time since the bushing was installed [h]\n  oil_temp_C      lubricant temperature [degC]\n  humidity_pct    ambient relative humidity [%]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal inspections.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 101,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "```json\n[\n  {\"name\": \"Load_Speed_Ratio\", \"formula\": \"load_N / speed_m_s**2\", \"reason\": \"Higher ratios may indicate increased friction and stress, contributing to failure.\"},\n  {\"name\": \"Temperature_Gradient\", \"formula\": \"abs(oil_temp_C - runtime_h * speed_m_s**2 / 100)\", \"reason\": \"A large temperature gradient due to speed and time could accelerate material degradation.\"},\n  {\"name\": \"Humidity_Load_Interaction\", \"formula\": \"(humidity_pct * load_N) / 10\", \"reason\": \"Higher humidity combined with load may increase corrosion and lubricant breakdown.\"},\n  {\"name\": \"Runtime_Temperature\", \"formula\": \"runtime_h * oil_temp_C\", \"reason\": \"Total operating time multiplied by temperature reflects cumulative thermal stress.\"},\n  {\"name\": \"Speed_Squared\", \"formula\": \"speed_m_s**2\", \"reason\": \"Increased speed results in higher stresses and friction, potentially leading to failure.\"},\n  {\"name\": \"Load_Plus_Runtime\", \"formula\": \"load_N + runtime_h * 10\", \"reason\": \"Combining load and runtime may identify bushings subjected to prolonged high-load conditions.\"},\n  {\"name\": \"Temp_Humidity_Product\", \"formula\": \"oil_temp_C * humidity_pct\", \"reason\": \"The interaction between temperature and humidity can accelerate lubricant degradation and corrosion.\"},\n  {\"name\": \"Grade_Load_Interaction\", \"formula\": \"grade * load_N\", \"reason\": \"The material grade's inherent strength multiplied by the applied load provides a direct measure of stress.\"}\n]\n```",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 429,
+  "eval_count": 371,
+  "elapsed_s": 11.72,
+  "created_utc": "2026-11-26T12:31:19+00:00"
+}

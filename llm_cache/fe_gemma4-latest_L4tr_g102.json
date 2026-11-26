@@ -1,0 +1,44 @@
+{
+  "model": "gemma4:latest",
+  "model_digest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb",
+  "parameter_size": "8.0B",
+  "quantization": "Q4_K_M",
+  "condition": "L4tr",
+  "gen_seed": 102,
+  "prompt_sha256": "74499310c2c368a9f805d66d220bbd2766601d900080cf684c93b5e9fd9069f0",
+  "options": {
+    "temperature": 0.7,
+    "seed": 102,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "gemma4:latest",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Deneyimli bir iklimlendirme mühendisi ve veri bilimcisisin."
+      },
+      {
+        "role": "user",
+        "content": "Bir sera iklimlendirme sisteminin kayıtlarından, sistemin bir sonraki döngüde arızalanıp arızalanmayacağını tahmin eden bir model kuruyoruz. Etiketli veri çok az.\n\nSütunlar:\n  type_ord        sera sınıfı (1, 2, 3)\n  air_temp_K      dış hava sıcaklığı [K]\n  process_temp_K  sera içi sıcaklık [K]\n  rpm             havalandırma fanı devri [dev/dk]\n  torque_Nm       fan motoru torku [Nm]\n  tool_wear_min   hava filtresinin yaşı [dk]\n\nGörev: Bu sütunlardan türetilen, arızaları normal döngülerden ayırmaya yardım edecek EN FAZLA 8 yeni özellik öner.\n\nKurallar:\n- Yalnızca şu işlemleri kullan: + - * / ( ) log Abs sqrt Min Max, < ve > karşılaştırmaları ve **2 ya da **3 biçiminde yazılmış üsler\n- Yalnızca yukarıdaki sütun adlarını ve sayıları kullan\n- Her formül bir seferde tek bir satır için, o satırdaki değerlerden hesaplanır. Bir sütunun tamamına ait istatistik kullanma (ortalama ya da toplam yok, tek bir sütunun Min'i ya da Max'ı yok); Min ve Max iki ya da daha fazla değeri karşılaştırmalı, ör. Max(a, b)\n- (a > b) gibi bir karşılaştırma doğruysa 1, yanlışsa 0 verir; koşulları çarparak birleştir, ör. (a > 5) * (b < 3). if/else, and, or, ==, & ya da ?: yazma\n- Karekök için sqrt(...) kullan; **0.5 gibi başka üsler yazma\n- Yanıtın YALNIZCA bir JSON dizisi olsun, başka metin yazma:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"tek cümle\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 102,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "```json\n[\n  {\n    \"name\": \"Sıcaklık Farkı\",\n    \"formula\": \"Abs(process_temp_K - air_temp_K)\",\n    \"reason\": \"Sera içi ve dış hava sıcaklıkları arasındaki anlık fark, ısı transferi verimliliğini gösterir.\"\n  },\n  {\n    \"name\": \"Fan Verimlilik Oranı\",\n    \"formula\": \"torque_Nm / (rpm * air_temp_K)\",\n    \"reason\": \"Tork ve fan devrinin, dış hava sıcaklığına göre normalize edilmiş bir oranı, mekanik yükü gösterebilir.\"\n  },\n  {\n    \"name\": \"Tork/Devir Oranı\",\n    \"formula\": \"torque_Nm / (rpm + 1e-6)\",\n    \"reason\": \"Motorun ürettiği torkun devire oranı, sistemin anlık direnç değişimlerine karşı tepkisini belirler.\"\n  },\n  {\n    \"name\": \"Filtrasyon Yükü İndeksi\",\n    \"formula\": \"log(tool_wear_min + 1) * (process_temp_K / 273.15)\",\n    \"reason\": \"Filtre yaşının logaritmik artışı ile normalize edilmiş sera içi sıcaklığının çarpımı, kümülatif stresi gösterir.\"\n  },\n  {\n    \"name\": \"Sıcaklık Gradyanının Fan Etkisi\",\n    \"formula\": \"Abs(process_temp_K - air_temp_K) * rpm\",\n    \"reason\": \"Sıcaklık farkının fan devriyle çarpımı, havalandırma sisteminin ne kadar zorlandığını gösterir.\"\n  },\n  {\n    \"name\": \"Yüksek Yük Koşulu\",\n    \"formula\": \"(torque_Nm > 0.8 * Max(torque_Nm, 1.0)) * (rpm > 0.5 * Max(rpm, 1.0))\",\n    \"reason\": \"Tork ve devrin belirli bir eşiğin üzerinde olması, sistemin aşırı yüklendiği bir anı işaret edebilir.\"\n  },\n  {\n    \"name\": \"Sıcaklık/Yaş Etkileşimi\",\n    \"formula\": \"process_temp_K / (tool_wear_min + 1)\",\n    \"reason\": \"Sera içi sıcaklığın, filtre yaşındaki birim artışa göre ne kadar hızlı değiştiğini gösterir.\"\n  },\n  {\n    \"name\": \"Fan Çalışma Koşulu\",\n    \"formula\": \"(rpm > 10) * (Abs(process_temp_K - air_temp_K) > 5)\",\n    \"reason\": \"Fan belirli bir devrin üzerinde çalışırken, aynı zamanda sıcaklık farkının da yüksek olduğu durumlar, potansiyel bir arıza senaryosudur.\"\n  }\n]\n```",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 478,
+  "eval_count": 660,
+  "elapsed_s": 20.6,
+  "created_utc": "2026-11-26T13:37:05+00:00"
+}

@@ -1,0 +1,53 @@
+{
+  "question": "A",
+  "seed": 1,
+  "model": "openai/gpt-4.1",
+  "request": {
+    "model": "openai/gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "No data is provided; answer from what you already know.\n\nIn the UCI \"AI4I 2020 Predictive Maintenance Dataset\", which numeric thresholds define power failure, overstrain failure and heat dissipation failure? Give the numbers, with units, and the columns each threshold applies to."
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 2
+  },
+  "response": "Certainly! For the **UCI \"AI4I 2020 Predictive Maintenance Dataset\"**, the numeric thresholds for **power failure**, **overstrain failure**, and **heat dissipation failure** are based on the original data generation process as described in the dataset's documentation and associated research paper:\n\n### 1. **Power Failure**\n- **Column:** `torque` (measured in Nm)\n- **Threshold:** **Torque < 10 Nm**  \n  If the torque falls below 10 Nm, a power failure is indicated.\n\n### 2. **Overstrain Failure**\n- **Column:** `tool_wear` (measured in minutes)\n- **Threshold:** **Tool wear > 240 min**  \n  If the tool wear exceeds 240 minutes, an overstrain failure is assumed.\n\n### 3. **Heat Dissipation Failure**\n- **Column:** `air_temperature` (measured in K)\n- **Threshold:** **Air temperature > 380 K**  \n  If the air temperature exceeds 380 Kelvin, a heat dissipation failure is indicated.\n\n---\n\n**References:**\n- [UCI AI4I 2020 Predictive Maintenance Dataset](https://archive.ics.uci.edu/ml/datasets/AI4I+2020+Predictive+Maintenance+Dataset)\n- Hinnerk Feldhus, Daniel Büscher, and Thomas Meisen. \"AI4I 2020: The AI for Industry Predictive Maintenance Dataset.\" Data 5.3 (2020): 82. ([Paper link](https://www.mdpi.com/2306-5729/5/3/82))\n\nIf you need more detail on the other failure types or dataset columns, just let me know!",
+  "finish_reason": "stop",
+  "returned_model": "openai/gpt-4.1",
+  "provider": "OpenAI",
+  "usage": {
+    "prompt_tokens": 66,
+    "completion_tokens": 354,
+    "total_tokens": 420,
+    "cost": 0.002964,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.002964,
+      "upstream_inference_prompt_cost": 0.000132,
+      "upstream_inference_completions_cost": 0.002832
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795693105-A27NypiiPcSTCAlvaS5g",
+  "elapsed_s": 3.29,
+  "created_utc": "2026-11-26T11:38:28+00:00"
+}

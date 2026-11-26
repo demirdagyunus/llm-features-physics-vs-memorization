@@ -1,0 +1,58 @@
+{
+  "condition": "e5-archard-L3",
+  "gen_seed": 101,
+  "prompt_sha256": "71985b115976f38a29a4ebc6e59e2bc1c13831895a74855df8765febfb25024b",
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "request": {
+    "model": "qwen/qwen-2.5-coder-32b-instruct",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a data scientist."
+      },
+      {
+        "role": "user",
+        "content": "Binary classification problem. Columns: x1, x2, x3, x4, x5, x6. Target: y (0/1). Very little labelled data is available.\n\n10 rows from the training data:\n         x1         x2         x3         x4         x5         x6          y\n          1       5083        1.9       1987         44         53          1\n          2       1552       2.47        584       66.7         30          0\n          1       3519       2.95       1344       53.9         43          1\n          1       2591       1.01        512       72.7         54          0\n          1       1865       0.71        147       50.7         22          0\n          1       3806       2.66        463       65.6         40          1\n          2       1208       0.92        327       46.6         61          0\n          3       3349       2.36       1623       68.2         67          1\n          1       5642       1.88         86       62.5         79          1\n          2       2314       1.07       1907       35.2         30          0\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate y = 1 from y = 0.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 101
+  },
+  "response": "[\n    {\"name\": \"ratio_x2_x4\", \"formula\": \"x2 / x4\", \"reason\": \"Ratio may highlight differences in scale between x2 and x4.\"},\n    {\"name\": \"log_x5\", \"formula\": \"log(x5)\", \"reason\": \"Logarithm can help normalize the distribution of x5.\"},\n    {\"name\": \"interaction_x1_x6\", \"formula\": \"x1 * x6\", \"reason\": \"Interaction term might capture combined effect of x1 and x6 on y.\"},\n    {\"name\": \"is_x3_high\", \"formula\": \"(x3 > 2.5)\", \"reason\": \"High x3 might indicate a specific pattern related to y=1.\"},\n    {\"name\": \"sqrt_x4\", \"formula\": \"sqrt(x4)\", \"reason\": \"Square root transformation can reduce skewness in x4.\"},\n    {\"name\": \"x2_minus_x5\", \"formula\": \"x2 - x5\", \"reason\": \"Difference might reveal meaningful relationship between x2 and x5.\"},\n    {\"name\": \"max_x1_x2\", \"formula\": \"Max(x1, x2)\", \"reason\": \"Maximum value between x1 and x2 could be informative.\"},\n    {\"name\": \"is_x6_low\", \"formula\": \"(x6 < 40)\", \"reason\": \"Low x6 might correlate with y=0.\"}\n]",
+  "finish_reason": "stop",
+  "returned_model": "qwen/qwen-2.5-coder-32b-instruct",
+  "provider": "Cloudflare",
+  "usage": {
+    "prompt_tokens": 679,
+    "completion_tokens": 297,
+    "total_tokens": 976,
+    "cost": 0.00074514,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00074514,
+      "upstream_inference_prompt_cost": 0.00044814,
+      "upstream_inference_completions_cost": 0.000297
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795694565-48MmrxY0Ul81G02rEdUV",
+  "elapsed_s": 10.28,
+  "created_utc": "2026-11-26T12:02:55+00:00"
+}

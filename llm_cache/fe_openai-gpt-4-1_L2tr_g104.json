@@ -1,0 +1,58 @@
+{
+  "condition": "L2tr",
+  "gen_seed": 104,
+  "prompt_sha256": "0149b87edf678be3b79bc38e455c20c590a5e66f1dc71880d5688e076f6a23d3",
+  "model": "openai/gpt-4.1",
+  "request": {
+    "model": "openai/gpt-4.1",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Deneyimli bir imalat ve bakım mühendisi ve veri bilimcisisin."
+      },
+      {
+        "role": "user",
+        "content": "Bir CNC freze tezgâhının işlem kayıtlarından, tezgâhın bir sonraki işlemde arızalanıp arızalanmayacağını tahmin eden bir model kuruyoruz. Etiketli veri çok az.\n\nSütunlar:\n  type_ord        ürün kalite tipi (1 = düşük, 2 = orta, 3 = yüksek)\n  air_temp_K      ortam hava sıcaklığı [K]\n  process_temp_K  proses sıcaklığı [K]\n  rpm             iş mili dönüş hızı [dev/dk]\n  torque_Nm       iş mili torku [Nm]\n  tool_wear_min   kesici takımın toplam kullanım süresi [dk]\n\nEğitim verisinden 10 satır (failure = 1 tezgâhın arızalandığı anlamına gelir):\n  type_ord  air_temp_K  process_temp_K       rpm  torque_Nm  tool_wear_min   failure\n         1       297.8           308.3    1435.0       50.1          189.0         0\n         2       299.4           309.2    1470.0       44.4          135.0         0\n         1       301.0           310.5    1379.0       57.3          204.0         1\n         1       301.6           311.1    1408.0       44.4          106.0         0\n         1       300.8           310.7    1339.0       59.1          203.0         1\n         1       301.0           312.0    1447.0       36.8           31.0         0\n         1       302.3           310.9    1379.0       49.3           34.0         1\n         1       301.6           310.1    1362.0       55.8           70.0         1\n         1       300.9           312.2    1811.0       23.2           72.0         0\n         2       298.2           308.5    2678.0       10.7           86.0         1\n\nGörev: Bu sütunlardan türetilen, arızaları normal işlemlerden ayırmaya yardım edecek EN FAZLA 8 yeni özellik öner.\n\nKurallar:\n- Yalnızca şu işlemleri kullan: + - * / ( ) log Abs sqrt Min Max, < ve > karşılaştırmaları ve **2 ya da **3 biçiminde yazılmış üsler\n- Yalnızca yukarıdaki sütun adlarını ve sayıları kullan\n- Her formül bir seferde tek bir satır için, o satırdaki değerlerden hesaplanır. Bir sütunun tamamına ait istatistik kullanma (ortalama ya da toplam yok, tek bir sütunun Min'i ya da Max'ı yok); Min ve Max iki ya da daha fazla değeri karşılaştırmalı, ör. Max(a, b)\n- (a > b) gibi bir karşılaştırma doğruysa 1, yanlışsa 0 verir; koşulları çarparak birleştir, ör. (a > 5) * (b < 3). if/else, and, or, ==, & ya da ?: yazma\n- Karekök için sqrt(...) kullan; **0.5 gibi başka üsler yazma\n- Yanıtın YALNIZCA bir JSON dizisi olsun, başka metin yazma:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"tek cümle\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 104
+  },
+  "response": "[\n  {\"name\": \"temp_diff\", \"formula\": \"process_temp_K - air_temp_K\", \"reason\": \"Proses ve ortam sıcaklığı farkı anormal ısınmayı gösterebilir.\"},\n  {\"name\": \"rpm_per_torque\", \"formula\": \"rpm / (torque_Nm + 1)\", \"reason\": \"Tork başına devir oranı, yüklenme değişimlerini gösterebilir.\"},\n  {\"name\": \"wear_temp_prod\", \"formula\": \"tool_wear_min * process_temp_K\", \"reason\": \"Takım aşınması ve sıcaklık çarpımı yorulma ve arıza riskini artırabilir.\"},\n  {\"name\": \"torque_rpm_prod\", \"formula\": \"torque_Nm * rpm\", \"reason\": \"Tork ve devir çarpımı mekanik zorlanmayı gösterebilir.\"},\n  {\"name\": \"wear_vs_torque\", \"formula\": \"tool_wear_min / (torque_Nm + 1)\", \"reason\": \"Takım aşınmasının torka oranı iş mili zorlanmasını yansıtabilir.\"},\n  {\"name\": \"is_high_temp\", \"formula\": \"(process_temp_K > 310)\", \"reason\": \"Yüksek proses sıcaklığı arıza riskini artırabilir.\"},\n  {\"name\": \"is_high_rpm\", \"formula\": \"(rpm > 1500)\", \"reason\": \"Yüksek devir arızaya neden olabilecek bir koşuldur.\"},\n  {\"name\": \"torque_temp_ratio\", \"formula\": \"torque_Nm / (process_temp_K + 1)\", \"reason\": \"Torkun sıcaklığa oranı sürtünme veya yağlama sorununu yansıtabilir.\"}\n]",
+  "finish_reason": "stop",
+  "returned_model": "openai/gpt-4.1",
+  "provider": "OpenAI",
+  "usage": {
+    "prompt_tokens": 855,
+    "completion_tokens": 375,
+    "total_tokens": 1230,
+    "cost": 0.00471,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00471,
+      "upstream_inference_prompt_cost": 0.00171,
+      "upstream_inference_completions_cost": 0.003
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795700191-s6koE6xiWAnep7uPhvmd",
+  "elapsed_s": 3.18,
+  "created_utc": "2026-11-26T13:36:34+00:00"
+}

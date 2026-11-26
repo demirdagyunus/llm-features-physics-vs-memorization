@@ -1,0 +1,58 @@
+{
+  "condition": "L2",
+  "gen_seed": 105,
+  "prompt_sha256": "3243fe8005251237af92a2d17624fbe1b3739b73cf3ecb6b699e8bff134be0d8",
+  "model": "deepseek/deepseek-chat-v3-0324",
+  "request": {
+    "model": "deepseek/deepseek-chat-v3-0324",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced manufacturing and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the process records of a CNC milling machine, whether the machine will fail in the next operation. Very little labelled data is available.\n\nColumns:\n  type_ord        product quality variant (1 = low, 2 = medium, 3 = high)\n  air_temp_K      ambient air temperature [K]\n  process_temp_K  process temperature [K]\n  rpm             spindle rotational speed [rev/min]\n  torque_Nm       spindle torque [Nm]\n  tool_wear_min   total usage time of the cutting tool [min]\n\n10 rows from the training data (failure = 1 means the machine failed):\n  type_ord  air_temp_K  process_temp_K       rpm  torque_Nm  tool_wear_min   failure\n         1       297.3           308.5    1456.0       54.2          179.0         0\n         1       298.4           308.3    1433.0       62.3           20.0         1\n         1       303.0           311.3    1365.0       56.2          146.0         1\n         1       302.3           310.9    1377.0       46.8          166.0         1\n         1       296.9           307.8    1400.0       57.1          202.0         1\n         1       301.0           310.9    1570.0       34.0          192.0         0\n         3       298.8           309.9    1439.0       45.2           40.0         1\n         1       297.4           308.3    1366.0       45.5           11.0         0\n         1       297.0           308.3    1399.0       59.0          135.0         0\n         2       300.5           311.6    1658.0       30.4          170.0         0\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal operations.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 105
+  },
+  "response": "```json\n[\n    {\"name\": \"temp_diff\", \"formula\": \"process_temp_K - air_temp_K\", \"reason\": \"Difference between process and ambient temperature may indicate overheating.\"},\n    {\"name\": \"torque_rpm_ratio\", \"formula\": \"torque_Nm / rpm\", \"reason\": \"Ratio of torque to RPM may indicate abnormal load conditions.\"},\n    {\"name\": \"tool_wear_sqrt\", \"formula\": \"sqrt(tool_wear_min)\", \"reason\": \"Square root of tool wear may better capture nonlinear degradation effects.\"},\n    {\"name\": \"high_temp_flag\", \"formula\": \"(process_temp_K > 310) * (type_ord < 3)\", \"reason\": \"High process temp combined with lower quality variant may increase failure risk.\"},\n    {\"name\": \"torque_times_rpm\", \"formula\": \"torque_Nm * rpm\", \"reason\": \"Product of torque and RPM may indicate power-related stress.\"},\n    {\"name\": \"wear_temp_interaction\", \"formula\": \"tool_wear_min * temp_diff\", \"reason\": \"Interaction between tool wear and temperature difference may reveal combined effects.\"},\n    {\"name\": \"rpm_deviation\", \"formula\": \"Abs(rpm - 1500)\", \"reason\": \"Absolute deviation from typical RPM (1500) may indicate instability.\"},\n    {\"name\": \"critical_wear_flag\", \"formula\": \"(tool_wear_min > 150) * (type_ord == 1)\", \"reason\": \"High tool wear with lowest quality variant may signal impending failure.\"}\n]\n```",
+  "finish_reason": "stop",
+  "returned_model": "deepseek/deepseek-chat-v3-0324",
+  "provider": "Featherless",
+  "usage": {
+    "prompt_tokens": 683,
+    "completion_tokens": 342,
+    "total_tokens": 1025,
+    "cost": 0.00158075,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00158075,
+      "upstream_inference_prompt_cost": 0.000683,
+      "upstream_inference_completions_cost": 0.00089775
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795692994-jUyl43BcmqinAWqOdvOx",
+  "elapsed_s": 11.05,
+  "created_utc": "2026-11-26T11:36:44+00:00"
+}

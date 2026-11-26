@@ -1,0 +1,58 @@
+{
+  "condition": "e9-L2",
+  "gen_seed": 104,
+  "prompt_sha256": "a61da0c2303e2d35fcb60200ffddde649033535d24397bdca9fc1306592af84b",
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "request": {
+    "model": "qwen/qwen-2.5-coder-32b-instruct",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced aircraft propulsion and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from instantaneous engine sensor readings of a commercial turbofan engine, whether the engine is near failure (within its last few cycles). Very little labelled data is available.\n\nColumns:\n  T24_R         total temperature at low-pressure compressor (LPC) outlet [degR]\n  T30_R         total temperature at high-pressure compressor (HPC) outlet [degR]\n  T50_R         total temperature at low-pressure turbine (LPT) outlet [degR]\n  P30_psia      total pressure at high-pressure compressor (HPC) outlet [psia]\n  Nf_rpm        physical fan speed [rev/min]\n  Nc_rpm        physical core speed [rev/min]\n  Ps30_psia     static pressure at high-pressure compressor (HPC) outlet [psia]\n  phi_pps_psi   ratio of fuel flow to Ps30 [pps/psi]\n\n10 rows from the training data (failure = 1 means the engine is near failure):\n       T24_R       T30_R       T50_R    P30_psia      Nf_rpm      Nc_rpm   Ps30_psia  phi_pps_psi     failure\n      642.32     1599.58     1419.51      552.87     2388.18     9095.75       47.64       520.89           0\n      642.41     1585.02     1394.96      554.63     2388.06     9058.31       47.16       522.43           0\n      644.02     1597.34     1430.78      551.02     2388.26     9056.11       48.35       518.83           1\n      642.02     1597.42     1409.56      552.98     2388.12     9054.93       47.67       521.94           0\n      643.84     1601.44     1426.63      551.22     2388.32     9024.42       48.09       519.19           1\n      642.47     1589.46     1406.96      553.69     2388.04     9057.46       47.41       522.26           0\n      643.93     1595.92     1422.20      551.66     2388.31     9064.58       48.12       520.14           1\n      643.52     1598.52     1420.29      551.27     2388.25     9046.30       48.08       520.06           1\n      642.41     1594.89     1404.82      553.57     2388.10     9063.32       47.56       521.69           0\n      643.42     1603.95     1429.48      551.77     2388.12     9166.16       47.96       520.55           1\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate near-failure states from normal operation.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 104
+  },
+  "response": "[\n  {\"name\": \"temp_ratio_HPC_LPC\", \"formula\": \"T30_R / T24_R\", \"reason\": \"High pressure compressor outlet temperature relative to low pressure compressor outlet can indicate stress on the engine.\"},\n  {\"name\": \"pressure_ratio_HPC_LPC\", \"formula\": \"P30_psia / Ps30_psia\", \"reason\": \"Ratio of total pressure to static pressure at HPC outlet can signal inefficiency leading to potential failure.\"},\n  {\"name\": \"fuel_efficiency\", \"formula\": \"phi_pps_psi\", \"reason\": \"Direct measure of fuel efficiency; lower values may indicate issues as the engine consumes more fuel per unit pressure.\"},\n  {\"name\": \"speed_ratio_core_fan\", \"formula\": \"Nc_rpm / Nf_rpm\", \"reason\": \"Core to fan speed ratio can indicate internal mechanical health of the engine.\"},\n  {\"name\": \"temp_diff_LPT_LPC\", \"formula\": \"T50_R - T24_R\", \"reason\": \"Temperature difference between LPT outlet and LPC outlet can reflect overall engine thermal management issues.\"},\n  {\"name\": \"temp_diff_HPC_LPC\", \"formula\": \"T30_R - T24_R\", \"reason\": \"Temperature difference between HPC outlet and LPC outlet highlights heat generation and distribution within the engine.\"},\n  {\"name\": \"high_temp_alert\", \"formula\": \"(T30_R > 1600) * (T50_R > 1400)\", \"reason\": \"Binary indicator for excessively high temperatures at critical points which could precede failure.\"},\n  {\"name\": \"low_pressure_alert\", \"formula\": \"(P30_psia < 550) * (Ps30_psia < 47)\", \"reason\": \"Binary indicator for unusually low pressures at key locations, suggesting potential blockages or inefficiencies.\"}\n]",
+  "finish_reason": "stop",
+  "returned_model": "qwen/qwen-2.5-coder-32b-instruct",
+  "provider": "Cloudflare",
+  "usage": {
+    "prompt_tokens": 1246,
+    "completion_tokens": 400,
+    "total_tokens": 1646,
+    "cost": 0.00122236,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00122236,
+      "upstream_inference_prompt_cost": 0.00082236,
+      "upstream_inference_completions_cost": 0.0004
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795705927-je4najcKTp7B06H04JdV",
+  "elapsed_s": 12.64,
+  "created_utc": "2026-11-26T15:12:19+00:00"
+}

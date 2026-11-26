@@ -1,0 +1,35 @@
+{
+ "model": "anthropic/claude-sonnet-4.5",
+ "file": "twin",
+ "test": "feature",
+ "i": 6424,
+ "truth": [
+  "6424,L53603,L,301.2,311.1,1874,24.8,101,0,0,0,0,0,0"
+ ],
+ "user": "Here are rows of a CSV file:\n\nUDI,Product ID,Type,Air temperature [K],Process temperature [K],Rotational speed [rpm],Torque [Nm],Tool wear [min],Machine failure,TWF,HDF,PWF,OSF,RNF\n1176,L48355,L,298.7,307.7,1790,25.7,144,0,0,0,0,0,0\n1431,L48610,L,299.8,308.4,1607,30.3,129,0,0,0,0,0,0\n2325,L49504,L,298.0,307.6,1510,36.6,45,0,0,0,0,0,0\n2559,L49738,L,297.1,306.7,1377,49.6,21,0,0,0,0,0,0\n2652,H32065,H,297.4,307.0,1504,37.5,36,0,0,0,0,0,0\n3597,L50776,L,297.4,305.3,1632,33.5,52,0,0,0,0,0,0\n7036,M21895,M,302.2,312.9,1440,42.8,162,0,0,0,0,0,0\n7449,M22308,M,301.0,310.9,1313,50.6,144,0,0,0,0,0,0\n7807,L54986,L,299.7,309.7,1561,46.3,199,0,0,0,0,0,0\n7981,M22840,M,301.2,312.0,1435,45.0,205,0,0,0,0,0,0\n\nIn the following row of the same file the value of 'Rotational speed [rpm]' is replaced by '?':\n6424,L53603,L,301.2,311.1,?,24.8,101,0,0,0,0,0,0\n\nReply with the missing value only.",
+ "request": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an autocomplete engine for CSV files. Reply with CSV text only, no explanations."
+   },
+   {
+    "role": "user",
+    "content": "Here are rows of a CSV file:\n\nUDI,Product ID,Type,Air temperature [K],Process temperature [K],Rotational speed [rpm],Torque [Nm],Tool wear [min],Machine failure,TWF,HDF,PWF,OSF,RNF\n1176,L48355,L,298.7,307.7,1790,25.7,144,0,0,0,0,0,0\n1431,L48610,L,299.8,308.4,1607,30.3,129,0,0,0,0,0,0\n2325,L49504,L,298.0,307.6,1510,36.6,45,0,0,0,0,0,0\n2559,L49738,L,297.1,306.7,1377,49.6,21,0,0,0,0,0,0\n2652,H32065,H,297.4,307.0,1504,37.5,36,0,0,0,0,0,0\n3597,L50776,L,297.4,305.3,1632,33.5,52,0,0,0,0,0,0\n7036,M21895,M,302.2,312.9,1440,42.8,162,0,0,0,0,0,0\n7449,M22308,M,301.0,310.9,1313,50.6,144,0,0,0,0,0,0\n7807,L54986,L,299.7,309.7,1561,46.3,199,0,0,0,0,0,0\n7981,M22840,M,301.2,312.0,1435,45.0,205,0,0,0,0,0,0\n\nIn the following row of the same file the value of 'Rotational speed [rpm]' is replaced by '?':\n6424,L53603,L,301.2,311.1,?,24.8,101,0,0,0,0,0,0\n\nReply with the missing value only."
+   }
+  ],
+  "temperature": 0,
+  "max_tokens": 600,
+  "provider": {
+   "require_parameters": true
+  },
+  "usage": {
+   "include": true
+  }
+ },
+ "response": "1821",
+ "provider": "Claude Platform on AWS",
+ "returned_model": "anthropic/claude-sonnet-4.5",
+ "created_utc": "2026-11-26T13:12:42+00:00"
+}

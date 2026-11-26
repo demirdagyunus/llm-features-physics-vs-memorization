@@ -1,0 +1,36 @@
+{
+ "condition": "L3b",
+ "gen_seed": 105,
+ "system": "You are a data scientist.",
+ "user": "Binary classification problem. Columns: x1, x2, x3, x4, x5, x6. Target: y (0/1). Very little labelled data is available.\n\n10 rows from the training data:\n         x1         x2         x3         x4         x5         x6          y\n      11.43     543.21     563.67   18026.09    1374.23     845.23          0\n      11.43     545.22     563.30   17741.34    1579.61      94.44          1\n      11.43     553.62     568.79   16899.46    1424.94     689.40          1\n      11.43     552.34     568.05   17048.03    1186.61     783.84          1\n      11.43     542.48     562.39   17332.78    1447.76     953.83          1\n      11.43     549.97     568.05   19437.47     862.06     906.61          0\n      34.28     545.95     566.23   17815.62    1146.04     188.88          1\n      11.43     543.39     563.30   16911.84    1153.64      51.94          0\n      11.43     542.66     563.30   17320.40    1495.94     637.46          0\n      22.85     549.05     569.33   20526.96     770.79     802.73          0\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate y = 1 from y = 0.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]",
+ "row_indices": [
+  8679,
+  168,
+  4611,
+  3760,
+  1162,
+  6160,
+  1437,
+  9024,
+  1222,
+  7662
+ ],
+ "row_failures": 5,
+ "column_map": {
+  "type_ord": "x1",
+  "air_temp_K": "x2",
+  "process_temp_K": "x3",
+  "rpm": "x4",
+  "torque_Nm": "x5",
+  "tool_wear_min": "x6"
+ },
+ "scale": {
+  "type_ord": 11.425220440848651,
+  "air_temp_K": 1.827130850234901,
+  "process_temp_K": 1.827130850234901,
+  "rpm": 12.380555679391453,
+  "torque_Nm": 25.35483221893576,
+  "tool_wear_min": 4.721946353637468
+ },
+ "sha256": "ed5eb768ec141681c6b7cc9d3cb19324224a9eed907856e340bf2ba5cf86948a"
+}

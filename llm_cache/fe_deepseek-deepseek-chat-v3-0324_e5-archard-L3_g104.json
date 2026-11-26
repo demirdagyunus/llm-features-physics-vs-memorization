@@ -1,0 +1,58 @@
+{
+  "condition": "e5-archard-L3",
+  "gen_seed": 104,
+  "prompt_sha256": "88108f0543058d1834f7a742fefecb48b20e6bff6a581842f00afd11970e90f3",
+  "model": "deepseek/deepseek-chat-v3-0324",
+  "request": {
+    "model": "deepseek/deepseek-chat-v3-0324",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a data scientist."
+      },
+      {
+        "role": "user",
+        "content": "Binary classification problem. Columns: x1, x2, x3, x4, x5, x6. Target: y (0/1). Very little labelled data is available.\n\n10 rows from the training data:\n         x1         x2         x3         x4         x5         x6          y\n          1       2368       0.23        764       60.6         43          0\n          3       1981       1.14        634         49         59          0\n          2       2442          3       1408         67         63          1\n          1        937       2.27        767       49.8         21          0\n          1       3260       2.23       1717       62.9         40          1\n          2       1219        2.7       1720       51.7         56          0\n          3       3058       2.67        670       62.6         67          1\n          1       4706        2.6       1507       50.1         42          1\n          2       1918       1.94       1941       68.2         61          0\n          2       3805       2.89        675       63.7         35          1\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate y = 1 from y = 0.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 104
+  },
+  "response": "```json\n[\n    {\"name\": \"x3_x4_ratio\", \"formula\": \"x3 / x4\", \"reason\": \"Ratio of x3 to x4 may capture interaction effects between these features.\"},\n    {\"name\": \"x1_x5_interaction\", \"formula\": \"x1 * x5\", \"reason\": \"Interaction between categorical x1 and continuous x5 could be informative.\"},\n    {\"name\": \"x2_log\", \"formula\": \"log(x2)\", \"reason\": \"Log transform of x2 may handle skew and reveal non-linear patterns.\"},\n    {\"name\": \"x6_gt_x5\", \"formula\": \"(x6 > x5)\", \"reason\": \"Binary flag indicating if x6 exceeds x5, which may separate classes.\"},\n    {\"name\": \"sqrt_x4_x6\", \"formula\": \"sqrt(x4 * x6)\", \"reason\": \"Geometric mean-like feature combining x4 and x6.\"},\n    {\"name\": \"x3_high_flag\", \"formula\": \"(x3 > 2)\", \"reason\": \"Binary flag for high x3 values, which may correlate with y=1.\"},\n    {\"name\": \"x2_x5_sum\", \"formula\": \"x2 + x5\", \"reason\": \"Simple sum of x2 and x5 to capture additive effects.\"},\n    {\"name\": \"max_x3_x6\", \"formula\": \"Max(x3, x6)\", \"reason\": \"Maximum of x3 and x6 to highlight dominant values.\"}\n]\n```",
+  "finish_reason": "stop",
+  "returned_model": "deepseek/deepseek-chat-v3-0324",
+  "provider": "Featherless",
+  "usage": {
+    "prompt_tokens": 528,
+    "completion_tokens": 335,
+    "total_tokens": 863,
+    "cost": 0.001407375,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.001407375,
+      "upstream_inference_prompt_cost": 0.000528,
+      "upstream_inference_completions_cost": 0.000879375
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795695266-JtBbeFQpiTMsCqrclnNW",
+  "elapsed_s": 15.83,
+  "created_utc": "2026-11-26T12:14:41+00:00"
+}

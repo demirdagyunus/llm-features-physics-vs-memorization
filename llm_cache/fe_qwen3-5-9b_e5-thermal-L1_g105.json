@@ -1,0 +1,44 @@
+{
+  "model": "qwen3.5:9b",
+  "model_digest": "6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7",
+  "parameter_size": "9.7B",
+  "quantization": "Q4_K_M",
+  "condition": "e5-thermal-L1",
+  "gen_seed": 105,
+  "prompt_sha256": "527c98451968c618328c23af8ba22a9d1930fdda89abdd375765f7e77b74c6e7",
+  "options": {
+    "temperature": 0.7,
+    "seed": 105,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "qwen3.5:9b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced machine-tool design and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the records of precision machine spindles, whether the spindle will fail during the next run. Very little labelled data is available.\n\nColumns:\n  material        shaft material (1 = carbon steel, 2 = stainless steel, 3 = aluminium alloy)\n  length_mm       free length of the shaft between its bearings [mm]\n  op_temp_C       shaft operating temperature [degC]\n  amb_temp_C      ambient (housing) temperature [degC]\n  clearance_um    axial clearance at assembly, cold [micrometres]\n  speed_rpm       spindle speed [rev/min]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal runs.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 105,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "[\n  {\n    \"name\": \"thermal_differential\",\n    \"formula\": \"op_temp_C - amb_temp_C\",\n    \"reason\": \"Captures the internal heating load which drives thermal expansion and clearance changes affecting stability.\"\n  },\n  {\n    \"name\": \"thermal_expansion_risk\",\n    \"formula\": \"(op_temp_C - amb_temp_C) ** 2\",\n    \"reason\": \"Emphasizes extreme temperature differences that may cause non-linear growth in shaft distortion or bearing preload loss.\"\n  },\n  {\n    \"name\": \"shear_stress_proxy\",\n    \"formula\": \"speed_rpm * length_mm / (clearance_um + 0.1)\",\n    \"reason\": \"Approximates the mechanical stress on the spindle by combining rotational speed, shaft flexibility (length), and tightness of fit (clearance).\"\n  },\n  {\n    \"name\": \"material_density_proxy\",\n    \"formula\": \"material == 3\",\n    \"reason\": \"Identifies aluminium alloy spindles which have lower stiffness and higher thermal expansion coefficients compared to steel.\"\n  },\n  {\n    \"name\": \"stiffness_ratio\",\n    \"formula\": \"length_mm ** 2 / (op_temp_C + 1)\",\n    \"reason\": \"Reflects how shaft flexibility increases with length and decreases as operating temperature raises the material modulus.\"\n  },\n  {\n    \"name\": \"thermal_clearance_gap\",\n    \"formula\": \"(op_temp_C - amb_temp_C) * (clearance_um < 20)\",\n    \"reason\": \"Flags scenarios with both high thermal differential and initially tight clearance, a common precursor to seizure or failure.\"\n  },\n  {\n    \"name\": \"speed_clearance_interaction\",\n    \"formula\": \"speed_rpm / (clearance_um + 1)\",\n    \"reason\": \"Highlights high-speed operation on spindles with minimal axial clearance, increasing the risk of contact friction and wear.\"\n  }\n]",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 418,
+  "eval_count": 436,
+  "elapsed_s": 22.28,
+  "created_utc": "2026-11-26T12:08:38+00:00"
+}

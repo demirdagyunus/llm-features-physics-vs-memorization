@@ -1,0 +1,57 @@
+{
+  "condition": "L1",
+  "gen_seed": 105,
+  "prompt_sha256": "61f28dfc1de1e435444ca688100ee9dbe3e26c206b641f85b38b18082a9addeb",
+  "model": "anthropic/claude-sonnet-4.5",
+  "request": {
+    "model": "anthropic/claude-sonnet-4.5",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced manufacturing and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the process records of a CNC milling machine, whether the machine will fail in the next operation. Very little labelled data is available.\n\nColumns:\n  type_ord        product quality variant (1 = low, 2 = medium, 3 = high)\n  air_temp_K      ambient air temperature [K]\n  process_temp_K  process temperature [K]\n  rpm             spindle rotational speed [rev/min]\n  torque_Nm       spindle torque [Nm]\n  tool_wear_min   total usage time of the cutting tool [min]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal operations.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    }
+  },
+  "response": "```json\n[\n  {\n    \"name\": \"power_kW\",\n    \"formula\": \"torque_Nm * rpm * 2 * 3.14159 / 60000\",\n    \"reason\": \"Mechanical power is a direct indicator of machine stress and energy consumption that can signal overload conditions leading to failure.\"\n  },\n  {\n    \"name\": \"temp_delta_K\",\n    \"formula\": \"process_temp_K - air_temp_K\",\n    \"reason\": \"Temperature rise indicates heat generation from friction or inefficient cutting, which correlates with tool wear and thermal stress failures.\"\n  },\n  {\n    \"name\": \"specific_cutting_pressure\",\n    \"formula\": \"torque_Nm / (rpm + 1)\",\n    \"reason\": \"High torque at low speed indicates difficult cutting conditions or tool dulling that can lead to tool breakage or motor overload.\"\n  },\n  {\n    \"name\": \"wear_power_interaction\",\n    \"formula\": \"tool_wear_min * torque_Nm * rpm / 1000\",\n    \"reason\": \"Combines wear state with current load to capture the compounding risk of operating a worn tool under high stress.\"\n  },\n  {\n    \"name\": \"thermal_load_index\",\n    \"formula\": \"process_temp_K * torque_Nm / (air_temp_K + 273)\",\n    \"reason\": \"Captures the combined thermal and mechanical stress normalized by ambient conditions, indicating overall machine strain.\"\n  },\n  {\n    \"name\": \"extreme_wear_flag\",\n    \"formula\": \"(tool_wear_min > 200) * (torque_Nm > 40)\",\n    \"reason\": \"Identifies high-risk operating regime where excessive tool wear combined with high torque dramatically increases failure probability.\"\n  },\n  {\n    \"name\": \"cutting_efficiency\",\n    \"formula\": \"rpm / (torque_Nm + 0.1)\",\n    \"reason\": \"Low efficiency (low speed with high torque) suggests problematic cutting conditions like tool dulling or material hardness issues.\"\n  },\n  {\n    \"name\": \"quality_adjusted_load\",\n    \"formula\": \"type_ord * torque_Nm * sqrt(tool_wear_min + 1)\",\n    \"reason\": \"Higher quality products may require tighter tolerances and more aggressive cutting, making worn-tool failures more critical and detectable.\"\n  }\n]\n```",
+  "finish_reason": "stop",
+  "returned_model": "anthropic/claude-sonnet-4.5",
+  "provider": "Claude Platform on AWS",
+  "usage": {
+    "prompt_tokens": 432,
+    "completion_tokens": 573,
+    "total_tokens": 1005,
+    "cost": 0.009891,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.009891,
+      "upstream_inference_prompt_cost": 0.001296,
+      "upstream_inference_completions_cost": 0.008595
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795693352-2ATo3Qt1eDzI7AUauRI7",
+  "elapsed_s": 11.77,
+  "created_utc": "2026-11-26T11:42:43+00:00"
+}

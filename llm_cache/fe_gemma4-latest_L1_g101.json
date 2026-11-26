@@ -1,0 +1,44 @@
+{
+  "model": "gemma4:latest",
+  "model_digest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb",
+  "parameter_size": "8.0B",
+  "quantization": "Q4_K_M",
+  "condition": "L1",
+  "gen_seed": 101,
+  "prompt_sha256": "61f28dfc1de1e435444ca688100ee9dbe3e26c206b641f85b38b18082a9addeb",
+  "options": {
+    "temperature": 0.7,
+    "seed": 101,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "gemma4:latest",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced manufacturing and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the process records of a CNC milling machine, whether the machine will fail in the next operation. Very little labelled data is available.\n\nColumns:\n  type_ord        product quality variant (1 = low, 2 = medium, 3 = high)\n  air_temp_K      ambient air temperature [K]\n  process_temp_K  process temperature [K]\n  rpm             spindle rotational speed [rev/min]\n  torque_Nm       spindle torque [Nm]\n  tool_wear_min   total usage time of the cutting tool [min]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal operations.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 101,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "```json\n[\n  {\n    \"name\": \"Torque Efficiency Indicator\",\n    \"formula\": \"(torque_Nm / rpm) * (1 / (1 + tool_wear_min / 100))\",\n    \"reason\": \"This feature combines torque and speed, penalizing high usage time to estimate instantaneous work load efficiency.\"\n  },\n  {\n    \"name\": \"Temperature Differential Stress\",\n    \"formula\": \"Abs(process_temp_K - air_temp_K) * (1 + (rpm / 1000))\",\n    \"reason\": \"It captures the magnitude of the temperature difference, scaling it by speed to estimate thermal stress.\"\n  },\n  {\n    \"name\": \"High Wear Speed Interaction\",\n    \"formula\": \"(tool_wear_min > 10) * (rpm / 500)\",\n    \"reason\": \"This feature flags and scales operations where tool wear exceeds a threshold, suggesting potential failure points.\"\n  },\n  {\n    \"name\": \"Low Quality High Load Indicator\",\n    \"formula\": \"(type_ord == 1) * (torque_Nm / 100) * (1 / (1 + process_temp_K / 500))\",\n    \"reason\": \"It flags low-quality runs combined with high torque relative to process temperature, indicating stress on weaker materials/settings.\"\n  },\n  {\n    \"name\": \"Speed/Torque Ratio Indicator\",\n    \"formula\": \"rpm / (torque_Nm + 1)\",\n    \"reason\": \"A fundamental ratio that indicates how much rotational speed is achieved for a given resistive torque.\"\n  },\n  {\n    \"name\": \"Relative Temperature Change\",\n    \"formula\": \"log(process_temp_K + 1) / log(air_temp_K + 1)\",\n    \"reason\": \"This ratio normalizes the process temperature change relative to the ambient temperature, useful for monitoring cooling system effectiveness.\"\n  },\n  {\n    \"name\": \"Wear Acceleration Factor\",\n    \"formula\": \"sqrt(1 + tool_wear_min)\",\n    \"reason\": \"A monotonically increasing factor based on tool wear, capturing the cumulative effect of usage time in a non-linear manner.\"\n  },\n  {\n    \"name\": \"Process Parameter Window Check\",\n    \"formula\": \"(rpm > 1500) * (torque_Nm > 50) * (type_ord > 2)\",\n    \"reason\": \"This creates a binary feature that is 1 only when all three parameters (high speed, high torque, high quality setting) are met, indicating a specific high-stress operational regime.\"\n  }\n]\n```",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 413,
+  "eval_count": 596,
+  "elapsed_s": 18.59,
+  "created_utc": "2026-11-25T14:52:11+00:00"
+}

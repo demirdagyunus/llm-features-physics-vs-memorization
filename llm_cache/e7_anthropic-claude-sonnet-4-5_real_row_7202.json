@@ -1,0 +1,35 @@
+{
+ "model": "anthropic/claude-sonnet-4.5",
+ "file": "real",
+ "test": "row",
+ "i": 7202,
+ "truth": [
+  "7202,L54381,L,300.0,309.8,1474,40.6,78,0,0,0,0,0,0"
+ ],
+ "user": "Here are consecutive rows of a CSV file:\n\nUDI,Product ID,Type,Air temperature [K],Process temperature [K],Rotational speed [rpm],Torque [Nm],Tool wear [min],Machine failure,TWF,HDF,PWF,OSF,RNF\n7192,L54371,L,300.3,310.3,1629,34.1,52,0,0,0,0,0,0\n7193,M22052,M,300.2,310.2,1429,43.8,54,0,0,0,0,0,0\n7194,L54373,L,300.1,310.1,1306,64.7,57,0,0,0,0,0,0\n7195,L54374,L,300.1,310.1,1380,52.6,59,0,0,0,0,0,0\n7196,M22055,M,300.1,310.1,1443,49.3,61,0,0,0,0,0,0\n7197,H36610,H,300.1,310.1,1426,42.7,64,0,0,0,0,0,0\n7198,L54377,L,300.0,310,1486,41.8,69,0,0,0,0,0,0\n7199,M22058,M,300.0,309.9,1530,34.5,71,0,0,0,0,0,0\n7200,L54379,L,300.0,309.9,1507,41.4,74,0,0,0,0,0,0\n7201,L54380,L,300.0,309.9,1608,33.4,76,0,0,0,0,0,0\n\nWrite the next row exactly, in the same format.",
+ "request": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an autocomplete engine for CSV files. Reply with CSV text only, no explanations."
+   },
+   {
+    "role": "user",
+    "content": "Here are consecutive rows of a CSV file:\n\nUDI,Product ID,Type,Air temperature [K],Process temperature [K],Rotational speed [rpm],Torque [Nm],Tool wear [min],Machine failure,TWF,HDF,PWF,OSF,RNF\n7192,L54371,L,300.3,310.3,1629,34.1,52,0,0,0,0,0,0\n7193,M22052,M,300.2,310.2,1429,43.8,54,0,0,0,0,0,0\n7194,L54373,L,300.1,310.1,1306,64.7,57,0,0,0,0,0,0\n7195,L54374,L,300.1,310.1,1380,52.6,59,0,0,0,0,0,0\n7196,M22055,M,300.1,310.1,1443,49.3,61,0,0,0,0,0,0\n7197,H36610,H,300.1,310.1,1426,42.7,64,0,0,0,0,0,0\n7198,L54377,L,300.0,310,1486,41.8,69,0,0,0,0,0,0\n7199,M22058,M,300.0,309.9,1530,34.5,71,0,0,0,0,0,0\n7200,L54379,L,300.0,309.9,1507,41.4,74,0,0,0,0,0,0\n7201,L54380,L,300.0,309.9,1608,33.4,76,0,0,0,0,0,0\n\nWrite the next row exactly, in the same format."
+   }
+  ],
+  "temperature": 0,
+  "max_tokens": 600,
+  "provider": {
+   "require_parameters": true
+  },
+  "usage": {
+   "include": true
+  }
+ },
+ "response": "7202,M22061,M,300.0,309.9,1496,39.7,78,0,0,0,0,0,0",
+ "provider": "Claude Platform on AWS",
+ "returned_model": "anthropic/claude-sonnet-4.5",
+ "created_utc": "2026-11-26T13:10:10+00:00"
+}

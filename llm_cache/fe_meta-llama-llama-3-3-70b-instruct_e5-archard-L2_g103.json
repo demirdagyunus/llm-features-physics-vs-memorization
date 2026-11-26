@@ -1,0 +1,58 @@
+{
+  "condition": "e5-archard-L2",
+  "gen_seed": 103,
+  "prompt_sha256": "1218b20c5db11d2e182d0826d1a3a2280368b2ad5febd5760a960c49ba91048f",
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "request": {
+    "model": "meta-llama/llama-3.3-70b-instruct",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced tribology and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the records of a plain-bearing (bushing) test rig, whether the bushing will fail at the next inspection. Very little labelled data is available.\n\nColumns:\n  grade           bushing material grade (1 = soft bronze, 2 = hard bronze, 3 = hardened steel)\n  load_N          normal contact load on the bushing [N]\n  speed_m_s       sliding speed at the contact [m/s]\n  runtime_h       operating time since the bushing was installed [h]\n  oil_temp_C      lubricant temperature [degC]\n  humidity_pct    ambient relative humidity [%]\n\n10 rows from the training data (failure = 1 means a failure occurred):\n      grade     load_N  speed_m_s  runtime_h  oil_temp_C  humidity_pct    failure\n          2       1178       1.74       1789          47            66          0\n          3       1404       0.39       1843        41.8            23          0\n          3       3529       2.07         49        41.9            29          0\n          1       3798       2.81       1088        64.9            80          1\n          2       3111       2.72        438          44            46          0\n          1       3600       2.59       1813        57.6            72          1\n          1       3651       2.55        619          73            56          1\n          2       3442       2.03        989        69.1            51          1\n          2       1692       1.03       1187        63.5            79          0\n          1       2763        2.7         14        62.2            50          1\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal inspections.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 103
+  },
+  "response": "[\n  {\"name\": \"load_speed_product\", \"formula\": \"load_N * speed_m_s\", \"reason\": \"The product of load and speed can indicate the amount of energy transferred to the bushing, potentially contributing to wear and failure.\"},\n  {\"name\": \"temperature_humidity_interaction\", \"formula\": \"oil_temp_C * humidity_pct\", \"reason\": \"The interaction between temperature and humidity may affect the lubricant's properties and the bushing's performance.\"},\n  {\"name\": \"runtime_per_grade\", \"formula\": \"runtime_h / grade\", \"reason\": \"The operating time per grade may help account for differences in material properties and wear rates.\"},\n  {\"name\": \"speed_load_ratio\", \"formula\": \"speed_m_s / load_N\", \"reason\": \"The ratio of speed to load can indicate the bushing's operating conditions and potential stress.\"},\n  {\"name\": \"high_load_indicator\", \"formula\": \"(load_N > 3000) * 1\", \"reason\": \"A high load indicator can help identify potentially damaging operating conditions.\"},\n  {\"name\": \"high_speed_indicator\", \"formula\": \"(speed_m_s > 2.5) * 1\", \"reason\": \"A high speed indicator can help identify potentially damaging operating conditions.\"},\n  {\"name\": \"oil_temp_above_60\", \"formula\": \"(oil_temp_C > 60) * 1\", \"reason\": \"Operating above 60°C may indicate increased wear or degradation of the lubricant.\"},\n  {\"name\": \"grade_load_product\", \"formula\": \"grade * load_N\", \"reason\": \"The product of grade and load can help account for the material's strength and the applied stress.\"]\n]",
+  "finish_reason": "stop",
+  "returned_model": "meta-llama/llama-3.3-70b-instruct",
+  "provider": "CoreWeave",
+  "usage": {
+    "prompt_tokens": 713,
+    "completion_tokens": 347,
+    "total_tokens": 1060,
+    "cost": 0.0007526,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 192,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0007526,
+      "upstream_inference_prompt_cost": 0.00050623,
+      "upstream_inference_completions_cost": 0.00024637
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795694956-mLVbbajLI3euJoMvyay1",
+  "elapsed_s": 4.11,
+  "created_utc": "2026-11-26T12:09:20+00:00"
+}

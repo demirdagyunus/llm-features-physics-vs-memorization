@@ -1,0 +1,58 @@
+{
+  "condition": "e5-thermal-L1",
+  "gen_seed": 102,
+  "prompt_sha256": "527c98451968c618328c23af8ba22a9d1930fdda89abdd375765f7e77b74c6e7",
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "request": {
+    "model": "qwen/qwen-2.5-coder-32b-instruct",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced machine-tool design and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the records of precision machine spindles, whether the spindle will fail during the next run. Very little labelled data is available.\n\nColumns:\n  material        shaft material (1 = carbon steel, 2 = stainless steel, 3 = aluminium alloy)\n  length_mm       free length of the shaft between its bearings [mm]\n  op_temp_C       shaft operating temperature [degC]\n  amb_temp_C      ambient (housing) temperature [degC]\n  clearance_um    axial clearance at assembly, cold [micrometres]\n  speed_rpm       spindle speed [rev/min]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal runs.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 102
+  },
+  "response": "[\n  {\"name\": \"temp_diff\", \"formula\": \"op_temp_C - amb_temp_C\", \"reason\": \"Difference in operating and ambient temperatures can indicate heat buildup.\"},\n  {\"name\": \"speed_squared\", \"formula\": \"speed_rpm **2\", \"reason\": \"Higher rotational speeds may correlate with increased wear and tear, squared to amplify differences.\"},\n  {\"name\": \"clearance_ratio\", \"formula\": \"clearance_um / length_mm\", \"reason\": \"Ratio of axial clearance to shaft length provides insight into potential misalignment issues.\"},\n  {\"name\": \"material_effect\", \"formula\": \"material * op_temp_C\",reason: \"Different materials have varying thermal expansion coefficients, affecting operation under different temperatures.\"},\n  {\"name\": \"temp_ratio\", \"formula\": \"op_temp_C / amb_temp_C\", \"reason\": \"Ratio of operating to ambient temperature helps identify unusual heating patterns.\"},\n  {\"name\": \"speed_cubed\", \"formula\": \"speed_rpm **3\", \"reason\": \"Cubing the speed amplifies the effect of high-speed operation on potential failure.\"},\n  {\"name\": \"thermal_stress\", \"formula\": \"Abs(op_temp_C - amb_temp_C) * speed_rpm\", \"reason\": \"Absolute difference in temperatures multiplied by speed indicates thermal stress on the spindle.\"},\n  {\"name\": \"overheat_flag\", \"formula\": \"(op_temp_C > 75) *1\", \"reason\": \"Flag indicating if the spindle exceeds a critical temperature threshold.\"}\n]",
+  "finish_reason": "stop",
+  "returned_model": "qwen/qwen-2.5-coder-32b-instruct",
+  "provider": "Cloudflare",
+  "usage": {
+    "prompt_tokens": 402,
+    "completion_tokens": 314,
+    "total_tokens": 716,
+    "cost": 0.00057932,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00057932,
+      "upstream_inference_prompt_cost": 0.00026532,
+      "upstream_inference_completions_cost": 0.000314
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795694629-o8VIpEQfzZybWeT88fyA",
+  "elapsed_s": 9.93,
+  "created_utc": "2026-11-26T12:03:59+00:00"
+}

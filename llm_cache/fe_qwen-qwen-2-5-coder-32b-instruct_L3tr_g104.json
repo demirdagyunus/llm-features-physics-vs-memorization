@@ -1,0 +1,58 @@
+{
+  "condition": "L3tr",
+  "gen_seed": 104,
+  "prompt_sha256": "3dadcb33ed5b48166dc59982a67eb9b82477c9c1b917d314e1acfb7f9c23700c",
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "request": {
+    "model": "qwen/qwen-2.5-coder-32b-instruct",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Bir veri bilimcisisin."
+      },
+      {
+        "role": "user",
+        "content": "İkili sınıflandırma problemi. Sütunlar: x1, x2, x3, x4, x5, x6. Hedef: y (0/1). Etiketli veri çok az.\n\nEğitim verisinden 10 satır:\n        x1        x2        x3        x4        x5        x6         y\n         1     297.8     308.3    1435.0      50.1     189.0         0\n         2     299.4     309.2    1470.0      44.4     135.0         0\n         1     301.0     310.5    1379.0      57.3     204.0         1\n         1     301.6     311.1    1408.0      44.4     106.0         0\n         1     300.8     310.7    1339.0      59.1     203.0         1\n         1     301.0     312.0    1447.0      36.8      31.0         0\n         1     302.3     310.9    1379.0      49.3      34.0         1\n         1     301.6     310.1    1362.0      55.8      70.0         1\n         1     300.9     312.2    1811.0      23.2      72.0         0\n         2     298.2     308.5    2678.0      10.7      86.0         1\n\nGörev: Bu sütunlardan türetilen, y = 1'i y = 0'dan ayırmaya yardım edecek EN FAZLA 8 yeni özellik öner.\n\nKurallar:\n- Yalnızca şu işlemleri kullan: + - * / ( ) log Abs sqrt Min Max, < ve > karşılaştırmaları ve **2 ya da **3 biçiminde yazılmış üsler\n- Yalnızca yukarıdaki sütun adlarını ve sayıları kullan\n- Her formül bir seferde tek bir satır için, o satırdaki değerlerden hesaplanır. Bir sütunun tamamına ait istatistik kullanma (ortalama ya da toplam yok, tek bir sütunun Min'i ya da Max'ı yok); Min ve Max iki ya da daha fazla değeri karşılaştırmalı, ör. Max(a, b)\n- (a > b) gibi bir karşılaştırma doğruysa 1, yanlışsa 0 verir; koşulları çarparak birleştir, ör. (a > 5) * (b < 3). if/else, and, or, ==, & ya da ?: yazma\n- Karekök için sqrt(...) kullan; **0.5 gibi başka üsler yazma\n- Yanıtın YALNIZCA bir JSON dizisi olsun, başka metin yazma:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"tek cümle\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 104
+  },
+  "response": "[\n    {\"name\": \"ratio_x1_x2\", \"formula\": \"x1 / x2\", \"reason\": \"x1 ile x2 arasındaki oran, x1'nin x2'ye göre büyüklüğünü gösterir.\"},\n    {\"name\": \"diff_x3_x4\", \"formula\": \"x3 - x4\", \"reason\": \"x3 ile x4 arasındaki fark, bu iki değişken arasındaki etkileşimi gösterir.\"},\n    {\"name\": \"log_x5\", \"formula\": \"log(x5)\", \"reason\": \"x5'in logaritması, büyük değerlerin etkisini azaltarak ölçeği normalleştirir.\"},\n    {\"name\": \"sqrt_x6\", \"formula\": \"sqrt(x6)\", \"reason\": \"x6'nın karekökü, küçük değerlerin etkisini arttırmaktadır.\"},\n    {\"name\": \"x4_over_x5\", \"formula\": \"x4 / x5\", \"reason\": \"x4 ile x5 arasındaki oran, x4'nin x5'e göre büyüklüğünü gösterir.\"},\n    {\"name\": \"is_x2_greater_than_300\", \"formula\": \"(x2 > 300)\", \"reason\": \"x2'nin 300'den büyük olup olmadığına dair ikili gösterge.\"},\n    {\"name\": \"min_x3_x4\", \"formula\": \"Min(x3, x4)\", \"reason\": \"x3 ve x4 arasında en düşük değeri seçer.\"},\n    {\"name\": \"max_x1_x6\", \"formula\": \"Max(x1, x6)\", \"reason\": \"x1 ve x6 arasında en yüksek değeri seçer.\"}\n]",
+  "finish_reason": "stop",
+  "returned_model": "qwen/qwen-2.5-coder-32b-instruct",
+  "provider": "Cloudflare",
+  "usage": {
+    "prompt_tokens": 859,
+    "completion_tokens": 371,
+    "total_tokens": 1230,
+    "cost": 0.00093794,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00093794,
+      "upstream_inference_prompt_cost": 0.00056694,
+      "upstream_inference_completions_cost": 0.000371
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795699501-ZkFj6dqxLdFQ6LSI0XY4",
+  "elapsed_s": 12.28,
+  "created_utc": "2026-11-26T13:25:13+00:00"
+}

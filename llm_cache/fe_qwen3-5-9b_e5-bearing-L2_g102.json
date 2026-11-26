@@ -1,0 +1,44 @@
+{
+  "model": "qwen3.5:9b",
+  "model_digest": "6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7",
+  "parameter_size": "9.7B",
+  "quantization": "Q4_K_M",
+  "condition": "e5-bearing-L2",
+  "gen_seed": 102,
+  "prompt_sha256": "8c041902f0eff34d439b49b6a225a9d9604b15d6ef649eb135233b5ff2777dd7",
+  "options": {
+    "temperature": 0.7,
+    "seed": 102,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "qwen3.5:9b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced rotating-equipment reliability engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the records of centrifugal pumps, whether the pump's rolling bearing will fail before the next service. Very little labelled data is available.\n\nColumns:\n  btype           bearing type (1 = ball bearing, 2 = roller bearing)\n  C_kN            basic dynamic load rating of the bearing [kN]\n  P_kN            equivalent dynamic load on the bearing [kN]\n  speed_rpm       shaft speed [rev/min]\n  hours_h         operating hours since the bearing was installed [h]\n  visc_cSt        lubricant viscosity at operating temperature [cSt]\n\n10 rows from the training data (failure = 1 means a failure occurred):\n      btype       C_kN       P_kN  speed_rpm    hours_h   visc_cSt    failure\n          1       14.2      13.07        513      20913         73          1\n          1       46.8      10.85        316      16891       84.7          0\n          1       23.6       4.34       3048      12613       50.8          0\n          2       18.4      20.36       1867       2397       71.6          1\n          2       18.6      15.97       2545      21296       68.8          1\n          1       86.9       5.68       1643        979       72.1          0\n          1       80.3      16.07       2329       9470       71.1          0\n          1       29.5      23.76        916       5084       82.2          1\n          2       16.5      13.24        365       9884       83.5          1\n          2       12.8       6.65       1320      23110       50.4          0\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal service intervals.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 102,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "[{\"name\": \"load_ratio\", \"formula\": \"P_kN / C_kN\", \"reason\": \"Normalizes the actual load against the bearing's dynamic rating to estimate relative stress levels.\"}, {\"name\": \"speed_factor\", \"formula\": \"speed_rpm ** 3\", \"reason\": \"Captures the cubic relationship between speed and fatigue-related wear mechanisms.\"}, {\"name\": \"visc_ratio\", \"formula\": \"visc_cSt / (P_kN ** 0.5)\", \"reason\": \"Estimates lubrication effectiveness by comparing viscosity to the square root of load.\"}, {\"name\": \"load_speed_product\", \"formula\": \"(P_kN / C_kN) * speed_rpm\", \"reason\": \"Combines normalized stress and rotational speed into a single intensity metric.\"}, {\"name\": \"life_ratio\", \"formula\": \"hours_h / ((speed_rpm ** 3) * (P_kN / C_kN))\", \"reason\": \"Calculates an empirical life metric to compare actual hours against a theoretical fatigue life estimate.\"}, {\"name\": \"high_stress_flag\", \"formula\": \"(P_kN / C_kN > 0.5) * (speed_rpm > 1000)\", \"reason\": \"Flags conditions where both the load ratio and speed are simultaneously high, indicating critical failure zones.\"}, {\"name\": \"low_visc_flag\", \"formula\": \"(visc_cSt < 60) * (P_kN / C_kN > 0.2)\", \"reason\": \"Identifies scenarios with low lubricant viscosity under moderate-to-high load ratios.\"}]",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 835,
+  "eval_count": 342,
+  "elapsed_s": 20.15,
+  "created_utc": "2026-11-26T12:14:59+00:00"
+}

@@ -1,0 +1,44 @@
+{
+  "model": "qwen3.5:9b",
+  "model_digest": "6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7",
+  "parameter_size": "9.7B",
+  "quantization": "Q4_K_M",
+  "condition": "L1tr",
+  "gen_seed": 104,
+  "prompt_sha256": "b1fdfde54c929f87ba83ef62d517cb84cdef72d773bcaf64f0fd0512596f9b86",
+  "options": {
+    "temperature": 0.7,
+    "seed": 104,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "qwen3.5:9b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Deneyimli bir imalat ve bakım mühendisi ve veri bilimcisisin."
+      },
+      {
+        "role": "user",
+        "content": "Bir CNC freze tezgâhının işlem kayıtlarından, tezgâhın bir sonraki işlemde arızalanıp arızalanmayacağını tahmin eden bir model kuruyoruz. Etiketli veri çok az.\n\nSütunlar:\n  type_ord        ürün kalite tipi (1 = düşük, 2 = orta, 3 = yüksek)\n  air_temp_K      ortam hava sıcaklığı [K]\n  process_temp_K  proses sıcaklığı [K]\n  rpm             iş mili dönüş hızı [dev/dk]\n  torque_Nm       iş mili torku [Nm]\n  tool_wear_min   kesici takımın toplam kullanım süresi [dk]\n\nGörev: Bu sütunlardan türetilen, arızaları normal işlemlerden ayırmaya yardım edecek EN FAZLA 8 yeni özellik öner.\n\nKurallar:\n- Yalnızca şu işlemleri kullan: + - * / ( ) log Abs sqrt Min Max, < ve > karşılaştırmaları ve **2 ya da **3 biçiminde yazılmış üsler\n- Yalnızca yukarıdaki sütun adlarını ve sayıları kullan\n- Her formül bir seferde tek bir satır için, o satırdaki değerlerden hesaplanır. Bir sütunun tamamına ait istatistik kullanma (ortalama ya da toplam yok, tek bir sütunun Min'i ya da Max'ı yok); Min ve Max iki ya da daha fazla değeri karşılaştırmalı, ör. Max(a, b)\n- (a > b) gibi bir karşılaştırma doğruysa 1, yanlışsa 0 verir; koşulları çarparak birleştir, ör. (a > 5) * (b < 3). if/else, and, or, ==, & ya da ?: yazma\n- Karekök için sqrt(...) kullan; **0.5 gibi başka üsler yazma\n- Yanıtın YALNIZCA bir JSON dizisi olsun, başka metin yazma:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"tek cümle\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 104,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "[{\"name\": \"therm_ratio\", \"formula\": \"process_temp_K / air_temp_K\", \"reason\": \"Proses ve ortam sıcaklığı arasındaki oran, aşırı ısınma veya soğutma sistemi arızalarını tespit etmek için kritik bir göstergedir.\"}, {\"name\": \"wear_load_index\", \"formula\": \"tool_wear_min / (rpm * torque_Nm)\", \"reason\": \"Takım ömrünün, iş mili yüküne (dönüş hızı ve tork çarpımı) göre normalleştirilmiş bir göstergesi olup aşınma hızını ortaya çıkarır.\"}, {\"name\": \"thermal_stress_factor\", \"formula\": \"(process_temp_K - air_temp_K) / sqrt(rpm)\", \"reason\": \"Ortam sıcaklığından bağımsız olarak tezgah üzerindeki net ısıl stresin, iş mili hızına göre normalize edilmiş halidir.\"}, {\"name\": \"high_quality_risk\", \"formula\": \"(type_ord == 3) * (process_temp_K > air_temp_K)\", \"reason\": \"Yüksek kalite ürünü üretirken oluşan aşırı ısınma durumlarını belirlemek için kalite tipini ve sıcaklık farkını birleştirir.\"}, {\"name\": \"low_quality_stability\", \"formula\": \"(type_ord == 1) * (process_temp_K < air_temp_K)\", \"reason\": \"Düşük kalite üretiminde sistemin termal olarak soğuk veya dengeli çalışıp çalışmadığını kontrol eden bir koşuldur.\"}, {\"name\": \"torque_velocity_product\", \"formula\": \"rpm ** 2 * torque_Nm\", \"formula\": \"power(rpm, 2) * torque_Nm\", \"reason\": \"Dinamik yükü vurgulayan bu özellik, yüksek hız ve tork kombinasyonlarında oluşan mekanik yorgunluğu tahmin etmeye yardımcı olur.\"}, {\"name\": \"wear_normalized_temp_diff\", \"formula\": \"(process_temp_K - air_temp_K) / (tool_wear_min ** 0.5)\", \"reason\": \"Takım kullanımına bağlı olarak değişen termal stresin, takım ömrünün karekökü ile normalize edilmiş halidir.\"}, {\"name\": \"critical_heat_threshold\", \"formula\": \"(process_temp_K > air_temp_K + 30) * (rpm > 1000)\", \"reason\": \"Ortam sıcaklığının üzerinde belirgin bir farkın ve yüksek dönüş hızının aynı anda görülmesi durumunda kritik bir arıza riskini işaret eder.\"}]",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 504,
+  "eval_count": 535,
+  "elapsed_s": 26.69,
+  "created_utc": "2026-11-26T13:24:04+00:00"
+}

@@ -1,0 +1,58 @@
+{
+  "condition": "e9-L1",
+  "gen_seed": 105,
+  "prompt_sha256": "9a645e0f5e09803520147c12995c4ac09a48f4d75e09bf4b73d40b6a203b2b16",
+  "model": "openai/gpt-4.1",
+  "request": {
+    "model": "openai/gpt-4.1",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced aircraft propulsion and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from instantaneous engine sensor readings of a commercial turbofan engine, whether the engine is near failure (within its last few cycles). Very little labelled data is available.\n\nColumns:\n  T24_R         total temperature at low-pressure compressor (LPC) outlet [degR]\n  T30_R         total temperature at high-pressure compressor (HPC) outlet [degR]\n  T50_R         total temperature at low-pressure turbine (LPT) outlet [degR]\n  P30_psia      total pressure at high-pressure compressor (HPC) outlet [psia]\n  Nf_rpm        physical fan speed [rev/min]\n  Nc_rpm        physical core speed [rev/min]\n  Ps30_psia     static pressure at high-pressure compressor (HPC) outlet [psia]\n  phi_pps_psi   ratio of fuel flow to Ps30 [pps/psi]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate near-failure states from normal operation.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 105
+  },
+  "response": "[\n  {\n    \"name\": \"HPC_Efficiency_Ratio\",\n    \"formula\": \"T30_R / P30_psia\",\n    \"reason\": \"Detects inefficiency in the high-pressure compressor, which can increase near failure.\"\n  },\n  {\n    \"name\": \"LPC_to_LPT_Temperature_Drop\",\n    \"formula\": \"T24_R - T50_R\",\n    \"reason\": \"Abnormal drops may indicate turbine or compressor degradation.\"\n  },\n  {\n    \"name\": \"Core_to_Fan_Speed_Ratio\",\n    \"formula\": \"Nc_rpm / Nf_rpm\",\n    \"reason\": \"Shifts in this ratio can signal core or fan section health issues.\"\n  },\n  {\n    \"name\": \"Normalized_Fuel_Flow\",\n    \"formula\": \"phi_pps_psi / Nc_rpm\",\n    \"reason\": \"Tracks fuel flow efficiency relative to core speed, which degrades near failure.\"\n  },\n  {\n    \"name\": \"Compressor_Outlet_Pressure_Differential\",\n    \"formula\": \"P30_psia - Ps30_psia\",\n    \"reason\": \"Measures pressure loss across the HPC, which grows with wear or damage.\"\n  },\n  {\n    \"name\": \"HPC_Temperature_Gradient\",\n    \"formula\": \"T30_R - T24_R\",\n    \"reason\": \"Highlights abnormal temperature rise across the core compressor.\"\n  },\n  {\n    \"name\": \"High_Temperature_Alarm\",\n    \"formula\": \"(T50_R > 2500)\",\n    \"reason\": \"Flags extreme turbine temperatures, indicative of critical conditions.\"\n  },\n  {\n    \"name\": \"Fan_to_Core_Speed_Imbalance\",\n    \"formula\": \"Abs(Nf_rpm - Nc_rpm)\",\n    \"reason\": \"Detects abnormal divergence between fan and core speeds, a common failure precursor.\"\n  }\n]",
+  "finish_reason": "stop",
+  "returned_model": "openai/gpt-4.1",
+  "provider": "OpenAI",
+  "usage": {
+    "prompt_tokens": 462,
+    "completion_tokens": 399,
+    "total_tokens": 861,
+    "cost": 0.004116,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.004116,
+      "upstream_inference_prompt_cost": 0.000924,
+      "upstream_inference_completions_cost": 0.003192
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795706321-2JTmhxa5JwDZoMla3E5K",
+  "elapsed_s": 2.66,
+  "created_utc": "2026-11-26T15:18:44+00:00"
+}

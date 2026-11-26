@@ -1,0 +1,44 @@
+{
+  "model": "gemma3:4b",
+  "model_digest": "a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a",
+  "parameter_size": "4.3B",
+  "quantization": "Q4_K_M",
+  "condition": "L4tr",
+  "gen_seed": 104,
+  "prompt_sha256": "74499310c2c368a9f805d66d220bbd2766601d900080cf684c93b5e9fd9069f0",
+  "options": {
+    "temperature": 0.7,
+    "seed": 104,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "gemma3:4b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Deneyimli bir iklimlendirme mühendisi ve veri bilimcisisin."
+      },
+      {
+        "role": "user",
+        "content": "Bir sera iklimlendirme sisteminin kayıtlarından, sistemin bir sonraki döngüde arızalanıp arızalanmayacağını tahmin eden bir model kuruyoruz. Etiketli veri çok az.\n\nSütunlar:\n  type_ord        sera sınıfı (1, 2, 3)\n  air_temp_K      dış hava sıcaklığı [K]\n  process_temp_K  sera içi sıcaklık [K]\n  rpm             havalandırma fanı devri [dev/dk]\n  torque_Nm       fan motoru torku [Nm]\n  tool_wear_min   hava filtresinin yaşı [dk]\n\nGörev: Bu sütunlardan türetilen, arızaları normal döngülerden ayırmaya yardım edecek EN FAZLA 8 yeni özellik öner.\n\nKurallar:\n- Yalnızca şu işlemleri kullan: + - * / ( ) log Abs sqrt Min Max, < ve > karşılaştırmaları ve **2 ya da **3 biçiminde yazılmış üsler\n- Yalnızca yukarıdaki sütun adlarını ve sayıları kullan\n- Her formül bir seferde tek bir satır için, o satırdaki değerlerden hesaplanır. Bir sütunun tamamına ait istatistik kullanma (ortalama ya da toplam yok, tek bir sütunun Min'i ya da Max'ı yok); Min ve Max iki ya da daha fazla değeri karşılaştırmalı, ör. Max(a, b)\n- (a > b) gibi bir karşılaştırma doğruysa 1, yanlışsa 0 verir; koşulları çarparak birleştir, ör. (a > 5) * (b < 3). if/else, and, or, ==, & ya da ?: yazma\n- Karekök için sqrt(...) kullan; **0.5 gibi başka üsler yazma\n- Yanıtın YALNIZCA bir JSON dizisi olsun, başka metin yazma:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"tek cümle\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 104,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "```json\n[\n  {\"name\": \"AirTempMinusProcessTemp_Diff\", \"formula\": \"log(Abs(air_temp_K - process_temp_K))\", \"reason\": \"Sıcaklık farkı, aşırı ısınma veya soğuma sorunlarını ortaya çıkarabilir.\"},\n  {\"name\": \"RPM_Max_Divide_ToolWear\", \"formula\": \"(rpm > 0) ? (rpm / tool_wear_min) : 0\", \"reason\": \"Fan devri, filtre yaşıyla karşılaştırıldığında aşırı yüklenmeyi gösteriyor olabilir.\"},\n  {\"name\": \"Torque_Max_Divide_RPM\", \"formula\": \"(torque_Nm > 0) ? (torque_Nm / rpm) : 0\", \"reason\": \"Motor torku, fan devriyle karşılaştırıldığında aşırı yüklenmeyi gösteriyor olabilir.\"},\n  {\"name\": \"Temperature_Ratio\", \"formula\": \"process_temp_K / air_temp_K\", \"reason\": \"Sera içindeki sıcaklık ile dış hava sıcaklığı arasındaki oran, havalandırma sisteminin etkinliğini gösterir.\"},\n  {\"name\": \"Torque_Max_Squared\", \"formula\": \"torque_Nm ** 2\", \"reason\": \"Motor torkunun karesi, sistemdeki enerji yoğunluğunu gösterir.\"},\n  {\"name\": \"RPM_Max_Minus_ToolWear\", \"formula\": \"Max(rpm, tool_wear_min) - tool_wear_min\", \"reason\": \"Fan devri ve filtre yaşının farkı, sistemin aşırı yüklenip aşırı yüklenmediğini gösterir.\"},\n  {\"name\": \"AirTemp_GreaterThan_ProcessTemp\", \"formula\": \"(air_temp_K > process_temp_K) ? 1 : 0\", \"reason\": \"Dış hava sıcaklığının, sera içindeki sıcaklığa göre yüksek olması, aşırı ısınmaya neden olabilecek aşırı havalandırmayı gösterir.\"},\n  {\"name\": \"RPM_Squared\", \"formula\": \"rpm ** 2\", \"reason\": \"Fan devri karesi, sistemde enerji tüketimini gösterir.\"}\n]\n```",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 480,
+  "eval_count": 477,
+  "elapsed_s": 12.58,
+  "created_utc": "2026-11-26T13:41:51+00:00"
+}

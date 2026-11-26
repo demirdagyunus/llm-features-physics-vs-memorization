@@ -1,0 +1,57 @@
+{
+  "condition": "e5-archard-L1",
+  "gen_seed": 102,
+  "prompt_sha256": "3accfe5e1d04dcf0b67e3fedacd6ca08c319e0a249f8149974d286405c131815",
+  "model": "anthropic/claude-sonnet-4.5",
+  "request": {
+    "model": "anthropic/claude-sonnet-4.5",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced tribology and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the records of a plain-bearing (bushing) test rig, whether the bushing will fail at the next inspection. Very little labelled data is available.\n\nColumns:\n  grade           bushing material grade (1 = soft bronze, 2 = hard bronze, 3 = hardened steel)\n  load_N          normal contact load on the bushing [N]\n  speed_m_s       sliding speed at the contact [m/s]\n  runtime_h       operating time since the bushing was installed [h]\n  oil_temp_C      lubricant temperature [degC]\n  humidity_pct    ambient relative humidity [%]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal inspections.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    }
+  },
+  "response": "```json\n[\n  {\n    \"name\": \"PV_factor\",\n    \"formula\": \"(load_N / 1000) * speed_m_s\",\n    \"reason\": \"The pressure-velocity (PV) factor is a fundamental tribological parameter that correlates strongly with bearing wear and failure risk.\"\n  },\n  {\n    \"name\": \"thermal_stress\",\n    \"formula\": \"oil_temp_C * speed_m_s * (load_N / 1000)\",\n    \"reason\": \"Combined thermal and mechanical stress indicator that captures the synergistic effect of temperature, speed, and load on bearing degradation.\"\n  },\n  {\n    \"name\": \"wear_accumulation\",\n    \"formula\": \"runtime_h * (load_N / 1000) * speed_m_s\",\n    \"reason\": \"Cumulative wear proxy that integrates operating time with the PV factor to estimate total damage accumulated.\"\n  },\n  {\n    \"name\": \"material_load_ratio\",\n    \"formula\": \"load_N / (grade * 1000)\",\n    \"reason\": \"Normalized load relative to material strength, as higher grade materials can sustain greater loads before failure.\"\n  },\n  {\n    \"name\": \"speed_temp_interaction\",\n    \"formula\": \"(speed_m_s ** 2) * oil_temp_C\",\n    \"reason\": \"Captures the nonlinear effect of sliding speed on frictional heating and its interaction with existing temperature.\"\n  },\n  {\n    \"name\": \"critical_temp_exceeded\",\n    \"formula\": \"(oil_temp_C > 80) * (grade < 3)\",\n    \"reason\": \"Flags when softer materials (bronze grades) operate above critical temperatures where thermal degradation accelerates.\"\n  },\n  {\n    \"name\": \"lubrication_risk\",\n    \"formula\": \"(oil_temp_C / 100) * (humidity_pct / 100) * speed_m_s\",\n    \"reason\": \"High humidity can cause oil contamination and emulsification, especially critical at elevated temperatures and speeds.\"\n  },\n  {\n    \"name\": \"normalized_runtime_stress\",\n    \"formula\": \"sqrt(runtime_h) * (load_N / 1000) / grade\",\n    \"reason\": \"Time-dependent degradation factor normalized by material grade, using square root to reflect diminishing rate of initial wear.\"\n  }\n]\n```",
+  "finish_reason": "stop",
+  "returned_model": "anthropic/claude-sonnet-4.5",
+  "provider": "Claude Platform on AWS",
+  "usage": {
+    "prompt_tokens": 447,
+    "completion_tokens": 569,
+    "total_tokens": 1016,
+    "cost": 0.009876,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.009876,
+      "upstream_inference_prompt_cost": 0.001341,
+      "upstream_inference_completions_cost": 0.008535
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795695903-lR4FMLUensTPa8iRQqZh",
+  "elapsed_s": 10.76,
+  "created_utc": "2026-11-26T12:25:14+00:00"
+}

@@ -1,0 +1,44 @@
+{
+  "model": "gemma4:latest",
+  "model_digest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb",
+  "parameter_size": "8.0B",
+  "quantization": "Q4_K_M",
+  "condition": "e9-L1",
+  "gen_seed": 101,
+  "prompt_sha256": "9a645e0f5e09803520147c12995c4ac09a48f4d75e09bf4b73d40b6a203b2b16",
+  "options": {
+    "temperature": 0.7,
+    "seed": 101,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "gemma4:latest",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced aircraft propulsion and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from instantaneous engine sensor readings of a commercial turbofan engine, whether the engine is near failure (within its last few cycles). Very little labelled data is available.\n\nColumns:\n  T24_R         total temperature at low-pressure compressor (LPC) outlet [degR]\n  T30_R         total temperature at high-pressure compressor (HPC) outlet [degR]\n  T50_R         total temperature at low-pressure turbine (LPT) outlet [degR]\n  P30_psia      total pressure at high-pressure compressor (HPC) outlet [psia]\n  Nf_rpm        physical fan speed [rev/min]\n  Nc_rpm        physical core speed [rev/min]\n  Ps30_psia     static pressure at high-pressure compressor (HPC) outlet [psia]\n  phi_pps_psi   ratio of fuel flow to Ps30 [pps/psi]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate near-failure states from normal operation.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 101,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "```json\n[\n  {\n    \"name\": \"HPC Outlet Temperature Deviation\",\n    \"formula\": \"T30_R - T24_R\",\n    \"reason\": \"Monitoring the temperature difference across the HPC can indicate compressor efficiency degradation.\"\n  },\n  {\n    \"name\": \"Overall Pressure Ratio Indicator\",\n    \"formula\": \"P30_psia / T24_R\",\n    \"reason\": \"This ratio combines pressure and temperature data to approximate component loading changes.\"\n  },\n  {\n    \"name\": \"Fuel Flow Efficiency Proxy\",\n    \"formula\": \"phi_pps_psi * Nf_rpm / Nc_rpm\",\n    \"reason\": \"Combining fuel flow, fan speed, and core speed provides a metric sensitive to combustion or core issues.\"\n  },\n  {\n    \"name\": \"Speed Ratio Deviation\",\n    \"formula\": \"Nc_rpm / Nf_rpm\",\n    \"reason\": \"The ratio of core to fan speed is a key indicator of the mechanical coupling efficiency.\"\n  },\n  {\n    \"name\": \"LPT Outlet Temperature Margin\",\n    \"formula\": \"T50_R - T24_R\",\n    \"reason\": \"A large divergence between LPT outlet and LPC outlet temperatures can signal turbine/gas path issues.\"\n  },\n  {\n    \"name\": \"Compressor Exit Pressure Ratio\",\n    \"formula\": \"Ps30_psia / P30_psia\",\n    \"reason\": \"This ratio tracks the pressure rise across the HPC, which is highly sensitive to fouling or surge conditions.\"\n  },\n  {\n    \"name\": \"High-Temperature Deviation Check\",\n    \"formula\": \"(T30_R > 1000) * (T50_R < 1000)\",\n    \"reason\": \"This feature flags specific operating regimes where temperature differences might indicate component stress.\"\n  },\n  {\n    \"name\": \"Speed Deviation Indicator\",\n    \"formula\": \"(Nf_rpm - Nc_rpm) / Nf_rpm\",\n    \"reason\": \"A large deviation in physical speeds relative to the fan speed can signal impending mechanical imbalance or failure.\"\n  }\n]\n```",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 496,
+  "eval_count": 488,
+  "elapsed_s": 18.13,
+  "created_utc": "2026-11-26T15:17:46+00:00"
+}

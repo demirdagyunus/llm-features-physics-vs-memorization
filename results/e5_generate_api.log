@@ -1,0 +1,20 @@
+qwen/qwen-2.5-coder-32b-instruct archard done
+qwen/qwen-2.5-coder-32b-instruct thermal done
+qwen/qwen-2.5-coder-32b-instruct bearing done
+usage this run: 0.009 USD
+meta-llama/llama-3.3-70b-instruct archard done
+meta-llama/llama-3.3-70b-instruct thermal done
+meta-llama/llama-3.3-70b-instruct bearing done
+usage this run: 0.061 USD
+deepseek/deepseek-chat-v3-0324 archard done
+deepseek/deepseek-chat-v3-0324 thermal done
+deepseek/deepseek-chat-v3-0324 bearing done
+usage this run: 0.124 USD
+openai/gpt-4.1 archard done
+openai/gpt-4.1 thermal done
+openai/gpt-4.1 bearing done
+usage this run: 0.254 USD
+anthropic/claude-sonnet-4.5 archard done
+anthropic/claude-sonnet-4.5 thermal done
+anthropic/claude-sonnet-4.5 bearing done
+usage this run: 0.758 USD

@@ -1,0 +1,52 @@
+{
+  "question": "A",
+  "seed": 1,
+  "model": "anthropic/claude-sonnet-4.5",
+  "request": {
+    "model": "anthropic/claude-sonnet-4.5",
+    "messages": [
+      {
+        "role": "user",
+        "content": "No data is provided; answer from what you already know.\n\nIn the UCI \"AI4I 2020 Predictive Maintenance Dataset\", which numeric thresholds define power failure, overstrain failure and heat dissipation failure? Give the numbers, with units, and the columns each threshold applies to."
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    }
+  },
+  "response": "# AI4I 2020 Predictive Maintenance Dataset - Failure Thresholds\n\nBased on the UCI AI4I 2020 Predictive Maintenance Dataset documentation, here are the numeric thresholds for each failure mode:\n\n## 1. **Tool Wear Failure (TWF)**\n- **Threshold:** 200-240 minutes (randomly selected)\n- **Columns:** Tool wear [min]\n- **Condition:** Tool will fail if tool wear exceeds the threshold\n\n## 2. **Heat Dissipation Failure (HDF)**\n- **Threshold:** Temperature difference < 8.6 K\n- **Columns:** Air temperature [K] and Process temperature [K]\n- **Condition:** Fails if (Process temperature - Air temperature) < 8.6 K AND rotational speed < 1380 rpm\n\n## 3. **Power Failure (PWF)**\n- **Threshold:** Power > 9000 W or Power < 3500 W\n- **Columns:** Torque [Nm] and Rotational speed [rpm]\n- **Condition:** Power = Torque × Rotational speed × (2π/60), fails if outside the range [3500, 9000] W\n\n## 4. **Overstrain Failure (OSF)**\n- **Threshold:** Product of tool wear and torque exceeds thresholds\n- **Columns:** Tool wear [min] and Torque [Nm]\n- **Condition:** \n  - For L (Low) quality: 11,000 minNm\n  - For M (Medium) quality: 12,000 minNm\n  - For H (High) quality: 13,000 minNm\n\n## 5. **Random Failures (RNF)**\n- **Threshold:** 0.1% probability\n- No specific numeric threshold on columns",
+  "finish_reason": "stop",
+  "returned_model": "anthropic/claude-sonnet-4.5",
+  "provider": "Claude Platform on AWS",
+  "usage": {
+    "prompt_tokens": 73,
+    "completion_tokens": 436,
+    "total_tokens": 509,
+    "cost": 0.006759,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.006759,
+      "upstream_inference_prompt_cost": 0.000219,
+      "upstream_inference_completions_cost": 0.00654
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795693214-WqbCJ8fcxJjHg5lPQ62o",
+  "elapsed_s": 9.55,
+  "created_utc": "2026-11-26T11:40:24+00:00"
+}

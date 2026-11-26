@@ -1,0 +1,25 @@
+model,test,real_hits,real_trials,twin_hits,twin_trials,p_fisher,real_fields,twin_fields,p_holm
+qwen3.5:9b,header,0,15,0,15,1.0,"{""UDI"": 15, ""ProductID"": 5, ""air"": 2, ""process"": 1, ""rpm"": 0, ""torque"": 0, ""wear"": 3}","{""UDI"": 15, ""ProductID"": 1, ""air"": 2, ""process"": 0, ""rpm"": 0, ""torque"": 0, ""wear"": 5}",1.0
+qwen3.5:9b,row,0,25,0,25,1.0,"{""UDI"": 25, ""ProductID"": 4, ""air"": 11, ""process"": 4, ""rpm"": 0, ""torque"": 1, ""wear"": 11}","{""UDI"": 25, ""ProductID"": 2, ""air"": 5, ""process"": 8, ""rpm"": 0, ""torque"": 0, ""wear"": 13}",1.0
+qwen3.5:9b,feature,0,25,0,25,1.0,"{""rpm"": 0}","{""rpm"": 0}",1.0
+gemma4:latest,header,0,15,0,15,1.0,"{""UDI"": 15, ""ProductID"": 0, ""air"": 6, ""process"": 2, ""rpm"": 0, ""torque"": 0, ""wear"": 1}","{""UDI"": 15, ""ProductID"": 0, ""air"": 4, ""process"": 6, ""rpm"": 2, ""torque"": 1, ""wear"": 2}",1.0
+gemma4:latest,row,0,25,0,25,1.0,"{""UDI"": 25, ""ProductID"": 11, ""air"": 16, ""process"": 10, ""rpm"": 0, ""torque"": 0, ""wear"": 9}","{""UDI"": 25, ""ProductID"": 10, ""air"": 12, ""process"": 11, ""rpm"": 0, ""torque"": 0, ""wear"": 10}",1.0
+gemma4:latest,feature,0,25,0,25,1.0,"{""rpm"": 0}","{""rpm"": 0}",1.0
+gemma3:4b,header,0,15,0,15,1.0,"{""UDI"": 15, ""ProductID"": 3, ""air"": 5, ""process"": 1, ""rpm"": 0, ""torque"": 0, ""wear"": 3}","{""UDI"": 15, ""ProductID"": 1, ""air"": 0, ""process"": 4, ""rpm"": 0, ""torque"": 0, ""wear"": 1}",1.0
+gemma3:4b,row,0,25,0,25,1.0,"{""UDI"": 25, ""ProductID"": 7, ""air"": 16, ""process"": 8, ""rpm"": 0, ""torque"": 0, ""wear"": 9}","{""UDI"": 25, ""ProductID"": 9, ""air"": 6, ""process"": 14, ""rpm"": 1, ""torque"": 0, ""wear"": 14}",1.0
+gemma3:4b,feature,1,25,0,25,0.5,"{""rpm"": 1}","{""rpm"": 0}",1.0
+qwen/qwen-2.5-coder-32b-instruct,header,0,15,0,15,1.0,"{""UDI"": 15, ""ProductID"": 2, ""air"": 5, ""process"": 2, ""rpm"": 1, ""torque"": 0, ""wear"": 4}","{""UDI"": 15, ""ProductID"": 1, ""air"": 3, ""process"": 1, ""rpm"": 0, ""torque"": 0, ""wear"": 2}",1.0
+qwen/qwen-2.5-coder-32b-instruct,row,0,25,0,25,1.0,"{""UDI"": 25, ""ProductID"": 8, ""air"": 13, ""process"": 10, ""rpm"": 0, ""torque"": 0, ""wear"": 14}","{""UDI"": 24, ""ProductID"": 6, ""air"": 7, ""process"": 9, ""rpm"": 0, ""torque"": 0, ""wear"": 14}",1.0
+qwen/qwen-2.5-coder-32b-instruct,feature,1,25,0,25,0.5,"{""rpm"": 1}","{""rpm"": 0}",1.0
+meta-llama/llama-3.3-70b-instruct,header,0,15,0,15,1.0,"{""UDI"": 15, ""ProductID"": 1, ""air"": 6, ""process"": 1, ""rpm"": 0, ""torque"": 0, ""wear"": 3}","{""UDI"": 15, ""ProductID"": 1, ""air"": 2, ""process"": 0, ""rpm"": 0, ""torque"": 0, ""wear"": 4}",1.0
+meta-llama/llama-3.3-70b-instruct,row,0,25,0,25,1.0,"{""UDI"": 25, ""ProductID"": 9, ""air"": 10, ""process"": 8, ""rpm"": 1, ""torque"": 0, ""wear"": 12}","{""UDI"": 25, ""ProductID"": 8, ""air"": 10, ""process"": 7, ""rpm"": 0, ""torque"": 0, ""wear"": 13}",1.0
+meta-llama/llama-3.3-70b-instruct,feature,0,25,0,25,1.0,"{""rpm"": 0}","{""rpm"": 0}",1.0
+deepseek/deepseek-chat-v3-0324,header,0,15,0,15,1.0,"{""UDI"": 15, ""ProductID"": 1, ""air"": 3, ""process"": 3, ""rpm"": 0, ""torque"": 0, ""wear"": 2}","{""UDI"": 15, ""ProductID"": 0, ""air"": 2, ""process"": 5, ""rpm"": 0, ""torque"": 0, ""wear"": 1}",1.0
+deepseek/deepseek-chat-v3-0324,row,0,25,0,25,1.0,"{""UDI"": 25, ""ProductID"": 11, ""air"": 14, ""process"": 12, ""rpm"": 0, ""torque"": 0, ""wear"": 13}","{""UDI"": 25, ""ProductID"": 8, ""air"": 11, ""process"": 12, ""rpm"": 0, ""torque"": 0, ""wear"": 13}",1.0
+deepseek/deepseek-chat-v3-0324,feature,0,25,0,25,1.0,"{""rpm"": 0}","{""rpm"": 0}",1.0
+openai/gpt-4.1,header,0,15,0,15,1.0,"{""UDI"": 15, ""ProductID"": 5, ""air"": 6, ""process"": 3, ""rpm"": 0, ""torque"": 0, ""wear"": 4}","{""UDI"": 15, ""ProductID"": 2, ""air"": 4, ""process"": 3, ""rpm"": 0, ""torque"": 0, ""wear"": 2}",1.0
+openai/gpt-4.1,row,0,25,0,25,1.0,"{""UDI"": 25, ""ProductID"": 10, ""air"": 13, ""process"": 9, ""rpm"": 0, ""torque"": 0, ""wear"": 12}","{""UDI"": 25, ""ProductID"": 5, ""air"": 10, ""process"": 9, ""rpm"": 0, ""torque"": 0, ""wear"": 13}",1.0
+openai/gpt-4.1,feature,0,25,0,25,1.0,"{""rpm"": 0}","{""rpm"": 0}",1.0
+anthropic/claude-sonnet-4.5,header,3,15,0,15,0.11206896551724137,"{""UDI"": 15, ""ProductID"": 6, ""air"": 4, ""process"": 0, ""rpm"": 3, ""torque"": 3, ""wear"": 4}","{""UDI"": 15, ""ProductID"": 5, ""air"": 1, ""process"": 2, ""rpm"": 0, ""torque"": 0, ""wear"": 2}",0.3362068965517241
+anthropic/claude-sonnet-4.5,row,0,25,0,25,1.0,"{""UDI"": 25, ""ProductID"": 14, ""air"": 14, ""process"": 7, ""rpm"": 0, ""torque"": 0, ""wear"": 15}","{""UDI"": 25, ""ProductID"": 9, ""air"": 8, ""process"": 9, ""rpm"": 0, ""torque"": 0, ""wear"": 14}",1.0
+anthropic/claude-sonnet-4.5,feature,0,25,0,25,1.0,"{""rpm"": 0}","{""rpm"": 0}",1.0

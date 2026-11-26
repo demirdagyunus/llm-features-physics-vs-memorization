@@ -1,0 +1,44 @@
+{
+  "model": "qwen3.5:9b",
+  "model_digest": "6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7",
+  "parameter_size": "9.7B",
+  "quantization": "Q4_K_M",
+  "condition": "e5-bearing-L1",
+  "gen_seed": 103,
+  "prompt_sha256": "61d32bd3e7afb4cdd342ddd8f33515aa359e9c012f400b14eef9b1d08bad04bf",
+  "options": {
+    "temperature": 0.7,
+    "seed": 103,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "qwen3.5:9b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced rotating-equipment reliability engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the records of centrifugal pumps, whether the pump's rolling bearing will fail before the next service. Very little labelled data is available.\n\nColumns:\n  btype           bearing type (1 = ball bearing, 2 = roller bearing)\n  C_kN            basic dynamic load rating of the bearing [kN]\n  P_kN            equivalent dynamic load on the bearing [kN]\n  speed_rpm       shaft speed [rev/min]\n  hours_h         operating hours since the bearing was installed [h]\n  visc_cSt        lubricant viscosity at operating temperature [cSt]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal service intervals.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 103,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "[{\"name\": \"load_ratio\", \"formula\": \"P_kN / C_kN\", \"reason\": \"Represents the ratio of actual load to dynamic rating, a key factor in fatigue life reduction.\"}, {\"name\": \"speed_squared\", \"formula\": \"speed_rpm ** 2\", \"reason\": \"Centrifugal forces and frictional heating often scale with the square of rotational speed.\"}, {\"name\": \"visc_ratio\", \"formula\": \"C_kN / visc_cSt\", \"reason\": \"Combines load capacity relative to lubricant thickness, indicating the risk of boundary lubrication regimes.\"}, {\"name\": \"hours_log_linear\", \"formula\": \"log(hours_h) * P_kN\", \"reason\": \"Models the interaction between accumulated operating time and current load stress.\"}, {\"name\": \"fatigue_factor\", \"formula\": \"(P_kN / C_kN) ** 10 / speed_rpm\", \"reason\": \"Approximates a simplified version of the Lundberg-Palmgren life equation components for fatigue analysis.\"}, {\"name\": \"thermal_stress\", \"formula\": \"Abs(P_kN - (C_kN / visc_cSt))\", \"reason\": \"Highlights the deviation between applied load and a viscosity-derived capacity proxy, indicating thermal or lubrication stress.\"}, {\"name\": \"high_load_warning\", \"formula\": \"(P_kN > 0.5 * C_kN) * (speed_rpm > 1000)\", \"reason\": \"Binary flag identifying conditions where both high relative load and high speed exist simultaneously.\"}, {\"name\": \"low_visc_flag\", \"formula\": \"(visc_cSt < sqrt(C_kN)) * (hours_h > 100)\", \"reason\": \"Identifies early stages of operation with critically low lubricant viscosity relative to bearing capacity.\"}]",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 417,
+  "eval_count": 384,
+  "elapsed_s": 20.4,
+  "created_utc": "2026-11-26T12:13:30+00:00"
+}

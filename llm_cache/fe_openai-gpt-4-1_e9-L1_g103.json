@@ -1,0 +1,58 @@
+{
+  "condition": "e9-L1",
+  "gen_seed": 103,
+  "prompt_sha256": "9a645e0f5e09803520147c12995c4ac09a48f4d75e09bf4b73d40b6a203b2b16",
+  "model": "openai/gpt-4.1",
+  "request": {
+    "model": "openai/gpt-4.1",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced aircraft propulsion and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from instantaneous engine sensor readings of a commercial turbofan engine, whether the engine is near failure (within its last few cycles). Very little labelled data is available.\n\nColumns:\n  T24_R         total temperature at low-pressure compressor (LPC) outlet [degR]\n  T30_R         total temperature at high-pressure compressor (HPC) outlet [degR]\n  T50_R         total temperature at low-pressure turbine (LPT) outlet [degR]\n  P30_psia      total pressure at high-pressure compressor (HPC) outlet [psia]\n  Nf_rpm        physical fan speed [rev/min]\n  Nc_rpm        physical core speed [rev/min]\n  Ps30_psia     static pressure at high-pressure compressor (HPC) outlet [psia]\n  phi_pps_psi   ratio of fuel flow to Ps30 [pps/psi]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate near-failure states from normal operation.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 103
+  },
+  "response": "[\n  {\"name\": \"Compressor_Temperature_Rise\", \"formula\": \"T30_R - T24_R\", \"reason\": \"Captures the temperature increase across the high-pressure compressor, which can indicate efficiency loss or abnormal heating near failure.\"},\n  {\"name\": \"Turbine_to_Compressor_Temperature_Ratio\", \"formula\": \"T50_R / T30_R\", \"reason\": \"Relates turbine outlet to compressor outlet temperatures, highlighting abnormal heat transfer or cooling issues.\"},\n  {\"name\": \"Core_to_Fan_Speed_Ratio\", \"formula\": \"Nc_rpm / Nf_rpm\", \"reason\": \"Detects shifts in the balance between core and fan speeds, which can signify mechanical or control problems.\"},\n  {\"name\": \"Pressure_Ratio_HPC\", \"formula\": \"P30_psia / Ps30_psia\", \"reason\": \"High-pressure compressor pressure ratio can reveal compressor degradation or internal leaks.\"},\n  {\"name\": \"Specific_Fuel_Consumption_Proxy\", \"formula\": \"phi_pps_psi / Nc_rpm\", \"reason\": \"Increased fuel flow per unit core speed may indicate loss of efficiency or engine distress.\"},\n  {\"name\": \"Compressor_Efficiency_Indicator\", \"formula\": \"(T30_R - T24_R) / (P30_psia - Ps30_psia + 1)\", \"reason\": \"Compares temperature rise to pressure rise across the compressor, highlighting possible inefficiencies or failures.\"},\n  {\"name\": \"High_Temperature_Alarm\", \"formula\": \"(T50_R > 2900)\", \"reason\": \"Flags instances where turbine outlet temperature exceeds a critical threshold, often preceding failures.\"},\n  {\"name\": \"Fan_vs_Core_Pressure_Imbalance\", \"formula\": \"Abs(Ps30_psia - P30_psia) / Max(Ps30_psia, 1)\", \"reason\": \"Measures abnormal pressure differences that could indicate blockage, leaks, or structural issues.\"}\n]",
+  "finish_reason": "stop",
+  "returned_model": "openai/gpt-4.1",
+  "provider": "OpenAI",
+  "usage": {
+    "prompt_tokens": 462,
+    "completion_tokens": 419,
+    "total_tokens": 881,
+    "cost": 0.004276,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.004276,
+      "upstream_inference_prompt_cost": 0.000924,
+      "upstream_inference_completions_cost": 0.003352
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795706316-gX87cpEQDG7Tgvs2LFXV",
+  "elapsed_s": 2.64,
+  "created_utc": "2026-11-26T15:18:39+00:00"
+}

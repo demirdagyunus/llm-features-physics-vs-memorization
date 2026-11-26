@@ -1,0 +1,58 @@
+{
+  "condition": "e5-archard-L1",
+  "gen_seed": 102,
+  "prompt_sha256": "3accfe5e1d04dcf0b67e3fedacd6ca08c319e0a249f8149974d286405c131815",
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "request": {
+    "model": "qwen/qwen-2.5-coder-32b-instruct",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced tribology and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the records of a plain-bearing (bushing) test rig, whether the bushing will fail at the next inspection. Very little labelled data is available.\n\nColumns:\n  grade           bushing material grade (1 = soft bronze, 2 = hard bronze, 3 = hardened steel)\n  load_N          normal contact load on the bushing [N]\n  speed_m_s       sliding speed at the contact [m/s]\n  runtime_h       operating time since the bushing was installed [h]\n  oil_temp_C      lubricant temperature [degC]\n  humidity_pct    ambient relative humidity [%]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal inspections.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 102
+  },
+  "response": "[\n  {\"name\": \"load_per_speed\", \"formula\": \"load_N / speed_m_s\", \"reason\": \"Higher load per unit speed can lead to higher wear and failure risk.\"},\n  {\"name\": \"log_runtime\", \"formula\": \"log(runtime_h)\", \"reason\": \"Longer runtime increases the likelihood of wear and potential failure.\"},\n  {\"name\": \"temp_humidity_ratio\", \"formula\": \"oil_temp_C / humidity_pct\", \"reason\": \"High temperature relative to humidity can affect lubrication quality and increase failure risk.\"},\n  {\"name\": \"speed_squared\", \"formula\": \"speed_m_s **2\",reason: \"Increased speed squared can correlate with higher friction and wear rates.\"},\n  {\"name\": \"load_times_speed\", \"formula\": \"load_N * speed_m_s\", \"reason\": \"Combined effect of load and speed can significantly impact wear and failure.\"},\n  {\"name\": \"runtime_over_temp\", \"formula\": \"runtime_h / oil_temp_C\", \"reason\": \"Runtime adjusted by temperature helps in understanding wear under varying thermal conditions.\"},\n  {\"name\": \"speed_minus_temp\", \"formula\": \"speed_m_s - oil_temp_C\", \"reason\": \"Difference between speed and temperature can indicate operational stress levels.\"},\n  {\"name\": \"high_load_high_temp\", \"formula\": \"(load_N > 1000) * (oil_temp_C > 70)\", \"reason\": \"Identifies instances where both high load and high temperature coincide, indicating high risk of failure.\"}\n]",
+  "finish_reason": "stop",
+  "returned_model": "qwen/qwen-2.5-coder-32b-instruct",
+  "provider": "Cloudflare",
+  "usage": {
+    "prompt_tokens": 404,
+    "completion_tokens": 314,
+    "total_tokens": 718,
+    "cost": 0.00058064,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00058064,
+      "upstream_inference_prompt_cost": 0.00026664,
+      "upstream_inference_completions_cost": 0.000314
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795694473-S8nkTsVG2A4hneglVKFn",
+  "elapsed_s": 10.17,
+  "created_utc": "2026-11-26T12:01:23+00:00"
+}

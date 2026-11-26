@@ -1,0 +1,58 @@
+{
+  "condition": "e5-archard-L1",
+  "gen_seed": 102,
+  "prompt_sha256": "3accfe5e1d04dcf0b67e3fedacd6ca08c319e0a249f8149974d286405c131815",
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "request": {
+    "model": "meta-llama/llama-3.3-70b-instruct",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced tribology and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the records of a plain-bearing (bushing) test rig, whether the bushing will fail at the next inspection. Very little labelled data is available.\n\nColumns:\n  grade           bushing material grade (1 = soft bronze, 2 = hard bronze, 3 = hardened steel)\n  load_N          normal contact load on the bushing [N]\n  speed_m_s       sliding speed at the contact [m/s]\n  runtime_h       operating time since the bushing was installed [h]\n  oil_temp_C      lubricant temperature [degC]\n  humidity_pct    ambient relative humidity [%]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal inspections.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 102
+  },
+  "response": "[\n{\"name\": \"load_speed_product\", \"formula\": \"load_N * speed_m_s\", \"reason\": \"This feature combines the effects of load and speed on wear, which is a key factor in bushing failure.\"},\n{\"name\": \"temperature_load_ratio\", \"formula\": \"oil_temp_C / load_N\", \"reason\": \"This feature captures the relationship between lubricant temperature and load, which can indicate the risk of overheating and failure.\"},\n{\"name\": \"high_speed_indicator\", \"formula\": \"(speed_m_s > 5)\", \"reason\": \"This feature identifies operating conditions with high sliding speeds, which can increase the risk of bushing failure.\"},\n{\"name\": \"long_runtime_indicator\", \"formula\": \"(runtime_h > 1000)\", \"reason\": \"This feature flags bushings that have been in operation for an extended period, which can increase the likelihood of failure.\"},\n{\"name\": \"humidity_load_interaction\", \"formula\": \"humidity_pct * load_N\", \"reason\": \"This feature explores the interaction between ambient humidity and load, which can affect the lubrication and wear of the bushing.\"},\n{\"name\": \"grade_speed_interaction\", \"formula\": \"grade * speed_m_s\", \"reason\": \"This feature examines the interaction between bushing material grade and sliding speed, which can influence the wear rate and failure risk.\"},\n{\"name\": \"load_runtime_ratio\", \"formula\": \"load_N / runtime_h\", \"reason\": \"This feature captures the average load experienced by the bushing over its operating time, which can indicate the cumulative stress and potential for failure.\"},\n{\"name\": \"high_temperature_indicator\", \"formula\": \"(oil_temp_C > 80)\", \"reason\": \"This feature identifies operating conditions with high lubricant temperatures, which can increase the risk of bushing failure due to overheating and reduced lubrication effectiveness.\"]\n]",
+  "finish_reason": "stop",
+  "returned_model": "meta-llama/llama-3.3-70b-instruct",
+  "provider": "Groq",
+  "usage": {
+    "prompt_tokens": 426,
+    "completion_tokens": 377,
+    "total_tokens": 803,
+    "cost": 0.00054917,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00054917,
+      "upstream_inference_prompt_cost": 0.00025134,
+      "upstream_inference_completions_cost": 0.00029783
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795694941-3RJz5zcLvqYj1OgMc03Z",
+  "elapsed_s": 1.44,
+  "created_utc": "2026-11-26T12:09:02+00:00"
+}

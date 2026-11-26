@@ -1,0 +1,44 @@
+{
+  "model": "qwen3.5:9b",
+  "model_digest": "6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7",
+  "parameter_size": "9.7B",
+  "quantization": "Q4_K_M",
+  "condition": "L1v2",
+  "gen_seed": 104,
+  "prompt_sha256": "18a2d8716d96b151ae1171b1dd0f48b4ead34b188e73c0c4dc495a7f4dc2a303",
+  "options": {
+    "temperature": 0.7,
+    "seed": 104,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "qwen3.5:9b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a reliability engineer who designs predictive-maintenance models for machine tools."
+      },
+      {
+        "role": "user",
+        "content": "Below are the columns of an operation log from a CNC milling machine. For each operation we want to estimate whether it ends in a machine failure. Only a few labelled operations exist.\n\nColumns:\n  type_ord        product quality variant (1 = low, 2 = medium, 3 = high)\n  air_temp_K      ambient air temperature [K]\n  process_temp_K  process temperature [K]\n  rpm             spindle rotational speed [rev/min]\n  torque_Nm       spindle torque [Nm]\n  tool_wear_min   total usage time of the cutting tool [min]\n\nTask: suggest UP TO 8 derived features, each a formula over these columns, that make failed operations easier to tell apart from normal ones.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 104,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "[\n  {\"name\": \"thermal_stress_ratio\", \"formula\": \"(process_temp_K - air_temp_K) / (rpm ** 2)\", \"reason\": \"This feature normalizes the temperature difference between the process and ambient by the square of spindle speed, highlighting operations where high thermal load coincides with high mechanical stress.\"},\n  {\"name\": \"tool_wear_intensity\", \"formula\": \"torque_Nm / tool_wear_min\", \"reason\": \"Calculating torque per minute of tool life helps identify operations where the tool is subjected to excessive force relative to its remaining lifetime, a common precursor to failure.\"},\n  {\"name\": \"high_load_flag\", \"formula\": \"(rpm > 5000) * (torque_Nm > 150)\", \"reason\": \"A binary indicator that flags operations occurring under both high rotational speed and high torque conditions, which significantly increase the risk of catastrophic failure.\"},\n  {\"name\": \"extreme_thermal_gap\", \"formula\": \"Max(0, process_temp_K - air_temp_K - 50)\", \"reason\": \"Measures how much the process temperature exceeds the ambient temperature by more than a safety threshold (50K), as excessive heat differentials often lead to thermal distortion and failure.\"},\n  {\"name\": \"low_quality_high_load\", \"formula\": \"(product quality variant == 1) * (torque_Nm / tool_wear_min)\", \"reason\": \"Combines low product quality variants with high tool wear intensity, suggesting that poor material properties or settings combined with worn tools accelerate failure.\"},\n  {\"name\": \"speed_squared_efficiency\", \"formula\": \"(rpm ** 3) / (process_temp_K * air_temp_K)\", \"reason\": \"This ratio scales the cubic increase in spindle kinetic energy against the thermal environment; high values indicate operations where mechanical power is not being dissipated efficiently by the cooling system.\"},\n  {\"name\": \"torque_temperature_product\", \"formula\": \"torque_Nm * (process_temp_K - air_temp_K)\", \"reason\": \"Multiplies torque by the thermal delta to create a composite stress metric; high values suggest simultaneous mechanical and thermal overloads that are difficult for the machine to withstand.\"},\n  {\"name\": \"wear_rate_indicator\", \"formula\": \"(tool_wear_min / (rpm ** 2))\", \"reason\": \"Normalizes total tool usage time by the square of spindle speed to estimate the effective wear rate, helping distinguish operations where tools degrade rapidly relative to their operating intensity.\"}\n]",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 413,
+  "eval_count": 531,
+  "elapsed_s": 30.98,
+  "created_utc": "2026-11-25T16:18:12+00:00"
+}

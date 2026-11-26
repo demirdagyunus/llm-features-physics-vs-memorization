@@ -1,0 +1,58 @@
+{
+  "condition": "e5-archard-L1",
+  "gen_seed": 105,
+  "prompt_sha256": "3accfe5e1d04dcf0b67e3fedacd6ca08c319e0a249f8149974d286405c131815",
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "request": {
+    "model": "meta-llama/llama-3.3-70b-instruct",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced tribology and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the records of a plain-bearing (bushing) test rig, whether the bushing will fail at the next inspection. Very little labelled data is available.\n\nColumns:\n  grade           bushing material grade (1 = soft bronze, 2 = hard bronze, 3 = hardened steel)\n  load_N          normal contact load on the bushing [N]\n  speed_m_s       sliding speed at the contact [m/s]\n  runtime_h       operating time since the bushing was installed [h]\n  oil_temp_C      lubricant temperature [degC]\n  humidity_pct    ambient relative humidity [%]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal inspections.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 105
+  },
+  "response": "[\n  {\"name\": \"load_speed_product\", \"formula\": \"load_N * speed_m_s\", \"reason\": \"The product of load and speed can indicate the amount of energy being dissipated at the contact, which may correlate with wear and failure.\"},\n  {\"name\": \"temperature_load_ratio\", \"formula\": \"oil_temp_C / load_N\", \"reason\": \"A higher temperature at lower loads may indicate inadequate cooling or excessive friction, potentially leading to failure.\"},\n  {\"name\": \"runtime_per_grade\", \"formula\": \"runtime_h / grade\", \"reason\": \"Softer materials may have shorter lifetimes, so normalizing runtime by grade may help distinguish between failures and normal inspections.\"},\n  {\"name\": \"humidity_above_50\", \"formula\": \"(humidity_pct > 50) * humidity_pct\", \"reason\": \"High humidity may contribute to corrosion or other failure modes, so highlighting values above 50% may be useful.\"},\n  {\"name\": \"speed_load_ratio\", \"formula\": \"speed_m_s / load_N\", \"reason\": \"A higher speed at lower loads may indicate inadequate lubrication or excessive wear, potentially leading to failure.\"},\n  {\"name\": \"log_runtime\", \"formula\": \"log(runtime_h)\", \"reason\": \"The logarithm of runtime can help reveal non-linear relationships between operating time and failure likelihood.\"},\n  {\"name\": \"min_temp_or_humidity\", \"formula\": \"Min(oil_temp_C, humidity_pct)\", \"reason\": \"The minimum of temperature and humidity may indicate the most benign operating condition, which could be useful for distinguishing between failures and normal inspections.\"},\n  {\"name\": \"sqrt_load_speed_product\", \"formula\": \"sqrt(load_N * speed_m_s)\", \"reason\": \"The square root of the load-speed product can provide a non-linear transformation of this potentially important variable, which may improve model performance.\"]\n]",
+  "finish_reason": "stop",
+  "returned_model": "meta-llama/llama-3.3-70b-instruct",
+  "provider": "CoreWeave",
+  "usage": {
+    "prompt_tokens": 406,
+    "completion_tokens": 381,
+    "total_tokens": 787,
+    "cost": 0.00055877,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00055877,
+      "upstream_inference_prompt_cost": 0.00028826,
+      "upstream_inference_completions_cost": 0.00027051
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795694946-bfyS8z503rbxkAetUzIQ",
+  "elapsed_s": 4.46,
+  "created_utc": "2026-11-26T12:09:10+00:00"
+}

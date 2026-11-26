@@ -1,0 +1,58 @@
+{
+  "condition": "e5-bearing-L2",
+  "gen_seed": 102,
+  "prompt_sha256": "8c041902f0eff34d439b49b6a225a9d9604b15d6ef649eb135233b5ff2777dd7",
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "request": {
+    "model": "qwen/qwen-2.5-coder-32b-instruct",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced rotating-equipment reliability engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the records of centrifugal pumps, whether the pump's rolling bearing will fail before the next service. Very little labelled data is available.\n\nColumns:\n  btype           bearing type (1 = ball bearing, 2 = roller bearing)\n  C_kN            basic dynamic load rating of the bearing [kN]\n  P_kN            equivalent dynamic load on the bearing [kN]\n  speed_rpm       shaft speed [rev/min]\n  hours_h         operating hours since the bearing was installed [h]\n  visc_cSt        lubricant viscosity at operating temperature [cSt]\n\n10 rows from the training data (failure = 1 means a failure occurred):\n      btype       C_kN       P_kN  speed_rpm    hours_h   visc_cSt    failure\n          1       14.2      13.07        513      20913         73          1\n          1       46.8      10.85        316      16891       84.7          0\n          1       23.6       4.34       3048      12613       50.8          0\n          2       18.4      20.36       1867       2397       71.6          1\n          2       18.6      15.97       2545      21296       68.8          1\n          1       86.9       5.68       1643        979       72.1          0\n          1       80.3      16.07       2329       9470       71.1          0\n          1       29.5      23.76        916       5084       82.2          1\n          2       16.5      13.24        365       9884       83.5          1\n          2       12.8       6.65       1320      23110       50.4          0\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal service intervals.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 102
+  },
+  "response": "[\n  {\"name\": \"load_ratio\", \"formula\": \"P_kN / C_kN\", \"reason\": \"Ratio of applied load to the bearing's load rating indicates stress level.\"},\n  {\"name\": \"lubrication_efficiency\", \"formula\": \"speed_rpm / visc_cSt\", \"reason\": \"Higher value suggests better lubrication due to increased velocity relative to viscosity.\"},\n  {\"name\": \"operating_intensity\", \"formula\": \"P_kN * speed_rpm\", \"reason\": \"Product of load and speed gives an indication of the intensity of operation.\"},\n  {\"name\": \"aging_factor\", \"formula\": \"hours_h / C_kN\", \"reason\": \"Hours of operation normalized by the bearing's load rating to assess wear over time.\"},\n  {name: \"viscosity_adjusted_speed\", \"formula\": \"speed_rpm / sqrt(visc_cSt)\", \"reason\": \"Adjusts speed by the square root of viscosity to account for lubrication effects.\"},\n  {\"name\": \"stress_exposure\", \"formula\": \"P_kN **2 / C_kN\", \"reason\": \"Squared load normalized by capacity to highlight higher stress conditions.\"},\n  {\"name\": \"overload_indicator\", \"formula\": \"(P_kN > C_kN) *1\", \"reason\": \"Binary indicator for when the applied load exceeds the bearing's capacity.\"},\n  {\"name\": \"high_intensity_condition\", \"formula\": \"(P_kN * speed_rpm >100000) *1\", \"reason\": \"Binary indicator for high-intensity operating conditions likely to cause failure.\"}\n]",
+  "finish_reason": "stop",
+  "returned_model": "qwen/qwen-2.5-coder-32b-instruct",
+  "provider": "Cloudflare",
+  "usage": {
+    "prompt_tokens": 818,
+    "completion_tokens": 337,
+    "total_tokens": 1155,
+    "cost": 0.00087688,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00087688,
+      "upstream_inference_prompt_cost": 0.00053988,
+      "upstream_inference_completions_cost": 0.000337
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795694847-V0tBfKOVMaenwhcu42Iy",
+  "elapsed_s": 11.51,
+  "created_utc": "2026-11-26T12:07:38+00:00"
+}

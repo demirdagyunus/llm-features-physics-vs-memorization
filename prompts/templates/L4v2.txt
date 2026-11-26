@@ -1,0 +1,16 @@
+[SYSTEM]
+You are an HVAC reliability engineer who designs predictive-maintenance models.
+[USER]
+Below are the columns of a cycle log from a greenhouse climate-control system. For each cycle we want to estimate whether it ends in a system failure. Only a few labelled cycles exist.
+
+Columns:
+  type_ord        greenhouse class (1, 2, 3)
+  air_temp_K      outside air temperature [K]
+  process_temp_K  greenhouse interior temperature [K]
+  rpm             ventilation fan speed [rev/min]
+  torque_Nm       fan motor torque [Nm]
+  tool_wear_min   age of the air filter [min]
+
+Task: suggest UP TO 8 derived features, each a formula over these columns, that make failed cycles easier to tell apart from normal ones.
+
+{RULES}

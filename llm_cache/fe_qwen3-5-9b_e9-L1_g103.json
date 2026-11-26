@@ -1,0 +1,44 @@
+{
+  "model": "qwen3.5:9b",
+  "model_digest": "6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7",
+  "parameter_size": "9.7B",
+  "quantization": "Q4_K_M",
+  "condition": "e9-L1",
+  "gen_seed": 103,
+  "prompt_sha256": "9a645e0f5e09803520147c12995c4ac09a48f4d75e09bf4b73d40b6a203b2b16",
+  "options": {
+    "temperature": 0.7,
+    "seed": 103,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "qwen3.5:9b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced aircraft propulsion and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from instantaneous engine sensor readings of a commercial turbofan engine, whether the engine is near failure (within its last few cycles). Very little labelled data is available.\n\nColumns:\n  T24_R         total temperature at low-pressure compressor (LPC) outlet [degR]\n  T30_R         total temperature at high-pressure compressor (HPC) outlet [degR]\n  T50_R         total temperature at low-pressure turbine (LPT) outlet [degR]\n  P30_psia      total pressure at high-pressure compressor (HPC) outlet [psia]\n  Nf_rpm        physical fan speed [rev/min]\n  Nc_rpm        physical core speed [rev/min]\n  Ps30_psia     static pressure at high-pressure compressor (HPC) outlet [psia]\n  phi_pps_psi   ratio of fuel flow to Ps30 [pps/psi]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate near-failure states from normal operation.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 103,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "[{\"name\": \"T24_T30_Ratio\", \"formula\": \"(T24_R + 460) / (T30_R + 460)\", \"reason\": \"Computes the relative temperature rise across the LPC to detect anomalies in compressor stage efficiency or inlet conditions.\"}, {\"name\": \"Nf_Nc_SpeedRatio\", \"formula\": \"Nf_rpm / Nc_rpm\", \"reason\": \"Calculates the fan-to-core speed ratio, a critical indicator of imbalance that often precedes mechanical failure like bearing seizure.\"}, {\"name\": \"P30_static_PressureLoss\", \"formula\": \"(P30_psia - Ps30_psia)\", \"reason\": \"Estimates the total pressure loss across the HPC discharge area; elevated losses indicate fouling, icing, or blade damage.\"}, {\"name\": \"phi_FuelFlowEfficiency\", \"formula\": \"Abs(phi_pps_psi)\", \"reason\": \"Normalizes fuel flow by static pressure to remove ambient density effects and isolate combustion efficiency degradation.\"}, {\"name\": \"T50_LowerBoundCheck\", \"formula\": \"(T50_R < 400) * 100\", \"reason\": \"Creates a binary flag (scaled) for unexpectedly low turbine outlet temperatures, which can signal compressor surging or severe cooling flow issues.\"}, {\"name\": \"Combined_OperatingPoint\", \"formula\": \"((Nc_rpm / Nf_rpm) + ((T30_R - 450) / 100)) * Abs(phi_pps_psi)\", \"reason\": \"Synthesizes core speed, compressor outlet temperature deviation from a baseline, and fuel efficiency to capture the complex shift in the engine's operating point.\"}, {\"name\": \"Pressure_Temperature_Coupling\", \"formula\": \"(P30_psia - Ps30_psia) / T30_R\", \"reason\": \"Analyzes the specific volume change or density effect at the HPC outlet; deviations suggest significant aerodynamic blockage or leakage.\"}, {\"name\": \"Critical_Speed_Deviation\", \"formula\": \"Abs((Nc_rpm ** 2) - (Nf_rpm * 1.5))\", \"reason\": \"Measures the squared deviation between core and fan speeds against a theoretical coupling factor, highlighting potential drive shaft resonance or mechanical looseness.\"}]",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 489,
+  "eval_count": 503,
+  "elapsed_s": 27.1,
+  "created_utc": "2026-11-26T15:12:34+00:00"
+}

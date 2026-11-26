@@ -1,0 +1,44 @@
+{
+  "model": "qwen3.5:9b",
+  "model_digest": "6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7",
+  "parameter_size": "9.7B",
+  "quantization": "Q4_K_M",
+  "condition": "L4",
+  "gen_seed": 101,
+  "prompt_sha256": "0e2ee4d452269e5586ae83f58021daf2053b8e18e68c2f77aafed0d36e1ff527",
+  "options": {
+    "temperature": 0.7,
+    "seed": 101,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "qwen3.5:9b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced climate-control engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the records of a greenhouse climate-control system, whether the system will fail in the next cycle. Very little labelled data is available.\n\nColumns:\n  type_ord        greenhouse class (1, 2, 3)\n  air_temp_K      outside air temperature [K]\n  process_temp_K  greenhouse interior temperature [K]\n  rpm             ventilation fan speed [rev/min]\n  torque_Nm       fan motor torque [Nm]\n  tool_wear_min   age of the air filter [min]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal cycles.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 101,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "[\n{\"name\": \"thermal_stress_ratio\", \"formula\": \"(process_temp_K - air_temp_K) / (rpm ** 2)\", \"reason\": \"Normalizes the temperature difference by fan speed squared to identify if the cooling capacity is insufficient relative to the thermal load.\"},\n{\"name\": \"torque_efficiency\", \"formula\": \"torque_Nm / rpm\", \"reason\": \"Measures motor efficiency; a decreasing value over time or an anomaly indicates potential mechanical strain or bearing issues leading to failure.\"},\n{\"name\": \"wear_factor\", \"formula\": \"tool_wear_min ** 2\", \"reason\": \"Amplifies the effect of high filter age, as wear often has a non-linear impact on airflow resistance and system stress.\"},\n{\"name\": \"excess_heat_index\", \"formula\": \"(process_temp_K - air_temp_K) * (100 / rpm)\", \"reason\": \"Combines thermal delta with inverse fan speed to detect scenarios where the interior is significantly hotter than outside despite ventilation efforts.\"},\n{\"name\": \"filter_clog_pressure_proxy\", \"formula\": \"Min(Max(0, tool_wear_min - 500), Max(0, torque_Nm / 2))\", \"reason\": \"Creates a bounded indicator that rises only when high filter age coincides with elevated motor torque, suggesting clogging forcing the motor to work harder.\"},\n{\"name\": \"cooling_marginality\", \"formula\": \"(process_temp_K - air_temp_K) * (rpm > 50) * (rpm < 80)\", \"reason\": \"Focuses on the thermal gradient only during the mid-range fan speeds where cooling efficiency is most sensitive to blockage or motor degradation.\"},\n{\"name\": \"thermal_latency\", \"formula\": \"Abs(process_temp_K - air_temp_K) / Sqrt(rpm + 1)\", \"reason\": \"Uses a square root scaling to model how quickly interior temperature converges to exterior temperature; low values might indicate stuck fans or severe blockage.\"},\n{\"name\": \"high_stress_threshold\", \"formula\": \"(process_temp_K > 320) * (torque_Nm > 15) * (tool_wear_min > 400)\", \"reason\": \"Identifies the specific combination of extreme heat, high motor load, and old filters which is a strong precursor to system failure.\"}\n]",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 396,
+  "eval_count": 503,
+  "elapsed_s": 22.67,
+  "created_utc": "2026-11-25T14:50:31+00:00"
+}

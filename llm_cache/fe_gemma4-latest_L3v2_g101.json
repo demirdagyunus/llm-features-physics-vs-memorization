@@ -1,0 +1,44 @@
+{
+  "model": "gemma4:latest",
+  "model_digest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb",
+  "parameter_size": "8.0B",
+  "quantization": "Q4_K_M",
+  "condition": "L3v2",
+  "gen_seed": 101,
+  "prompt_sha256": "f54f1d266c0eec16c6ac1c2df57699ab0fdc43a095cc61baaed60924d4e4d7de",
+  "options": {
+    "temperature": 0.7,
+    "seed": 101,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "gemma4:latest",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a statistician."
+      },
+      {
+        "role": "user",
+        "content": "Tabular data with six numeric inputs x1, x2, x3, x4, x5, x6 and a binary label y (0/1). Only a few labelled rows exist.\n\n10 labelled rows:\n        x1        x2        x3        x4        x5        x6         y\n         1     302.2     310.6    1346.0      47.5     109.0         1\n         2     300.8     312.3    1535.0      40.3      71.0         0\n         1     301.9     310.6    1331.0      68.6      85.0         1\n         2     297.5     308.4    1685.0      28.1      15.0         0\n         2     297.5     308.4    1369.0      54.8     145.0         0\n         1     302.0     311.2    1270.0      65.3     182.0         1\n         1     301.2     310.7    1644.0      31.6     166.0         0\n         2     298.2     308.5    2678.0      10.7      86.0         1\n         2     303.6     312.8    2659.0      11.4      26.0         1\n         1     300.4     310.0    1769.0      26.1      38.0         0\n\nTask: suggest UP TO 8 derived features, each a formula over these inputs, that make rows with y = 1 easier to tell apart from rows with y = 0.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 101,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "```json\n[\n  {\n    \"name\": \"Interaction_x1x2\",\n    \"formula\": \"(x1 + x2) / 600\",\n    \"reason\": \"This combines the two most similar features to potentially capture a general magnitude difference.\"\n  },\n  {\n    \"name\": \"Ratio_x3_x4\",\n    \"formula\": \"x3 / (x4 + 1)\",\n    \"reason\": \"This ratio compares the size of the third feature relative to the sum of the fourth feature and a small constant.\"\n  },\n  {\n    \"name\": \"Difference_x5_x6\",\n    \"formula\": \"Abs(x5 - x6)\",\n    \"reason\": \"A smaller absolute difference between x5 and x6 might be more characteristic of one class.\"\n  },\n  {\n    \"name\": \"Combined_small_features\",\n    \"formula\": \"(x4 + x5) / 100\",\n    \"reason\": \"This scales the sum of two features that tend to have smaller values.\"\n  },\n  {\n    \"name\": \"Log_Ratio_x3_x6\",\n    \"formula\": \"log(x3 + x6)\",\n    \"reason\": \"Combining the log of two features might highlight non-linear relationships in the larger variables.\"\n  },\n  {\n    \"name\": \"Combined_x1_x2_mean\",\n    \"formula\": \"(x1 + x2) / 2\",\n    \"reason\": \"A simple average of the first two features might provide a stable base metric.\"\n  },\n  {\n    \"name\": \"Relative_x3_x1\",\n    \"formula\": \"x3 / x1\",\n    \"reason\": \"This ratio measures how much larger x3 is compared to x1.\"\n  },\n  {\n    \"name\": \"Threshold_x4_x5\",\n    \"formula\": \"(x4 > 30) * (x5 < 100)\",\n    \"reason\": \"This feature captures a specific combination of conditions on x4 and x5, indicating potential decision boundaries.\"\n  }\n]\n```",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 700,
+  "eval_count": 484,
+  "elapsed_s": 13.99,
+  "created_utc": "2026-11-25T16:28:53+00:00"
+}

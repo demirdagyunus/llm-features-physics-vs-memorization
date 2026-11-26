@@ -1,0 +1,29 @@
+{
+ "condition": "L3",
+ "gen_seed": 104,
+ "system": "You are a data scientist.",
+ "user": "Binary classification problem. Columns: x1, x2, x3, x4, x5, x6, x7, x8. Target: y (0/1). Very little labelled data is available.\n\n10 rows from the training data:\n          x1          x2          x3          x4          x5          x6          x7          x8           y\n      642.32     1599.58     1419.51      552.87     2388.18     9095.75       47.64      520.89           0\n      642.41     1585.02     1394.96      554.63     2388.06     9058.31       47.16      522.43           0\n      644.02     1597.34     1430.78      551.02     2388.26     9056.11       48.35      518.83           1\n      642.02     1597.42     1409.56      552.98     2388.12     9054.93       47.67      521.94           0\n      643.84     1601.44     1426.63      551.22     2388.32     9024.42       48.09      519.19           1\n      642.47     1589.46     1406.96      553.69     2388.04     9057.46       47.41      522.26           0\n      643.93     1595.92     1422.20      551.66     2388.31     9064.58       48.12      520.14           1\n      643.52     1598.52     1420.29      551.27     2388.25     9046.30       48.08      520.06           1\n      642.41     1594.89     1404.82      553.57     2388.10     9063.32       47.56      521.69           0\n      643.42     1603.95     1429.48      551.77     2388.12     9166.16       47.96      520.55           1\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate y = 1 from y = 0.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]",
+ "row_indices": [
+  18807,
+  3609,
+  17338,
+  11050,
+  15156,
+  16203,
+  4725,
+  4873,
+  20361,
+  839
+ ],
+ "column_map": {
+  "T24_R": "x1",
+  "T30_R": "x2",
+  "T50_R": "x3",
+  "P30_psia": "x4",
+  "Nf_rpm": "x5",
+  "Nc_rpm": "x6",
+  "Ps30_psia": "x7",
+  "phi_pps_psi": "x8"
+ },
+ "sha256": "5288d9d3d4350db8d7b928a43df8b700d998459a10156a0f0abf60e5e4914a5b"
+}

@@ -1,0 +1,16 @@
+[SYSTEM]
+You are an experienced climate-control engineer and data scientist.
+[USER]
+We are building a model that predicts, from the records of a greenhouse climate-control system, whether the system will fail in the next cycle. Very little labelled data is available.
+
+Columns:
+  type_ord        greenhouse class (1, 2, 3)
+  air_temp_K      outside air temperature [K]
+  process_temp_K  greenhouse interior temperature [K]
+  rpm             ventilation fan speed [rev/min]
+  torque_Nm       fan motor torque [Nm]
+  tool_wear_min   age of the air filter [min]
+
+Task: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal cycles.
+
+{RULES}

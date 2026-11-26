@@ -1,0 +1,44 @@
+{
+  "model": "qwen3.5:9b",
+  "model_digest": "6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7",
+  "parameter_size": "9.7B",
+  "quantization": "Q4_K_M",
+  "condition": "L4",
+  "gen_seed": 102,
+  "prompt_sha256": "0e2ee4d452269e5586ae83f58021daf2053b8e18e68c2f77aafed0d36e1ff527",
+  "options": {
+    "temperature": 0.7,
+    "seed": 102,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "qwen3.5:9b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced climate-control engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the records of a greenhouse climate-control system, whether the system will fail in the next cycle. Very little labelled data is available.\n\nColumns:\n  type_ord        greenhouse class (1, 2, 3)\n  air_temp_K      outside air temperature [K]\n  process_temp_K  greenhouse interior temperature [K]\n  rpm             ventilation fan speed [rev/min]\n  torque_Nm       fan motor torque [Nm]\n  tool_wear_min   age of the air filter [min]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal cycles.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 102,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "[{\"name\": \"thermal_stress\", \"formula\": \"(process_temp_K - air_temp_K) / (air_temp_K ** 2)\", \"reason\": \"Normalizes the temperature difference by the square of ambient temperature to highlight extreme heat events where system stress is highest.\"}, {\"name\": \"ventilation_efficiency_ratio\", \"formula\": \"rpm * 10 / torque_Nm\", \"formula\": \"rpm * 10 / torque_Nm\", \"reason\": \"Inversely relates fan speed and motor torque to detect when the motor struggles (high torque for low speed), indicating potential mechanical failure or blockage.\"}, {\"name\": \"filter_age_normalized\", \"formula\": \"tool_wear_min / (process_temp_K - air_temp_K)\", \"reason\": \"Combines filter age with temperature differential to flag scenarios where a clogged filter is coinciding with high thermal load, a common precursor to system failure.\"}, {\"name\": \"extreme_cold_flag\", \"formula\": \"(air_temp_K < 273.15) * (process_temp_K > air_temp_K)\", \"reason\": \"Identifies specific dangerous conditions where outside temperature is near freezing while the greenhouse remains warm, stressing heating and insulation systems.\"}, {\"name\": \"overheating_indicator\", \"formula\": \"(process_temp_K > 320) * (rpm < 500)\", \"reason\": \"Flags critical failures where internal temperatures exceed safe limits while ventilation fans are running at insufficient speeds.\"}, {\"name\": \"torque_per_rpm\", \"formula\": \"torque_Nm / rpm\", \"reason\": \"Calculates the load efficiency of the fan motor; a rising value suggests increasing resistance due to dirty filters or mechanical friction leading to failure.\"}, {\"name\": \"thermal_gradient_squared\", \"formula\": \"((process_temp_K - air_temp_K) ** 2) / tool_wear_min\", \"reason\": \"Emphasizes rapid changes in temperature gradient relative to filter age, capturing the non-linear acceleration of system stress as filters clog over time.\"}, {\"name\": \"critical_stress_product\", \"formula\": \"(process_temp_K - air_temp_K) * torque_Nm * (tool_wear_min / 100)\", \"reason\": \"Creates a composite risk score multiplying thermal load, motor strain, and filter age to capture the combined effect of multiple degrading factors.\"}]",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 396,
+  "eval_count": 495,
+  "elapsed_s": 21.93,
+  "created_utc": "2026-11-25T14:50:53+00:00"
+}

@@ -1,0 +1,57 @@
+{
+  "condition": "e5-thermal-L2",
+  "gen_seed": 103,
+  "prompt_sha256": "58d9bd13d117ce4e5e72ca05150e6b851f61da8d109daa3b574e1a2108934c0b",
+  "model": "anthropic/claude-sonnet-4.5",
+  "request": {
+    "model": "anthropic/claude-sonnet-4.5",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced machine-tool design and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the records of precision machine spindles, whether the spindle will fail during the next run. Very little labelled data is available.\n\nColumns:\n  material        shaft material (1 = carbon steel, 2 = stainless steel, 3 = aluminium alloy)\n  length_mm       free length of the shaft between its bearings [mm]\n  op_temp_C       shaft operating temperature [degC]\n  amb_temp_C      ambient (housing) temperature [degC]\n  clearance_um    axial clearance at assembly, cold [micrometres]\n  speed_rpm       spindle speed [rev/min]\n\n10 rows from the training data (failure = 1 means a failure occurred):\n   material  length_mm  op_temp_C  amb_temp_C  clearance_um  speed_rpm    failure\n          3        374       54.7        21.6           381       2006          0\n          3        433       66.8        25.6           258       3149          0\n          2        662       61.2        15.5           165       4590          0\n          3        399       92.3        19.5            75       4600          1\n          2        559       67.3        15.6           358       2314          0\n          3        655       56.5        17.8            60       2142          1\n          3        509         76        23.6            65       1197          1\n          2        722        110          16           152       5133          1\n          2        389       77.6        27.4            98       3462          0\n          3        641       81.9        15.9            52       5311          1\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal runs.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    }
+  },
+  "response": "```json\n[\n  {\n    \"name\": \"thermal_expansion_stress\",\n    \"formula\": \"(op_temp_C - amb_temp_C) * length_mm / clearance_um\",\n    \"reason\": \"Captures the ratio of thermal expansion (proportional to temperature differential and length) to available clearance, indicating risk of binding.\"\n  },\n  {\n    \"name\": \"critical_speed_ratio\",\n    \"formula\": \"speed_rpm * length_mm**2 / (material * 100000)\",\n    \"reason\": \"Approximates proximity to critical whirling speed, which increases with shaft length squared and speed, normalized by material stiffness.\"\n  },\n  {\n    \"name\": \"clearance_adequacy\",\n    \"formula\": \"clearance_um / ((op_temp_C - amb_temp_C) * length_mm)\",\n    \"reason\": \"Measures whether clearance is sufficient for expected thermal expansion, with low values indicating inadequate clearance.\"\n  },\n  {\n    \"name\": \"high_temp_low_clearance\",\n    \"formula\": \"(op_temp_C > 80) * (clearance_um < 100)\",\n    \"reason\": \"Identifies the dangerous combination of high operating temperature with insufficient clearance for thermal expansion.\"\n  },\n  {\n    \"name\": \"dynamic_load_factor\",\n    \"formula\": \"speed_rpm * length_mm / sqrt(clearance_um)\",\n    \"reason\": \"Combines dynamic loading from speed and unsupported length with reduced damping from low clearance.\"\n  },\n  {\n    \"name\": \"thermal_gradient\",\n    \"formula\": \"(op_temp_C - amb_temp_C) / amb_temp_C\",\n    \"reason\": \"Relative temperature rise indicates thermal stress magnitude and potential for non-uniform expansion.\"\n  },\n  {\n    \"name\": \"slenderness_speed\",\n    \"formula\": \"length_mm * sqrt(speed_rpm) / material\",\n    \"reason\": \"Combines shaft slenderness with rotational effects, accounting for material properties affecting stiffness.\"\n  },\n  {\n    \"name\": \"extreme_operating_condition\",\n    \"formula\": \"(op_temp_C > 85) * (speed_rpm > 4000) * (clearance_um < 80)\",\n    \"reason\": \"Flags simultaneous occurrence of high temperature, high speed, and minimal clearance, a critical failure mode.\"\n  }\n]\n```",
+  "finish_reason": "stop",
+  "returned_model": "anthropic/claude-sonnet-4.5",
+  "provider": "Claude Platform on AWS",
+  "usage": {
+    "prompt_tokens": 689,
+    "completion_tokens": 579,
+    "total_tokens": 1268,
+    "cost": 0.010752,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.010752,
+      "upstream_inference_prompt_cost": 0.002067,
+      "upstream_inference_completions_cost": 0.008685
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795696143-OONIJ9D600OzC7ogZKQx",
+  "elapsed_s": 10.74,
+  "created_utc": "2026-11-26T12:29:13+00:00"
+}

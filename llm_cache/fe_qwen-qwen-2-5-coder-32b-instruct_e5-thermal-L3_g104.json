@@ -1,0 +1,58 @@
+{
+  "condition": "e5-thermal-L3",
+  "gen_seed": 104,
+  "prompt_sha256": "c392ddb55f557a139d41a287770f1905442565b970a255b25047f7a8ede783a8",
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "request": {
+    "model": "qwen/qwen-2.5-coder-32b-instruct",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a data scientist."
+      },
+      {
+        "role": "user",
+        "content": "Binary classification problem. Columns: x1, x2, x3, x4, x5, x6. Target: y (0/1). Very little labelled data is available.\n\n10 rows from the training data:\n         x1         x2         x3         x4         x5         x6          y\n          1        459         66       27.6        280       4062          0\n          1        543       44.5         12        267       5029          0\n          3        691       64.1       20.7         73       4100          1\n          1        323       66.1         30        251       3804          0\n          3        654       56.3       21.4         51       3302          1\n          1        106       51.8         22         60       2997          0\n          3        423       91.8       18.1         64       1653          1\n          3        523       77.1       22.8         67       1710          1\n          1        185       70.4       21.6        190       3778          0\n          3        546       94.2       10.6        263       5824          1\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate y = 1 from y = 0.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 104
+  },
+  "response": "[\n    {\"name\": \"ratio_x2_x5\", \"formula\": \"x2 / x5\", \"reason\": \"Ratio of x2 to x5 might highlight differences in the relationship between these features for classes 0 and 1.\"},\n    {\"name\": \"interaction_x1_x3\", \"formula\": \"x1 * x3\", \"reason\": \"Interaction term between x1 and x3 could capture non-linear effects important for separation.\"},\n    {\"name\": \"log_x6\", \"formula\": \"log(x6)\", \"reason\": \"Log transformation of x6 can help in normalizing its scale and potentially linearize relationships.\"},\n    {\"name\": \"x4_squared\", \"formula\": \"x4 **2\", \"reason\": \"Squaring x4 may emphasize larger values which could be indicative of class 1.\"},\n    {\"name\": \"diff_x2_x4\", \"formula\": \"x2 - x4\", \"reason\": \"Difference between x2 and x4 could reveal patterns that distinguish the classes.\"},\n    {\"name\": \"threshold_x3\", \"formula\": \"(x3 > 70) *1\", \"reason\": \"Binary indicator for x3 above a certain threshold might be informative.\"},\n    {\"name\": \"max_x2_x5\", \"formula\": \"Max(x2, x5)\", \"reason\": \"Maximum value between x2 and x5 could provide additional separation power.\"},\n    {\"name\": \"min_x1_x6\", \"formula\": \"Min(x1, x6)\", \"reason\": \"Minimum value between x1 and x6 might capture interactions relevant to the target variable.\"}\n]",
+  "finish_reason": "stop",
+  "returned_model": "qwen/qwen-2.5-coder-32b-instruct",
+  "provider": "Cloudflare",
+  "usage": {
+    "prompt_tokens": 676,
+    "completion_tokens": 339,
+    "total_tokens": 1015,
+    "cost": 0.00078516,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00078516,
+      "upstream_inference_prompt_cost": 0.00044616,
+      "upstream_inference_completions_cost": 0.000339
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795694757-N3q6inasNN5pAITzOsvZ",
+  "elapsed_s": 10.67,
+  "created_utc": "2026-11-26T12:06:07+00:00"
+}

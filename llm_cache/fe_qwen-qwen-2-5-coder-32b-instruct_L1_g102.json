@@ -1,0 +1,58 @@
+{
+  "condition": "L1",
+  "gen_seed": 102,
+  "prompt_sha256": "61f28dfc1de1e435444ca688100ee9dbe3e26c206b641f85b38b18082a9addeb",
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "request": {
+    "model": "qwen/qwen-2.5-coder-32b-instruct",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced manufacturing and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the process records of a CNC milling machine, whether the machine will fail in the next operation. Very little labelled data is available.\n\nColumns:\n  type_ord        product quality variant (1 = low, 2 = medium, 3 = high)\n  air_temp_K      ambient air temperature [K]\n  process_temp_K  process temperature [K]\n  rpm             spindle rotational speed [rev/min]\n  torque_Nm       spindle torque [Nm]\n  tool_wear_min   total usage time of the cutting tool [min]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal operations.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 102
+  },
+  "response": "[\n    {\"name\": \"temp_ratio\", \"formula\": \"process_temp_K / air_temp_K\", \"reason\": \"Ratio of process to ambient temperature can indicate thermal stress on the machine.\"},\n    {\"name\": \"torque_per_rpm\", \"formula\": \"torque_Nm / rpm\", \"reason\": \"Torque per unit RPM indicates mechanical efficiency and can signal potential issues.\"},\n    {\"name\": \"rpm_squared\", \"formula\": \"rpm **2\", \"reason\": \"High RPM squared might correlate with increased wear or risk of failure.\"},\n    {\"name\": \"log_torque\", \"formula\": \"log(torque_Nm)\", \"reason\": \"Logarithmic transformation can linearize relationships between torque and failure likelihood.\"},\n    {\"name\": \"temp_diff\", \"formula\": \"Abs(process_temp_K - air_temp_K)\", \"reason\": \"Absolute temperature difference may highlight significant thermal variations affecting machine stability.\"},\n    {\"name\": \"high_tool_wear\", \"formula\": \"(tool_wear_min > 100)\", \"reason\": \"High tool wear over a threshold can be a direct indicator of impending failure.\"},\n    {\"name\": \"rpm_over_10k\", \"formula\": \"(rpm > 10000)\", \"reason\": \"High RPM might indicate stress on the machine components leading to failure.\"},\n    {\"name\": \"temp_stress\", \"formula\": \"Max(process_temp_K - 300, 0)\", \"reason\": \"Process temperatures exceeding a threshold might cause material stress leading to failure.\"}\n]",
+  "finish_reason": "stop",
+  "returned_model": "qwen/qwen-2.5-coder-32b-instruct",
+  "provider": "Cloudflare",
+  "usage": {
+    "prompt_tokens": 388,
+    "completion_tokens": 317,
+    "total_tokens": 705,
+    "cost": 0.00057308,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00057308,
+      "upstream_inference_prompt_cost": 0.00025608,
+      "upstream_inference_completions_cost": 0.000317
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795692496-Pz50n9bwWPWtjL6YdAmU",
+  "elapsed_s": 10.95,
+  "created_utc": "2026-11-26T11:28:27+00:00"
+}

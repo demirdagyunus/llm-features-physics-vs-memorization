@@ -1,0 +1,44 @@
+{
+  "model": "gemma4:latest",
+  "model_digest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb",
+  "parameter_size": "8.0B",
+  "quantization": "Q4_K_M",
+  "condition": "e5-thermal-L1",
+  "gen_seed": 101,
+  "prompt_sha256": "527c98451968c618328c23af8ba22a9d1930fdda89abdd375765f7e77b74c6e7",
+  "options": {
+    "temperature": 0.7,
+    "seed": 101,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "gemma4:latest",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced machine-tool design and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the records of precision machine spindles, whether the spindle will fail during the next run. Very little labelled data is available.\n\nColumns:\n  material        shaft material (1 = carbon steel, 2 = stainless steel, 3 = aluminium alloy)\n  length_mm       free length of the shaft between its bearings [mm]\n  op_temp_C       shaft operating temperature [degC]\n  amb_temp_C      ambient (housing) temperature [degC]\n  clearance_um    axial clearance at assembly, cold [micrometres]\n  speed_rpm       spindle speed [rev/min]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal runs.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 101,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "```json\n[\n  {\n    \"name\": \"Temperature Differential\",\n    \"formula\": \"Abs(op_temp_C - amb_temp_C)\",\n    \"reason\": \"A large difference between operating and ambient temperature might indicate excessive heat generation or poor cooling.\"\n  },\n  {\n    \"name\": \"Speed-Squared Factor\",\n    \"formula\": \"speed_rpm ** 2\",\n    \"reason\": \"Mechanical stresses and energy dissipation often scale with the square of the operating speed.\"\n  },\n  {\n    \"name\": \"Thermal Stress Proxy\",\n    \"formula\": \"op_temp_C * (1 + (speed_rpm / 1000))\",\n    \"reason\": \"This combines operating temperature with a speed factor, potentially capturing thermal stress under load.\"\n  },\n  {\n    \"name\": \"Clearance-Speed Interaction\",\n    \"formula\": \"clearance_um * speed_rpm\",\n    \"reason\": \"The interaction between physical gap (clearance) and high rotational speed can amplify wear or vibration issues.\"\n  },\n  {\n    \"name\": \"Material Complexity Index\",\n    \"formula\": \"(material == 2) * (1 + (length_mm / 100))\",\n    \"reason\": \"This modestly weights the shaft length and specifically flags stainless steel (material 2), which can have unique failure modes.\"\n  },\n  {\n    \"name\": \"Speed vs. Length Ratio\",\n    \"formula\": \"speed_rpm / (length_mm + 1)\",\n    \"reason\": \"A high ratio might indicate a high rotational load relative to the shaft's physical support length.\"\n  },\n  {\n    \"name\": \"High Stress Condition Indicator\",\n    \"formula\": \"(speed_rpm > 8000) * (op_temp_C > 80)\",\n    \"reason\": \"This binary feature flags conditions where both speed and temperature are simultaneously high, suggesting peak operational stress.\"\n  },\n  {\n    \"name\": \"Combined Wear Proxy\",\n    \"formula\": \"clearance_um * (1 / (1 + (op_temp_C / 100)))\",\n    \"reason\": \"This feature models clearance degradation (high clearance is bad) modulated by high operating temperature, suggesting wear compounded by heat.\"\n  }\n]\n```",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 425,
+  "eval_count": 519,
+  "elapsed_s": 15.99,
+  "created_utc": "2026-11-26T12:23:28+00:00"
+}

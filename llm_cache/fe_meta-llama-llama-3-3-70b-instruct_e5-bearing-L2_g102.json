@@ -1,0 +1,58 @@
+{
+  "condition": "e5-bearing-L2",
+  "gen_seed": 102,
+  "prompt_sha256": "8c041902f0eff34d439b49b6a225a9d9604b15d6ef649eb135233b5ff2777dd7",
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "request": {
+    "model": "meta-llama/llama-3.3-70b-instruct",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced rotating-equipment reliability engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the records of centrifugal pumps, whether the pump's rolling bearing will fail before the next service. Very little labelled data is available.\n\nColumns:\n  btype           bearing type (1 = ball bearing, 2 = roller bearing)\n  C_kN            basic dynamic load rating of the bearing [kN]\n  P_kN            equivalent dynamic load on the bearing [kN]\n  speed_rpm       shaft speed [rev/min]\n  hours_h         operating hours since the bearing was installed [h]\n  visc_cSt        lubricant viscosity at operating temperature [cSt]\n\n10 rows from the training data (failure = 1 means a failure occurred):\n      btype       C_kN       P_kN  speed_rpm    hours_h   visc_cSt    failure\n          1       14.2      13.07        513      20913         73          1\n          1       46.8      10.85        316      16891       84.7          0\n          1       23.6       4.34       3048      12613       50.8          0\n          2       18.4      20.36       1867       2397       71.6          1\n          2       18.6      15.97       2545      21296       68.8          1\n          1       86.9       5.68       1643        979       72.1          0\n          1       80.3      16.07       2329       9470       71.1          0\n          1       29.5      23.76        916       5084       82.2          1\n          2       16.5      13.24        365       9884       83.5          1\n          2       12.8       6.65       1320      23110       50.4          0\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal service intervals.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 102
+  },
+  "response": "[\n{\"name\": \"load_ratio\", \"formula\": \"P_kN / C_kN\", \"reason\": \"This feature helps to identify if the bearing is operating above its designed load capacity.\"},\n{\"name\": \"speed_factor\", \"formula\": \"speed_rpm **2\", \"reason\": \"Higher speeds can lead to increased stress on the bearing, making this a relevant feature for predicting failure.\"},\n{\"name\": \"viscosity_load_interaction\", \"formula\": \"visc_cSt * P_kN\", \"reason\": \"The interaction between lubricant viscosity and load can impact bearing performance and failure risk.\"},\n{\"name\": \"operating_time_ratio\", \"formula\": \"hours_h / (C_kN * speed_rpm)\", \"reason\": \"This feature accounts for the cumulative effect of operating time on bearing wear and failure risk.\"},\n{\"name\": \"high_speed_indicator\", \"formula\": \"(speed_rpm > 2000) * 1\", \"reason\": \"High-speed operations can increase the risk of bearing failure, and this feature flags such conditions.\"},\n{\"name\": \"load_exceedance\", \"formula\": \"(P_kN > C_kN) * 1\", \"reason\": \"When the equivalent dynamic load exceeds the basic dynamic load rating, the risk of failure increases, making this a valuable feature for prediction.\"},\n{\"name\": \"viscosity_speed_interaction\", \"formula\": \"visc_cSt / speed_rpm\", \"reason\": \"The interaction between lubricant viscosity and shaft speed can impact bearing performance and failure risk, particularly at high speeds or low viscosities.\"},\n{\"name\": \"bearing_type_load_interaction\", \"formula\": \"btype * P_kN\", \"reason\": \"Different bearing types may respond differently to loads, and this feature captures the interaction between bearing type and load for improved failure prediction.\"}\n]",
+  "finish_reason": "stop",
+  "returned_model": "meta-llama/llama-3.3-70b-instruct",
+  "provider": "Groq",
+  "usage": {
+    "prompt_tokens": 757,
+    "completion_tokens": 375,
+    "total_tokens": 1132,
+    "cost": 0.00074288,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00074288,
+      "upstream_inference_prompt_cost": 0.00044663,
+      "upstream_inference_completions_cost": 0.00029625
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795695086-SFPAhjpF7n02qm2k4CMs",
+  "elapsed_s": 1.62,
+  "created_utc": "2026-11-26T12:11:28+00:00"
+}

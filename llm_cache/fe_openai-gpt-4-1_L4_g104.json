@@ -1,0 +1,58 @@
+{
+  "condition": "L4",
+  "gen_seed": 104,
+  "prompt_sha256": "0e2ee4d452269e5586ae83f58021daf2053b8e18e68c2f77aafed0d36e1ff527",
+  "model": "openai/gpt-4.1",
+  "request": {
+    "model": "openai/gpt-4.1",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced climate-control engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the records of a greenhouse climate-control system, whether the system will fail in the next cycle. Very little labelled data is available.\n\nColumns:\n  type_ord        greenhouse class (1, 2, 3)\n  air_temp_K      outside air temperature [K]\n  process_temp_K  greenhouse interior temperature [K]\n  rpm             ventilation fan speed [rev/min]\n  torque_Nm       fan motor torque [Nm]\n  tool_wear_min   age of the air filter [min]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal cycles.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 104
+  },
+  "response": "[\n  {\"name\": \"temp_diff\", \"formula\": \"process_temp_K - air_temp_K\", \"reason\": \"Large differences between interior and exterior temperatures may indicate abnormal operation or failure.\"},\n  {\"name\": \"fan_power\", \"formula\": \"rpm * torque_Nm\", \"reason\": \"Mechanical power delivered by the fan may highlight inefficiencies or overloading related to failures.\"},\n  {\"name\": \"fan_efficiency\", \"formula\": \"(rpm * torque_Nm) / Max(1, Abs(process_temp_K - air_temp_K))\", \"reason\": \"Measures how much mechanical work is needed per unit temperature difference, suggesting degraded performance.\"},\n  {\"name\": \"filter_age_ratio\", \"formula\": \"tool_wear_min / Max(1, rpm)\", \"reason\": \"High filter age relative to fan speed may signal increased failure risk due to clogging.\"},\n  {\"name\": \"overheat_flag\", \"formula\": \"(process_temp_K > 310)\", \"reason\": \"Flags interior temperatures above typical greenhouse levels, which can precede system failures.\"},\n  {\"name\": \"fan_strain\", \"formula\": \"torque_Nm / Max(1, rpm)\", \"reason\": \"High torque at low rpm may indicate mechanical issues or impending failure.\"},\n  {\"name\": \"temp_ratio\", \"formula\": \"process_temp_K / Max(1, air_temp_K)\", \"reason\": \"Unusual ratios can indicate faulty temperature regulation.\"},\n  {\"name\": \"class_temp_risk\", \"formula\": \"(type_ord == 3) * (process_temp_K > 308)\", \"reason\": \"Certain greenhouse classes may be more sensitive to high temperatures, increasing failure likelihood.\"}\n]",
+  "finish_reason": "stop",
+  "returned_model": "openai/gpt-4.1",
+  "provider": "OpenAI",
+  "usage": {
+    "prompt_tokens": 378,
+    "completion_tokens": 352,
+    "total_tokens": 730,
+    "cost": 0.003572,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.003572,
+      "upstream_inference_prompt_cost": 0.000756,
+      "upstream_inference_completions_cost": 0.002816
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795693200-R2GSsQuPZaaPmKlwqIFB",
+  "elapsed_s": 3.41,
+  "created_utc": "2026-11-26T11:40:03+00:00"
+}

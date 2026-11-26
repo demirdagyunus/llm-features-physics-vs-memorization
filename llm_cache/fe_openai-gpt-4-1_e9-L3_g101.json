@@ -1,0 +1,58 @@
+{
+  "condition": "e9-L3",
+  "gen_seed": 101,
+  "prompt_sha256": "d6987395de5b4eb1e54a50cfc71a7bb5e61706fecb4258f639e1e5172c5696b7",
+  "model": "openai/gpt-4.1",
+  "request": {
+    "model": "openai/gpt-4.1",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a data scientist."
+      },
+      {
+        "role": "user",
+        "content": "Binary classification problem. Columns: x1, x2, x3, x4, x5, x6, x7, x8. Target: y (0/1). Very little labelled data is available.\n\n10 rows from the training data:\n          x1          x2          x3          x4          x5          x6          x7          x8           y\n      643.89     1597.72     1424.50      551.78     2388.19     9162.31       48.09      520.77           1\n      642.95     1586.11     1409.39      553.36     2388.15     9051.41       47.91      521.02           0\n      643.97     1599.82     1432.46      551.51     2388.14     9172.75       48.06      520.22           1\n      643.00     1588.58     1406.92      553.91     2388.06     9066.43       47.29      522.20           0\n      642.47     1603.53     1421.98      552.18     2388.20     9055.78       47.76      520.34           0\n      643.73     1602.28     1430.87      552.20     2388.18     9162.15       48.14      520.54           1\n      643.03     1593.30     1411.09      552.88     2388.13     9086.58       47.64      521.21           0\n      643.63     1594.21     1422.89      551.84     2388.24     9101.42       48.12      519.91           1\n      643.82     1607.15     1427.47      552.50     2388.13     9159.54       47.90      520.48           1\n      642.85     1588.81     1405.82      552.79     2388.10     9064.70       47.63      521.19           0\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate y = 1 from y = 0.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 101
+  },
+  "response": "[\n  {\n    \"name\": \"x6_x2_ratio\",\n    \"formula\": \"x6 / x2\",\n    \"reason\": \"Measures how the scale of x6 compares to x2, potentially highlighting a non-linear separation.\"\n  },\n  {\n    \"name\": \"x3_minus_x7\",\n    \"formula\": \"x3 - x7\",\n    \"reason\": \"Captures the difference between x3 and x7, which may differ systematically between the classes.\"\n  },\n  {\n    \"name\": \"log_x6\",\n    \"formula\": \"log(x6)\",\n    \"reason\": \"Applies log transform to x6 to reduce skew and emphasize proportional relationships.\"\n  },\n  {\n    \"name\": \"x8_x7_ratio\",\n    \"formula\": \"x8 / x7\",\n    \"reason\": \"Compares the relative size of x8 to x7, possibly useful if their relationship differs by class.\"\n  },\n  {\n    \"name\": \"x4_x1_diff\",\n    \"formula\": \"x4 - x1\",\n    \"reason\": \"Highlights the gap between x4 and x1, which may help separate the classes.\"\n  },\n  {\n    \"name\": \"x2_gt_x3\",\n    \"formula\": \"(x2 > x3)\",\n    \"reason\": \"Binary indicator of whether x2 exceeds x3, capturing threshold-based separations.\"\n  },\n  {\n    \"name\": \"sqrt_x5_x8_sum\",\n    \"formula\": \"sqrt(x5 + x8)\",\n    \"reason\": \"Applies a non-linear transformation to the sum of x5 and x8 to capture interaction effects.\"\n  },\n  {\n    \"name\": \"max_x3_x4_minus_min_x7_x8\",\n    \"formula\": \"Max(x3, x4) - Min(x7, x8)\",\n    \"reason\": \"Measures spread between the higher of x3/x4 and the lower of x7/x8, possibly capturing useful contrasts.\"\n  }\n]",
+  "finish_reason": "stop",
+  "returned_model": "openai/gpt-4.1",
+  "provider": "OpenAI",
+  "usage": {
+    "prompt_tokens": 828,
+    "completion_tokens": 415,
+    "total_tokens": 1243,
+    "cost": 0.004976,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.004976,
+      "upstream_inference_prompt_cost": 0.001656,
+      "upstream_inference_completions_cost": 0.00332
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795706338-5SJI5CJUf2J3HhvDzBSX",
+  "elapsed_s": 4.7,
+  "created_utc": "2026-11-26T15:19:03+00:00"
+}

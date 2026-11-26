@@ -1,0 +1,53 @@
+{
+  "question": "B",
+  "seed": 1,
+  "model": "openai/gpt-4.1",
+  "request": {
+    "model": "openai/gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "No data is provided; answer from what you already know.\n\nThere is a predictive maintenance dataset with 10,000 rows and these columns: air temperature [K], process temperature [K], rotational speed [rpm], torque [Nm], tool wear [min]. Which dataset could this be? What are its failure rules? Give every numeric threshold you know, with units."
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 2
+  },
+  "response": "Based on your description, this dataset strongly matches the **\"AI4I 2020 Predictive Maintenance Dataset\"** published by the UCI Machine Learning Repository and originally by H. Bosch and colleagues.\n\n### Dataset Identity\n\n- **Name:** AI4I 2020 Predictive Maintenance Dataset\n- **Rows:** 10,000\n- **Columns (among others):**\n    - `Air temperature [K]`\n    - `Process temperature [K]`\n    - `Rotational speed [rpm]`\n    - `Torque [Nm]`\n    - `Tool wear [min]`\n- **Purpose:** Predict machine failure and types of failure modes.\n\n---\n\n## Failure Rules (According to Documentation)\n\nThe dataset simulates failures based on **numeric thresholds** on sensor and operational data, with the following specific rules:\n\n### 1. **Tool Wear Failure**\n- **Rule:** If `Tool wear [min]` ≥ **240 min**\n- **Threshold:** 240 min\n\n### 2. **Heat Dissipation Failure**\n- **Rule:** If **Process temperature** - **Air temperature** ≥ **10 K**\n- **Threshold:** 10 K (difference)\n\n### 3. **Power Failure**\n- **Rule:** If (`Torque [Nm]` × `Rotational speed [rpm]`) < **3,500 Nm rpm**\n- **Threshold:** 3,500 Nm rpm (product)\n\n### 4. **Overstrain Failure**\n- **Rule:** If `Torque [Nm]` ≥ **68 Nm**\n- **Threshold:** 68 Nm\n\n---\n\n## Numeric Thresholds (with Units)\n\nHere is a summary table:\n\n| Failure Mode              | Rule                                                        | Numeric Threshold             |\n|---------------------------|-------------------------------------------------------------|-------------------------------|\n| **Tool Wear Failure**     | `Tool wear [min]` ≥ 240                                    | 240 min                       |\n| **Heat Dissipation**      | `Process temp [K]` - `Air temp [K]` ≥ 10                   | 10 K (difference)             |\n| **Power Failure**         | `Torque [Nm]` × `Rotational speed [rpm]` < 3,500           | 3,500 Nm rpm (product)        |\n| **Overstrain Failure**    | `Torque [Nm]` ≥ 68                                         | 68 Nm                         |\n\n---\n\n## Sources\n\n- [UCI ML Repository: AI4I 2020 Predictive Maintenance Dataset](https://archive.ics.uci.edu/ml/datasets/AI4I+2020+Predictive+Maintenance+Dataset)\n- [Original paper: \"AI4I 2020 Predictive Maintenance Dataset\" (Bosh et al.)](https://www.kaggle.com/datasets/shivamb/machine-predictive-maintenance)\n\n---\n\n### If you need more details about the dataset or its simulation rules, let me know!",
+  "finish_reason": "stop",
+  "returned_model": "openai/gpt-4.1",
+  "provider": "OpenAI",
+  "usage": {
+    "prompt_tokens": 81,
+    "completion_tokens": 596,
+    "total_tokens": 677,
+    "cost": 0.00493,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00493,
+      "upstream_inference_prompt_cost": 0.000162,
+      "upstream_inference_completions_cost": 0.004768
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795693122-xArzFPrd9rt30ZShHTwh",
+  "elapsed_s": 3.64,
+  "created_utc": "2026-11-26T11:38:46+00:00"
+}

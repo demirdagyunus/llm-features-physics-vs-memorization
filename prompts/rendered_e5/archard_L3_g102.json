@@ -1,0 +1,28 @@
+{
+ "dataset": "archard",
+ "condition": "L3",
+ "gen_seed": 102,
+ "system": "You are a data scientist.",
+ "user": "Binary classification problem. Columns: x1, x2, x3, x4, x5, x6. Target: y (0/1). Very little labelled data is available.\n\n10 rows from the training data:\n         x1         x2         x3         x4         x5         x6          y\n          2       5706       1.35       1554       62.9         26          1\n          1       1632       1.87        305         51         32          0\n          2       1844       2.34        520       57.8         21          0\n          2       8547       2.02       1425       45.1         66          1\n          2       2579       2.81       1613       62.1         54          1\n          3        568       2.86       1729       37.1         32          0\n          1       1728       1.88       1014       53.8         58          0\n          1       3384       2.48        786       62.9         36          1\n          1       2598       2.86       1607       69.7         78          1\n          2       2277       1.52       1884       51.2         24          0\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate y = 1 from y = 0.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]",
+ "row_indices": [
+  2834,
+  783,
+  8480,
+  7943,
+  694,
+  2975,
+  4176,
+  1793,
+  4648,
+  1600
+ ],
+ "column_map": {
+  "grade": "x1",
+  "load_N": "x2",
+  "speed_m_s": "x3",
+  "runtime_h": "x4",
+  "oil_temp_C": "x5",
+  "humidity_pct": "x6"
+ },
+ "sha256": "df7a3b36b2fd40ae984116b848170b0ce2d7297fcb41479b43bd67bb42ee4857"
+}

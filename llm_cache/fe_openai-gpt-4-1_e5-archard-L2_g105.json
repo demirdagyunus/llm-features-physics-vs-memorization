@@ -1,0 +1,58 @@
+{
+  "condition": "e5-archard-L2",
+  "gen_seed": 105,
+  "prompt_sha256": "246a2c27b3335669e13579d20b703282fcc62aea2cc5ecda4daf47c6a7746f19",
+  "model": "openai/gpt-4.1",
+  "request": {
+    "model": "openai/gpt-4.1",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced tribology and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the records of a plain-bearing (bushing) test rig, whether the bushing will fail at the next inspection. Very little labelled data is available.\n\nColumns:\n  grade           bushing material grade (1 = soft bronze, 2 = hard bronze, 3 = hardened steel)\n  load_N          normal contact load on the bushing [N]\n  speed_m_s       sliding speed at the contact [m/s]\n  runtime_h       operating time since the bushing was installed [h]\n  oil_temp_C      lubricant temperature [degC]\n  humidity_pct    ambient relative humidity [%]\n\n10 rows from the training data (failure = 1 means a failure occurred):\n      grade     load_N  speed_m_s  runtime_h  oil_temp_C  humidity_pct    failure\n          1       1620       1.93       1232        59.5            50          0\n          1       2697       2.61       1856          54            21          1\n          1       2601       2.78       1894        42.2            61          1\n          1       3007        2.3         12        76.2            65          1\n          1       5971       2.06       1382          48            72          1\n          1       3217       0.63        952        59.9            30          0\n          1       4565       2.13       1814        59.4            59          1\n          1       1787       2.55        526        54.8            21          0\n          1       1306       2.55        681        56.7            67          0\n          1       1402       1.75       1381        56.8            32          0\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal inspections.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 105
+  },
+  "response": "[\n  {\"name\": \"pv_value\", \"formula\": \"load_N * speed_m_s\", \"reason\": \"PV value represents the intensity of sliding and is a key factor in bushing wear and failure.\"},\n  {\"name\": \"runtime_load\", \"formula\": \"runtime_h * load_N\", \"reason\": \"Captures cumulative load exposure over the bushing’s life.\"},\n  {\"name\": \"temperature_margin\", \"formula\": \"oil_temp_C - 60\", \"reason\": \"Measures how much the oil temperature deviates from a typical safe operating limit (60°C), as overheating accelerates failure.\"},\n  {\"name\": \"humidity_effect\", \"formula\": \"humidity_pct * (oil_temp_C > 55)\", \"reason\": \"Flags high-humidity exposure only when oil temperature is elevated, increasing risk of corrosion and failure.\"},\n  {\"name\": \"specific_load\", \"formula\": \"load_N / (runtime_h + 1)\", \"reason\": \"High specific load relative to running time may indicate insufficient running-in or overload conditions.\"},\n  {\"name\": \"lubricant_stress\", \"formula\": \"load_N / (oil_temp_C + 1)\", \"reason\": \"High load combined with low lubricant temperature may indicate poor lubrication regime.\"},\n  {\"name\": \"pv_runtime\", \"formula\": \"(load_N * speed_m_s) * runtime_h\", \"reason\": \"Cumulative PV over time integrates main stressors affecting the bushing.\"},\n  {\"name\": \"soft_grade_indicator\", \"formula\": \"(grade == 1) * load_N * speed_m_s\", \"reason\": \"Highlights risk for soft bronze bushings, which are more sensitive to PV loading.\"}\n]",
+  "finish_reason": "stop",
+  "returned_model": "openai/gpt-4.1",
+  "provider": "OpenAI",
+  "usage": {
+    "prompt_tokens": 711,
+    "completion_tokens": 352,
+    "total_tokens": 1063,
+    "cost": 0.004238,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.004238,
+      "upstream_inference_prompt_cost": 0.001422,
+      "upstream_inference_completions_cost": 0.002816
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795695780-XIbURLamlGdSFC1NP1lD",
+  "elapsed_s": 3.1,
+  "created_utc": "2026-11-26T12:23:02+00:00"
+}

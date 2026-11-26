@@ -1,0 +1,44 @@
+{
+  "model": "qwen3.5:9b",
+  "model_digest": "6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7",
+  "parameter_size": "9.7B",
+  "quantization": "Q4_K_M",
+  "condition": "e9-L1",
+  "gen_seed": 105,
+  "prompt_sha256": "9a645e0f5e09803520147c12995c4ac09a48f4d75e09bf4b73d40b6a203b2b16",
+  "options": {
+    "temperature": 0.7,
+    "seed": 105,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "qwen3.5:9b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced aircraft propulsion and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from instantaneous engine sensor readings of a commercial turbofan engine, whether the engine is near failure (within its last few cycles). Very little labelled data is available.\n\nColumns:\n  T24_R         total temperature at low-pressure compressor (LPC) outlet [degR]\n  T30_R         total temperature at high-pressure compressor (HPC) outlet [degR]\n  T50_R         total temperature at low-pressure turbine (LPT) outlet [degR]\n  P30_psia      total pressure at high-pressure compressor (HPC) outlet [psia]\n  Nf_rpm        physical fan speed [rev/min]\n  Nc_rpm        physical core speed [rev/min]\n  Ps30_psia     static pressure at high-pressure compressor (HPC) outlet [psia]\n  phi_pps_psi   ratio of fuel flow to Ps30 [pps/psi]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate near-failure states from normal operation.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 105,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "[{\"name\": \"T30_T24_dif\", \"formula\": \"(T30_R - T24_R)\", \"reason\": \"Captures the temperature rise across the high-pressure compressor, which often deviates due to blade damage or fouling.\"}, {\"name\": \"Nf_Nc_ratio\", \"formula\": \"(Nf_rpm / Nc_rpm)\", \"reason\": \"Represents the fan-to-core speed ratio, a critical indicator of compressor matching and potential surge margins near failure.\"}, {\"name\": \"P30_Ps30_press_ratio\", \"formula\": \"(P30_psia / Ps30_psia)\", \"reason\": \"Calculates the pressure ratio across the HPC, which decreases significantly when compressor efficiency drops due to wear.\"}, {\"name\": \"phi_scaled\", \"formula\": \"(phi_pps_psi * sqrt(T24_R))\", \"reason\": \"Normalizes the fuel flow parameter by the square root of intake temperature to compensate for ambient condition variations.\"}, {\"name\": \"T50_T30_dif\", \"formula\": \"(T50_R - T30_R)\", \"reason\": \"Measures the temperature drop across the turbine stages, where reduced efficiency in failing turbines causes a smaller drop.\"}, {\"name\": \"phi_P30_product\", \"formula\": \"(phi_pps_psi * P30_psia)\", \"reason\": \"Combines fuel flow density and pressure to estimate the actual energy input rate relative to compressor output pressure.\"}, {\"name\": \"Nc_T24_rate_proxy\", \"formula\": \"(Nc_rpm ** 2) / T24_R\", \"reason\": \"Acts as a proxy for specific work or power loading, which tends to increase abnormally if cooling effectiveness fails near failure.\"}]",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 489,
+  "eval_count": 376,
+  "elapsed_s": 17.92,
+  "created_utc": "2026-11-26T15:13:11+00:00"
+}

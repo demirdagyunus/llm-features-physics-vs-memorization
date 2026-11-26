@@ -1,0 +1,57 @@
+{
+  "condition": "e5-bearing-L1",
+  "gen_seed": 101,
+  "prompt_sha256": "61d32bd3e7afb4cdd342ddd8f33515aa359e9c012f400b14eef9b1d08bad04bf",
+  "model": "anthropic/claude-sonnet-4.5",
+  "request": {
+    "model": "anthropic/claude-sonnet-4.5",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced rotating-equipment reliability engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the records of centrifugal pumps, whether the pump's rolling bearing will fail before the next service. Very little labelled data is available.\n\nColumns:\n  btype           bearing type (1 = ball bearing, 2 = roller bearing)\n  C_kN            basic dynamic load rating of the bearing [kN]\n  P_kN            equivalent dynamic load on the bearing [kN]\n  speed_rpm       shaft speed [rev/min]\n  hours_h         operating hours since the bearing was installed [h]\n  visc_cSt        lubricant viscosity at operating temperature [cSt]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal service intervals.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    }
+  },
+  "response": "```json\n[\n  {\n    \"name\": \"L10_life_hours\",\n    \"formula\": \"(10**6 / (60 * speed_rpm)) * (C_kN / P_kN)**3\",\n    \"reason\": \"ISO 281 L10 bearing life estimation, the fundamental reliability metric for rolling bearings under load.\"\n  },\n  {\n    \"name\": \"life_consumed_fraction\",\n    \"formula\": \"hours_h / ((10**6 / (60 * speed_rpm)) * (C_kN / P_kN)**3)\",\n    \"reason\": \"Fraction of theoretical bearing life already consumed, directly indicates proximity to fatigue failure.\"\n  },\n  {\n    \"name\": \"load_ratio\",\n    \"formula\": \"P_kN / C_kN\",\n    \"reason\": \"Normalized bearing load intensity, higher values accelerate wear and reduce remaining life exponentially.\"\n  },\n  {\n    \"name\": \"PV_factor\",\n    \"formula\": \"P_kN * speed_rpm\",\n    \"reason\": \"Pressure-velocity product correlates with friction heat generation and lubrication film breakdown risk.\"\n  },\n  {\n    \"name\": \"lubrication_adequacy\",\n    \"formula\": \"visc_cSt / sqrt(speed_rpm * P_kN)\",\n    \"reason\": \"Indicates whether lubricant viscosity is sufficient for the operating speed and load to maintain protective film.\"\n  },\n  {\n    \"name\": \"overload_indicator\",\n    \"formula\": \"(P_kN > 0.5 * C_kN) * (hours_h / 1000)\",\n    \"reason\": \"Cumulative exposure time under severe loading conditions that accelerate subsurface fatigue damage.\"\n  },\n  {\n    \"name\": \"roller_high_load_risk\",\n    \"formula\": \"(btype > 1.5) * (P_kN / C_kN) * sqrt(hours_h)\",\n    \"reason\": \"Roller bearings under high load ratios are more sensitive to edge stress and misalignment over time.\"\n  },\n  {\n    \"name\": \"critical_zone_flag\",\n    \"formula\": \"(hours_h > 8000) * (P_kN / C_kN > 0.3) * (visc_cSt < 30)\",\n    \"reason\": \"Identifies bearings in the wear-out phase with high load and marginal lubrication, the highest failure risk combination.\"\n  }\n]\n```",
+  "finish_reason": "stop",
+  "returned_model": "anthropic/claude-sonnet-4.5",
+  "provider": "Claude Platform on AWS",
+  "usage": {
+    "prompt_tokens": 441,
+    "completion_tokens": 601,
+    "total_tokens": 1042,
+    "cost": 0.010338,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.010338,
+      "upstream_inference_prompt_cost": 0.001323,
+      "upstream_inference_completions_cost": 0.009015
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795696230-s3ZjVMw24tz6AyZm2U8E",
+  "elapsed_s": 11.96,
+  "created_utc": "2026-11-26T12:30:41+00:00"
+}

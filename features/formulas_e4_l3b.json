@@ -1,0 +1,1397 @@
+{
+ "qwen/qwen-2.5-coder-32b-instruct|L3b|101": {
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "condition": "L3b",
+  "gen_seed": 101,
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "scale": {
+   "type_ord": 9.127858798471918,
+   "air_temp_K": 1.8775578527847223,
+   "process_temp_K": 1.8775578527847223,
+   "rpm": 1.5478930336260728,
+   "torque_Nm": 0.6359840748689333,
+   "tool_wear_min": 2.6303774411190877
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "ratio_x1_x2",
+    "formula": "x1 / x2",
+    "reason": "Ratio may capture relative importance of x1 to x2"
+   },
+   {
+    "name": "product_x4_x5",
+    "formula": "x4 * x5",
+    "reason": "Product could highlight significant interaction between x4 and x5"
+   },
+   {
+    "name": "log_diff_x3_x6",
+    "formula": "log(Abs(x3 - x6))",
+    "reason": "Logarithm of absolute difference can emphasize differences between x3 and x6"
+   },
+   {
+    "name": "sum_x1_x3",
+    "formula": "x1 + x3",
+    "reason": "Sum might reveal combined effect of x1 and x3"
+   },
+   {
+    "name": "is_x4_greater_than_x5",
+    "formula": "(x4 > x5)",
+    "reason": "Boolean feature indicating if x4 is greater than x5"
+   },
+   {
+    "name": "sqrt_x2",
+    "formula": "sqrt(x2)",
+    "reason": "Square root transformation might stabilize variance in x2"
+   },
+   {
+    "name": "interaction_x2_x5",
+    "formula": "x2 * x5",
+    "reason": "Interaction term could capture complex relationships between x2 and x5"
+   },
+   {
+    "name": "min_x4_x6",
+    "formula": "Min(x4, x6)",
+    "reason": "Minimum value between x4 and x6 might indicate lower bound significance"
+   }
+  ]
+ },
+ "qwen/qwen-2.5-coder-32b-instruct|L3b|102": {
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "condition": "L3b",
+  "gen_seed": 102,
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "scale": {
+   "type_ord": 2.499437665926493,
+   "air_temp_K": 0.35279635812130844,
+   "process_temp_K": 0.35279635812130844,
+   "rpm": 2.8275734338664673,
+   "torque_Nm": 4.365494187678982,
+   "tool_wear_min": 5.345610236031876
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "ratio_x1_x2",
+    "formula": "x1 / x2",
+    "reason": "To capture the relative scale between x1 and x2 which might be indicative of class separation."
+   },
+   {
+    "name": "log_diff_x4_x5",
+    "formula": "log(Abs(x4 - x5))",
+    "reason": "Logarithm of absolute difference to highlight significant differences between x4 and x5, possibly indicating different classes."
+   },
+   {
+    "name": "interaction_x2_x3",
+    "formula": "x2 * x3",
+    "reason": "Interaction term to capture combined effect of x2 and x3 on the target variable."
+   },
+   {
+    "name": "sqrt_sum_x5_x6",
+    "formula": "sqrt(x5 + x6)",
+    "reason": "Square root of sum to normalize the influence of large values in x5 and x6."
+   },
+   {
+    "name": "max_x1_x6",
+    "formula": "Max(x1, x6)",
+    "reason": "To capture the larger value between x1 and x6, potentially useful for distinguishing between classes."
+   },
+   {
+    "name": "threshold_x4",
+    "formula": "(x4 >5000) *1",
+    "reason": "Binary feature indicating whether x4 exceeds a threshold, which may correlate with the target class."
+   },
+   {
+    "name": "power_x3",
+    "formula": "x3 **2",
+    "reason": "Squaring x3 to amplify its effect if it has a non-linear relationship with the target."
+   },
+   {
+    "name": "min_x2_x5",
+    "formula": "Min(x2, x5)",
+    "reason": "Minimum value between x2 and x5 to capture scenarios where lower values might be associated with a particular class."
+   }
+  ]
+ },
+ "qwen/qwen-2.5-coder-32b-instruct|L3b|103": {
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "condition": "L3b",
+  "gen_seed": 103,
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "scale": {
+   "type_ord": 0.57461092092761,
+   "air_temp_K": 9.369662063013797,
+   "process_temp_K": 9.369662063013797,
+   "rpm": 15.425019650313121,
+   "torque_Nm": 0.5327574279982618,
+   "tool_wear_min": 0.5234486551871257
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "x1_x2_ratio",
+    "formula": "x1 / x2",
+    "reason": "Ratio of x1 to x2 might highlight differences between classes."
+   },
+   {
+    "name": "x3_x4_diff",
+    "formula": "x3 - x4",
+    "reason": "Difference between x3 and x4 could provide insights into class separation."
+   },
+   {
+    "name": "log_x5",
+    "formula": "log(x5)",
+    "reason": "Logarithm of x5 can reduce skewness and amplify differences between classes."
+   },
+   {
+    "name": "sqrt_x6",
+    "formula": "sqrt(x6)",
+    "reason": "Square root of x6 may help normalize its scale and reveal patterns."
+   },
+   {
+    "name": "x1_greater_than_1",
+    "formula": "(x1 > 1)",
+    "reason": "Binary indicator for x1 being greater than 1 could be informative."
+   },
+   {
+    "name": "x2_times_x3",
+    "formula": "x2 * x3",
+    "reason": "Product of x2 and x3 might capture interactions relevant to the target variable."
+   },
+   {
+    "name": "x4_div_x5",
+    "formula": "x4 / x5",
+    "reason": "Ratio of x4 to x5 could highlight important relationships between these variables."
+   },
+   {
+    "name": "x6_greater_than_50",
+    "formula": "(x6 > 50)",
+    "reason": "Binary indicator for x6 being greater than 50 could be useful for classification."
+   }
+  ]
+ },
+ "qwen/qwen-2.5-coder-32b-instruct|L3b|104": {
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "condition": "L3b",
+  "gen_seed": 104,
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "scale": {
+   "type_ord": 6.985330190475323,
+   "air_temp_K": 0.6362479853127554,
+   "process_temp_K": 0.6362479853127554,
+   "rpm": 0.5822001454899086,
+   "torque_Nm": 0.5679744654731465,
+   "tool_wear_min": 3.8032640797527986
+  },
+  "status": "bad_items",
+  "features": []
+ },
+ "qwen/qwen-2.5-coder-32b-instruct|L3b|105": {
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "condition": "L3b",
+  "gen_seed": 105,
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "scale": {
+   "type_ord": 11.425220440848651,
+   "air_temp_K": 1.827130850234901,
+   "process_temp_K": 1.827130850234901,
+   "rpm": 12.380555679391453,
+   "torque_Nm": 25.35483221893576,
+   "tool_wear_min": 4.721946353637468
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "ratio_x2_x5",
+    "formula": "x2 / x5",
+    "reason": "Ratio of x2 to x5 might highlight differences in magnitude between these features."
+   },
+   {
+    "name": "log_x4",
+    "formula": "log(x4)",
+    "reason": "Logarithm of x4 can help normalize its high range values."
+   },
+   {
+    "name": "x3_minus_x6",
+    "formula": "x3 - x6",
+    "reason": "Difference between x3 and x6 could capture important relative differences."
+   },
+   {
+    "name": "x1_times_x2",
+    "formula": "x1 * x2",
+    "reason": "Product of x1 and x2 might reveal interactions between these features."
+   },
+   {
+    "name": "x5_over_x6",
+    "formula": "x5 / x6",
+    "reason": "Ratio of x5 to x6 can provide insights into their proportional relationship."
+   },
+   {
+    "name": "x4_greater_than_20000",
+    "formula": "(x4> 20000)",
+    "reason": "High value indicator for x4 might be significant."
+   },
+   {
+    "name": "sqrt_x6",
+    "formula": "sqrt(x6)",
+    "reason": "Square root of x6 can reduce its scale and potentially reveal patterns."
+   },
+   {
+    "name": "x2_greater_than_x3",
+    "formula": "(x2 > x3)",
+    "reason": "Comparison of x2 and x3 could indicate which feature is more dominant in a given instance."
+   }
+  ]
+ },
+ "meta-llama/llama-3.3-70b-instruct|L3b|101": {
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "condition": "L3b",
+  "gen_seed": 101,
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "scale": {
+   "type_ord": 9.127858798471918,
+   "air_temp_K": 1.8775578527847223,
+   "process_temp_K": 1.8775578527847223,
+   "rpm": 1.5478930336260728,
+   "torque_Nm": 0.6359840748689333,
+   "tool_wear_min": 2.6303774411190877
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "ratio_x1_x2",
+    "formula": "x1 / x2",
+    "reason": "This feature helps to capture the relative importance of x1 and x2 in separating classes."
+   },
+   {
+    "name": "diff_x3_x4",
+    "formula": "x3 - x4",
+    "reason": "This feature highlights the difference between x3 and x4, which might be relevant for classification."
+   },
+   {
+    "name": "sqrt_x5",
+    "formula": "sqrt(x5)",
+    "reason": "Taking the square root of x5 can help to reduce the impact of extreme values and improve separability."
+   },
+   {
+    "name": "log_x6",
+    "formula": "log(x6)",
+    "reason": "Applying the logarithm to x6 can help to reduce the effect of large values and make the feature more informative."
+   },
+   {
+    "name": "max_x1_x2",
+    "formula": "Max(x1, x2)",
+    "reason": "This feature captures the maximum value between x1 and x2, which might be relevant for classification."
+   },
+   {
+    "name": "min_x4_x5",
+    "formula": "Min(x4, x5)",
+    "reason": "This feature highlights the minimum value between x4 and x5, which could help to distinguish between classes."
+   },
+   {
+    "name": "x2_gt_x1",
+    "formula": "(x2 > x1)",
+    "reason": "This feature indicates whether x2 is greater than x1, which might be a relevant condition for classification."
+   },
+   {
+    "name": "x3_div_x6",
+    "formula": "x3 / x6",
+    "reason": "This feature captures the ratio of x3 to x6, which could help to separate classes based on their relative values."
+   }
+  ]
+ },
+ "meta-llama/llama-3.3-70b-instruct|L3b|102": {
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "condition": "L3b",
+  "gen_seed": 102,
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "scale": {
+   "type_ord": 2.499437665926493,
+   "air_temp_K": 0.35279635812130844,
+   "process_temp_K": 0.35279635812130844,
+   "rpm": 2.8275734338664673,
+   "torque_Nm": 4.365494187678982,
+   "tool_wear_min": 5.345610236031876
+  },
+  "status": "bad_items",
+  "features": []
+ },
+ "meta-llama/llama-3.3-70b-instruct|L3b|103": {
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "condition": "L3b",
+  "gen_seed": 103,
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "scale": {
+   "type_ord": 0.57461092092761,
+   "air_temp_K": 9.369662063013797,
+   "process_temp_K": 9.369662063013797,
+   "rpm": 15.425019650313121,
+   "torque_Nm": 0.5327574279982618,
+   "tool_wear_min": 0.5234486551871257
+  },
+  "status": "bad_items",
+  "features": []
+ },
+ "meta-llama/llama-3.3-70b-instruct|L3b|104": {
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "condition": "L3b",
+  "gen_seed": 104,
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "scale": {
+   "type_ord": 6.985330190475323,
+   "air_temp_K": 0.6362479853127554,
+   "process_temp_K": 0.6362479853127554,
+   "rpm": 0.5822001454899086,
+   "torque_Nm": 0.5679744654731465,
+   "tool_wear_min": 3.8032640797527986
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "ratio_x1_x2",
+    "formula": "x1 / x2",
+    "reason": "This feature helps to capture the relationship between x1 and x2, which might be useful in separating y = 1 from y = 0."
+   },
+   {
+    "name": "diff_x3_x4",
+    "formula": "x3 - x4",
+    "reason": "This feature calculates the difference between x3 and x4, which could provide insight into the interaction between these two variables."
+   },
+   {
+    "name": "log_x5",
+    "formula": "log(x5)",
+    "reason": "Applying the logarithm to x5 might help to reduce the effect of extreme values and make the feature more informative."
+   },
+   {
+    "name": "max_x2_x6",
+    "formula": "Max(x2, x6)",
+    "reason": "This feature selects the maximum value between x2 and x6, potentially highlighting the most important of these two variables for each row."
+   },
+   {
+    "name": "sqrt_x4",
+    "formula": "sqrt(x4)",
+    "reason": "Taking the square root of x4 could help to stabilize the variance of this feature and make it more suitable for modeling."
+   },
+   {
+    "name": "abs_diff_x1_x3",
+    "formula": "Abs(x1 - x3)",
+    "reason": "This feature measures the absolute difference between x1 and x3, which might capture non-linear relationships between these variables."
+   },
+   {
+    "name": "x2_x5_ratio",
+    "formula": "x2 / x5",
+    "reason": "The ratio of x2 to x5 could provide additional information about the interaction between these two features."
+   },
+   {
+    "name": "min_x1_x6",
+    "formula": "Min(x1, x6)",
+    "reason": "Selecting the minimum value between x1 and x6 might help to identify the most limiting factor among these two variables for each row."
+   }
+  ]
+ },
+ "meta-llama/llama-3.3-70b-instruct|L3b|105": {
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "condition": "L3b",
+  "gen_seed": 105,
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "scale": {
+   "type_ord": 11.425220440848651,
+   "air_temp_K": 1.827130850234901,
+   "process_temp_K": 1.827130850234901,
+   "rpm": 12.380555679391453,
+   "torque_Nm": 25.35483221893576,
+   "tool_wear_min": 4.721946353637468
+  },
+  "status": "bad_items",
+  "features": []
+ },
+ "deepseek/deepseek-chat-v3-0324|L3b|101": {
+  "model": "deepseek/deepseek-chat-v3-0324",
+  "condition": "L3b",
+  "gen_seed": 101,
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "scale": {
+   "type_ord": 9.127858798471918,
+   "air_temp_K": 1.8775578527847223,
+   "process_temp_K": 1.8775578527847223,
+   "rpm": 1.5478930336260728,
+   "torque_Nm": 0.6359840748689333,
+   "tool_wear_min": 2.6303774411190877
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "x1_x2_ratio",
+    "formula": "x1 / x2",
+    "reason": "Captures the relationship between x1 and x2 which may differ by class."
+   },
+   {
+    "name": "x3_x4_interaction",
+    "formula": "x3 * x4",
+    "reason": "Multiplicative interaction between x3 and x4 that could be predictive."
+   },
+   {
+    "name": "x5_squared",
+    "formula": "x5**2",
+    "reason": "Nonlinear transformation of x5 to capture potential quadratic effects."
+   },
+   {
+    "name": "x6_log",
+    "formula": "log(Abs(x6) + 1)",
+    "reason": "Log transform to handle potential skewness in x6."
+   },
+   {
+    "name": "x4_gt_x6",
+    "formula": "(x4 > x6)",
+    "reason": "Binary feature indicating if x4 is greater than x6."
+   },
+   {
+    "name": "x2_minus_x3",
+    "formula": "x2 - x3",
+    "reason": "Difference between x2 and x3 which may separate classes."
+   },
+   {
+    "name": "x1_x5_product",
+    "formula": "x1 * x5",
+    "reason": "Interaction term between x1 and x5 to capture joint effects."
+   },
+   {
+    "name": "sqrt_x4",
+    "formula": "sqrt(Abs(x4))",
+    "reason": "Square root of x4 to reduce the impact of extreme values."
+   }
+  ]
+ },
+ "deepseek/deepseek-chat-v3-0324|L3b|102": {
+  "model": "deepseek/deepseek-chat-v3-0324",
+  "condition": "L3b",
+  "gen_seed": 102,
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "scale": {
+   "type_ord": 2.499437665926493,
+   "air_temp_K": 0.35279635812130844,
+   "process_temp_K": 0.35279635812130844,
+   "rpm": 2.8275734338664673,
+   "torque_Nm": 4.365494187678982,
+   "tool_wear_min": 5.345610236031876
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "x1_x2_ratio",
+    "formula": "x1 / x2",
+    "reason": "Captures the relationship between x1 and x2."
+   },
+   {
+    "name": "x3_x4_interaction",
+    "formula": "x3 * x4",
+    "reason": "Multiplicative interaction between x3 and x4."
+   },
+   {
+    "name": "x5_x6_diff",
+    "formula": "x5 - x6",
+    "reason": "Difference between x5 and x6 values."
+   },
+   {
+    "name": "x4_gt_4000",
+    "formula": "(x4 > 4000)",
+    "reason": "Indicates if x4 exceeds 4000."
+   },
+   {
+    "name": "x6_sqrt",
+    "formula": "sqrt(x6)",
+    "reason": "Square root of x6 to reduce skew."
+   },
+   {
+    "name": "x2_x3_avg",
+    "formula": "(x2 + x3) / 2",
+    "reason": "Average of x2 and x3."
+   },
+   {
+    "name": "x1_high",
+    "formula": "(x1 > 3.75)",
+    "reason": "Indicates if x1 is above 3.75."
+   },
+   {
+    "name": "x5_x6_ratio_cond",
+    "formula": "(x5 > 150) * (x6 / x5)",
+    "reason": "Conditional ratio of x6 to x5 when x5 is large."
+   }
+  ]
+ },
+ "deepseek/deepseek-chat-v3-0324|L3b|103": {
+  "model": "deepseek/deepseek-chat-v3-0324",
+  "condition": "L3b",
+  "gen_seed": 103,
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "scale": {
+   "type_ord": 0.57461092092761,
+   "air_temp_K": 9.369662063013797,
+   "process_temp_K": 9.369662063013797,
+   "rpm": 15.425019650313121,
+   "torque_Nm": 0.5327574279982618,
+   "tool_wear_min": 0.5234486551871257
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "x3_x1_ratio",
+    "formula": "x3 / x1",
+    "reason": "Captures relationship between x3 and x1"
+   },
+   {
+    "name": "x4_x2_diff",
+    "formula": "x4 - x2",
+    "reason": "Difference between x4 and x2"
+   },
+   {
+    "name": "x5_x6_product",
+    "formula": "x5 * x6",
+    "reason": "Interaction between x5 and x6"
+   },
+   {
+    "name": "x6_gt_50",
+    "formula": "(x6 > 50)",
+    "reason": "Indicates if x6 is above 50"
+   },
+   {
+    "name": "x4_large_threshold",
+    "formula": "(x4 > 25000)",
+    "reason": "Flags high x4 values"
+   },
+   {
+    "name": "x1_x5_combined",
+    "formula": "x1 * x5",
+    "reason": "Interaction between x1 and x5"
+   },
+   {
+    "name": "x2_x3_diff_ratio",
+    "formula": "(x2 - x3) / x3",
+    "reason": "Relative difference between x2 and x3"
+   },
+   {
+    "name": "complex_condition",
+    "formula": "(x1 > 1) * (x6 < 60)",
+    "reason": "Combines thresholds for x1 and x6"
+   }
+  ]
+ },
+ "deepseek/deepseek-chat-v3-0324|L3b|104": {
+  "model": "deepseek/deepseek-chat-v3-0324",
+  "condition": "L3b",
+  "gen_seed": 104,
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "scale": {
+   "type_ord": 6.985330190475323,
+   "air_temp_K": 0.6362479853127554,
+   "process_temp_K": 0.6362479853127554,
+   "rpm": 0.5822001454899086,
+   "torque_Nm": 0.5679744654731465,
+   "tool_wear_min": 3.8032640797527986
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "x6_over_x1",
+    "formula": "x6 / x1",
+    "reason": "Ratio of x6 to x1 may capture interaction effects between these features."
+   },
+   {
+    "name": "x4_minus_x3",
+    "formula": "x4 - x3",
+    "reason": "Difference between x4 and x3 could highlight important relationships between these variables."
+   },
+   {
+    "name": "x5_times_x2",
+    "formula": "x5 * x2",
+    "reason": "Product of x5 and x2 might reveal multiplicative interactions relevant to the target."
+   },
+   {
+    "name": "sqrt_x4",
+    "formula": "sqrt(x4)",
+    "reason": "Square root of x4 could reduce skewness and emphasize lower values."
+   },
+   {
+    "name": "log_x6",
+    "formula": "log(x6)",
+    "reason": "Logarithm of x6 may help normalize the distribution and highlight patterns."
+   },
+   {
+    "name": "x1_gt_10",
+    "formula": "(x1 > 10)",
+    "reason": "Binary indicator for x1 being greater than 10, which may separate classes."
+   },
+   {
+    "name": "x4_gt_x6",
+    "formula": "(x4 > x6)",
+    "reason": "Binary indicator for x4 being greater than x6, capturing relative magnitude."
+   },
+   {
+    "name": "complex_interaction",
+    "formula": "(x2 > 190) * (x5 < 30)",
+    "reason": "Combination of conditions on x2 and x5 that may distinguish classes."
+   }
+  ]
+ },
+ "deepseek/deepseek-chat-v3-0324|L3b|105": {
+  "model": "deepseek/deepseek-chat-v3-0324",
+  "condition": "L3b",
+  "gen_seed": 105,
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "scale": {
+   "type_ord": 11.425220440848651,
+   "air_temp_K": 1.827130850234901,
+   "process_temp_K": 1.827130850234901,
+   "rpm": 12.380555679391453,
+   "torque_Nm": 25.35483221893576,
+   "tool_wear_min": 4.721946353637468
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "x1_vs_x4_ratio",
+    "formula": "x1 / x4",
+    "reason": "Captures the relationship between the first and fourth features"
+   },
+   {
+    "name": "x2_x3_diff",
+    "formula": "x2 - x3",
+    "reason": "Difference between the second and third features"
+   },
+   {
+    "name": "x5_x6_ratio",
+    "formula": "x5 / x6",
+    "reason": "Ratio of the fifth to sixth feature"
+   },
+   {
+    "name": "x4_high_indicator",
+    "formula": "(x4 > 18000)",
+    "reason": "Indicates if the fourth feature exceeds a threshold"
+   },
+   {
+    "name": "x6_low_indicator",
+    "formula": "(x6 < 200)",
+    "reason": "Indicates if the sixth feature is below a threshold"
+   },
+   {
+    "name": "x1_x6_interaction",
+    "formula": "x1 * x6",
+    "reason": "Interaction between the first and sixth features"
+   },
+   {
+    "name": "sqrt_x5",
+    "formula": "sqrt(x5)",
+    "reason": "Square root of the fifth feature to reduce skew"
+   },
+   {
+    "name": "x2_x5_comparison",
+    "formula": "(x2 > x5)",
+    "reason": "Compares the second and fifth features"
+   }
+  ]
+ },
+ "openai/gpt-4.1|L3b|101": {
+  "model": "openai/gpt-4.1",
+  "condition": "L3b",
+  "gen_seed": 101,
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "scale": {
+   "type_ord": 9.127858798471918,
+   "air_temp_K": 1.8775578527847223,
+   "process_temp_K": 1.8775578527847223,
+   "rpm": 1.5478930336260728,
+   "torque_Nm": 0.6359840748689333,
+   "tool_wear_min": 2.6303774411190877
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "x4_div_x6",
+    "formula": "x4 / (x6 + 1)",
+    "reason": "Measures the relative scale of x4 to x6, which may highlight differing dynamics between classes."
+   },
+   {
+    "name": "x5_times_x1",
+    "formula": "x5 * x1",
+    "reason": "Combines a small and large scale feature to capture interaction effects that may separate classes."
+   },
+   {
+    "name": "log_x2_plus_x3",
+    "formula": "log(x2 + x3 + 1)",
+    "reason": "A log transformation of the sum of x2 and x3 may reduce skew and highlight multiplicative effects."
+   },
+   {
+    "name": "x1_gt_10_and_x5_lt_20",
+    "formula": "(x1 > 10) * (x5 < 20)",
+    "reason": "Encodes a non-linear condition observed in the data that may be characteristic of one class."
+   },
+   {
+    "name": "x4_minus_x3",
+    "formula": "x4 - x3",
+    "reason": "The difference between x4 and x3 may indicate a shift in feature distributions between classes."
+   },
+   {
+    "name": "sqrt_x6",
+    "formula": "sqrt(x6)",
+    "reason": "Nonlinear transformation of x6 to potentially highlight differences more strongly in the upper range."
+   },
+   {
+    "name": "max_x1_x5",
+    "formula": "Max(x1, x5)",
+    "reason": "Captures the stronger signal between x1 and x5, which could be important if one dominates for a class."
+   },
+   {
+    "name": "abs_x2_minus_x5",
+    "formula": "Abs(x2 - x5)",
+    "reason": "Measures the distance between x2 and x5, possibly highlighting class-separating feature gaps."
+   }
+  ]
+ },
+ "openai/gpt-4.1|L3b|102": {
+  "model": "openai/gpt-4.1",
+  "condition": "L3b",
+  "gen_seed": 102,
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "scale": {
+   "type_ord": 2.499437665926493,
+   "air_temp_K": 0.35279635812130844,
+   "process_temp_K": 0.35279635812130844,
+   "rpm": 2.8275734338664673,
+   "torque_Nm": 4.365494187678982,
+   "tool_wear_min": 5.345610236031876
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "x4_per_x5",
+    "formula": "x4 / (x5 + 1e-6)",
+    "reason": "Measures the relative scale of x4 to x5, highlighting differences in their growth."
+   },
+   {
+    "name": "x1_times_x6",
+    "formula": "x1 * x6",
+    "reason": "Captures interaction between x1 and x6 which both show variation related to y."
+   },
+   {
+    "name": "log_x4_minus_log_x6",
+    "formula": "log(x4 + 1e-6) - log(x6 + 1e-6)",
+    "reason": "Emphasizes multiplicative differences between x4 and x6."
+   },
+   {
+    "name": "x2_plus_x3",
+    "formula": "x2 + x3",
+    "reason": "Aggregates closely valued features x2 and x3, potentially revealing subtle differences."
+   },
+   {
+    "name": "x5_greater_200",
+    "formula": "(x5 > 200)",
+    "reason": "Binary threshold of x5, as y=1 rows tend to have higher x5."
+   },
+   {
+    "name": "sqrt_x6",
+    "formula": "sqrt(x6)",
+    "reason": "Transforms the scale of x6 to reduce skewness."
+   },
+   {
+    "name": "max_x5_x6",
+    "formula": "Max(x5, x6)",
+    "reason": "Captures the dominant magnitude between x5 and x6."
+   },
+   {
+    "name": "x1_minus_2_5",
+    "formula": "(x1 > 2.5)",
+    "reason": "Binary indicator for x1 being at its higher value, since x1 is always 2.5 or 5.0."
+   }
+  ]
+ },
+ "openai/gpt-4.1|L3b|103": {
+  "model": "openai/gpt-4.1",
+  "condition": "L3b",
+  "gen_seed": 103,
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "scale": {
+   "type_ord": 0.57461092092761,
+   "air_temp_K": 9.369662063013797,
+   "process_temp_K": 9.369662063013797,
+   "rpm": 15.425019650313121,
+   "torque_Nm": 0.5327574279982618,
+   "tool_wear_min": 0.5234486551871257
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "x4_over_x3",
+    "formula": "x4 / x3",
+    "reason": "Measures relative scale between x4 and x3, possibly highlighting differences in growth or magnitude between y classes."
+   },
+   {
+    "name": "log_x5_plus_1",
+    "formula": "log(x5 + 1)",
+    "reason": "Stabilizes variance and compresses range of x5, which could distinguish target classes with different distributions."
+   },
+   {
+    "name": "x6_minus_x5",
+    "formula": "x6 - x5",
+    "reason": "Captures the spread between x6 and x5, potentially reflecting a discriminative gap in the features."
+   },
+   {
+    "name": "sqrt_x1_times_x6",
+    "formula": "sqrt(x1 * x6)",
+    "reason": "Nonlinear interaction between x1 and x6; may help separate classes if their joint effect differs by y."
+   },
+   {
+    "name": "x1_gt_1_and_x4_gt_25000",
+    "formula": "(x1 > 1) * (x4 > 25000)",
+    "reason": "Binary indicator for high values in both x1 and x4, which could correlate with a specific class."
+   },
+   {
+    "name": "max_x2_x3_minus_min_x5_x6",
+    "formula": "Max(x2, x3) - Min(x5, x6)",
+    "reason": "Combines the largest of the larger-scale features with the smallest of the smaller-scale features for contrast."
+   },
+   {
+    "name": "abs_x3_minus_x2",
+    "formula": "Abs(x3 - x2)",
+    "reason": "Magnitude of difference between x2 and x3, which are on similar scales, may highlight subtle distinctions."
+   },
+   {
+    "name": "log_x4_plus_x5",
+    "formula": "log(x4 + x5)",
+    "reason": "Compresses the broad range of x4 and includes x5 to create a more normalized, informative composite feature."
+   }
+  ]
+ },
+ "openai/gpt-4.1|L3b|104": {
+  "model": "openai/gpt-4.1",
+  "condition": "L3b",
+  "gen_seed": 104,
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "scale": {
+   "type_ord": 6.985330190475323,
+   "air_temp_K": 0.6362479853127554,
+   "process_temp_K": 0.6362479853127554,
+   "rpm": 0.5822001454899086,
+   "torque_Nm": 0.5679744654731465,
+   "tool_wear_min": 3.8032640797527986
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "x5_div_x1",
+    "formula": "x5 / x1",
+    "reason": "Measures the relative scale between x5 and x1, which differ between classes."
+   },
+   {
+    "name": "x6_minus_x4",
+    "formula": "x6 - x4",
+    "reason": "Highlights differences between x6 and x4, which may separate the classes."
+   },
+   {
+    "name": "x1_is_high",
+    "formula": "(x1 > 10)",
+    "reason": "Binary indicator for high values of x1, which may be associated with y=1."
+   },
+   {
+    "name": "x4_div_x6",
+    "formula": "x4 / x6",
+    "reason": "Captures the proportion between x4 and x6, useful as their scales can vary by class."
+   },
+   {
+    "name": "x2_plus_x3",
+    "formula": "x2 + x3",
+    "reason": "Combines x2 and x3, which are close in value but may vary in sum between classes."
+   },
+   {
+    "name": "log_x6",
+    "formula": "log(Abs(x6) + 1)",
+    "reason": "Log-transform of x6 to reduce skew and capture multiplicative effects."
+   },
+   {
+    "name": "x5_is_low",
+    "formula": "(x5 < 15)",
+    "reason": "Indicator for very low x5, present in some y=1 rows."
+   },
+   {
+    "name": "x1_times_x5",
+    "formula": "x1 * x5",
+    "reason": "Captures interaction between x1 and x5, which may be informative for class separation."
+   }
+  ]
+ },
+ "openai/gpt-4.1|L3b|105": {
+  "model": "openai/gpt-4.1",
+  "condition": "L3b",
+  "gen_seed": 105,
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "scale": {
+   "type_ord": 11.425220440848651,
+   "air_temp_K": 1.827130850234901,
+   "process_temp_K": 1.827130850234901,
+   "rpm": 12.380555679391453,
+   "torque_Nm": 25.35483221893576,
+   "tool_wear_min": 4.721946353637468
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "x6_ratio",
+    "formula": "x6 / (x5 + 1)",
+    "reason": "Captures the relative size of x6 compared to x5, which may separate classes if one is disproportionately high."
+   },
+   {
+    "name": "x4_x1_product",
+    "formula": "x4 * x1",
+    "reason": "Combining x4 and x1 may amplify differences between classes where both values are high or low."
+   },
+   {
+    "name": "x3_minus_x2",
+    "formula": "x3 - x2",
+    "reason": "Measures the gap between x3 and x2, which may distinguish distributions for y = 0 vs y = 1."
+   },
+   {
+    "name": "x6_gt_500",
+    "formula": "(x6 > 500)",
+    "reason": "Binary feature to capture whether x6 exceeds 500, which appears to vary between classes."
+   },
+   {
+    "name": "log_x4",
+    "formula": "log(x4 + 1)",
+    "reason": "Log transformation of x4 may help with its large dynamic range and reveal class separation."
+   },
+   {
+    "name": "x5_x6_sum",
+    "formula": "x5 + x6",
+    "reason": "Sum of x5 and x6 might highlight combined effects important for classification."
+   },
+   {
+    "name": "x1_min_x2",
+    "formula": "Min(x1, x2)",
+    "reason": "Minimum of x1 and x2 could be informative if one of them being low signals a particular class."
+   },
+   {
+    "name": "sqrt_x5",
+    "formula": "sqrt(Abs(x5))",
+    "reason": "Square root of absolute x5 reduces skew and may reveal separation between classes."
+   }
+  ]
+ },
+ "anthropic/claude-sonnet-4.5|L3b|101": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "condition": "L3b",
+  "gen_seed": 101,
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "scale": {
+   "type_ord": 9.127858798471918,
+   "air_temp_K": 1.8775578527847223,
+   "process_temp_K": 1.8775578527847223,
+   "rpm": 1.5478930336260728,
+   "torque_Nm": 0.6359840748689333,
+   "tool_wear_min": 2.6303774411190877
+  },
+  "status": "bad_items",
+  "features": []
+ },
+ "anthropic/claude-sonnet-4.5|L3b|102": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "condition": "L3b",
+  "gen_seed": 102,
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "scale": {
+   "type_ord": 2.499437665926493,
+   "air_temp_K": 0.35279635812130844,
+   "process_temp_K": 0.35279635812130844,
+   "rpm": 2.8275734338664673,
+   "torque_Nm": 4.365494187678982,
+   "tool_wear_min": 5.345610236031876
+  },
+  "status": "extra_text",
+  "features": [
+   {
+    "name": "x5_over_x4",
+    "formula": "x5 / x4",
+    "reason": "High x5 and low x4 characterize y=1, so their ratio should be a strong separator"
+   },
+   {
+    "name": "x4_minus_x5",
+    "formula": "x4 - x5",
+    "reason": "The difference between x4 and x5 appears larger for y=0 cases"
+   },
+   {
+    "name": "x5_times_x6",
+    "formula": "x5 * x6",
+    "reason": "Both x5 and x6 tend to be elevated together in y=1 cases"
+   },
+   {
+    "name": "low_x4_high_x5",
+    "formula": "(x4 < 4000) * (x5 > 200)",
+    "reason": "Direct indicator combining the two strongest individual predictors"
+   },
+   {
+    "name": "x1_x5_interaction",
+    "formula": "x1 * x5",
+    "reason": "x1 appears to modulate the relationship with x5"
+   },
+   {
+    "name": "x3_minus_x2",
+    "formula": "x3 - x2",
+    "reason": "The spread between x3 and x2 may differ between classes"
+   },
+   {
+    "name": "x6_over_x4",
+    "formula": "x6 / x4",
+    "reason": "Normalizing x6 by x4 may reveal patterns since both vary significantly"
+   },
+   {
+    "name": "x5_squared_over_x4",
+    "formula": "(x5 ** 2) / x4",
+    "reason": "Emphasizes high x5 values relative to x4 which characterizes y=1"
+   }
+  ]
+ },
+ "anthropic/claude-sonnet-4.5|L3b|103": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "condition": "L3b",
+  "gen_seed": 103,
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "scale": {
+   "type_ord": 0.57461092092761,
+   "air_temp_K": 9.369662063013797,
+   "process_temp_K": 9.369662063013797,
+   "rpm": 15.425019650313121,
+   "torque_Nm": 0.5327574279982618,
+   "tool_wear_min": 0.5234486551871257
+  },
+  "status": "extra_text",
+  "features": [
+   {
+    "name": "ratio_x4_x3",
+    "formula": "x4 / x3",
+    "reason": "Captures the relative scale between the highly variable x4 and stable x3, which may distinguish classes."
+   },
+   {
+    "name": "diff_x3_x2",
+    "formula": "x3 - x2",
+    "reason": "The gap between these similar-magnitude features may be informative for classification."
+   },
+   {
+    "name": "interaction_x1_x5",
+    "formula": "x1 * x5",
+    "reason": "Combines the discrete x1 with x5 to capture joint effects on the target."
+   },
+   {
+    "name": "ratio_x5_x6",
+    "formula": "x5 / (x6 + 1)",
+    "reason": "Compares two varying features with smoothing to avoid division issues."
+   },
+   {
+    "name": "x4_normalized",
+    "formula": "x4 / (x2 + x3)",
+    "reason": "Normalizes the wide-ranging x4 by the sum of stable features."
+   },
+   {
+    "name": "product_x5_x6",
+    "formula": "x5 * x6",
+    "reason": "Captures joint contribution of x5 and x6 which may amplify class differences."
+   },
+   {
+    "name": "x1_squared_x4",
+    "formula": "x1**2 * x4",
+    "reason": "Non-linear interaction emphasizing higher x1 values with x4 magnitude."
+   },
+   {
+    "name": "low_x4_high_x5",
+    "formula": "(x4 < 22000) * (x5 > 25)",
+    "reason": "Captures a potential decision boundary pattern observed in the data."
+   }
+  ]
+ },
+ "anthropic/claude-sonnet-4.5|L3b|104": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "condition": "L3b",
+  "gen_seed": 104,
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "scale": {
+   "type_ord": 6.985330190475323,
+   "air_temp_K": 0.6362479853127554,
+   "process_temp_K": 0.6362479853127554,
+   "rpm": 0.5822001454899086,
+   "torque_Nm": 0.5679744654731465,
+   "tool_wear_min": 3.8032640797527986
+  },
+  "status": "extra_text",
+  "features": [
+   {
+    "name": "f1",
+    "formula": "x5 * x6",
+    "reason": "Both x5 and x6 tend to be higher together for y=1 cases"
+   },
+   {
+    "name": "f2",
+    "formula": "x6 / x4",
+    "reason": "Ratio of x6 to x4 may capture relative magnitudes that differ between classes"
+   },
+   {
+    "name": "f3",
+    "formula": "x5 / x4",
+    "reason": "Ratio of x5 to x4 helps normalize x5 by the scale of x4"
+   },
+   {
+    "name": "f4",
+    "formula": "(x5 > 25) * (x6 > 250)",
+    "reason": "y=1 cases often have both x5 above 25 and x6 above 250"
+   },
+   {
+    "name": "f5",
+    "formula": "x3 - x2",
+    "reason": "The difference between x3 and x2 may indicate a shift pattern related to class"
+   },
+   {
+    "name": "f6",
+    "formula": "x5**2 / x4",
+    "reason": "Squared x5 normalized by x4 amplifies the signal from high x5 values"
+   },
+   {
+    "name": "f7",
+    "formula": "sqrt(x6) * x5",
+    "reason": "Non-linear combination of x5 and x6 to capture their joint effect"
+   },
+   {
+    "name": "f8",
+    "formula": "(x1 < 10) * x6 / x4",
+    "reason": "Interaction between x1 category and the x6/x4 ratio may be predictive"
+   }
+  ]
+ },
+ "anthropic/claude-sonnet-4.5|L3b|105": {
+  "model": "anthropic/claude-sonnet-4.5",
+  "condition": "L3b",
+  "gen_seed": 105,
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "scale": {
+   "type_ord": 11.425220440848651,
+   "air_temp_K": 1.827130850234901,
+   "process_temp_K": 1.827130850234901,
+   "rpm": 12.380555679391453,
+   "torque_Nm": 25.35483221893576,
+   "tool_wear_min": 4.721946353637468
+  },
+  "status": "extra_text",
+  "features": [
+   {
+    "name": "ratio_x5_x6",
+    "formula": "x5 / (x6 + 1)",
+    "reason": "y=1 cases show higher x5 relative to x6 compared to y=0 cases"
+   },
+   {
+    "name": "x4_x5_interaction",
+    "formula": "x4 / (x5 + 100)",
+    "reason": "The ratio between x4 and x5 appears to differ systematically between classes"
+   },
+   {
+    "name": "x2_x3_diff",
+    "formula": "x3 - x2",
+    "reason": "The gap between x3 and x2 may indicate different operational states"
+   },
+   {
+    "name": "high_x5_low_x6",
+    "formula": "(x5 > 1200) * (x6 < 800)",
+    "reason": "y=1 cases often have high x5 with relatively low x6"
+   },
+   {
+    "name": "x5_squared_norm",
+    "formula": "(x5**2) / x4",
+    "reason": "Normalized squared x5 captures nonlinear effects relative to x4 scale"
+   },
+   {
+    "name": "x6_threshold",
+    "formula": "(x6 < 700) * x5",
+    "reason": "When x6 is low, x5 magnitude seems predictive of y=1"
+   },
+   {
+    "name": "x2_x3_product_ratio",
+    "formula": "(x2 * x3) / x4",
+    "reason": "The combined effect of x2 and x3 relative to x4 may separate classes"
+   },
+   {
+    "name": "extreme_x4",
+    "formula": "(x4 < 17500) * (x5 > 1100)",
+    "reason": "Lower x4 with higher x5 appears associated with y=1"
+   }
+  ]
+ }
+}

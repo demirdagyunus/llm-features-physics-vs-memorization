@@ -1,0 +1,57 @@
+{
+  "condition": "L4tr",
+  "gen_seed": 105,
+  "prompt_sha256": "74499310c2c368a9f805d66d220bbd2766601d900080cf684c93b5e9fd9069f0",
+  "model": "anthropic/claude-sonnet-4.5",
+  "request": {
+    "model": "anthropic/claude-sonnet-4.5",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Deneyimli bir iklimlendirme mühendisi ve veri bilimcisisin."
+      },
+      {
+        "role": "user",
+        "content": "Bir sera iklimlendirme sisteminin kayıtlarından, sistemin bir sonraki döngüde arızalanıp arızalanmayacağını tahmin eden bir model kuruyoruz. Etiketli veri çok az.\n\nSütunlar:\n  type_ord        sera sınıfı (1, 2, 3)\n  air_temp_K      dış hava sıcaklığı [K]\n  process_temp_K  sera içi sıcaklık [K]\n  rpm             havalandırma fanı devri [dev/dk]\n  torque_Nm       fan motoru torku [Nm]\n  tool_wear_min   hava filtresinin yaşı [dk]\n\nGörev: Bu sütunlardan türetilen, arızaları normal döngülerden ayırmaya yardım edecek EN FAZLA 8 yeni özellik öner.\n\nKurallar:\n- Yalnızca şu işlemleri kullan: + - * / ( ) log Abs sqrt Min Max, < ve > karşılaştırmaları ve **2 ya da **3 biçiminde yazılmış üsler\n- Yalnızca yukarıdaki sütun adlarını ve sayıları kullan\n- Her formül bir seferde tek bir satır için, o satırdaki değerlerden hesaplanır. Bir sütunun tamamına ait istatistik kullanma (ortalama ya da toplam yok, tek bir sütunun Min'i ya da Max'ı yok); Min ve Max iki ya da daha fazla değeri karşılaştırmalı, ör. Max(a, b)\n- (a > b) gibi bir karşılaştırma doğruysa 1, yanlışsa 0 verir; koşulları çarparak birleştir, ör. (a > 5) * (b < 3). if/else, and, or, ==, & ya da ?: yazma\n- Karekök için sqrt(...) kullan; **0.5 gibi başka üsler yazma\n- Yanıtın YALNIZCA bir JSON dizisi olsun, başka metin yazma:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"tek cümle\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    }
+  },
+  "response": "```json\n[\n  {\n    \"name\": \"temp_delta\",\n    \"formula\": \"process_temp_K - air_temp_K\",\n    \"reason\": \"Sera içi ve dış sıcaklık farkı, ısıtma/soğutma sisteminin ne kadar zorlandığını gösterir ve arıza öncesi anormal çalışmayı yansıtabilir.\"\n  },\n  {\n    \"name\": \"fan_power_proxy\",\n    \"formula\": \"rpm * torque_Nm / 1000\",\n    \"reason\": \"Fan gücünün yaklaşık göstergesi olup, motor aşırı yüklenme veya verimsiz çalışma durumlarını tespit eder.\"\n  },\n  {\n    \"name\": \"specific_load\",\n    \"formula\": \"torque_Nm / (rpm + 1)\",\n    \"reason\": \"Düşük devirde yüksek tork, mekanik direnç veya tıkanma gibi arıza belirtilerini gösterir.\"\n  },\n  {\n    \"name\": \"wear_temp_interaction\",\n    \"formula\": \"tool_wear_min * process_temp_K / 1000\",\n    \"reason\": \"Filtre yaşının yüksek sıcaklıkla etkileşimi, bakım gereksinimi ve sistem zorlanmasının birleşik etkisini yakalar.\"\n  },\n  {\n    \"name\": \"thermal_efficiency\",\n    \"formula\": \"temp_delta / (rpm + 100)\",\n    \"reason\": \"Birim fan devri başına sıcaklık farkı, sistemin termal verimliliğini gösterir ve düşük verimlilik arıza işaretidir.\"\n  },\n  {\n    \"name\": \"torque_temp_stress\",\n    \"formula\": \"torque_Nm * process_temp_K / 100\",\n    \"reason\": \"Yüksek tork ve sıcaklığın kombinasyonu, motor ve sistem üzerindeki termal-mekanik stresi temsil eder.\"\n  },\n  {\n    \"name\": \"wear_severity\",\n    \"formula\": \"(tool_wear_min > 10000) * (torque_Nm / (rpm + 1))\",\n    \"reason\": \"Eski filtre ve yüksek özgül yük kombinasyonu, kritik bakım ihtiyacını ve arıza riskini işaret eder.\"\n  },\n  {\n    \"name\": \"abnormal_operation\",\n    \"formula\": \"(temp_delta > 15) * (rpm < 1000) * type_ord\",\n    \"reason\": \"Büyük sıcaklık farkına rağmen düşük fan devri, sera sınıfıyla ağırlıklandırılarak anormal çalışma modunu gösterir.\"\n  }\n]\n```",
+  "finish_reason": "stop",
+  "returned_model": "anthropic/claude-sonnet-4.5",
+  "provider": "Claude Platform on AWS",
+  "usage": {
+    "prompt_tokens": 625,
+    "completion_tokens": 735,
+    "total_tokens": 1360,
+    "cost": 0.0129,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0129,
+      "upstream_inference_prompt_cost": 0.001875,
+      "upstream_inference_completions_cost": 0.011025
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795700463-51XLwZ3uLaYInBMcSWSC",
+  "elapsed_s": 14.35,
+  "created_utc": "2026-11-26T13:41:18+00:00"
+}

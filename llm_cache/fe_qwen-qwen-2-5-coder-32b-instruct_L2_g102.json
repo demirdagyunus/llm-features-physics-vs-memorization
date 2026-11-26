@@ -1,0 +1,58 @@
+{
+  "condition": "L2",
+  "gen_seed": 102,
+  "prompt_sha256": "f58d387ab0d3e80a19715090f974db01fad0c7030513b1d8ac1a92ee9bc04327",
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "request": {
+    "model": "qwen/qwen-2.5-coder-32b-instruct",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced manufacturing and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the process records of a CNC milling machine, whether the machine will fail in the next operation. Very little labelled data is available.\n\nColumns:\n  type_ord        product quality variant (1 = low, 2 = medium, 3 = high)\n  air_temp_K      ambient air temperature [K]\n  process_temp_K  process temperature [K]\n  rpm             spindle rotational speed [rev/min]\n  torque_Nm       spindle torque [Nm]\n  tool_wear_min   total usage time of the cutting tool [min]\n\n10 rows from the training data (failure = 1 means the machine failed):\n  type_ord  air_temp_K  process_temp_K       rpm  torque_Nm  tool_wear_min   failure\n         2       302.9           311.2    1330.0       53.7          200.0         1\n         1       297.7           309.1    1477.0       38.3           60.0         0\n         2       298.6           309.9    1818.0       24.9            9.0         0\n         1       297.8           308.9    1871.0       25.6          200.0         1\n         1       301.9           310.5    1340.0       55.7          204.0         1\n         2       300.4           309.3    1467.0       40.3          166.0         0\n         1       302.0           310.8    2143.0       17.3          227.0         0\n         1       302.4           310.2    1346.0       62.4          106.0         1\n         1       303.5           311.9    1344.0       49.3           93.0         1\n         1       298.2           309.1    1568.0       36.3          166.0         0\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal operations.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 102
+  },
+  "response": "[\n  {\"name\": \"temp_diff\", \"formula\": \"process_temp_K - air_temp_K\", \"reason\": \"Difference in temperatures may indicate thermal stress leading to failure.\"},\n  {\"name\": \"power_usage\", \"formula\": \"rpm * torque_Nm\", \"reason\": \"Higher power usage could lead to overheating and potential failure.\"},\n  {\"name\": \"tool_wear_ratio\", \"formula\": \"tool_wear_min / rpm\", \"reason\": \"High wear per revolution might indicate tool degradation leading to failure.\"},\n  {\"name\": \"high_torque\", \"formula\": \"(torque_Nm > 50) *1\", \"reason\": \"Excessive torque can cause mechanical stress and failure.\"},\n  {\"name\": \"low_air_temp\", \"formula\": \"(air_temp_K < 300) *1\", \"reason\": \"Low ambient temperature might affect material properties leading to failure.\"},\n  {\"name\": \"high_process_temp\", \"formula\": \"(process_temp_K > 310) *1\", \"reason\": \"High process temperature can cause thermal failure.\"},\n  {\"name\": \"rpm_over_limit\", \"formula\": \"(rpm >2000) *1\", \"reason\": \"Spindle speed over limit can cause mechanical failure.\"},\n  {\"name\": \"temp_ratio\", \"formula\": \"process_temp_K / air_temp_K\", \"reason\": \"Ratio of process to air temperature indicates thermal efficiency and potential issues.\"}\n]",
+  "finish_reason": "stop",
+  "returned_model": "qwen/qwen-2.5-coder-32b-instruct",
+  "provider": "Cloudflare",
+  "usage": {
+    "prompt_tokens": 846,
+    "completion_tokens": 305,
+    "total_tokens": 1151,
+    "cost": 0.00086336,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00086336,
+      "upstream_inference_prompt_cost": 0.00055836,
+      "upstream_inference_completions_cost": 0.000305
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795692547-i50uRRMIdCVZmVrOsfdj",
+  "elapsed_s": 11.15,
+  "created_utc": "2026-11-26T11:29:18+00:00"
+}

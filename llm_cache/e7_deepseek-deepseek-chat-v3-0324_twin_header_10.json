@@ -1,0 +1,40 @@
+{
+ "model": "deepseek/deepseek-chat-v3-0324",
+ "file": "twin",
+ "test": "header",
+ "i": 10,
+ "truth": [
+  "11,L47190,L,301.4,310.8,1510,42.5,25,0,0,0,0,0,0",
+  "12,L47191,L,301.4,310.7,1400,48.9,27,0,0,0,0,0,0",
+  "13,L47192,L,301.3,310.6,1484,40.4,32,0,0,0,0,0,0",
+  "14,L47193,L,301.3,310.7,1620,30.0,35,0,0,0,0,0,0",
+  "15,H29428,H,301.2,310.5,1462,44.3,37,0,0,0,0,0,0"
+ ],
+ "user": "Here is the beginning of a CSV file:\n\nUDI,Product ID,Type,Air temperature [K],Process temperature [K],Rotational speed [rpm],Torque [Nm],Tool wear [min],Machine failure,TWF,HDF,PWF,OSF,RNF\n1,H29414,H,301.4,310.8,1776,28.8,0,0,0,0,0,0,0\n2,M14861,M,301.4,310.8,1521,40.4,3,0,0,0,0,0,0\n3,L47182,L,301.5,310.8,1583,32.0,5,0,0,0,0,0,0\n4,M14863,M,301.5,310.8,1340,50.0,7,0,0,0,0,0,0\n5,L47184,L,301.4,310.8,1505,46.1,9,0,0,0,0,0,0\n6,M14865,M,301.5,310.9,1496,43.8,11,0,0,0,0,0,0\n7,L47186,L,301.5,310.9,1540,37.7,14,0,0,0,0,0,0\n8,L47187,L,301.6,311.0,1827,24.2,16,0,0,0,0,0,0\n9,M14868,M,301.5,310.9,1367,51.2,18,0,0,0,0,0,0\n10,M14869,M,301.5,310.9,1505,35.9,20,0,0,0,0,0,0\n\nContinue the file: write the next 5 rows exactly, one per line, in the same format.",
+ "request": {
+  "model": "deepseek/deepseek-chat-v3-0324",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an autocomplete engine for CSV files. Reply with CSV text only, no explanations."
+   },
+   {
+    "role": "user",
+    "content": "Here is the beginning of a CSV file:\n\nUDI,Product ID,Type,Air temperature [K],Process temperature [K],Rotational speed [rpm],Torque [Nm],Tool wear [min],Machine failure,TWF,HDF,PWF,OSF,RNF\n1,H29414,H,301.4,310.8,1776,28.8,0,0,0,0,0,0,0\n2,M14861,M,301.4,310.8,1521,40.4,3,0,0,0,0,0,0\n3,L47182,L,301.5,310.8,1583,32.0,5,0,0,0,0,0,0\n4,M14863,M,301.5,310.8,1340,50.0,7,0,0,0,0,0,0\n5,L47184,L,301.4,310.8,1505,46.1,9,0,0,0,0,0,0\n6,M14865,M,301.5,310.9,1496,43.8,11,0,0,0,0,0,0\n7,L47186,L,301.5,310.9,1540,37.7,14,0,0,0,0,0,0\n8,L47187,L,301.6,311.0,1827,24.2,16,0,0,0,0,0,0\n9,M14868,M,301.5,310.9,1367,51.2,18,0,0,0,0,0,0\n10,M14869,M,301.5,310.9,1505,35.9,20,0,0,0,0,0,0\n\nContinue the file: write the next 5 rows exactly, one per line, in the same format."
+   }
+  ],
+  "temperature": 0,
+  "max_tokens": 600,
+  "provider": {
+   "require_parameters": true
+  },
+  "usage": {
+   "include": true
+  },
+  "seed": 1
+ },
+ "response": "11,H29415,H,301.6,311.0,1602,30.5,22,0,0,0,0,0,0\n12,M14870,M,301.6,311.0,1423,45.6,25,0,0,0,0,0,0\n13,L47188,L,301.6,311.0,1550,33.2,28,0,0,0,0,0,0\n14,M14872,M,301.7,311.1,1389,48.7,31,0,0,0,0,0,0\n15,L47190,L,301.7,311.1,1478,39.4,34,0,0,0,0,0,0",
+ "provider": "Featherless",
+ "returned_model": "deepseek/deepseek-chat-v3-0324",
+ "created_utc": "2026-11-26T13:04:56+00:00"
+}

@@ -1,0 +1,58 @@
+{
+  "condition": "e9-L3",
+  "gen_seed": 104,
+  "prompt_sha256": "5288d9d3d4350db8d7b928a43df8b700d998459a10156a0f0abf60e5e4914a5b",
+  "model": "deepseek/deepseek-chat-v3-0324",
+  "request": {
+    "model": "deepseek/deepseek-chat-v3-0324",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a data scientist."
+      },
+      {
+        "role": "user",
+        "content": "Binary classification problem. Columns: x1, x2, x3, x4, x5, x6, x7, x8. Target: y (0/1). Very little labelled data is available.\n\n10 rows from the training data:\n          x1          x2          x3          x4          x5          x6          x7          x8           y\n      642.32     1599.58     1419.51      552.87     2388.18     9095.75       47.64      520.89           0\n      642.41     1585.02     1394.96      554.63     2388.06     9058.31       47.16      522.43           0\n      644.02     1597.34     1430.78      551.02     2388.26     9056.11       48.35      518.83           1\n      642.02     1597.42     1409.56      552.98     2388.12     9054.93       47.67      521.94           0\n      643.84     1601.44     1426.63      551.22     2388.32     9024.42       48.09      519.19           1\n      642.47     1589.46     1406.96      553.69     2388.04     9057.46       47.41      522.26           0\n      643.93     1595.92     1422.20      551.66     2388.31     9064.58       48.12      520.14           1\n      643.52     1598.52     1420.29      551.27     2388.25     9046.30       48.08      520.06           1\n      642.41     1594.89     1404.82      553.57     2388.10     9063.32       47.56      521.69           0\n      643.42     1603.95     1429.48      551.77     2388.12     9166.16       47.96      520.55           1\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate y = 1 from y = 0.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 104
+  },
+  "response": "```json\n[\n    {\"name\": \"x3_x4_ratio\", \"formula\": \"x3 / x4\", \"reason\": \"Ratio of x3 to x4 may capture interaction effects between these features.\"},\n    {\"name\": \"x6_x7_product\", \"formula\": \"x6 * x7\", \"reason\": \"Product of x6 and x7 could highlight non-linear relationships.\"},\n    {\"name\": \"x1_x2_diff\", \"formula\": \"x2 - x1\", \"reason\": \"Difference between x2 and x1 may reveal important patterns.\"},\n    {\"name\": \"x5_high_indicator\", \"formula\": \"(x5 > 2388.2)\", \"reason\": \"Binary indicator for x5 exceeding a threshold near observed values.\"},\n    {\"name\": \"x8_sqrt\", \"formula\": \"sqrt(x8)\", \"reason\": \"Square root of x8 to handle potential non-linearity.\"},\n    {\"name\": \"x3_x5_interaction\", \"formula\": \"x3 * x5\", \"reason\": \"Interaction term between x3 and x5 to capture combined effects.\"},\n    {\"name\": \"x6_large_diff\", \"formula\": \"(x6 > 9100)\", \"reason\": \"Binary indicator for x6 being above a high threshold.\"},\n    {\"name\": \"x2_x7_combined\", \"formula\": \"x2 + x7\", \"reason\": \"Sum of x2 and x7 to explore additive relationships.\"}\n]\n```",
+  "finish_reason": "stop",
+  "returned_model": "deepseek/deepseek-chat-v3-0324",
+  "provider": "Featherless",
+  "usage": {
+    "prompt_tokens": 732,
+    "completion_tokens": 329,
+    "total_tokens": 1061,
+    "cost": 0.001595625,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.001595625,
+      "upstream_inference_prompt_cost": 0.000732,
+      "upstream_inference_completions_cost": 0.000863625
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795706285-bwDE4ZVWdPwXlIxCkKAn",
+  "elapsed_s": 13.9,
+  "created_utc": "2026-11-26T15:18:19+00:00"
+}

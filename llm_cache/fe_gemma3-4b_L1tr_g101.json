@@ -1,0 +1,44 @@
+{
+  "model": "gemma3:4b",
+  "model_digest": "a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a",
+  "parameter_size": "4.3B",
+  "quantization": "Q4_K_M",
+  "condition": "L1tr",
+  "gen_seed": 101,
+  "prompt_sha256": "b1fdfde54c929f87ba83ef62d517cb84cdef72d773bcaf64f0fd0512596f9b86",
+  "options": {
+    "temperature": 0.7,
+    "seed": 101,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "gemma3:4b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Deneyimli bir imalat ve bakım mühendisi ve veri bilimcisisin."
+      },
+      {
+        "role": "user",
+        "content": "Bir CNC freze tezgâhının işlem kayıtlarından, tezgâhın bir sonraki işlemde arızalanıp arızalanmayacağını tahmin eden bir model kuruyoruz. Etiketli veri çok az.\n\nSütunlar:\n  type_ord        ürün kalite tipi (1 = düşük, 2 = orta, 3 = yüksek)\n  air_temp_K      ortam hava sıcaklığı [K]\n  process_temp_K  proses sıcaklığı [K]\n  rpm             iş mili dönüş hızı [dev/dk]\n  torque_Nm       iş mili torku [Nm]\n  tool_wear_min   kesici takımın toplam kullanım süresi [dk]\n\nGörev: Bu sütunlardan türetilen, arızaları normal işlemlerden ayırmaya yardım edecek EN FAZLA 8 yeni özellik öner.\n\nKurallar:\n- Yalnızca şu işlemleri kullan: + - * / ( ) log Abs sqrt Min Max, < ve > karşılaştırmaları ve **2 ya da **3 biçiminde yazılmış üsler\n- Yalnızca yukarıdaki sütun adlarını ve sayıları kullan\n- Her formül bir seferde tek bir satır için, o satırdaki değerlerden hesaplanır. Bir sütunun tamamına ait istatistik kullanma (ortalama ya da toplam yok, tek bir sütunun Min'i ya da Max'ı yok); Min ve Max iki ya da daha fazla değeri karşılaştırmalı, ör. Max(a, b)\n- (a > b) gibi bir karşılaştırma doğruysa 1, yanlışsa 0 verir; koşulları çarparak birleştir, ör. (a > 5) * (b < 3). if/else, and, or, ==, & ya da ?: yazma\n- Karekök için sqrt(...) kullan; **0.5 gibi başka üsler yazma\n- Yanıtın YALNIZCA bir JSON dizisi olsun, başka metin yazma:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"tek cümle\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 101,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "```json\n[\n  {\"name\": \"AirTemp_RPM_Ratio\", \"formula\": \"log((air_temp_K + 273.15) / rpm)\", \"reason\": \"Yüksek hız ve sıcaklık, takım aşınması riskini artırabilir.\"},\n  {\"name\": \"Torque_RPM_Product\", \"formula\": \"torque_Nm * rpm\", \"reason\": \"Yüksek tork ve hız, ekipmana daha fazla yük bindirir.\"},\n  {\"name\": \"ToolWear_RPM_Ratio\", \"formula\": \"tool_wear_min / rpm\", \"reason\": \"Yüksek hızda aşınma, daha hızlı arızalara yol açabilir.\"},\n  {\"name\": \"Temp_Diff_Abs\", \"formula\": \"abs(process_temp_K - air_temp_K)\", \"reason\": \"Sıcaklık farkı, makinenin çalışması için optimum koşulları belirtir.\"},\n  {\"name\": \"Torque_Max_RPM_Product\", \"formula\": \"Max(torque_Nm, rpm) * rpm\", \"reason\": \"Yüksek tork ve hızın birleşimi, aşırı yüklenmeye neden olabilir.\"},\n  {\"name\": \"ToolWear_RPM_Max\", \"formula\": \"tool_wear_min / Max(rpm, 0)\", \"reason\": \"Hız sıfır olduğunda aşınma oranını hesaplar.\"},\n  {\"name\": \"AirTemp_ToolWear_Product\", \"formula\": \"air_temp_K * tool_wear_min\", \"reason\": \"Ortam sıcaklığı ve takım aşınması, arıza olasılığını etkileyebilir.\"},\n  {\"name\": \"RPM_Squared\", \"formula\": \"rpm ** 2\", \"reason\": \"Dönüş hızı, işleme performansını ve potansiyel arıza riskini gösterir.\"}\n]\n```",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 485,
+  "eval_count": 411,
+  "elapsed_s": 13.24,
+  "created_utc": "2026-11-26T13:38:17+00:00"
+}

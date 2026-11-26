@@ -1,0 +1,44 @@
+{
+  "model": "gemma4:latest",
+  "model_digest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb",
+  "parameter_size": "8.0B",
+  "quantization": "Q4_K_M",
+  "condition": "L3tr",
+  "gen_seed": 101,
+  "prompt_sha256": "4dc2517cdbcf915931319ef91b3516f3b36d0feb23d6bcfe6f19462b0e6b5309",
+  "options": {
+    "temperature": 0.7,
+    "seed": 101,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "gemma4:latest",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Bir veri bilimcisisin."
+      },
+      {
+        "role": "user",
+        "content": "İkili sınıflandırma problemi. Sütunlar: x1, x2, x3, x4, x5, x6. Hedef: y (0/1). Etiketli veri çok az.\n\nEğitim verisinden 10 satır:\n        x1        x2        x3        x4        x5        x6         y\n         1     302.2     310.6    1346.0      47.5     109.0         1\n         2     300.8     312.3    1535.0      40.3      71.0         0\n         1     301.9     310.6    1331.0      68.6      85.0         1\n         2     297.5     308.4    1685.0      28.1      15.0         0\n         2     297.5     308.4    1369.0      54.8     145.0         0\n         1     302.0     311.2    1270.0      65.3     182.0         1\n         1     301.2     310.7    1644.0      31.6     166.0         0\n         2     298.2     308.5    2678.0      10.7      86.0         1\n         2     303.6     312.8    2659.0      11.4      26.0         1\n         1     300.4     310.0    1769.0      26.1      38.0         0\n\nGörev: Bu sütunlardan türetilen, y = 1'i y = 0'dan ayırmaya yardım edecek EN FAZLA 8 yeni özellik öner.\n\nKurallar:\n- Yalnızca şu işlemleri kullan: + - * / ( ) log Abs sqrt Min Max, < ve > karşılaştırmaları ve **2 ya da **3 biçiminde yazılmış üsler\n- Yalnızca yukarıdaki sütun adlarını ve sayıları kullan\n- Her formül bir seferde tek bir satır için, o satırdaki değerlerden hesaplanır. Bir sütunun tamamına ait istatistik kullanma (ortalama ya da toplam yok, tek bir sütunun Min'i ya da Max'ı yok); Min ve Max iki ya da daha fazla değeri karşılaştırmalı, ör. Max(a, b)\n- (a > b) gibi bir karşılaştırma doğruysa 1, yanlışsa 0 verir; koşulları çarparak birleştir, ör. (a > 5) * (b < 3). if/else, and, or, ==, & ya da ?: yazma\n- Karekök için sqrt(...) kullan; **0.5 gibi başka üsler yazma\n- Yanıtın YALNIZCA bir JSON dizisi olsun, başka metin yazma:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"tek cümle\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 101,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "```json\n[\n  {\n    \"name\": \"x1_x2_interaction\",\n    \"formula\": \"(x1 - 300.0) * (x2 - 310.0)\",\n    \"reason\": \"x1 ve x2 arasındaki küçük sapmaların çarpımı, gruplar arasında potansiyel bir ayrım sağlayabilir.\"\n  },\n  {\n    \"name\": \"x3_ratio_to_x4\",\n    \"formula\": \"x3 / (x4 + 1)\",\n    \"reason\": \"x3'ün x4'e oranını hesaplamak, iki farklı büyüklükteki özelliğin etkileşimini yakalayabilir.\"\n  },\n  {\n    \"name\": \"x5_deviation_from_mean_proxy\",\n    \"formula\": \"Abs(x5 - 100.0)\",\n    \"reason\": \"x5'e sabit bir uzaklık ölçümü, bu özelliğin genel dağılımından sapmayı gösterebilir.\"\n  },\n  {\n    \"name\": \"x6_squared_difference\",\n    \"formula\": \"(x6 - 100.0) ** 2\",\n    \"reason\": \"x6'nin 100 etrafındaki kare sapması, bu özelliğin bir eşiğe olan uzaklığını vurgulayabilir.\"\n  },\n  {\n    \"name\": \"combined_low_value_indicator\",\n    \"formula\": \"(x4 < 50.0) * (x5 < 100.0)\",\n    \"reason\": \"Hem x4 hem de x5'in belirli düşük eşiklerin altında olup olmadığını kontrol eder.\"\n  },\n  {\n    \"name\": \"x1_x6_difference\",\n    \"formula\": \"Abs(x1 - x6)\",\n    \"reason\": \"x1 ve x6 arasındaki mutlak fark, bu iki özelliğin birbirine ne kadar yakın olduğunu gösterir.\"\n  },\n  {\n    \"name\": \"x2_x3_ratio\",\n    \"formula\": \"x2 / x3\",\n    \"reason\": \"x2'nin x3'e oranı, iki özelliğin göreceli büyüklük farkını ortaya çıkarır.\"\n  },\n  {\n    \"name\": \"x1_x2_x3_interaction_cube\",\n    \"formula\": \"(x1 / 10.0 + x2 / 10.0) * (x3 / 10.0)\",\n    \"reason\": \"Üç özelliğin normalize edilmiş ve etkileşimli bir terimini oluşturur.\"\n  }\n]\n```",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 751,
+  "eval_count": 590,
+  "elapsed_s": 18.75,
+  "created_utc": "2026-11-26T13:35:12+00:00"
+}

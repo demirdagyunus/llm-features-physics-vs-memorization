@@ -1,0 +1,44 @@
+{
+  "model": "gemma3:4b",
+  "model_digest": "a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a",
+  "parameter_size": "4.3B",
+  "quantization": "Q4_K_M",
+  "condition": "e5-thermal-L2",
+  "gen_seed": 105,
+  "prompt_sha256": "61203dcde509856dc9b04efc746a076150f436133d1208f994cfa0f1d332f1fc",
+  "options": {
+    "temperature": 0.7,
+    "seed": 105,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "gemma3:4b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced machine-tool design and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the records of precision machine spindles, whether the spindle will fail during the next run. Very little labelled data is available.\n\nColumns:\n  material        shaft material (1 = carbon steel, 2 = stainless steel, 3 = aluminium alloy)\n  length_mm       free length of the shaft between its bearings [mm]\n  op_temp_C       shaft operating temperature [degC]\n  amb_temp_C      ambient (housing) temperature [degC]\n  clearance_um    axial clearance at assembly, cold [micrometres]\n  speed_rpm       spindle speed [rev/min]\n\n10 rows from the training data (failure = 1 means a failure occurred):\n   material  length_mm  op_temp_C  amb_temp_C  clearance_um  speed_rpm    failure\n          3        535       65.8        30.9           352       2799          0\n          1        604       93.6        20.7           218       5237          1\n          1        693       91.2          19            88       4402          1\n          2        540       90.8        23.6            65       1736          1\n          1        236       90.7        15.3           331       5796          1\n          1        438       75.3        22.5           130       4698          0\n          3        711       44.3        15.6            53       3097          1\n          1        265       71.5        18.6           226       2351          0\n          2        704       29.1        24.6           278       1298          0\n          3        758         54        26.4           111       4602          0\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal runs.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 105,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "```json\n[\n  {\"name\": \"temp_diff\", \"formula\": \"op_temp_C - amb_temp_C\", \"reason\": \"The difference between operating and ambient temperature can significantly affect material properties and stress.\"},\n  {\"name\": \"clearance_squared\", \"formula\": \"clearance_um ** 2\", \"reason\": \"Axial clearance, when squared, represents a higher sensitivity to dimensional inaccuracies.\"},\n  {\"name\": \"speed_temp\", \"formula\": \"speed_rpm * op_temp_C\", \"reason\": \"Spindle speed multiplied by operating temperature could indicate thermal stresses.\"},\n  {\"name\": \"length_ratio\", \"formula\": \"length_mm / speed_rpm\", \"reason\": \"The ratio of shaft length to speed may reveal dimensional issues under load.\"},\n  {\"name\": \"temp_clearance\", \"formula\": \"abs(op_temp_C - amb_temp_C) * clearance_um\", \"reason\": \"Combining temperature difference and clearance provides a measure of combined thermal and dimensional stresses.\"},\n  {\"name\": \"material_temp\", \"formula\": \"op_temp_C\", \"reason\": \"Operating temperature is a key factor in material fatigue and failure.\"},\n  {\"name\": \"length_squared\", \"formula\": \"length_mm ** 2\", \"reason\": \"The square of the length can capture the influence of length on stress.\"},\n  {\"name\": \"clearance_temp\", \"formula\": \"clearance_um * op_temp_C\", \"reason\": \"Multiplying clearance by temperature can represent thermal expansion effects on dimensional tolerances.\"}\n]\n```",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 748,
+  "eval_count": 349,
+  "elapsed_s": 9.68,
+  "created_utc": "2026-11-26T12:35:12+00:00"
+}

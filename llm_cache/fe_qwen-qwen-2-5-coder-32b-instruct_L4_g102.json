@@ -1,0 +1,58 @@
+{
+  "condition": "L4",
+  "gen_seed": 102,
+  "prompt_sha256": "0e2ee4d452269e5586ae83f58021daf2053b8e18e68c2f77aafed0d36e1ff527",
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "request": {
+    "model": "qwen/qwen-2.5-coder-32b-instruct",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced climate-control engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the records of a greenhouse climate-control system, whether the system will fail in the next cycle. Very little labelled data is available.\n\nColumns:\n  type_ord        greenhouse class (1, 2, 3)\n  air_temp_K      outside air temperature [K]\n  process_temp_K  greenhouse interior temperature [K]\n  rpm             ventilation fan speed [rev/min]\n  torque_Nm       fan motor torque [Nm]\n  tool_wear_min   age of the air filter [min]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal cycles.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 102
+  },
+  "response": "[\n    {\"name\": \"temp_diff\", \"formula\": \"Abs(process_temp_K - air_temp_K)\", \"reason: Measures the difference between the greenhouse interior and outside temperatures to identify unusual thermal stress.\"},\n    {\"name\": \"fan_efficiency_ratio\", \"formula\": \"rpm / torque_Nm\", \"reason\": \"Calculates the efficiency of the fan by comparing its speed to the torque, indicating potential inefficiencies leading to failure.\"},\n    {\"name\": \"filter_age_threshold\", \"formula\": \"(tool_wear_min > 5000)\", \"reason\": \"Identifies if the air filter is past a certain age threshold, which could indicate wear and tear leading to failure.\"},\n    {\"name\": \"high_torque_alert\", \"formula\": \"(torque_Nm > 200)\", \"reason\": \"Detects unusually high torque, which may indicate mechanical issues or strain on the fan motor.\"},\n    {\"name\": \"low_rpm_alert\", \"formula\": \"(rpm < 500)\", \"reason\": \"Flags unusually low fan speeds, which could mean the fan is not operating efficiently or is malfunctioning.\"},\n    {\"name\": \"temperature_stress\", \"formula\": \"Max(Abs(process_temp_K - 298), Abs(air_temp_K - 298))\", \"reason: Assesses the stress on the system due to extreme temperatures, comparing both inside and outside temperatures to a standard room temperature of 298K.\"},\n    {\"name\": \"thermal_balance_ratio\", \"formula\": \"process_temp_K / air_temp_K\", \"reason\": \"Evaluates the ratio of greenhouse interior to outside temperature to detect significant imbalances that might lead to system failure.\"},\n    {\"name\": \"combined_stress_index\", \"formula\": \"sqrt(temp_diff**2 + (rpm - 1000)**2 + (torque_Nm - 150)**2)\", \"reason\": \"Creates a composite index combining temperature difference, fan speed deviation, and torque deviation to identify overall system stress levels.\"}\n]",
+  "finish_reason": "stop",
+  "returned_model": "qwen/qwen-2.5-coder-32b-instruct",
+  "provider": "Cloudflare",
+  "usage": {
+    "prompt_tokens": 380,
+    "completion_tokens": 424,
+    "total_tokens": 804,
+    "cost": 0.0006748,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0006748,
+      "upstream_inference_prompt_cost": 0.0002508,
+      "upstream_inference_completions_cost": 0.000424
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795692657-Ptwz7diJDz4JsN8H946E",
+  "elapsed_s": 14.77,
+  "created_utc": "2026-11-26T11:31:10+00:00"
+}

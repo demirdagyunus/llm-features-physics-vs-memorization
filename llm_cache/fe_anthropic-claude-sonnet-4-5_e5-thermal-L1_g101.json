@@ -1,0 +1,57 @@
+{
+  "condition": "e5-thermal-L1",
+  "gen_seed": 101,
+  "prompt_sha256": "527c98451968c618328c23af8ba22a9d1930fdda89abdd375765f7e77b74c6e7",
+  "model": "anthropic/claude-sonnet-4.5",
+  "request": {
+    "model": "anthropic/claude-sonnet-4.5",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced machine-tool design and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the records of precision machine spindles, whether the spindle will fail during the next run. Very little labelled data is available.\n\nColumns:\n  material        shaft material (1 = carbon steel, 2 = stainless steel, 3 = aluminium alloy)\n  length_mm       free length of the shaft between its bearings [mm]\n  op_temp_C       shaft operating temperature [degC]\n  amb_temp_C      ambient (housing) temperature [degC]\n  clearance_um    axial clearance at assembly, cold [micrometres]\n  speed_rpm       spindle speed [rev/min]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal runs.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    }
+  },
+  "response": "```json\n[\n  {\n    \"name\": \"thermal_expansion_um\",\n    \"formula\": \"length_mm * (op_temp_C - amb_temp_C) * (material * 0.000005)\",\n    \"reason\": \"Thermal expansion of the shaft due to temperature differential varies by material and length, affecting bearing preload and potentially causing failure.\"\n  },\n  {\n    \"name\": \"effective_clearance_um\",\n    \"formula\": \"clearance_um - length_mm * (op_temp_C - amb_temp_C) * (material * 0.000005)\",\n    \"reason\": \"Net axial clearance after thermal expansion; negative values indicate interference that can cause bearing seizure.\"\n  },\n  {\n    \"name\": \"critical_speed_ratio\",\n    \"formula\": \"speed_rpm * sqrt(length_mm**3) / 1000000\",\n    \"reason\": \"Approximates proximity to first critical speed where resonance occurs; longer shafts at high speeds risk catastrophic vibration.\"\n  },\n  {\n    \"name\": \"bearing_dn_factor\",\n    \"formula\": \"speed_rpm * length_mm / 100\",\n    \"reason\": \"Speed-diameter factor correlates with bearing heat generation and lubrication regime; high values exceed bearing limits.\"\n  },\n  {\n    \"name\": \"thermal_stress_indicator\",\n    \"formula\": \"(op_temp_C - amb_temp_C) / Max(clearance_um, 1)\",\n    \"reason\": \"Temperature gradient relative to available clearance; high values suggest thermal binding risk.\"\n  },\n  {\n    \"name\": \"slenderness_speed_product\",\n    \"formula\": \"(length_mm**2 / Max(material, 1)) * speed_rpm / 100000\",\n    \"reason\": \"Combines shaft slenderness and rotational speed normalized by material stiffness; predicts deflection and whirl instability.\"\n  },\n  {\n    \"name\": \"clearance_deficit_flag\",\n    \"formula\": \"(clearance_um < 10) * (op_temp_C > amb_temp_C + 20)\",\n    \"reason\": \"Identifies critical combination of tight clearance with significant heating that leads to thermal lock.\"\n  },\n  {\n    \"name\": \"material_temp_vulnerability\",\n    \"formula\": \"(material - 2) * Abs(material - 2) * op_temp_C / 100\",\n    \"reason\": \"Aluminum alloy (material=3) is most vulnerable to elevated temperatures due to lower modulus retention and higher expansion.\"\n  }\n]\n```",
+  "finish_reason": "stop",
+  "returned_model": "anthropic/claude-sonnet-4.5",
+  "provider": "Claude Platform on AWS",
+  "usage": {
+    "prompt_tokens": 446,
+    "completion_tokens": 616,
+    "total_tokens": 1062,
+    "cost": 0.010578,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.010578,
+      "upstream_inference_prompt_cost": 0.001338,
+      "upstream_inference_completions_cost": 0.00924
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795696058-zJcSUdDQtGWv2YumQewh",
+  "elapsed_s": 13.11,
+  "created_utc": "2026-11-26T12:27:50+00:00"
+}

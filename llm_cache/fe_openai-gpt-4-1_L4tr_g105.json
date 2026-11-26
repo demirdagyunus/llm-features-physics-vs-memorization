@@ -1,0 +1,58 @@
+{
+  "condition": "L4tr",
+  "gen_seed": 105,
+  "prompt_sha256": "74499310c2c368a9f805d66d220bbd2766601d900080cf684c93b5e9fd9069f0",
+  "model": "openai/gpt-4.1",
+  "request": {
+    "model": "openai/gpt-4.1",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Deneyimli bir iklimlendirme mühendisi ve veri bilimcisisin."
+      },
+      {
+        "role": "user",
+        "content": "Bir sera iklimlendirme sisteminin kayıtlarından, sistemin bir sonraki döngüde arızalanıp arızalanmayacağını tahmin eden bir model kuruyoruz. Etiketli veri çok az.\n\nSütunlar:\n  type_ord        sera sınıfı (1, 2, 3)\n  air_temp_K      dış hava sıcaklığı [K]\n  process_temp_K  sera içi sıcaklık [K]\n  rpm             havalandırma fanı devri [dev/dk]\n  torque_Nm       fan motoru torku [Nm]\n  tool_wear_min   hava filtresinin yaşı [dk]\n\nGörev: Bu sütunlardan türetilen, arızaları normal döngülerden ayırmaya yardım edecek EN FAZLA 8 yeni özellik öner.\n\nKurallar:\n- Yalnızca şu işlemleri kullan: + - * / ( ) log Abs sqrt Min Max, < ve > karşılaştırmaları ve **2 ya da **3 biçiminde yazılmış üsler\n- Yalnızca yukarıdaki sütun adlarını ve sayıları kullan\n- Her formül bir seferde tek bir satır için, o satırdaki değerlerden hesaplanır. Bir sütunun tamamına ait istatistik kullanma (ortalama ya da toplam yok, tek bir sütunun Min'i ya da Max'ı yok); Min ve Max iki ya da daha fazla değeri karşılaştırmalı, ör. Max(a, b)\n- (a > b) gibi bir karşılaştırma doğruysa 1, yanlışsa 0 verir; koşulları çarparak birleştir, ör. (a > 5) * (b < 3). if/else, and, or, ==, & ya da ?: yazma\n- Karekök için sqrt(...) kullan; **0.5 gibi başka üsler yazma\n- Yanıtın YALNIZCA bir JSON dizisi olsun, başka metin yazma:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"tek cümle\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 105
+  },
+  "response": "[\n  {\"name\": \"temp_diff\", \"formula\": \"process_temp_K - air_temp_K\", \"reason\": \"Sera ile dış ortam arasındaki sıcaklık farkı iklimlendirme sisteminin yükünü gösterir ve arıza riskini etkileyebilir.\"},\n  {\"name\": \"rpm_torque_ratio\", \"formula\": \"rpm / (torque_Nm + 1)\", \"reason\": \"Fan devri ile torkun oranı, mekanik zorlanmayı ve dengesizlikleri gösterebilir.\"},\n  {\"name\": \"wear_rpm_product\", \"formula\": \"tool_wear_min * rpm\", \"reason\": \"Filtre yaşının fan devriyle çarpımı, yıpranmış filtrede yüksek fan hızının arıza riskini artırabileceğini yansıtabilir.\"},\n  {\"name\": \"torque_increase_flag\", \"formula\": \"(torque_Nm > (rpm / 100))\", \"reason\": \"Torka göre yüksek değerler mekanik sıkışma veya aşırı yük belirtisi olabilir.\"},\n  {\"name\": \"temp_gradient_per_rpm\", \"formula\": \"(process_temp_K - air_temp_K) / (rpm + 1)\", \"reason\": \"Sıcaklık farkının fan devrine oranı, havalandırma etkinliğini ve olası sorunları işaret eder.\"},\n  {\"name\": \"high_temp_and_wear_flag\", \"formula\": \"(process_temp_K > 310) * (tool_wear_min > 300)\", \"reason\": \"Hem yüksek iç sıcaklık hem de eski filtre bir arada ise arıza riski artabilir.\"},\n  {\"name\": \"fan_power_proxy\", \"formula\": \"rpm * torque_Nm\", \"reason\": \"Fan gücünün bir göstergesi olarak kullanılabilir; aşırı güç tüketimi arızaya işaret edebilir.\"},\n  {\"name\": \"stressed_fan_flag\", \"formula\": \"(rpm > 1500) * (torque_Nm > 5)\", \"reason\": \"Hem yüksek devir hem de yüksek tork fanın zorlandığını ve arıza olasılığını gösterebilir.\"}\n]",
+  "finish_reason": "stop",
+  "returned_model": "openai/gpt-4.1",
+  "provider": "OpenAI",
+  "usage": {
+    "prompt_tokens": 469,
+    "completion_tokens": 460,
+    "total_tokens": 929,
+    "cost": 0.004618,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.004618,
+      "upstream_inference_prompt_cost": 0.000938,
+      "upstream_inference_completions_cost": 0.00368
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795700225-aWBjdMlIKXCEvfvIeAuG",
+  "elapsed_s": 3.06,
+  "created_utc": "2026-11-26T13:37:08+00:00"
+}

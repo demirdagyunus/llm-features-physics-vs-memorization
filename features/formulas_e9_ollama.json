@@ -1,0 +1,2647 @@
+{
+ "qwen3.5:9b|L1|101": {
+  "model": "qwen3.5:9b",
+  "condition": "L1",
+  "gen_seed": 101,
+  "column_map": {
+   "T24_R": "T24_R",
+   "T30_R": "T30_R",
+   "T50_R": "T50_R",
+   "P30_psia": "P30_psia",
+   "Nf_rpm": "Nf_rpm",
+   "Nc_rpm": "Nc_rpm",
+   "Ps30_psia": "Ps30_psia",
+   "phi_pps_psi": "phi_pps_psi"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "T24_T30_Delta",
+    "formula": "T24_R - T30_R",
+    "reason": "Captures the temperature rise across the LPC/HPC interface, which often deviates significantly during component degradation or fouling."
+   },
+   {
+    "name": "Nf_Nc_Ratio",
+    "formula": "Nf_rpm / Nc_rpm",
+    "reason": "Monitors the fan-to-core speed ratio, a sensitive indicator of compressor stall margins and blade tip rub impacts typical in failure states."
+   },
+   {
+    "name": "FuelPressureEfficiency",
+    "formula": "phi_pps_psi * Ps30_psia",
+    "reason": "Reconstructs total fuel flow proportional to thrust demand, helping isolate efficiency drops from transient pressure fluctuations."
+   },
+   {
+    "name": "PressureRatio_LPC",
+    "formula": "(P30_psia - 14.7) / T24_R",
+    "reason": "Approximates the LPC compression efficiency by combining outlet pressure and temperature; degradation often lowers this ratio."
+   },
+   {
+    "name": "TurbineTempLoad",
+    "formula": "Abs(T50_R - 1000)",
+    "reason": "Measures deviation of LPT outlet temperature from a baseline, indicating turbine blade cooling issues or hot gas path leaks near failure."
+   },
+   {
+    "name": "ThermodynamicEfficiencyCheck",
+    "formula": "(T30_R - T24_R) / (Nc_rpm ** 2)",
+    "reason": "Normalizes the compressor work input against core speed squared to detect efficiency losses in HPC stages due to damage."
+   },
+   {
+    "name": "StallMarginIndicator",
+    "formula": "(P30_psia > 50) * ((T30_R / T50_R) < 1.2)",
+    "reason": "Flags potential compressor surge or stall conditions by combining high pressure with an unusually low temperature ratio between stages."
+   },
+   {
+    "name": "AcceleratedDegradationSign",
+    "formula": "(phi_pps_psi > 0.8) * (Nf_rpm / Nc_rpm < 0.9)",
+    "reason": "Identifies states where fuel flow is high but core speed lags fan speed, suggesting significant internal drag or imbalance consistent with imminent failure."
+   }
+  ],
+  "cache_tag": "e9-L1"
+ },
+ "qwen3.5:9b|L1|102": {
+  "model": "qwen3.5:9b",
+  "condition": "L1",
+  "gen_seed": 102,
+  "column_map": {
+   "T24_R": "T24_R",
+   "T30_R": "T30_R",
+   "T50_R": "T50_R",
+   "P30_psia": "P30_psia",
+   "Nf_rpm": "Nf_rpm",
+   "Nc_rpm": "Nc_rpm",
+   "Ps30_psia": "Ps30_psia",
+   "phi_pps_psi": "phi_pps_psi"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "TGT_Rise",
+    "formula": "(T30_R - T24_R) / sqrt(Nc_rpm)",
+    "reason": "Normalizes the compressor temperature rise (an indicator of efficiency loss) by core speed to detect thermal degradation independent of RPM."
+   },
+   {
+    "name": "EPR_Analog",
+    "formula": "(Ps30_psia * Nf_rpm) / (T24_R ** 2)",
+    "reason": "Creates a proxy for Effective Pressure Ratio using available variables, where deviations often precede compressor stall or surge in failing engines."
+   },
+   {
+    "name": "FuelEfficiency_Drop",
+    "formula": "(Nc_rpm / phi_pps_psi) / (T30_R - T24_R)",
+    "reason": "Combines core speed, fuel flow ratio, and temperature rise to quantify the drop in thermodynamic efficiency typical of failing turbine blades."
+   },
+   {
+    "name": "LPT_Cooling_Factor",
+    "formula": "(T50_R / Nf_rpm) - (T30_R / Nc_rpm)",
+    "reason": "Compares the normalized temperature drop across the LPC and HPC to identify if the LPT is failing to extract energy as designed."
+   },
+   {
+    "name": "PressureRatio_Indicator",
+    "formula": "(Ps30_psia / P30_psia) * (Nc_rpm / Nf_rpm)",
+    "reason": "Calculates a relative pressure ratio adjusted for fan/core speed imbalance, which is sensitive to compressor vane fouling or damage."
+   },
+   {
+    "name": "Thermal_Loop_Sensitivity",
+    "formula": "(T30_R - T24_R) / (T50_R - T24_R)",
+    "reason": "Ratios the temperature rise in the compression section to the expansion section; a rising ratio often indicates compressor bleed or turbine inefficiency."
+   },
+   {
+    "name": "High_Energy_Load",
+    "formula": "(Nc_rpm ** 3) / (T50_R * P30_psia)",
+    "reason": "Uses core speed cubed to represent power demand against the product of low-pressure turbine temperature and high-pressure compressor pressure, highlighting load mismatches."
+   },
+   {
+    "name": "Combined_Degradation_Score",
+    "formula": "(T30_R - T24_R) * (phi_pps_psi / Nc_rpm) * (Ps30_psia > P30_psia)",
+    "reason": "Multiplies efficiency loss indicators with a boolean check for high-pressure ratio anomalies to create a composite failure signature."
+   }
+  ],
+  "cache_tag": "e9-L1"
+ },
+ "qwen3.5:9b|L1|103": {
+  "model": "qwen3.5:9b",
+  "condition": "L1",
+  "gen_seed": 103,
+  "column_map": {
+   "T24_R": "T24_R",
+   "T30_R": "T30_R",
+   "T50_R": "T50_R",
+   "P30_psia": "P30_psia",
+   "Nf_rpm": "Nf_rpm",
+   "Nc_rpm": "Nc_rpm",
+   "Ps30_psia": "Ps30_psia",
+   "phi_pps_psi": "phi_pps_psi"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "T24_T30_Ratio",
+    "formula": "(T24_R + 460) / (T30_R + 460)",
+    "reason": "Computes the relative temperature rise across the LPC to detect anomalies in compressor stage efficiency or inlet conditions."
+   },
+   {
+    "name": "Nf_Nc_SpeedRatio",
+    "formula": "Nf_rpm / Nc_rpm",
+    "reason": "Calculates the fan-to-core speed ratio, a critical indicator of imbalance that often precedes mechanical failure like bearing seizure."
+   },
+   {
+    "name": "P30_static_PressureLoss",
+    "formula": "(P30_psia - Ps30_psia)",
+    "reason": "Estimates the total pressure loss across the HPC discharge area; elevated losses indicate fouling, icing, or blade damage."
+   },
+   {
+    "name": "phi_FuelFlowEfficiency",
+    "formula": "Abs(phi_pps_psi)",
+    "reason": "Normalizes fuel flow by static pressure to remove ambient density effects and isolate combustion efficiency degradation."
+   },
+   {
+    "name": "T50_LowerBoundCheck",
+    "formula": "(T50_R < 400) * 100",
+    "reason": "Creates a binary flag (scaled) for unexpectedly low turbine outlet temperatures, which can signal compressor surging or severe cooling flow issues."
+   },
+   {
+    "name": "Combined_OperatingPoint",
+    "formula": "((Nc_rpm / Nf_rpm) + ((T30_R - 450) / 100)) * Abs(phi_pps_psi)",
+    "reason": "Synthesizes core speed, compressor outlet temperature deviation from a baseline, and fuel efficiency to capture the complex shift in the engine's operating point."
+   },
+   {
+    "name": "Pressure_Temperature_Coupling",
+    "formula": "(P30_psia - Ps30_psia) / T30_R",
+    "reason": "Analyzes the specific volume change or density effect at the HPC outlet; deviations suggest significant aerodynamic blockage or leakage."
+   },
+   {
+    "name": "Critical_Speed_Deviation",
+    "formula": "Abs((Nc_rpm ** 2) - (Nf_rpm * 1.5))",
+    "reason": "Measures the squared deviation between core and fan speeds against a theoretical coupling factor, highlighting potential drive shaft resonance or mechanical looseness."
+   }
+  ],
+  "cache_tag": "e9-L1"
+ },
+ "qwen3.5:9b|L1|104": {
+  "model": "qwen3.5:9b",
+  "condition": "L1",
+  "gen_seed": 104,
+  "column_map": {
+   "T24_R": "T24_R",
+   "T30_R": "T30_R",
+   "T50_R": "T50_R",
+   "P30_psia": "P30_psia",
+   "Nf_rpm": "Nf_rpm",
+   "Nc_rpm": "Nc_rpm",
+   "Ps30_psia": "Ps30_psia",
+   "phi_pps_psi": "phi_pps_psi"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "T24_T30_ratio",
+    "formula": "T24_R / T30_R",
+    "reason": "The ratio of LPC to HPC outlet temperatures often deviates significantly as compressor efficiency degrades or stator vane damage occurs."
+   },
+   {
+    "name": "Nc_Nf_diff",
+    "formula": "Nc_rpm - Nf_rpm",
+    "reason": "The differential speed between core and fan can indicate mismatched aerodynamic loads typical of severe component wear or imbalance."
+   },
+   {
+    "name": "phi_pressure_sensitivity",
+    "formula": "phi_pps_psi / Ps30_psia",
+    "reason": "Normalizing fuel flow ratio by static pressure isolates combustion efficiency trends from ambient pressure fluctuations during near-failure events."
+   },
+   {
+    "name": "T50_T30_ratio",
+    "formula": "T50_R / T30_R",
+    "reason": "The temperature ratio across the turbine stages is a sensitive indicator of blade cooling effectiveness and potential blade tip rubs."
+   },
+   {
+    "name": "P30_static_pressure_drop",
+    "formula": "(Ps30_psia - P30_psia) / Ps30_psia",
+    "reason": "This normalized pressure difference estimates total-to-static efficiency losses in the HPC, which typically degrade before catastrophic failure."
+   },
+   {
+    "name": "T24_T50_span",
+    "formula": "Abs(T24_R - T50_R)",
+    "reason": "The absolute temperature span between the compressor outlet and turbine outlet helps detect asymmetrical thermal loading or flow path blockages."
+   },
+   {
+    "name": "Nc_squared_load_factor",
+    "formula": "(Nc_rpm / 10000) ** 2",
+    "reason": "Squaring a normalized core speed provides a non-linear stress metric that often correlates with fatigue accumulation in high-cycle regimes."
+   }
+  ],
+  "cache_tag": "e9-L1"
+ },
+ "qwen3.5:9b|L1|105": {
+  "model": "qwen3.5:9b",
+  "condition": "L1",
+  "gen_seed": 105,
+  "column_map": {
+   "T24_R": "T24_R",
+   "T30_R": "T30_R",
+   "T50_R": "T50_R",
+   "P30_psia": "P30_psia",
+   "Nf_rpm": "Nf_rpm",
+   "Nc_rpm": "Nc_rpm",
+   "Ps30_psia": "Ps30_psia",
+   "phi_pps_psi": "phi_pps_psi"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "T30_T24_dif",
+    "formula": "(T30_R - T24_R)",
+    "reason": "Captures the temperature rise across the high-pressure compressor, which often deviates due to blade damage or fouling."
+   },
+   {
+    "name": "Nf_Nc_ratio",
+    "formula": "(Nf_rpm / Nc_rpm)",
+    "reason": "Represents the fan-to-core speed ratio, a critical indicator of compressor matching and potential surge margins near failure."
+   },
+   {
+    "name": "P30_Ps30_press_ratio",
+    "formula": "(P30_psia / Ps30_psia)",
+    "reason": "Calculates the pressure ratio across the HPC, which decreases significantly when compressor efficiency drops due to wear."
+   },
+   {
+    "name": "phi_scaled",
+    "formula": "(phi_pps_psi * sqrt(T24_R))",
+    "reason": "Normalizes the fuel flow parameter by the square root of intake temperature to compensate for ambient condition variations."
+   },
+   {
+    "name": "T50_T30_dif",
+    "formula": "(T50_R - T30_R)",
+    "reason": "Measures the temperature drop across the turbine stages, where reduced efficiency in failing turbines causes a smaller drop."
+   },
+   {
+    "name": "phi_P30_product",
+    "formula": "(phi_pps_psi * P30_psia)",
+    "reason": "Combines fuel flow density and pressure to estimate the actual energy input rate relative to compressor output pressure."
+   },
+   {
+    "name": "Nc_T24_rate_proxy",
+    "formula": "(Nc_rpm ** 2) / T24_R",
+    "reason": "Acts as a proxy for specific work or power loading, which tends to increase abnormally if cooling effectiveness fails near failure."
+   }
+  ],
+  "cache_tag": "e9-L1"
+ },
+ "qwen3.5:9b|L2|101": {
+  "model": "qwen3.5:9b",
+  "condition": "L2",
+  "gen_seed": 101,
+  "column_map": {
+   "T24_R": "T24_R",
+   "T30_R": "T30_R",
+   "T50_R": "T50_R",
+   "P30_psia": "P30_psia",
+   "Nf_rpm": "Nf_rpm",
+   "Nc_rpm": "Nc_rpm",
+   "Ps30_psia": "Ps30_psia",
+   "phi_pps_psi": "phi_pps_psi"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "T24_T30_Ratio",
+    "formula": "T24_R / T30_R",
+    "reason": "The ratio of LPC outlet temperature to HPC outlet temperature often deviates from normal design points during component degradation, providing a normalized metric for thermal efficiency loss."
+   },
+   {
+    "name": "Nf_Nc_Ratio",
+    "formula": "Nf_rpm / Nc_rpm",
+    "reason": "The ratio of physical fan speed to core speed serves as a robust indicator of engine health, as blade tip clearance increases or compressor efficiency drops in failure states, altering this balance."
+   },
+   {
+    "name": "Ps30_Delta_P",
+    "formula": "(P30_psia - 552.0)",
+    "reason": "This feature captures total pressure deviation from a nominal baseline (approximated by the mean of provided data), helping to detect pressure ratio anomalies associated with compressor stalls or fouling."
+   },
+   {
+    "name": "Phi_Delta_Fuel",
+    "formula": "(phi_pps_psi - 521.0)",
+    "reason": "Measuring the deviation of the fuel flow to static pressure ratio from a nominal operating point helps identify combustion instability or turbine inlet temperature control issues typical in near-failure states."
+   },
+   {
+    "name": "T50_Low",
+    "formula": "(T50_R < 1423.0)",
+    "reason": "A binary flag indicating if the LPT outlet temperature falls significantly below a threshold, which can occur when core airflow is restricted by upstream compressor degradation."
+   },
+   {
+    "name": "P30_Low",
+    "formula": "(P30_psia < 552.0)",
+    "reason": "This binary condition detects instances where HPC outlet pressure drops below the typical operating range, a strong indicator of high-pressure compressor efficiency loss or blade damage."
+   },
+   {
+    "name": "T24_T30_Diff",
+    "formula": "(T24_R - 643.0)",
+    "reason": "Capturing the absolute deviation of the LPC outlet temperature from the cluster centroid helps isolate samples where thermal profiles shift due to component wear."
+   },
+   {
+    "name": "Nc_Low",
+    "formula": "(Nc_rpm < 9100.0)",
+    "reason": "Identifying core speeds that drop below the operational norm, which often correlates with increased mechanical drag or reduced aerodynamic loading on a failing engine core."
+   }
+  ],
+  "cache_tag": "e9-L2"
+ },
+ "qwen3.5:9b|L2|102": {
+  "model": "qwen3.5:9b",
+  "condition": "L2",
+  "gen_seed": 102,
+  "column_map": {
+   "T24_R": "T24_R",
+   "T30_R": "T30_R",
+   "T50_R": "T50_R",
+   "P30_psia": "P30_psia",
+   "Nf_rpm": "Nf_rpm",
+   "Nc_rpm": "Nc_rpm",
+   "Ps30_psia": "Ps30_psia",
+   "phi_pps_psi": "phi_pps_psi"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "temp_ratio_hplp",
+    "formula": "T30_R / T24_R",
+    "reason": "The ratio of HPC outlet temperature to LPC outlet temperature often increases as compressor efficiency degrades in a failing engine, providing a dimensionless indicator of thermodynamic deviation."
+   },
+   {
+    "name": "core_fan_speed_diff",
+    "formula": "Nc_rpm - Nf_rpm * 0.95",
+    "reason": "A significant deviation between core and fan speeds relative to their typical ratio can indicate mechanical imbalance or surge precursor associated with failure."
+   },
+   {
+    "name": "fuel_pressure_efficiency_drop",
+    "formula": "(phi_pps_psi * Ps30_psia) / T30_R",
+    "reason": "This normalized fuel flow metric helps isolate efficiency losses due to component degradation from normal operational variations in pressure and temperature."
+   },
+   {
+    "name": "pressure_recovery_indicator",
+    "formula": "P30_psia / T50_R",
+    "reason": "The ratio of compressor outlet pressure to turbine outlet temperature correlates with overall engine health; a drop suggests increased cooling loads or leakage typical of failure states."
+   },
+   {
+    "name": "thermal_stress_gradient",
+    "formula": "(T30_R - T24_R) / (Nc_rpm ** 2)",
+    "reason": "Normalizing the temperature gradient across the compressor by the square of core speed accounts for speed-dependent thermal stresses that spike near failure."
+   },
+   {
+    "name": "fuel_temp_sensitivity",
+    "formula": "phi_pps_psi / sqrt(T50_R)",
+    "reason": "Dividing fuel flow ratio by the square root of turbine temperature provides a stability metric that often diverges when the engine approaches a surge or flameout condition."
+   },
+   {
+    "name": "low_pressure_turbine_efficiency",
+    "formula": "T50_R / (Nc_rpm * P30_psia)",
+    "reason": "This derived metric attempts to capture the thermodynamic efficiency of the low-pressure turbine section, which typically deteriorates before catastrophic failure."
+   },
+   {
+    "name": "compressor_temperature_delta",
+    "formula": "(T30_R - 1600.0)",
+    "reason": "A direct deviation from a baseline core temperature (e.g., 1600 degR) serves as a simple threshold-based feature to flag anomalous heating patterns indicative of imminent failure."
+   }
+  ],
+  "cache_tag": "e9-L2"
+ },
+ "qwen3.5:9b|L2|103": {
+  "model": "qwen3.5:9b",
+  "condition": "L2",
+  "gen_seed": 103,
+  "column_map": {
+   "T24_R": "T24_R",
+   "T30_R": "T30_R",
+   "T50_R": "T50_R",
+   "P30_psia": "P30_psia",
+   "Nf_rpm": "Nf_rpm",
+   "Nc_rpm": "Nc_rpm",
+   "Ps30_psia": "Ps30_psia",
+   "phi_pps_psi": "phi_pps_psi"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "fuel_pressure_ratio_deviation",
+    "formula": "(phi_pps_psi - (521.0 / Ps30_psia))",
+    "reason": "Captures deviations in the fuel flow to static pressure ratio, which often drifts due to component degradation like vane fouling or seal wear."
+   },
+   {
+    "name": "temperature_pressure_sensitivity",
+    "formula": "(T30_R - T24_R) / P30_psia",
+    "reason": "Normalizes the compressor discharge temperature rise by pressure; a change indicates efficiency loss in the high-pressure compressor stages."
+   },
+   {
+    "name": "turbine_temp_margin_deviation",
+    "formula": "Abs(T50_R - (1420.0 - (Nf_rpm / 1000.0)))",
+    "reason": "Measures deviation from a baseline turbine exit temperature profile relative to fan speed, highlighting potential cooling system inefficiencies or blade erosion."
+   },
+   {
+    "name": "speed_ratio_anomaly",
+    "formula": "Abs((Nc_rpm - Nf_rpm) / (9100.0 - 2400.0))",
+    "reason": "Monitors the relationship between core and fan speeds; anomalies suggest imbalance or control system issues often present in failing engines."
+   },
+   {
+    "name": "compressor_efficiency_indicator",
+    "formula": "(P30_psia / T30_R) * (T24_R / P30_psia)",
+    "reason": "Approximates compressor efficiency trends by combining inlet/outlet pressure and temperature ratios, sensitive to flow path blockage."
+   },
+   {
+    "name": "fuel_pressure_stability",
+    "formula": "(phi_pps_psi * Ps30_psia) ** 2",
+    "reason": "Amplifies small fluctuations in the fuel-air equivalent metric to make them more distinguishable in a low-data regime."
+   },
+   {
+    "name": "high_temp_pressure_product",
+    "formula": "(T30_R - T50_R) * P30_psia",
+    "reason": "Combines compressor and turbine temperature differences with discharge pressure to create a composite health metric sensitive to thermal gradients."
+   },
+   {
+    "name": "fan_speed_pressure_interaction",
+    "formula": "(Nf_rpm / 2400.0) - (T24_R / 645.0)",
+    "reason": "Normalizes fan speed and inlet temperature to detect operating point shifts caused by sensor drift or mechanical degradation."
+   }
+  ],
+  "cache_tag": "e9-L2"
+ },
+ "qwen3.5:9b|L2|104": {
+  "model": "qwen3.5:9b",
+  "condition": "L2",
+  "gen_seed": 104,
+  "column_map": {
+   "T24_R": "T24_R",
+   "T30_R": "T30_R",
+   "T50_R": "T50_R",
+   "P30_psia": "P30_psia",
+   "Nf_rpm": "Nf_rpm",
+   "Nc_rpm": "Nc_rpm",
+   "Ps30_psia": "Ps30_psia",
+   "phi_pps_psi": "phi_pps_psi"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "T24_T30_Slope",
+    "formula": "(T30_R - T24_R) / (Nc_rpm ** 2)",
+    "reason": "Normalizes the temperature rise across the compressor train by the square of core speed to detect thermal inefficiencies that scale differently with rotation."
+   },
+   {
+    "name": "P30_Ps30_Ratio",
+    "formula": "(P30_psia - Ps30_psia) / (Nc_rpm ** 2)",
+    "reason": "Captures the divergence between total and static pressure at the HPC outlet, which often indicates seal degradation or flow blockage typical of impending failure."
+   },
+   {
+    "name": "T50_Normalized",
+    "formula": "(T50_R - T24_R) / (Nf_rpm ** 2)",
+    "reason": "Measures the relative temperature drop across the turbine section normalized by fan speed, highlighting aerodynamic degradation in the low-pressure turbine."
+   },
+   {
+    "name": "Phi_Pressure_Sensitivity",
+    "formula": "(phi_pps_psi * Nc_rpm) / (T30_R - T24_R)",
+    "reason": "Combines fuel flow ratio with core speed and compressor temperature rise to isolate efficiency losses that cause 'rich' operating points before failure."
+   },
+   {
+    "name": "Thermal_Loss_Flag",
+    "formula": "(1 - (T50_R / T30_R)) * (Nc_rpm > 9000)",
+    "reason": "Detects a specific thermodynamic signature where the turbine exit temperature is significantly lower than expected relative to the compressor exit, indicating component damage."
+   },
+   {
+    "name": "Pressure_Drop_Multiplier",
+    "formula": "(P30_psia / Ps30_psia) * (Nc_rpm ** -1)",
+    "reason": "Normalizes the total-to-static pressure ratio by inverse core speed to identify if pressure recovery is degrading faster than rotational speed decreases."
+   },
+   {
+    "name": "Temp_Rise_Amplitude",
+    "formula": "Abs(T30_R - T24_R) / (Nc_rpm ** 1)",
+    "reason": "Measures the raw amplitude of temperature increase per unit of core speed, which often spikes or drops irregularly as blade erosion progresses."
+   },
+   {
+    "name": "Combined_Efficiency_Index",
+    "formula": "(phi_pps_psi * P30_psia) / (T50_R + T24_R)",
+    "reason": "Synthesizes fuel flow density, pressure output, and average turbine/compressor temperatures into a single index that degrades non-linearly near failure."
+   }
+  ],
+  "cache_tag": "e9-L2"
+ },
+ "qwen3.5:9b|L2|105": {
+  "model": "qwen3.5:9b",
+  "condition": "L2",
+  "gen_seed": 105,
+  "column_map": {
+   "T24_R": "T24_R",
+   "T30_R": "T30_R",
+   "T50_R": "T50_R",
+   "P30_psia": "P30_psia",
+   "Nf_rpm": "Nf_rpm",
+   "Nc_rpm": "Nc_rpm",
+   "Ps30_psia": "Ps30_psia",
+   "phi_pps_psi": "phi_pps_psi"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "delta_T30_Nf",
+    "formula": "(T30_R - Nf_rpm) / Nc_rpm",
+    "reason": "Normalizes the deviation of high-pressure compressor outlet temperature from fan speed by core speed to detect thermal-mechanical imbalance typical of blade damage."
+   },
+   {
+    "name": "efficiency_proxy",
+    "formula": "(P30_psia * Nc_rpm) / (T50_R ** 2)",
+    "reason": "Constructs a dimensionless proxy for turbine efficiency drop relative to squared exit temperature, which often spikes or drops sharply during component degradation."
+   },
+   {
+    "name": "fuel_pressure_ratio_anomaly",
+    "formula": "phi_pps_psi / P30_psia",
+    "reason": "Combines the fuel-to-static-pressure ratio with static pressure to isolate fuel flow anomalies that are not simply due to ambient pressure changes."
+   },
+   {
+    "name": "compressor_temperature_gradient",
+    "formula": "(T30_R - T24_R) / (Nc_rpm ** 2)",
+    "reason": "Measures the temperature rise across the compressor normalized by the square of core speed, highlighting stages where heat addition deviates from aerodynamic expectations due to fouling or damage."
+   },
+   {
+    "name": "turbine_temperature_deviation",
+    "formula": "Abs(T50_R - T30_R / 1.2)",
+    "reason": "Uses a constant ratio to approximate expected turbine-to-compressor temperature correlation and flags significant deviations caused by hot section cracks or seal leaks."
+   },
+   {
+    "name": "speed_pressure_coupling",
+    "formula": "(Nf_rpm * Ps30_psia) / P30_psia",
+    "reason": "Evaluates the coupling between fan speed and the pressure ratio across the high-pressure compressor, which can indicate surge margin reduction in failing engines."
+   },
+   {
+    "name": "thermal_load_factor",
+    "formula": "(T50_R + T30_R) / (Nc_rpm + 1)",
+    "reason": "Creates a combined thermal load metric normalized by core speed to identify overheating patterns that precede failure."
+   },
+   {
+    "name": "fuel_efficiency_derivative",
+    "formula": "phi_pps_psi ** 2 / (P30_psia * Nf_rpm)",
+    "reason": "Highlights non-linear changes in fuel efficiency relative to pressure and speed, which often become pronounced in the immediate pre-failure phase."
+   }
+  ],
+  "cache_tag": "e9-L2"
+ },
+ "qwen3.5:9b|L3|101": {
+  "model": "qwen3.5:9b",
+  "condition": "L3",
+  "gen_seed": 101,
+  "column_map": {
+   "T24_R": "x1",
+   "T30_R": "x2",
+   "T50_R": "x3",
+   "P30_psia": "x4",
+   "Nf_rpm": "x5",
+   "Nc_rpm": "x6",
+   "Ps30_psia": "x7",
+   "phi_pps_psi": "x8"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "x2_over_x1",
+    "formula": "x2/x1",
+    "reason": "Normalizing x2 by x1 might reveal a subtle ratio difference between classes, as the absolute values are very close but y differs."
+   },
+   {
+    "name": "x3_minus_x4",
+    "formula": "x3-x4",
+    "reason": "The difference between x3 and x4 could be a linear separator given the slight variations in these columns across rows."
+   },
+   {
+    "name": "x6_log_ratio",
+    "formula": "log(x6/x5)",
+    "reason": "Taking the log of the ratio of x6 to x5 may normalize the large magnitude values and highlight multiplicative relationships between classes."
+   },
+   {
+    "name": "x7_diff_48",
+    "formula": "(x7-48)>0 ? 1 : 0",
+    "reason": "Checking if x7 exceeds 48 might capture a threshold effect, though simple subtraction (x7-48) is safer to preserve gradient information for non-linear models."
+   },
+   {
+    "name": "x8_minus_520",
+    "formula": "x8-520",
+    "reason": "Centering x8 around its approximate mean (520) could help machine learning models better detect small deviations associated with class 1 vs 0."
+   },
+   {
+    "name": "x1_sq_x2",
+    "formula": "(x1**2)/x2",
+    "reason": "Combining x1 squared and divided by x2 creates a non-linear feature that might capture complex interactions present in the data."
+   },
+   {
+    "name": "x5_minus_2388",
+    "formula": "x5-2388.15",
+    "reason": "Subtracting the approximate value of x5 (which seems constant) checks for any minute fluctuations that correlate with the target."
+   },
+   {
+    "name": "x6_x7_product",
+    "formula": "x6*x7",
+    "reason": "The product of x6 and x7 might amplify small differences in these highly correlated columns to make them more discriminative."
+   }
+  ],
+  "cache_tag": "e9-L3"
+ },
+ "qwen3.5:9b|L3|102": {
+  "model": "qwen3.5:9b",
+  "condition": "L3",
+  "gen_seed": 102,
+  "column_map": {
+   "T24_R": "x1",
+   "T30_R": "x2",
+   "T50_R": "x3",
+   "P30_psia": "x4",
+   "Nf_rpm": "x5",
+   "Nc_rpm": "x6",
+   "Ps30_psia": "x7",
+   "phi_pps_psi": "x8"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "x1_diff_x2",
+    "formula": "(Abs(x1 - x2)) / 1000",
+    "reason": "Normalizes the large difference between x1 and x2 to a small scale where variations might correlate with the target."
+   },
+   {
+    "name": "x3_ratio_x4",
+    "formula": "x3 * (1.5 ** 2) / x4",
+    "reason": "Creates a scaled ratio between x3 and x4, potentially capturing non-linear dependencies normalized by the magnitude of x4."
+   },
+   {
+    "name": "x5_const_diff",
+    "formula": "Abs(x5 - 2388)",
+    "reason": "Measures deviation from the constant value 2388 observed in all rows to detect subtle variations if any exist in the full dataset."
+   },
+   {
+    "name": "x6_log_scaled",
+    "formula": "(log(x6)) / 10",
+    "reason": "Applies a logarithmic transformation to x6 (the largest magnitude variable) to compress its scale and reveal patterns."
+   },
+   {
+    "name": "x7_x8_product",
+    "formula": "(x7 * x8) / 250000",
+    "reason": "Combines the two smallest variables into a product term, scaled down to prevent overflow and create a new interaction feature."
+   },
+   {
+    "name": "x1_plus_x3_norm",
+    "formula": "(x1 + x3) / 1000",
+    "reason": "Summarizes the linear contribution of x1 and x3 normalized by 1000 to reduce magnitude for potential non-linear modeling."
+   },
+   {
+    "name": "x2_minus_x4_sign",
+    "formula": "(x2 - x4) > 1000",
+    "reason": "Creates a binary indicator (0 or 1) based on whether the difference between x2 and x4 exceeds a threshold of 1000."
+   },
+   {
+    "name": "x6_sq_norm",
+    "formula": "(x6 ** 3) / 1000000000",
+    "reason": "Cubing x6 amplifies its dominant signal, then dividing by a large constant to keep the feature value reasonable."
+   }
+  ],
+  "cache_tag": "e9-L3"
+ },
+ "qwen3.5:9b|L3|103": {
+  "model": "qwen3.5:9b",
+  "condition": "L3",
+  "gen_seed": 103,
+  "column_map": {
+   "T24_R": "x1",
+   "T30_R": "x2",
+   "T50_R": "x3",
+   "P30_psia": "x4",
+   "Nf_rpm": "x5",
+   "Nc_rpm": "x6",
+   "Ps30_psia": "x7",
+   "phi_pps_psi": "x8"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "x1_minus_x2_ratio",
+    "formula": "Abs((x1 - x2) / (x1 + x2))",
+    "reason": "Normalizes the difference between the two most distinct columns to capture their relative deviation, which might separate classes."
+   },
+   {
+    "name": "x6_squared",
+    "formula": "(x6 ** 2)",
+    "reason": "Amplifies large variations in x6 which appears to have different magnitudes between y=0 and y=1 rows (9062 vs 9149)."
+   },
+   {
+    "name": "x7_minus_x8",
+    "formula": "(x7 - x8)",
+    "reason": "Captures the gap between two columns that show slight shifts in the training data."
+   },
+   {
+    "name": "x5_divided_by_x3",
+    "formula": "(x5 / x3)",
+    "reason": "Creates a ratio from columns with very stable but slightly varying values to detect subtle shifts associated with y=1."
+   },
+   {
+    "name": "log_x6",
+    "formula": "log(x6)",
+    "reason": "Applies a non-linear transformation to x6 to handle its large magnitude and potentially linearize relationships."
+   },
+   {
+    "name": "x2_minus_x4",
+    "formula": "(x2 - x4)",
+    "reason": "Combines two columns to create a new feature that might better separate the classes than individual columns alone."
+   },
+   {
+    "name": "x8_squared",
+    "formula": "(x8 ** 2)",
+    "reason": "Similar to x6, squaring x8 may emphasize small differences in the tail of the distribution."
+   },
+   {
+    "name": "ratio_x1_to_x4",
+    "formula": "(x1 / x4)",
+    "reason": "Another ratio feature combining x1 and x4 to potentially capture a specific boundary condition for y=1."
+   }
+  ],
+  "cache_tag": "e9-L3"
+ },
+ "qwen3.5:9b|L3|104": {
+  "model": "qwen3.5:9b",
+  "condition": "L3",
+  "gen_seed": 104,
+  "column_map": {
+   "T24_R": "x1",
+   "T30_R": "x2",
+   "T50_R": "x3",
+   "P30_psia": "x4",
+   "Nf_rpm": "x5",
+   "Nc_rpm": "x6",
+   "Ps30_psia": "x7",
+   "phi_pps_psi": "x8"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "x1_ratio",
+    "formula": "x1/x2",
+    "reason": "Normalizes x1 by x2 to reduce scale differences and potentially capture non-linear relationships between these specific inputs."
+   },
+   {
+    "name": "x6_log_scaled",
+    "formula": "log(x6)",
+    "reason": "Applying a logarithm to the highly varying x6 column can normalize its distribution and make it more linearly separable with other features."
+   },
+   {
+    "name": "x7_squared_diff",
+    "formula": "(x7 - 48)**2",
+    "reason": "Measures deviation from the mean-like value of x7 (approx 48) seen in the sample, capturing cases where this feature is significantly higher or lower."
+   },
+   {
+    "name": "x5_minus_x1",
+    "formula": "x5 - x1",
+    "reason": "Creates a direct interaction term between two columns to see if their difference correlates with the target class."
+   },
+   {
+    "name": "x8_threshold_check",
+    "formula": "(x8 > 520)",
+    "reason": "Uses a comparison to create a binary indicator for whether x8 exceeds a specific threshold observed in the data, which might separate classes."
+   },
+   {
+    "name": "x4_times_x7",
+    "formula": "x4 * x7",
+    "reason": "Multiplying two input features creates an interaction term that might capture joint effects not present in individual columns."
+   },
+   {
+    "name": "ratio_x3_x1",
+    "formula": "x3/x1",
+    "reason": "Another normalized ratio between inputs to explore different scaling relationships that could improve separation."
+   },
+   {
+    "name": "diff_x2_x8",
+    "formula": "Max(x2, x8) - Min(x2, x8)",
+    "reason": "Calculates the absolute difference between x2 and x8 using Max/Min operations as allowed, potentially highlighting rows where these specific features diverge significantly."
+   }
+  ],
+  "cache_tag": "e9-L3"
+ },
+ "qwen3.5:9b|L3|105": {
+  "model": "qwen3.5:9b",
+  "condition": "L3",
+  "gen_seed": 105,
+  "column_map": {
+   "T24_R": "x1",
+   "T30_R": "x2",
+   "T50_R": "x3",
+   "P30_psia": "x4",
+   "Nf_rpm": "x5",
+   "Nc_rpm": "x6",
+   "Ps30_psia": "x7",
+   "phi_pps_psi": "x8"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "x6_ratio_x5",
+    "formula": "(x6 / x5)",
+    "reason": "Ratio of x6 to x5 shows a distinct difference between classes where y=1 has slightly lower ratios (~0.98) compared to y=0 (~0.98-0.99), potentially capturing subtle scaling differences."
+   },
+   {
+    "name": "x8_minus_x7",
+    "formula": "(x8 - x7)",
+    "reason": "Difference between x8 and x7 appears larger for y=1 (approx 473) compared to y=0 (approx 472-475), indicating a slight separation."
+   },
+   {
+    "name": "x1_squared_minus_642",
+    "formula": "(x1 ** 2 - 642)",
+    "reason": "Squaring x1 amplifies small differences in the lower range, potentially highlighting the specific values associated with y=0 vs y=1."
+   },
+   {
+    "name": "x2_minus_x3",
+    "formula": "(x2 - x3)",
+    "reason": "The difference between x2 and x3 varies significantly between classes, with y=1 having larger gaps (approx 170-180) than y=0 (approx 180-200)."
+   },
+   {
+    "name": "x5_minus_x4",
+    "formula": "(x5 - x4)",
+    "reason": "Subtracting x4 from x5 yields a value around 1836 for y=1 and 1833-1841 for y=0, showing a clear separation."
+   },
+   {
+    "name": "x7_times_2",
+    "formula": "(x7 ** 2)",
+    "reason": "Squaring x7 magnifies the small differences in its values, which are consistently higher for y=1 (48.15-48.28) than y=0 (47.02-47.91)."
+   },
+   {
+    "name": "x6_divided_by_x4",
+    "formula": "(x6 / x4)",
+    "reason": "The ratio of x6 to x4 distinguishes the classes, with y=1 having higher ratios (approx 1.65) compared to y=0 (approx 1.55-1.62)."
+   },
+   {
+    "name": "x3_plus_x7",
+    "formula": "(x3 + x7)",
+    "reason": "Summing x3 and x7 provides a combined metric that separates the groups, with y=1 having higher sums (approx 1478) vs y=0 (approx 1468)."
+   }
+  ],
+  "cache_tag": "e9-L3"
+ },
+ "gemma4:latest|L1|101": {
+  "model": "gemma4:latest",
+  "condition": "L1",
+  "gen_seed": 101,
+  "column_map": {
+   "T24_R": "T24_R",
+   "T30_R": "T30_R",
+   "T50_R": "T50_R",
+   "P30_psia": "P30_psia",
+   "Nf_rpm": "Nf_rpm",
+   "Nc_rpm": "Nc_rpm",
+   "Ps30_psia": "Ps30_psia",
+   "phi_pps_psi": "phi_pps_psi"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "HPC Outlet Temperature Deviation",
+    "formula": "T30_R - T24_R",
+    "reason": "Monitoring the temperature difference across the HPC can indicate compressor efficiency degradation."
+   },
+   {
+    "name": "Overall Pressure Ratio Indicator",
+    "formula": "P30_psia / T24_R",
+    "reason": "This ratio combines pressure and temperature data to approximate component loading changes."
+   },
+   {
+    "name": "Fuel Flow Efficiency Proxy",
+    "formula": "phi_pps_psi * Nf_rpm / Nc_rpm",
+    "reason": "Combining fuel flow, fan speed, and core speed provides a metric sensitive to combustion or core issues."
+   },
+   {
+    "name": "Speed Ratio Deviation",
+    "formula": "Nc_rpm / Nf_rpm",
+    "reason": "The ratio of core to fan speed is a key indicator of the mechanical coupling efficiency."
+   },
+   {
+    "name": "LPT Outlet Temperature Margin",
+    "formula": "T50_R - T24_R",
+    "reason": "A large divergence between LPT outlet and LPC outlet temperatures can signal turbine/gas path issues."
+   },
+   {
+    "name": "Compressor Exit Pressure Ratio",
+    "formula": "Ps30_psia / P30_psia",
+    "reason": "This ratio tracks the pressure rise across the HPC, which is highly sensitive to fouling or surge conditions."
+   },
+   {
+    "name": "High-Temperature Deviation Check",
+    "formula": "(T30_R > 1000) * (T50_R < 1000)",
+    "reason": "This feature flags specific operating regimes where temperature differences might indicate component stress."
+   },
+   {
+    "name": "Speed Deviation Indicator",
+    "formula": "(Nf_rpm - Nc_rpm) / Nf_rpm",
+    "reason": "A large deviation in physical speeds relative to the fan speed can signal impending mechanical imbalance or failure."
+   }
+  ],
+  "cache_tag": "e9-L1"
+ },
+ "gemma4:latest|L1|102": {
+  "model": "gemma4:latest",
+  "condition": "L1",
+  "gen_seed": 102,
+  "column_map": {
+   "T24_R": "T24_R",
+   "T30_R": "T30_R",
+   "T50_R": "T50_R",
+   "P30_psia": "P30_psia",
+   "Nf_rpm": "Nf_rpm",
+   "Nc_rpm": "Nc_rpm",
+   "Ps30_psia": "Ps30_psia",
+   "phi_pps_psi": "phi_pps_psi"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "HPC Efficiency Proxy",
+    "formula": "(P30_psia / T30_R) * (Nf_rpm / 1000)",
+    "reason": "Changes in the ratio of pressure to temperature at the HPC outlet, scaled by fan speed, often indicate aerodynamic inefficiencies preceding failure."
+   },
+   {
+    "name": "LPC Outlet Temperature Deviation",
+    "formula": "T24_R / T30_R",
+    "reason": "The ratio of temperatures across the LPC section can reveal changes in component performance or internal flow path degradation."
+   },
+   {
+    "name": "Overall Pressure Ratio Proxy",
+    "formula": "P30_psia / (T24_R * 0.001)",
+    "reason": "Combining the HPC outlet pressure with the LPC temperature provides a metric sensitive to overall core pressure management."
+   },
+   {
+    "name": "Fuel Flow Specific Work Index",
+    "formula": "phi_pps_psi * Nf_rpm / Nc_rpm",
+    "reason": "This feature combines fuel consumption with the speed ratio to estimate work input per unit of relative speed, which degrades with failure."
+   },
+   {
+    "name": "Speed Differential Indicator",
+    "formula": "Abs(Nf_rpm - Nc_rpm)",
+    "reason": "A significant deviation from the expected speed coupling between fan and core can signal mechanical or aerodynamic issues."
+   },
+   {
+    "name": "Turbine Outlet Temperature Ratio",
+    "formula": "T50_R / T30_R",
+    "reason": "Monitoring the ratio of LPT outlet to HPC outlet temperature can highlight thermal path imbalances indicative of component wear."
+   },
+   {
+    "name": "HPC Outlet Pressure Drop Proxy",
+    "formula": "Abs(P30_psia - Ps30_psia)",
+    "reason": "The difference between the measured and static HPC outlet pressures can detect internal leakage or fouling within the core."
+   },
+   {
+    "name": "High-Speed Power Indicator",
+    "formula": "sqrt(Nf_rpm * Nc_rpm) * phi_pps_psi",
+    "reason": "This feature combines the geometric mean of the speeds with fuel flow, creating a metric sensitive to coupled rotational and chemical energy states."
+   }
+  ],
+  "cache_tag": "e9-L1"
+ },
+ "gemma4:latest|L1|103": {
+  "model": "gemma4:latest",
+  "condition": "L1",
+  "gen_seed": 103,
+  "column_map": {
+   "T24_R": "T24_R",
+   "T30_R": "T30_R",
+   "T50_R": "T50_R",
+   "P30_psia": "P30_psia",
+   "Nf_rpm": "Nf_rpm",
+   "Nc_rpm": "Nc_rpm",
+   "Ps30_psia": "Ps30_psia",
+   "phi_pps_psi": "phi_pps_psi"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "Overall Pressure Ratio Deviation",
+    "formula": "(P30_psia / T24_R) - (P30_psia / T30_R)",
+    "reason": "Comparing pressure ratios across different compressor stages can highlight unexpected aerodynamic losses indicative of fouling or surge."
+   },
+   {
+    "name": "Turbine Inlet Temperature Ratio",
+    "formula": "T30_R / T24_R",
+    "reason": "A significant deviation in the ratio of HPC outlet to LPC outlet temperature might suggest combustor or LPT performance degradation."
+   },
+   {
+    "name": "Speed Ratio Deviation",
+    "formula": "Nf_rpm / Nc_rpm",
+    "reason": "The ratio of fan speed to core speed should remain relatively constant; deviation indicates coupling or component imbalance issues."
+   },
+   {
+    "name": "Fuel-to-Pressure Ratio Deviation",
+    "formula": "phi_pps_psi * (T50_R / T30_R)",
+    "reason": "Modifying the fuel flow ratio by the temperature ratio can create a feature sensitive to combined combustion and mechanical efficiency changes."
+   },
+   {
+    "name": "HPC Outlet Pressure Fluctuation Proxy",
+    "formula": "Abs(P30_psia - Ps30_psia)",
+    "reason": "While these are related, the absolute difference might capture unexpected pressure losses or gains across the HPC exit plane."
+   },
+   {
+    "name": "LPC Outlet Temperature vs Fan Speed Correlation Proxy",
+    "formula": "T24_R * Nf_rpm / 1000",
+    "reason": "Scaling the LPC outlet temperature by fan speed can create a feature sensitive to overall engine thrust or loading conditions relative to speed."
+   },
+   {
+    "name": "Compressor Work Index Proxy",
+    "formula": "T30_R * (P30_psia / T24_R)",
+    "reason": "This term attempts to proxy the work input into the core based on temperature and pressure ratios, which is key to efficiency monitoring."
+   },
+   {
+    "name": "Combined Temperature Gradient",
+    "formula": "T30_R + T24_R + T50_R",
+    "reason": "The sum of key measured temperatures provides a generalized measure of the thermal load across the major engine sections."
+   }
+  ],
+  "cache_tag": "e9-L1"
+ },
+ "gemma4:latest|L1|104": {
+  "model": "gemma4:latest",
+  "condition": "L1",
+  "gen_seed": 104,
+  "column_map": {
+   "T24_R": "T24_R",
+   "T30_R": "T30_R",
+   "T50_R": "T50_R",
+   "P30_psia": "P30_psia",
+   "Nf_rpm": "Nf_rpm",
+   "Nc_rpm": "Nc_rpm",
+   "Ps30_psia": "Ps30_psia",
+   "phi_pps_psi": "phi_pps_psi"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "Compressor Efficiency Proxy (LPC to HPC)",
+    "formula": "(T30_R - T24_R) / (Nf_rpm * 0.01)",
+    "reason": "Changes in the temperature difference across the LPC and HPC can indicate compressor fouling or aerodynamic issues."
+   },
+   {
+    "name": "Turbine Inlet Temperature Margin",
+    "formula": "T30_R - T50_R",
+    "reason": "A decreasing margin between the HPC outlet temperature and LPT outlet temperature might signal increased thermal loading or efficiency loss."
+   },
+   {
+    "name": "Overall Pressure Ratio Deviation",
+    "formula": "P30_psia / P30_psia",
+    "reason": "While mathematically redundant, calculating the ratio of two key pressures can highlight unusual pressure gradients indicative of component degradation."
+   },
+   {
+    "name": "Fuel Flow Specific Work Proxy",
+    "formula": "phi_pps_psi * sqrt(Nf_rpm) / Nc_rpm",
+    "reason": "Normalizing fuel flow by fan speed and core speed can reveal changes in the engine's specific energy consumption."
+   },
+   {
+    "name": "Speed Deviation Indicator",
+    "formula": "Abs(Nf_rpm - Nc_rpm) / Max(Nf_rpm, Nc_rpm)",
+    "reason": "Significant deviations in the relationship between fan and core speeds might suggest mechanical imbalance or component coupling issues."
+   },
+   {
+    "name": "Temperature Ratio Consistency",
+    "formula": "T30_R / T24_R",
+    "reason": "The ratio of total temperatures across the compressors can act as a sensitive indicator of component health relative to design points."
+   },
+   {
+    "name": "Low Pressure vs High Pressure Outlet Pressure Delta",
+    "formula": "Abs(P30_psia - Ps30_psia) / (P30_psia + Ps30_psia)",
+    "reason": "Monitoring the relative difference between the two main static/total pressures at the HPC outlet can detect localized leaks or flow restrictions."
+   },
+   {
+    "name": "Power Density Proxy (Speed related)",
+    "formula": "Nf_rpm * Nc_rpm / (T24_R + T50_R)",
+    "reason": "Combining rotational speeds inversely with turbine/compressor temperatures provides a proxy for operational power density."
+   }
+  ],
+  "cache_tag": "e9-L1"
+ },
+ "gemma4:latest|L1|105": {
+  "model": "gemma4:latest",
+  "condition": "L1",
+  "gen_seed": 105,
+  "column_map": {
+   "T24_R": "T24_R",
+   "T30_R": "T30_R",
+   "T50_R": "T50_R",
+   "P30_psia": "P30_psia",
+   "Nf_rpm": "Nf_rpm",
+   "Nc_rpm": "Nc_rpm",
+   "Ps30_psia": "Ps30_psia",
+   "phi_pps_psi": "phi_pps_psi"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "HPC Outlet Temperature Ratio",
+    "formula": "T30_R / T24_R",
+    "reason": "The ratio of HPC outlet to LPC outlet temperature can indicate changes in compressor efficiency or thermal loading."
+   },
+   {
+    "name": "Overall Pressure Ratio Deviation",
+    "formula": "P30_psia / (P30_psia - 100)",
+    "reason": "A deviation from expected pressure ratios across the HPC section might signal aerodynamic or mechanical issues."
+   },
+   {
+    "name": "Fuel Flow Efficiency Proxy",
+    "formula": "phi_pps_psi * Nf_rpm / Nc_rpm",
+    "reason": "Combining fuel flow, fan speed, and core speed can create a proxy for the engine's overall thermodynamic efficiency."
+   },
+   {
+    "name": "Turbine Outlet Temperature Deviation",
+    "formula": "T50_R - T30_R",
+    "reason": "The difference between LPT outlet and HPC outlet temperatures relates to work extraction and potential thermal imbalances."
+   },
+   {
+    "name": "Speed Ratio Deviation",
+    "formula": "Nc_rpm / (Nf_rpm * 0.8)",
+    "reason": "Monitoring the core speed relative to the fan speed can highlight changes in shaft coupling or core operation."
+   },
+   {
+    "name": "Compressor Exit Pressure Change",
+    "formula": "Ps30_psia / P30_psia",
+    "reason": "Comparing static to total pressure at the HPC outlet can detect internal leakage or flow separation."
+   },
+   {
+    "name": "Temperature Gradient Check",
+    "formula": "(T30_R - T24_R) / (T50_R - T30_R)",
+    "reason": "This ratio compares the temperature rise across the HPC versus the temperature drop across the LPT, flagging unusual thermal profiles."
+   },
+   {
+    "name": "High Power/Low Speed Indicator",
+    "formula": "phi_pps_psi * Nf_rpm / sqrt(Nc_rpm)",
+    "reason": "This feature attempts to normalize fuel consumption by a combination of fan speed and core speed, sensitive to degradation."
+   }
+  ],
+  "cache_tag": "e9-L1"
+ },
+ "gemma4:latest|L2|101": {
+  "model": "gemma4:latest",
+  "condition": "L2",
+  "gen_seed": 101,
+  "column_map": {
+   "T24_R": "T24_R",
+   "T30_R": "T30_R",
+   "T50_R": "T50_R",
+   "P30_psia": "P30_psia",
+   "Nf_rpm": "Nf_rpm",
+   "Nc_rpm": "Nc_rpm",
+   "Ps30_psia": "Ps30_psia",
+   "phi_pps_psi": "phi_pps_psi"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "T30_HPC_Outlet_to_T24_LPC_Outlet_Ratio",
+    "formula": "T30_R / T24_R",
+    "reason": "Changes in the ratio of HPC outlet temperature to LPC outlet temperature can indicate abnormal combustion or compression efficiency."
+   },
+   {
+    "name": "Nf_Nc_Speed_Ratio",
+    "formula": "Nf_rpm / Nc_rpm",
+    "reason": "The ratio of fan speed to core speed is a fundamental indicator of engine operating mode and potential imbalances."
+   },
+   {
+    "name": "P30_to_Ps30_Ratio",
+    "formula": "P30_psia / Ps30_psia",
+    "reason": "This ratio reflects pressure recovery across the HPC outlet, which is sensitive to blade fouling or aerodynamic changes."
+   },
+   {
+    "name": "phi_normalized",
+    "formula": "log(phi_pps_psi) / log(520.0)",
+    "reason": "Normalizing the fuel-to-pressure ratio by its expected range helps to highlight relative deviations in fuel scheduling."
+   },
+   {
+    "name": "T50_LPT_Outlet_Temp_Deviation",
+    "formula": "Abs(T50_R - 1415.0)",
+    "reason": "Monitoring the absolute deviation of the LPT outlet temperature from a historical nominal value can signal turbine efficiency degradation."
+   },
+   {
+    "name": "Speed_Deviation_Product",
+    "formula": "(Nf_rpm - 2388.0) * (Nc_rpm - 9100.0)",
+    "reason": "This product captures deviations in both fan and core speeds simultaneously, useful for detecting coordinated operational shifts."
+   },
+   {
+    "name": "T30_vs_P30_Interaction",
+    "formula": "T30_R * (P30_psia / 552.0)",
+    "reason": "Multiplying HPC outlet temperature by a scaled HPC outlet pressure captures coupled thermodynamic performance changes."
+   },
+   {
+    "name": "Low_Speed_Operation_Indicator",
+    "formula": "(Nf_rpm < 2390.0) * (Nc_rpm < 9170.0)",
+    "reason": "This feature flags if the engine is operating at the lower end of the observed speed range, a regime where failure signatures might emerge."
+   }
+  ],
+  "cache_tag": "e9-L2"
+ },
+ "gemma4:latest|L2|102": {
+  "model": "gemma4:latest",
+  "condition": "L2",
+  "gen_seed": 102,
+  "column_map": {
+   "T24_R": "T24_R",
+   "T30_R": "T30_R",
+   "T50_R": "T50_R",
+   "P30_psia": "P30_psia",
+   "Nf_rpm": "Nf_rpm",
+   "Nc_rpm": "Nc_rpm",
+   "Ps30_psia": "Ps30_psia",
+   "phi_pps_psi": "phi_pps_psi"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "LPC Outlet Temperature Deviation from HPC Outlet",
+    "formula": "(T24_R - T30_R) / T30_R",
+    "reason": "This ratio captures the relative temperature change across the HPC, which might deviate near failure."
+   },
+   {
+    "name": "Core Speed to Fan Speed Ratio",
+    "formula": "Nc_rpm / Nf_rpm",
+    "reason": "The relationship between core and fan speeds can change significantly as component efficiency degrades."
+   },
+   {
+    "name": "Pressure Ratio Deviation (HPC Outlet Static vs Total)",
+    "formula": "(P30_psia - Ps30_psia) / P30_psia",
+    "reason": "A deviation in the pressure loss ratio across the HPC might indicate fouling or surge conditions."
+   },
+   {
+    "name": "Thermal Efficiency Proxy (T50 vs T24)",
+    "formula": "(T50_R - T24_R) / T50_R",
+    "reason": "Comparing turbine outlet temperature to an upstream temperature can highlight thermal inefficiencies indicative of failure."
+   },
+   {
+    "name": "Fuel Flow Index Change",
+    "formula": "phi_pps_psi / (1 + log(Nf_rpm))",
+    "reason": "Normalizing the fuel flow index by fan speed can help isolate efficiency changes not purely related to operating RPM."
+   },
+   {
+    "name": "Compressor Work Ratio (Approximation)",
+    "formula": "T30_R / T24_R",
+    "reason": "This ratio approximates the work input or temperature rise across the HPC, which is sensitive to component health."
+   },
+   {
+    "name": "Normalized Core Speed Deviation",
+    "formula": "Abs(Nc_rpm - 9050) / 100",
+    "reason": "Using a baseline average core speed (9050) to calculate deviation might flag steady state deviations before failure."
+   },
+   {
+    "name": "Total Temperature Spread (HPC Out vs LPC Out)",
+    "formula": "Abs(T30_R - T24_R) / (T30_R + T24_R)",
+    "reason": "The spread between two key measured temperatures can indicate unexpected thermal gradients in the core engine."
+   }
+  ],
+  "cache_tag": "e9-L2"
+ },
+ "gemma4:latest|L2|103": {
+  "model": "gemma4:latest",
+  "condition": "L2",
+  "gen_seed": 103,
+  "column_map": {
+   "T24_R": "T24_R",
+   "T30_R": "T30_R",
+   "T50_R": "T50_R",
+   "P30_psia": "P30_psia",
+   "Nf_rpm": "Nf_rpm",
+   "Nc_rpm": "Nc_rpm",
+   "Ps30_psia": "Ps30_psia",
+   "phi_pps_psi": "phi_pps_psi"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "Overall Temperature Deviation",
+    "formula": "(T30_R - T24_R) / 100.0",
+    "reason": "Comparing the difference between HPC outlet and LPC outlet temperature might highlight abnormal thermal gradients."
+   },
+   {
+    "name": "Core Speed Deviation from Fan Speed",
+    "formula": "Abs(Nc_rpm - Nf_rpm) / 1000.0",
+    "reason": "Monitoring the relative speed between core and fan components can indicate operational imbalance or mechanical stress."
+   },
+   {
+    "name": "Pressure Ratio Deviation",
+    "formula": "P30_psia / Ps30_psia",
+    "reason": "The ratio of HPC outlet pressure to static pressure might reveal efficiency losses or unexpected pressure build-up."
+   },
+   {
+    "name": "Fuel Flow Efficiency Metric",
+    "formula": "phi_pps_psi * (T30_R / 1000.0)",
+    "reason": "Scaling the fuel flow ratio by a key temperature can create a metric sensitive to both fuel consumption and thermal state."
+   },
+   {
+    "name": "Turbine Outlet Temperature Trend",
+    "formula": "T50_R / T24_R",
+    "reason": "A ratio involving turbine outlet and LPC outlet temperatures can serve as an indicator of overall cycle efficiency changes."
+   },
+   {
+    "name": "Normalized Speed Deviation",
+    "formula": "Abs(Nf_rpm - 2300.0) / 100.0",
+    "reason": "This feature flags deviations in fan speed relative to a typical operating point, suggesting potential mechanical issues."
+   },
+   {
+    "name": "Combined Temperature Stress Index",
+    "formula": "T30_R * T50_R / (T24_R + 100.0)",
+    "reason": "Multiplying the two highest temperature readings and normalizing by the lowest one can capture combined thermal stress."
+   },
+   {
+    "name": "Pressure/Temperature Product Deviation",
+    "formula": "Ps30_psia * (T24_R / 100.0)",
+    "reason": "The product of static pressure and LPC temperature might correlate with aerodynamic loading or component performance degradation."
+   }
+  ],
+  "cache_tag": "e9-L2"
+ },
+ "gemma4:latest|L2|104": {
+  "model": "gemma4:latest",
+  "condition": "L2",
+  "gen_seed": 104,
+  "column_map": {
+   "T24_R": "T24_R",
+   "T30_R": "T30_R",
+   "T50_R": "T50_R",
+   "P30_psia": "P30_psia",
+   "Nf_rpm": "Nf_rpm",
+   "Nc_rpm": "Nc_rpm",
+   "Ps30_psia": "Ps30_psia",
+   "phi_pps_psi": "phi_pps_psi"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "Turbine Inlet Temperature Deviation",
+    "formula": "Abs(T50_R - T30_R)",
+    "reason": "A significant deviation between the turbine outlet temperature and the HPC outlet temperature might indicate abnormal energy transfer or component degradation."
+   },
+   {
+    "name": "LPC/HPC Pressure Ratio Deviation",
+    "formula": "Abs((P30_psia / T24_R) - (Ps30_psia / T30_R))",
+    "reason": "Comparing the pressure ratios across the HPC and LPC can highlight imbalances in the core compression stages near failure."
+   },
+   {
+    "name": "Fan Speed vs Core Speed Ratio",
+    "formula": "Nf_rpm / Nc_rpm",
+    "reason": "Monitoring the ratio between fan and core speeds can detect changes in the mechanical coupling or operational balance of the core components."
+   },
+   {
+    "name": "Fuel Flow Efficiency Proxy",
+    "formula": "phi_pps_psi * (T24_R / T30_R)",
+    "reason": "This feature combines fuel flow efficiency with the temperature ratio across the core, potentially highlighting combustion instability or efficiency loss."
+   },
+   {
+    "name": "Compressor Outlet Temperature Gradient",
+    "formula": "T30_R - T24_R",
+    "reason": "The temperature difference between the HPC outlet and LPC outlet provides insight into the thermal gradient across the core components."
+   },
+   {
+    "name": "Pressure/Speed Interaction Term",
+    "formula": "P30_psia * (Nf_rpm / 1000)",
+    "reason": "Scaling the HPC outlet pressure by the normalized fan speed can capture operational regimes where both parameters are stressed."
+   },
+   {
+    "name": "Combined Temperature Deviation from Normal Range",
+    "formula": "Max(T24_R, T30_R, T50_R) - Min(T24_R, T30_R, T50_R)",
+    "reason": "A wide range (Max-Min) in the measured total temperatures might signal thermal instability or component overheating."
+   },
+   {
+    "name": "Normalized Pressure Loss Index",
+    "formula": "Abs(Ps30_psia / P30_psia)",
+    "reason": "Monitoring the ratio of static to total pressure at the HPC outlet can reveal fouling or blockage within the compressor stages."
+   }
+  ],
+  "cache_tag": "e9-L2"
+ },
+ "gemma4:latest|L2|105": {
+  "model": "gemma4:latest",
+  "condition": "L2",
+  "gen_seed": 105,
+  "column_map": {
+   "T24_R": "T24_R",
+   "T30_R": "T30_R",
+   "T50_R": "T50_R",
+   "P30_psia": "P30_psia",
+   "Nf_rpm": "Nf_rpm",
+   "Nc_rpm": "Nc_rpm",
+   "Ps30_psia": "Ps30_psia",
+   "phi_pps_psi": "phi_pps_psi"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "LPT Outlet Temperature Deviation from Average",
+    "formula": "Abs(T50_R - ((T30_R + T24_R) / 2))",
+    "reason": "Large deviations in T50_R relative to the average of the inlet temperatures might indicate unusual energy extraction or component fouling."
+   },
+   {
+    "name": "Compressor Work Ratio Proxy",
+    "formula": "(T30_R - T24_R) / (P30_psia / P30_psia)",
+    "reason": "A ratio involving temperature differences and pressure ratios can highlight abnormal work transfer efficiency across the HPC."
+   },
+   {
+    "name": "Fan Speed vs Core Speed Deviation",
+    "formula": "Abs(Nf_rpm - Nc_rpm * 1.1)",
+    "reason": "Failure often causes coupled component speed mismatches; this checks the expected relationship between fan and core speeds."
+   },
+   {
+    "name": "Fuel Flow Efficiency Indicator",
+    "formula": "phi_pps_psi * (Nf_rpm / 1000)",
+    "reason": "Scaling the fuel-to-pressure ratio by fan speed might reveal abnormal fuel consumption rates relative to engine thrust potential."
+   },
+   {
+    "name": "HPC Outlet Pressure Drop Proxy",
+    "formula": "Abs(P30_psia - Ps30_psia)",
+    "reason": "A sudden change or deviation in the pressure drop across the HPC could signal blade erosion or surging."
+   },
+   {
+    "name": "Temperature Gradient Check",
+    "formula": "(T30_R / T24_R) * (P30_psia / P30_psia)",
+    "reason": "This combines temperature and pressure ratios, which should remain relatively constant under normal operation but might deviate near failure."
+   },
+   {
+    "name": "Low Speed Indicator (Relative)",
+    "formula": "1 / (Nf_rpm * Nc_rpm)",
+    "reason": "This inverse product is sensitive to significant drops in either speed, which is characteristic of impending failure."
+   },
+   {
+    "name": "High Temperature Deviation",
+    "formula": "Max(T30_R, T24_R) - Min(T30_R, T24_R)",
+    "reason": "Monitoring the maximum range of the two primary measured temperatures can flag localized overheating or cooling issues."
+   }
+  ],
+  "cache_tag": "e9-L2"
+ },
+ "gemma4:latest|L3|101": {
+  "model": "gemma4:latest",
+  "condition": "L3",
+  "gen_seed": 101,
+  "column_map": {
+   "T24_R": "x1",
+   "T30_R": "x2",
+   "T50_R": "x3",
+   "P30_psia": "x4",
+   "Nf_rpm": "x5",
+   "Nc_rpm": "x6",
+   "Ps30_psia": "x7",
+   "phi_pps_psi": "x8"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "Ratio_x2_x3",
+    "formula": "x2 / x3",
+    "reason": "The ratio of x2 to x3 might capture a relationship between these two highly correlated features that is predictive of the target variable."
+   },
+   {
+    "name": "Interaction_x1_x4",
+    "formula": "(x1 - 643.0) * (x4 - 552.0)",
+    "reason": "This interaction term measures how deviations in x1 and x4 from central values might combine to predict the class."
+   },
+   {
+    "name": "Difference_x6_x7",
+    "formula": "x6 - x7",
+    "reason": "The difference between x6 and x7 could highlight patterns where one variable changes significantly relative to the other."
+   },
+   {
+    "name": "Combined_x5_x8",
+    "formula": "x5 * x8 / 2388.13",
+    "reason": "This feature combines x5 and x8, normalizing by a typical value to see if their product is discriminative."
+   },
+   {
+    "name": "Scaled_x1_x2",
+    "formula": "(x1 + x2) / 1600",
+    "reason": "A simple scaled sum of the two first features might capture general scale changes related to the outcome."
+   },
+   {
+    "name": "Difference_x3_x7",
+    "formula": "x3 - x7",
+    "reason": "The difference between x3 and x7 could reveal a relationship that is not linearly apparent otherwise."
+   },
+   {
+    "name": "Ratio_x4_x8",
+    "formula": "x4 / x8",
+    "reason": "Examining the ratio of x4 to x8 might capture a specific proportion indicative of the class."
+   },
+   {
+    "name": "Combined_x1_x6_x7",
+    "formula": "(x1 - 643.0) * (x6 - 9100.0) * (x7 - 48.0)",
+    "reason": "This product uses relative deviations from approximate central values across three features to create a complex interaction."
+   }
+  ],
+  "cache_tag": "e9-L3"
+ },
+ "gemma4:latest|L3|102": {
+  "model": "gemma4:latest",
+  "condition": "L3",
+  "gen_seed": 102,
+  "column_map": {
+   "T24_R": "x1",
+   "T30_R": "x2",
+   "T50_R": "x3",
+   "P30_psia": "x4",
+   "Nf_rpm": "x5",
+   "Nc_rpm": "x6",
+   "Ps30_psia": "x7",
+   "phi_pps_psi": "x8"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "Ratio_x1_to_x2",
+    "formula": "x1 / x2",
+    "reason": "The ratio might capture differences in the relative scaling between the first two features that are predictive of the target."
+   },
+   {
+    "name": "Interaction_x3_x4",
+    "formula": "x3 * x4",
+    "reason": "Multiplying x3 and x4 could reveal a non-linear interaction effect important for classification."
+   },
+   {
+    "name": "Difference_x5_x6",
+    "formula": "x5 - x6",
+    "reason": "The difference between x5 and x6 might highlight patterns where one feature's magnitude relative to the other is key."
+   },
+   {
+    "name": "Combined_Log_x7_x8",
+    "formula": "log(x7 + x8)",
+    "reason": "Taking the logarithm of the sum of x7 and x8 can stabilize variance and potentially capture combined magnitude effects."
+   },
+   {
+    "name": "Normalized_x1_x3",
+    "formula": "x1 / sqrt(x3)",
+    "reason": "Dividing x1 by the square root of x3 normalizes x1 by a measure derived from x3, which might be more informative."
+   },
+   {
+    "name": "Relative_Magnitude_x4_x5",
+    "formula": "x4 / x5",
+    "reason": "Comparing the ratio of x4 to x5 can identify instances where the magnitude relationship between these two features is critical."
+   },
+   {
+    "name": "Difference_x2_x7",
+    "formula": "Abs(x2 - x7)",
+    "reason": "The absolute difference between x2 and x7 measures how far apart these two features are, which could be a strong predictor."
+   },
+   {
+    "name": "Interaction_x1_x2",
+    "formula": "x1 * x2",
+    "reason": "A simple multiplicative interaction between the first two features might capture synergy predictive of the target variable."
+   }
+  ],
+  "cache_tag": "e9-L3"
+ },
+ "gemma4:latest|L3|103": {
+  "model": "gemma4:latest",
+  "condition": "L3",
+  "gen_seed": 103,
+  "column_map": {
+   "T24_R": "x1",
+   "T30_R": "x2",
+   "T50_R": "x3",
+   "P30_psia": "x4",
+   "Nf_rpm": "x5",
+   "Nc_rpm": "x6",
+   "Ps30_psia": "x7",
+   "phi_pps_psi": "x8"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "Interaction_X1_X2",
+    "formula": "x1 * x2",
+    "reason": "The product of x1 and x2 might capture combined variance useful for separation."
+   },
+   {
+    "name": "Ratio_X5_X6",
+    "formula": "x5 / x6",
+    "reason": "A ratio between x5 and x6 could highlight differing relative magnitudes between the two features."
+   },
+   {
+    "name": "Difference_X1_X7",
+    "formula": "Abs(x1 - x7)",
+    "reason": "The absolute difference between x1 and x7 might reveal patterns related to their proximity."
+   },
+   {
+    "name": "Combined_X3_X4",
+    "formula": "(x3 + x4) / 1000",
+    "reason": "A scaled sum of x3 and x4 could create a feature that normalizes their combined contribution."
+   },
+   {
+    "name": "Interaction_X2_X8",
+    "formula": "x2 * x8",
+    "reason": "Multiplying x2 and x8 might capture a synergistic effect between these two variables."
+   },
+   {
+    "name": "Ratio_X5_X1",
+    "formula": "x5 / x1",
+    "reason": "The ratio of x5 to x1 can show how x5 scales relative to x1."
+   },
+   {
+    "name": "Difference_X6_X7",
+    "formula": "Abs(x6 - x7)",
+    "reason": "The absolute difference between x6 and x7 might be discriminative if the relationship is non-linear."
+   },
+   {
+    "name": "Combined_Log_X1_X2",
+    "formula": "log(x1) + log(x2)",
+    "reason": "Using the sum of the logarithms of x1 and x2 can stabilize variance and capture multiplicative interactions."
+   }
+  ],
+  "cache_tag": "e9-L3"
+ },
+ "gemma4:latest|L3|104": {
+  "model": "gemma4:latest",
+  "condition": "L3",
+  "gen_seed": 104,
+  "column_map": {
+   "T24_R": "x1",
+   "T30_R": "x2",
+   "T50_R": "x3",
+   "P30_psia": "x4",
+   "Nf_rpm": "x5",
+   "Nc_rpm": "x6",
+   "Ps30_psia": "x7",
+   "phi_pps_psi": "x8"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "interaction_x1_x2",
+    "formula": "x1 * x2",
+    "reason": "Multiplying x1 and x2 might capture a non-linear interaction effect between these two features."
+   },
+   {
+    "name": "ratio_x5_x6",
+    "formula": "x5 / x6",
+    "reason": "The ratio of x5 to x6 could highlight differences in how these two features scale relative to each other."
+   },
+   {
+    "name": "diff_x3_x7",
+    "formula": "Abs(x3 - x7)",
+    "reason": "The absolute difference between x3 and x7 might be a strong discriminator if their relationship to the target is unique."
+   },
+   {
+    "name": "log_combined_x1_x8",
+    "formula": "log(x1 * x8)",
+    "reason": "Taking the logarithm of the product of x1 and x8 can stabilize variance and capture multiplicative relationships."
+   },
+   {
+    "name": "combined_x4_x5",
+    "formula": "x4 + x5",
+    "reason": "A simple sum of x4 and x5 might reveal a combined measure that separates the two classes."
+   },
+   {
+    "name": "ratio_x2_x7",
+    "formula": "x2 / x7",
+    "reason": "The ratio of x2 to x7 could highlight relative changes between these two measurements."
+   },
+   {
+    "name": "squared_diff_x1_x2",
+    "formula": "(x1 - x2)**2",
+    "reason": "Squaring the difference between x1 and x2 emphasizes larger deviations between these two variables."
+   },
+   {
+    "name": "interaction_x3_x4",
+    "formula": "x3 * x4",
+    "reason": "The product of x3 and x4 might capture an interaction effect that is critical for classification."
+   }
+  ],
+  "cache_tag": "e9-L3"
+ },
+ "gemma4:latest|L3|105": {
+  "model": "gemma4:latest",
+  "condition": "L3",
+  "gen_seed": 105,
+  "column_map": {
+   "T24_R": "x1",
+   "T30_R": "x2",
+   "T50_R": "x3",
+   "P30_psia": "x4",
+   "Nf_rpm": "x5",
+   "Nc_rpm": "x6",
+   "Ps30_psia": "x7",
+   "phi_pps_psi": "x8"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "Ratio_x2_x3",
+    "formula": "x2 / x3",
+    "reason": "The ratio between x2 and x3 might capture a relationship between two key features that helps distinguish between classes."
+   },
+   {
+    "name": "Interaction_x1_x4",
+    "formula": "x1 * x4",
+    "reason": "Multiplying x1 and x4 can create an interaction term that highlights combined effects important for separation."
+   },
+   {
+    "name": "Difference_x5_x6",
+    "formula": "x5 - x6",
+    "reason": "The difference between x5 and x6 might reveal patterns where their relative magnitudes are critical for the target variable."
+   },
+   {
+    "name": "Ratio_x7_x8",
+    "formula": "x7 / x8",
+    "reason": "Analyzing the ratio of x7 to x8 could provide a new perspective on the relationship between these two variables."
+   },
+   {
+    "name": "Combined_x1_x2",
+    "formula": "(x1 + x2) / 1000",
+    "reason": "Scaling the sum of x1 and x2 might normalize their combined effect, which could be useful if both variables are large."
+   },
+   {
+    "name": "Interaction_x3_x7",
+    "formula": "x3 * x7",
+    "reason": "The product of x3 and x7 could capture a non-linear dependency that helps separate the classes."
+   },
+   {
+    "name": "Difference_x4_x5",
+    "formula": "x4 - x5",
+    "reason": "Examining the difference between x4 and x5 might isolate patterns related to their divergence or convergence."
+   },
+   {
+    "name": "Combined_x6_x7",
+    "formula": "x6 + x7",
+    "reason": "Summing x6 and x7 creates a composite feature that represents the combined magnitude of these two predictors."
+   }
+  ],
+  "cache_tag": "e9-L3"
+ },
+ "gemma3:4b|L1|101": {
+  "model": "gemma3:4b",
+  "condition": "L1",
+  "gen_seed": 101,
+  "column_map": {
+   "T24_R": "T24_R",
+   "T30_R": "T30_R",
+   "T50_R": "T50_R",
+   "P30_psia": "P30_psia",
+   "Nf_rpm": "Nf_rpm",
+   "Nc_rpm": "Nc_rpm",
+   "Ps30_psia": "Ps30_psia",
+   "phi_pps_psi": "phi_pps_psi"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "T30_R_minus_T50_R",
+    "formula": "T30_R - T50_R",
+    "reason": "The difference in HPC and LPT outlet temperatures can indicate imbalances and potential hot spots."
+   },
+   {
+    "name": "Nc_rpm_over_Nf_rpm",
+    "formula": "Nc_rpm / Nf_rpm",
+    "reason": "The ratio of core speed to fan speed reflects the engine's operational demand and potential stresses."
+   },
+   {
+    "name": "phi_pps_psi_squared",
+    "formula": "phi_pps_psi ** 2",
+    "reason": "Increased fuel flow relative to pressure can signify increased stress on the engine components."
+   },
+   {
+    "name": "T24_R_plus_Ps30_psia",
+    "formula": "T24_R + Ps30_psia",
+    "reason": "Combining LPC outlet temperature with HPC static pressure provides a combined thermal stress indicator."
+   },
+   {
+    "name": "sqrt(T30_R) * Nf_rpm",
+    "formula": "sqrt(T30_R) * Nf_rpm",
+    "reason": "This combines temperature and speed to represent a combined measure of power output and potential thermal loading."
+   },
+   {
+    "name": "T50_R_minus_T30_R",
+    "formula": "T50_R - T30_R",
+    "reason": "The difference in LPT and HPC outlet temperatures can indicate imbalances and potential hot spots."
+   },
+   {
+    "name": "Nc_rpm_minus_Nf_rpm",
+    "formula": "Nc_rpm - Nf_rpm",
+    "reason": "The difference in core speed and fan speed reflects operational demand and potential stresses."
+   },
+   {
+    "name": "Ps30_psia / T30_R",
+    "formula": "Ps30_psia / T30_R",
+    "reason": "The ratio of static pressure to HPC outlet temperature can highlight pressure imbalances related to temperature."
+   }
+  ],
+  "cache_tag": "e9-L1"
+ },
+ "gemma3:4b|L1|102": {
+  "model": "gemma3:4b",
+  "condition": "L1",
+  "gen_seed": 102,
+  "column_map": {
+   "T24_R": "T24_R",
+   "T30_R": "T30_R",
+   "T50_R": "T50_R",
+   "P30_psia": "P30_psia",
+   "Nf_rpm": "Nf_rpm",
+   "Nc_rpm": "Nc_rpm",
+   "Ps30_psia": "Ps30_psia",
+   "phi_pps_psi": "phi_pps_psi"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "T30_R_minus_T50_R",
+    "formula": "T30_R - T50_R",
+    "reason": "The difference in HPC and LPT outlet temperatures can indicate imbalances or degradation."
+   },
+   {
+    "name": "Nc_rpm_over_Nf_rpm",
+    "formula": "Nc_rpm / Nf_rpm",
+    "reason": "The core-to-fan speed ratio is a key indicator of compressor aerodynamics and potential issues."
+   },
+   {
+    "name": "phi_pps_psi_squared",
+    "formula": "phi_pps_psi ** 2",
+    "reason": "Increased fuel flow ratio squared can signify a greater demand on the engine and potential instability."
+   },
+   {
+    "name": "T30_R_times_Ps30_minus_T50_R",
+    "formula": "T30_R * Ps30 - T50_R",
+    "reason": "This composite term combines temperature and pressure characteristics at the HPC outlet, potentially revealing critical degradation."
+   },
+   {
+    "name": "sqrt(T24_R) * Nf_rpm",
+    "formula": "sqrt(T24_R) * Nf_rpm",
+    "reason": "Combining LPC outlet temperature with fan speed may reveal an unusual thermal demand."
+   },
+   {
+    "name": "Ps30_psia_minus_T30_R",
+    "formula": "Ps30_psia - T30_R",
+    "reason": "The difference between HPC static pressure and HPC outlet temperature may indicate compressor inefficiencies."
+   },
+   {
+    "name": "T30_R_over_T50_R",
+    "formula": "T30_R / T50_R",
+    "reason": "The ratio of HPC and LPT temperatures can highlight imbalances in the turbine section."
+   },
+   {
+    "name": "Abs(Nf_rpm - Nc_rpm)",
+    "formula": "Abs(Nf_rpm - Nc_rpm)",
+    "reason": "The absolute difference between fan and core speeds can indicate aerodynamic instability or imbalances."
+   }
+  ],
+  "cache_tag": "e9-L1"
+ },
+ "gemma3:4b|L1|103": {
+  "model": "gemma3:4b",
+  "condition": "L1",
+  "gen_seed": 103,
+  "column_map": {
+   "T24_R": "T24_R",
+   "T30_R": "T30_R",
+   "T50_R": "T50_R",
+   "P30_psia": "P30_psia",
+   "Nf_rpm": "Nf_rpm",
+   "Nc_rpm": "Nc_rpm",
+   "Ps30_psia": "Ps30_psia",
+   "phi_pps_psi": "phi_pps_psi"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "T30_R_minus_T50_R",
+    "formula": "T30_R - T50_R",
+    "reason": "The difference between HPC and LPT outlet temperatures can indicate imbalances and potential issues."
+   },
+   {
+    "name": "Nc_rpm_over_Nf_rpm",
+    "formula": "Nc_rpm / Nf_rpm",
+    "reason": "The ratio of core speed to fan speed can highlight abnormal core speed excursions."
+   },
+   {
+    "name": "phi_pps_psi_squared",
+    "formula": "phi_pps_psi ** 2",
+    "reason": "Increased fuel flow ratio squared can indicate a higher demand on the engine."
+   },
+   {
+    "name": "T30_R_times_Ps30",
+    "formula": "T30_R * Ps30",
+    "reason": "Combining temperature and pressure provides a more comprehensive measure of thermodynamic conditions."
+   },
+   {
+    "name": "sqrt(T24_R) * Nf_rpm",
+    "formula": "sqrt(T24_R) * Nf_rpm",
+    "reason": "Combining temperature and fan speed could represent a key indicator of LPC performance."
+   },
+   {
+    "name": "T30_R_minus_T24_R",
+    "formula": "T30_R - T24_R",
+    "reason": "Difference in HPC and LPC temperatures provides information about compressor performance."
+   },
+   {
+    "name": "Ps30_plus_T30_R",
+    "formula": "Ps30 + T30_R",
+    "reason": "Combining pressure and temperature at the HPC outlet can capture significant thermodynamic stress."
+   },
+   {
+    "name": "phi_pps_psi_times_Nc_rpm",
+    "formula": "phi_pps_psi * Nc_rpm",
+    "reason": "The product of fuel flow ratio and core speed may reveal anomalous operational conditions."
+   }
+  ],
+  "cache_tag": "e9-L1"
+ },
+ "gemma3:4b|L1|104": {
+  "model": "gemma3:4b",
+  "condition": "L1",
+  "gen_seed": 104,
+  "column_map": {
+   "T24_R": "T24_R",
+   "T30_R": "T30_R",
+   "T50_R": "T50_R",
+   "P30_psia": "P30_psia",
+   "Nf_rpm": "Nf_rpm",
+   "Nc_rpm": "Nc_rpm",
+   "Ps30_psia": "Ps30_psia",
+   "phi_pps_psi": "phi_pps_psi"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "T30_R_minus_T50_R",
+    "formula": "T30_R - T50_R",
+    "reason": "The difference in HPC and LPT outlet temperatures can indicate imbalances and potential hot spots."
+   },
+   {
+    "name": "Nc_rpm_squared",
+    "formula": "Nc_rpm ** 2",
+    "reason": "Higher core speed can be a precursor to increased stress and potential issues."
+   },
+   {
+    "name": "phi_pps_psi_divided_by_T30_R",
+    "formula": "phi_pps_psi / T30_R",
+    "reason": "The fuel-to-pressure ratio relative to the HPC outlet temperature can highlight inefficient combustion."
+   },
+   {
+    "name": "T24_R_plus_Ps30_psia",
+    "formula": "T24_R + Ps30_psia",
+    "reason": "Combining LPC outlet temperature with HPC static pressure might reveal abnormal thermal stress."
+   },
+   {
+    "name": "sqrt(T30_R) * Nf_rpm",
+    "formula": "sqrt(T30_R) * Nf_rpm",
+    "reason": "Combining temperature and fan speed can capture the combined effect on engine performance."
+   },
+   {
+    "name": "T50_R_minus_T24_R",
+    "formula": "T50_R - T24_R",
+    "reason": "The difference between LPT and LPC outlet temperatures can reflect turbine blade temperature variations."
+   },
+   {
+    "name": "P30_psia_divided_by_T30_R",
+    "formula": "P30_psia / T30_R",
+    "reason": "The pressure ratio relative to the HPC outlet temperature can point to compressor inefficiencies."
+   },
+   {
+    "name": "Nc_rpm_minus_T30_R",
+    "formula": "Nc_rpm - T30_R",
+    "reason": "The difference between core speed and HPC outlet temperature may indicate core flow issues."
+   }
+  ],
+  "cache_tag": "e9-L1"
+ },
+ "gemma3:4b|L1|105": {
+  "model": "gemma3:4b",
+  "condition": "L1",
+  "gen_seed": 105,
+  "column_map": {
+   "T24_R": "T24_R",
+   "T30_R": "T30_R",
+   "T50_R": "T50_R",
+   "P30_psia": "P30_psia",
+   "Nf_rpm": "Nf_rpm",
+   "Nc_rpm": "Nc_rpm",
+   "Ps30_psia": "Ps30_psia",
+   "phi_pps_psi": "phi_pps_psi"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "T30_R_minus_T50_R",
+    "formula": "T30_R - T50_R",
+    "reason": "The difference in HPC and LPT outlet temperatures can indicate imbalances or issues in the turbine section."
+   },
+   {
+    "name": "Nc_rpm_divided_by_Nf_rpm",
+    "formula": "Nc_rpm / Nf_rpm",
+    "reason": "The ratio of core speed to fan speed reveals potential inefficiencies or imbalances in the engine's airflow."
+   },
+   {
+    "name": "phi_pps_psi_squared",
+    "formula": "phi_pps_psi ** 2",
+    "reason": "Increased fuel flow ratio squared can be a strong indicator of increased stress on the engine."
+   },
+   {
+    "name": "T30_R_times_Ps30_minus_T50_R",
+    "formula": "T30_R * Ps30 - T50_R",
+    "reason": "Combining temperature and pressure ratios can highlight deviations from optimal thermodynamic conditions."
+   },
+   {
+    "name": "sqrt(T24_R) * phi_pps_psi",
+    "formula": "sqrt(T24_R) * phi_pps_psi",
+    "reason": "The square root of LPC temperature scaled by fuel flow ratio may capture the impact of temperature on fuel consumption."
+   },
+   {
+    "name": "T30_R_minus_T24_R",
+    "formula": "T30_R - T24_R",
+    "reason": "The difference between HPC and LPC outlet temperatures can point to compressor inefficiencies or problems."
+   },
+   {
+    "name": "Nf_rpm_times_Ps30_psia",
+    "formula": "Nf_rpm * Ps30_psia",
+    "reason": "The product of fan speed and static pressure indicates the overall airflow magnitude and can be correlated with performance."
+   },
+   {
+    "name": "log(T30_R) - log(T50_R)",
+    "formula": "log(T30_R) - log(T50_R)",
+    "reason": "The logarithmic difference in high and low-pressure temperatures can capture non-linear relationships and potential anomalies."
+   }
+  ],
+  "cache_tag": "e9-L1"
+ },
+ "gemma3:4b|L2|101": {
+  "model": "gemma3:4b",
+  "condition": "L2",
+  "gen_seed": 101,
+  "column_map": {
+   "T24_R": "T24_R",
+   "T30_R": "T30_R",
+   "T50_R": "T50_R",
+   "P30_psia": "P30_psia",
+   "Nf_rpm": "Nf_rpm",
+   "Nc_rpm": "Nc_rpm",
+   "Ps30_psia": "Ps30_psia",
+   "phi_pps_psi": "phi_pps_psi"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "T24_T30_Diff",
+    "formula": "Abs(T24_R - T30_R)",
+    "reason": "A large difference in outlet temperatures can indicate compressor stall or surge."
+   },
+   {
+    "name": "T50_T30_Ratio",
+    "formula": "T50_R / T30_R",
+    "reason": "The ratio of LPT to HPC outlet temperatures can reveal imbalances in turbine flow."
+   },
+   {
+    "name": "P30_Nf_Product",
+    "formula": "P30_psia * Nf_rpm",
+    "reason": "The product of pressure and fan speed provides an indication of thrust generation."
+   },
+   {
+    "name": "Nc_Nf_Diff",
+    "formula": "Abs(Nc_rpm - Nf_rpm)",
+    "reason": "A significant difference in core and fan speed may point to rotor instability."
+   },
+   {
+    "name": "T24_P30_Ratio",
+    "formula": "T24_R / P30_psia",
+    "reason": "The ratio of LPC temperature to HPC pressure can indicate compressor efficiency degradation."
+   },
+   {
+    "name": "T50_Phi_Product",
+    "formula": "T50_R * phi_pps_psi",
+    "reason": "Multiplying LPT temperature with fuel flow ratio can capture the overall energy imbalance."
+   },
+   {
+    "name": "T24_T50_Diff",
+    "formula": "Abs(T24_R - T50_R)",
+    "reason": "Comparing the low and high-pressure outlet temperatures can highlight potential turbine inefficiencies."
+   },
+   {
+    "name": "P30_Nf_Max",
+    "formula": "Max(P30_psia, Nf_rpm)",
+    "reason": "Combining pressure and speed, this feature identifies the most dominant factor in engine performance."
+   }
+  ],
+  "cache_tag": "e9-L2"
+ },
+ "gemma3:4b|L2|102": {
+  "model": "gemma3:4b",
+  "condition": "L2",
+  "gen_seed": 102,
+  "column_map": {
+   "T24_R": "T24_R",
+   "T30_R": "T30_R",
+   "T50_R": "T50_R",
+   "P30_psia": "P30_psia",
+   "Nf_rpm": "Nf_rpm",
+   "Nc_rpm": "Nc_rpm",
+   "Ps30_psia": "Ps30_psia",
+   "phi_pps_psi": "phi_pps_psi"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "T24_T30_Diff",
+    "formula": "Abs(T24_R - T30_R)",
+    "reason": "A significant temperature difference between the LPC and HPC outlets can indicate compressor stall or surge."
+   },
+   {
+    "name": "T50_T30_Diff",
+    "formula": "Abs(T50_R - T30_R)",
+    "reason": "Similar to the above, a large difference suggests a problem in the turbine section."
+   },
+   {
+    "name": "P30_Nf_Ratio",
+    "formula": "P30_psia / Nf_rpm",
+    "reason": "The ratio of static pressure to fan speed can indicate engine load and potential instability."
+   },
+   {
+    "name": "T24_T50_Ratio",
+    "formula": "T24_R / T50_R",
+    "reason": "The ratio of low-pressure to high-pressure turbine outlet temperatures can highlight imbalances in the core temperature."
+   },
+   {
+    "name": "Nc_Nf_Diff",
+    "formula": "Abs(Nc_rpm - Nf_rpm)",
+    "reason": "A large difference in core and fan speeds may indicate a core surge or stall."
+   },
+   {
+    "name": "Phi_T50",
+    "formula": "phi_pps_psi * T50_R",
+    "reason": "Fuel flow rate multiplied by the LPT outlet temperature provides an estimate of core heat input which could be a key indicator of abnormal operation."
+   },
+   {
+    "name": "T24_Nf_Product",
+    "formula": "T24_R * Nf_rpm",
+    "reason": "Combining temperature and fan speed can capture the overall engine speed and heat load."
+   },
+   {
+    "name": "T30_Phi_Ratio",
+    "formula": "T30_R / phi_pps_psi",
+    "reason": "The ratio of HPC outlet temperature to fuel flow ratio may indicate a feedback loop in the engine's control system."
+   }
+  ],
+  "cache_tag": "e9-L2"
+ },
+ "gemma3:4b|L2|103": {
+  "model": "gemma3:4b",
+  "condition": "L2",
+  "gen_seed": 103,
+  "column_map": {
+   "T24_R": "T24_R",
+   "T30_R": "T30_R",
+   "T50_R": "T50_R",
+   "P30_psia": "P30_psia",
+   "Nf_rpm": "Nf_rpm",
+   "Nc_rpm": "Nc_rpm",
+   "Ps30_psia": "Ps30_psia",
+   "phi_pps_psi": "phi_pps_psi"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "T24_T30_Diff",
+    "formula": "Abs(T24_R - T30_R)",
+    "reason": "A large difference in hot-side temperatures can indicate compressor stall or surge."
+   },
+   {
+    "name": "T50_T30_Ratio",
+    "formula": "T50_R / T30_R",
+    "reason": "The ratio of low-to-high temperature at the turbine outlet can signify abnormal combustion or airflow."
+   },
+   {
+    "name": "P30_Nf_Ratio",
+    "formula": "P30_psia / Nf_rpm",
+    "reason": "The pressure ratio divided by fan speed can represent the engine's workload."
+   },
+   {
+    "name": "T24_P30_Product",
+    "formula": "T24_R * P30_psia",
+    "reason": "Combining temperature and pressure may reveal a critical point of stress on the compressor."
+   },
+   {
+    "name": "Nc_Nf_Diff",
+    "formula": "Abs(Nc_rpm - Nf_rpm)",
+    "reason": "The difference in core speed and fan speed can point to imbalances or inefficiencies."
+   },
+   {
+    "name": "T24_T50_Ratio",
+    "formula": "T24_R / T50_R",
+    "reason": "The ratio of LPC to LPT outlet temperatures provides insight into turbine efficiency."
+   },
+   {
+    "name": "phi_T24_Ratio",
+    "formula": "phi_pps_psi / T24_R",
+    "reason": "The fuel flow ratio relative to LPC temperature could indicate a combustion issue."
+   },
+   {
+    "name": "T30_T50_Diff",
+    "formula": "Abs(T30_R - T50_R)",
+    "reason": "The difference in hot-side temperatures at the HPC and LPT outlets can indicate issues with turbine efficiency or combustion."
+   }
+  ],
+  "cache_tag": "e9-L2"
+ },
+ "gemma3:4b|L2|104": {
+  "model": "gemma3:4b",
+  "condition": "L2",
+  "gen_seed": 104,
+  "column_map": {
+   "T24_R": "T24_R",
+   "T30_R": "T30_R",
+   "T50_R": "T50_R",
+   "P30_psia": "P30_psia",
+   "Nf_rpm": "Nf_rpm",
+   "Nc_rpm": "Nc_rpm",
+   "Ps30_psia": "Ps30_psia",
+   "phi_pps_psi": "phi_pps_psi"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "T24_T30_Diff",
+    "formula": "Abs(T24_R - T30_R)",
+    "reason": "Large temperature difference between LPC and HPC outlets can indicate compressor stall or surge."
+   },
+   {
+    "name": "T50_T30_Ratio",
+    "formula": "T50_R / T30_R",
+    "reason": "A significant decrease in the LPT outlet temperature relative to the HPC outlet temperature suggests turbine degradation."
+   },
+   {
+    "name": "P30_Nf_Ratio",
+    "formula": "P30_psia / Nf_rpm",
+    "reason": "High pressure at low fan speed can indicate a loss of thrust and potential issues with the compressor."
+   },
+   {
+    "name": "Nc_Nf_Diff",
+    "formula": "Abs(Nc_rpm - Nf_rpm)",
+    "reason": "Large difference in core speed and fan speed can indicate airflow issues."
+   },
+   {
+    "name": "T24_P30_Product",
+    "formula": "T24_R * P30_psia",
+    "reason": "Combining temperature and pressure can highlight the heat load on the HPC, which is critical for compressor health."
+   },
+   {
+    "name": "T50_P30_Product",
+    "formula": "T50_R * P30_psia",
+    "reason": "Combining temperature and pressure can highlight the heat load on the HPC, which is critical for turbine health."
+   },
+   {
+    "name": "Phi_T50_Ratio",
+    "formula": "phi_pps_psi / T50_R",
+    "reason": "Fuel flow ratio relative to LPT temperature can indicate inefficient combustion or excessive heat."
+   },
+   {
+    "name": "T24_T50_Diff",
+    "formula": "Abs(T24_R - T50_R)",
+    "reason": "A large difference between LPC and LPT temperatures can signify a rapid degradation in engine performance"
+   }
+  ],
+  "cache_tag": "e9-L2"
+ },
+ "gemma3:4b|L2|105": {
+  "model": "gemma3:4b",
+  "condition": "L2",
+  "gen_seed": 105,
+  "column_map": {
+   "T24_R": "T24_R",
+   "T30_R": "T30_R",
+   "T50_R": "T50_R",
+   "P30_psia": "P30_psia",
+   "Nf_rpm": "Nf_rpm",
+   "Nc_rpm": "Nc_rpm",
+   "Ps30_psia": "Ps30_psia",
+   "phi_pps_psi": "phi_pps_psi"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "T24_T30_Diff",
+    "formula": "Abs(T24_R - T30_R)",
+    "reason": "A significant temperature difference between the LPC and HPC outlets can indicate compressor stall or surge."
+   },
+   {
+    "name": "T50_T30_Ratio",
+    "formula": "T50_R / T30_R",
+    "reason": "The ratio of LPT to HPC outlet temperatures is a key indicator of turbine efficiency and potential issues."
+   },
+   {
+    "name": "P30_Nf_Ratio",
+    "formula": "P30_psia / Nf_rpm",
+    "reason": "The pressure ratio divided by fan speed can reveal changes in engine load and airflow."
+   },
+   {
+    "name": "T24_T50_Diff",
+    "formula": "Abs(T24_R - T50_R)",
+    "reason": "The difference between LPC and LPT outlet temperatures can highlight turbine inefficiencies."
+   },
+   {
+    "name": "Nc_Nf_Ratio",
+    "formula": "Nc_rpm / Nf_rpm",
+    "reason": "The ratio of core speed to fan speed is a good indicator of core pressure."
+   },
+   {
+    "name": "T24_P30_Product",
+    "formula": "T24_R * P30_psia",
+    "reason": "Combining temperature and pressure at the HPC outlet provides a measure of overall compressor power."
+   },
+   {
+    "name": "phi_P30_Ratio",
+    "formula": "phi_pps_psi / P30_psia",
+    "reason": "The ratio of fuel flow to pressure at the HPC outlet can indicate changes in combustion efficiency."
+   },
+   {
+    "name": "T24_Nf_Product",
+    "formula": "T24_R * Nf_rpm",
+    "reason": "Combining temperature and fan speed gives a measure of overall engine speed."
+   }
+  ],
+  "cache_tag": "e9-L2"
+ },
+ "gemma3:4b|L3|101": {
+  "model": "gemma3:4b",
+  "condition": "L3",
+  "gen_seed": 101,
+  "column_map": {
+   "T24_R": "x1",
+   "T30_R": "x2",
+   "T50_R": "x3",
+   "P30_psia": "x4",
+   "Nf_rpm": "x5",
+   "Nc_rpm": "x6",
+   "Ps30_psia": "x7",
+   "phi_pps_psi": "x8"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "x1_x2_diff",
+    "formula": "abs(x1 - x2)",
+    "reason": "The difference between x1 and x2 might capture a key interaction between these features."
+   },
+   {
+    "name": "x3_x4_product",
+    "formula": "x3 * x4",
+    "reason": "The product of x3 and x4 could represent a multiplicative relationship relevant to the target."
+   },
+   {
+    "name": "x5_x6_ratio",
+    "formula": "x5 / x6",
+    "reason": "The ratio of x5 to x6 might highlight a scaling effect that separates the classes."
+   },
+   {
+    "name": "x7_x8_sum",
+    "formula": "x7 + x8",
+    "reason": "The sum of x7 and x8 could represent a combined measure of these two features."
+   },
+   {
+    "name": "x1_x2_max",
+    "formula": "max(x1, x2)",
+    "reason": "The maximum of x1 and x2 could represent the dominant factor driving the target."
+   },
+   {
+    "name": "x3_x4_min",
+    "formula": "min(x3, x4)",
+    "reason": "The minimum of x3 and x4 could highlight a lower bound correlation."
+   },
+   {
+    "name": "x5_x6_sqrt",
+    "formula": "sqrt(x5 * x6)",
+    "reason": "The square root of the product of x5 and x6 could capture a non-linear interaction."
+   },
+   {
+    "name": "x1_x2_x3_product",
+    "formula": "x1 * x2 * x3",
+    "reason": "The product of x1, x2, and x3 could represent a more complex interaction among these initial features."
+   }
+  ],
+  "cache_tag": "e9-L3"
+ },
+ "gemma3:4b|L3|102": {
+  "model": "gemma3:4b",
+  "condition": "L3",
+  "gen_seed": 102,
+  "column_map": {
+   "T24_R": "x1",
+   "T30_R": "x2",
+   "T50_R": "x3",
+   "P30_psia": "x4",
+   "Nf_rpm": "x5",
+   "Nc_rpm": "x6",
+   "Ps30_psia": "x7",
+   "phi_pps_psi": "x8"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "x1_x2_diff",
+    "formula": "abs(x1 - x2)",
+    "reason": "Differences between key features might highlight patterns associated with class 1."
+   },
+   {
+    "name": "x3_x4_ratio",
+    "formula": "x3 / x4",
+    "reason": "The ratio between x3 and x4 could reveal relationships indicative of class 1."
+   },
+   {
+    "name": "x5_x6_diff",
+    "formula": "abs(x5 - x6)",
+    "reason": "Differences between x5 and x6 may represent a crucial distinction."
+   },
+   {
+    "name": "x7_x8_diff",
+    "formula": "abs(x7 - x8)",
+    "reason": "Differences between x7 and x8 may represent a crucial distinction."
+   },
+   {
+    "name": "x1_x2_x3_product",
+    "formula": "x1 * x2 * x3",
+    "reason": "Combining features through multiplication could create new interactions relevant to class 1."
+   },
+   {
+    "name": "sqrt(x1*x2)",
+    "formula": "sqrt(x1 * x2)",
+    "reason": "Square root of the product of x1 and x2 might capture a non-linear relationship."
+   },
+   {
+    "name": "x5_x6_max",
+    "formula": "max(x5, x6)",
+    "reason": "The maximum of x5 and x6 could highlight instances where one feature dominates."
+   },
+   {
+    "name": "x1_x2_avg",
+    "formula": "(x1 + x2) / 2",
+    "reason": "The average of x1 and x2 might provide a more balanced representation for separation."
+   }
+  ],
+  "cache_tag": "e9-L3"
+ },
+ "gemma3:4b|L3|103": {
+  "model": "gemma3:4b",
+  "condition": "L3",
+  "gen_seed": 103,
+  "column_map": {
+   "T24_R": "x1",
+   "T30_R": "x2",
+   "T50_R": "x3",
+   "P30_psia": "x4",
+   "Nf_rpm": "x5",
+   "Nc_rpm": "x6",
+   "Ps30_psia": "x7",
+   "phi_pps_psi": "x8"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "x1_x2_diff",
+    "formula": "abs(x1 - x2)",
+    "reason": "Differences between related features might capture non-linear relationships."
+   },
+   {
+    "name": "x3_x4_ratio",
+    "formula": "x3 / x4",
+    "reason": "Ratios can highlight disproportionate relationships between features."
+   },
+   {
+    "name": "x5_x6_product",
+    "formula": "x5 * x6",
+    "reason": "Products of features could represent interaction effects."
+   },
+   {
+    "name": "x7_sqrt",
+    "formula": "sqrt(x7)",
+    "reason": "Squaring the value of x7 might highlight important variations."
+   },
+   {
+    "name": "x8_x1_diff",
+    "formula": "abs(x8 - x1)",
+    "reason": "Differences between x8 and x1 might separate the classes."
+   },
+   {
+    "name": "x2_x3_product",
+    "formula": "x2 * x3",
+    "reason": "Combining x2 and x3 as a product could capture specific interactions."
+   },
+   {
+    "name": "x4_x5_diff",
+    "formula": "abs(x4 - x5)",
+    "reason": "Differences between x4 and x5 might offer separation."
+   },
+   {
+    "name": "x6_x7_ratio",
+    "formula": "x6 / x7",
+    "reason": "Ratios of x6 and x7 might highlight specific relationships between the values."
+   }
+  ],
+  "cache_tag": "e9-L3"
+ },
+ "gemma3:4b|L3|104": {
+  "model": "gemma3:4b",
+  "condition": "L3",
+  "gen_seed": 104,
+  "column_map": {
+   "T24_R": "x1",
+   "T30_R": "x2",
+   "T50_R": "x3",
+   "P30_psia": "x4",
+   "Nf_rpm": "x5",
+   "Nc_rpm": "x6",
+   "Ps30_psia": "x7",
+   "phi_pps_psi": "x8"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "x1_x2_diff",
+    "formula": "abs(x1 - x2)",
+    "reason": "Differences between key features might highlight distinctions between classes."
+   },
+   {
+    "name": "x3_x4_ratio",
+    "formula": "x3 / x4",
+    "reason": "The ratio between these features could capture specific relationships relevant to the target variable."
+   },
+   {
+    "name": "x5_x6_diff",
+    "formula": "abs(x5 - x6)",
+    "reason": "Differences in these features might indicate class separation."
+   },
+   {
+    "name": "x7_x8_ratio",
+    "formula": "x7 / x8",
+    "reason": "The ratio of these features could highlight differences between classes."
+   },
+   {
+    "name": "x1_x3_product",
+    "formula": "x1 * x3",
+    "reason": "Combining x1 and x3 could create a new feature sensitive to their interaction."
+   },
+   {
+    "name": "x2_x5_diff",
+    "formula": "abs(x2 - x5)",
+    "reason": "Differences between x2 and x5 might reveal class-specific patterns."
+   },
+   {
+    "name": "x4_x6_ratio",
+    "formula": "x4 / x6",
+    "reason": "The ratio between x4 and x6 could capture specific relationships relevant to the target variable."
+   },
+   {
+    "name": "x1_x2_x3_product",
+    "formula": "x1 * x2 * x3",
+    "reason": "Multiplying key features could create a new feature sensitive to their combined influence."
+   }
+  ],
+  "cache_tag": "e9-L3"
+ },
+ "gemma3:4b|L3|105": {
+  "model": "gemma3:4b",
+  "condition": "L3",
+  "gen_seed": 105,
+  "column_map": {
+   "T24_R": "x1",
+   "T30_R": "x2",
+   "T50_R": "x3",
+   "P30_psia": "x4",
+   "Nf_rpm": "x5",
+   "Nc_rpm": "x6",
+   "Ps30_psia": "x7",
+   "phi_pps_psi": "x8"
+  },
+  "status": "ok",
+  "features": [
+   {
+    "name": "x1_x2_diff",
+    "formula": "abs(x1 - x2)",
+    "reason": "Differences between x1 and x2 might capture directional relationships relevant to the target."
+   },
+   {
+    "name": "x3_x4_ratio",
+    "formula": "x3 / x4",
+    "reason": "The ratio between x3 and x4 could highlight contrasting magnitudes."
+   },
+   {
+    "name": "x5_x6_diff",
+    "formula": "abs(x5 - x6)",
+    "reason": "Differences between x5 and x6 might capture directional relationships relevant to the target."
+   },
+   {
+    "name": "x7_x8_ratio",
+    "formula": "x7 / x8",
+    "reason": "The ratio between x7 and x8 could highlight contrasting magnitudes."
+   },
+   {
+    "name": "x1_x3_product",
+    "formula": "x1 * x3",
+    "reason": "The product of x1 and x3 might capture non-linear interactions."
+   },
+   {
+    "name": "x2_x5_diff",
+    "formula": "abs(x2 - x5)",
+    "reason": "Differences between x2 and x5 might capture directional relationships relevant to the target."
+   },
+   {
+    "name": "x4_x6_sum",
+    "formula": "x4 + x6",
+    "reason": "The sum of x4 and x6 might represent a combined feature."
+   },
+   {
+    "name": "x1_sqrt",
+    "formula": "sqrt(x1)",
+    "reason": "Squaring x1 might help to highlight extreme values more effectively."
+   }
+  ],
+  "cache_tag": "e9-L3"
+ }
+}

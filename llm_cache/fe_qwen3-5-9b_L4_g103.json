@@ -1,0 +1,44 @@
+{
+  "model": "qwen3.5:9b",
+  "model_digest": "6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7",
+  "parameter_size": "9.7B",
+  "quantization": "Q4_K_M",
+  "condition": "L4",
+  "gen_seed": 103,
+  "prompt_sha256": "0e2ee4d452269e5586ae83f58021daf2053b8e18e68c2f77aafed0d36e1ff527",
+  "options": {
+    "temperature": 0.7,
+    "seed": 103,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "qwen3.5:9b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced climate-control engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the records of a greenhouse climate-control system, whether the system will fail in the next cycle. Very little labelled data is available.\n\nColumns:\n  type_ord        greenhouse class (1, 2, 3)\n  air_temp_K      outside air temperature [K]\n  process_temp_K  greenhouse interior temperature [K]\n  rpm             ventilation fan speed [rev/min]\n  torque_Nm       fan motor torque [Nm]\n  tool_wear_min   age of the air filter [min]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal cycles.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 103,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "[\n  {\n    \"name\": \"thermal_gradient\",\n    \"formula\": \"(process_temp_K - air_temp_K)\",\n    \"reason\": \"Measures the heating load inside the greenhouse, which often correlates with fan strain and failure risk.\"\n  },\n  {\n    \"name\": \"fan_efficiency_ratio\",\n    \"formula\": \"rpm / torque_Nm\",\n    \"reason\": \"Indicates motor health; a drop in speed relative to torque suggests increasing mechanical friction or wear.\"\n  },\n  {\n    \"name\": \"filter_degradation_index\",\n    \"formula\": \"tool_wear_min ** (1/2)\",\n    \"reason\": \"Normalizes filter age using a square root to potentially capture non-linear degradation effects on airflow resistance.\"\n  },\n  {\n    \"name\": \"overheating_risk\",\n    \"formula\": \"(process_temp_K - air_temp_K) * (tool_wear_min > 500)\",\n    \"reason\": \"Combines high internal temperature with old filter age, identifying scenarios where cooling is critically compromised.\"\n  },\n  {\n    \"name\": \"motor_stress_indicator\",\n    \"formula\": \"torque_Nm / sqrt(rpm)\",\n    \"reason\": \"Highlights conditions where the motor works harder relative to its speed, a precursor to mechanical failure.\"\n  },\n  {\n    \"name\": \"extreme_heat_load\",\n    \"formula\": \"(process_temp_K - air_temp_K) * (air_temp_K > 293)\",\n    \"reason\": \"Identifies cycles where the outside temperature is very high (>20C) combined with a significant internal gradient.\"\n  },\n  {\n    \"name\": \"combined_degradation\",\n    \"formula\": \"(tool_wear_min > 400) * ((process_temp_K - air_temp_K) > 15)\",\n    \"reason\": \"Creates a binary flag for the most dangerous combination of an old filter and a high temperature difference.\"\n  }\n]",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 396,
+  "eval_count": 436,
+  "elapsed_s": 19.07,
+  "created_utc": "2026-11-25T14:51:12+00:00"
+}

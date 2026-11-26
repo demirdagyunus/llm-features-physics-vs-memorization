@@ -1,0 +1,44 @@
+{
+  "model": "qwen3.5:9b",
+  "model_digest": "6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7",
+  "parameter_size": "9.7B",
+  "quantization": "Q4_K_M",
+  "condition": "e5-bearing-L1",
+  "gen_seed": 105,
+  "prompt_sha256": "61d32bd3e7afb4cdd342ddd8f33515aa359e9c012f400b14eef9b1d08bad04bf",
+  "options": {
+    "temperature": 0.7,
+    "seed": 105,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "qwen3.5:9b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced rotating-equipment reliability engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the records of centrifugal pumps, whether the pump's rolling bearing will fail before the next service. Very little labelled data is available.\n\nColumns:\n  btype           bearing type (1 = ball bearing, 2 = roller bearing)\n  C_kN            basic dynamic load rating of the bearing [kN]\n  P_kN            equivalent dynamic load on the bearing [kN]\n  speed_rpm       shaft speed [rev/min]\n  hours_h         operating hours since the bearing was installed [h]\n  visc_cSt        lubricant viscosity at operating temperature [cSt]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal service intervals.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 105,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "[{\"name\": \"load_ratio\", \"formula\": \"(P_kN / C_kN) ** 2\", \"reason\": \"Calculates the square of the load ratio, which correlates strongly with fatigue life reduction in rolling element bearings.\"}, {\"name\": \"visc_factor\", \"formula\": \"(100 / visc_cSt)\", \"reason\": \"Inverts viscosity to emphasize that lower lubricant viscosity at operating temperature increases wear and failure risk.\"}, {\"name\": \"speed_factor\", \"formula\": \"(speed_rpm ** 2) / C_kN\", \"reason\": \"Combines speed squared (related to centrifugal forces and heat generation) with load rating to estimate stress intensity.\"}, {\"name\": \"hours_ratio\", \"formula\": \"(hours_h / 1000)\", \"reason\": \"Normalizes operating hours to a standard scale to identify pumps approaching typical service intervals regardless of specific unit history.\"}, {\"name\": \"stress_visc_product\", \"formula\": \"(P_kN / C_kN) * (speed_rpm ** 2) * (100 / visc_cSt)\", \"reason\": \"Multiplies the normalized load ratio, speed stress factor, and inverse viscosity to create a composite degradation index.\"}, {\"name\": \"low_visc_flag\", \"formula\": \"(100 > visc_cSt)\", \"reason\": \"Creates a binary flag indicating if the lubricant viscosity is below 100 cSt, a common threshold where film thickness becomes critical.\"}, {\"name\": \"high_load_flag\", \"formula\": \"(P_kN / C_kN) > 0.5\", \"reason\": \"Identifies bearings operating under more than 50% of their dynamic load rating, a known precursor to accelerated fatigue failure.\"}, {\"name\": \"high_speed_low_visc_combo\", \"formula\": \"(speed_rpm > 1500) * (100 > visc_cSt)\", \"reason\": \"Detects the dangerous combination of high shaft speed and low lubricant viscosity where hydrodynamic film formation is compromised.\"}]",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 417,
+  "eval_count": 429,
+  "elapsed_s": 20.51,
+  "created_utc": "2026-11-26T12:14:13+00:00"
+}

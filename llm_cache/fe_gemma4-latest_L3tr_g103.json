@@ -1,0 +1,44 @@
+{
+  "model": "gemma4:latest",
+  "model_digest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb",
+  "parameter_size": "8.0B",
+  "quantization": "Q4_K_M",
+  "condition": "L3tr",
+  "gen_seed": 103,
+  "prompt_sha256": "56bf3bd87bcc95fb3d913d96a796722c08fa7e9dd12a53411a25d59423be6505",
+  "options": {
+    "temperature": 0.7,
+    "seed": 103,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "gemma4:latest",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Bir veri bilimcisisin."
+      },
+      {
+        "role": "user",
+        "content": "İkili sınıflandırma problemi. Sütunlar: x1, x2, x3, x4, x5, x6. Hedef: y (0/1). Etiketli veri çok az.\n\nEğitim verisinden 10 satır:\n        x1        x2        x3        x4        x5        x6         y\n         1     298.3     309.2    1562.0      37.6     137.0         0\n         2     300.7     309.7    1397.0      51.3     155.0         0\n         2     298.9     309.8    1353.0      53.7      71.0         0\n         1     301.8     310.3    1341.0      50.5      64.0         1\n         2     302.2     311.2    1663.0      29.6     115.0         0\n         3     302.0     309.8    1280.0      57.3     147.0         1\n         1     296.9     307.8    1400.0      57.1     202.0         1\n         2     301.5     310.4    2639.0      12.0      21.0         1\n         1     303.7     312.3    1375.0      46.2      98.0         0\n         1     302.3     310.1    1321.0      52.7     134.0         1\n\nGörev: Bu sütunlardan türetilen, y = 1'i y = 0'dan ayırmaya yardım edecek EN FAZLA 8 yeni özellik öner.\n\nKurallar:\n- Yalnızca şu işlemleri kullan: + - * / ( ) log Abs sqrt Min Max, < ve > karşılaştırmaları ve **2 ya da **3 biçiminde yazılmış üsler\n- Yalnızca yukarıdaki sütun adlarını ve sayıları kullan\n- Her formül bir seferde tek bir satır için, o satırdaki değerlerden hesaplanır. Bir sütunun tamamına ait istatistik kullanma (ortalama ya da toplam yok, tek bir sütunun Min'i ya da Max'ı yok); Min ve Max iki ya da daha fazla değeri karşılaştırmalı, ör. Max(a, b)\n- (a > b) gibi bir karşılaştırma doğruysa 1, yanlışsa 0 verir; koşulları çarparak birleştir, ör. (a > 5) * (b < 3). if/else, and, or, ==, & ya da ?: yazma\n- Karekök için sqrt(...) kullan; **0.5 gibi başka üsler yazma\n- Yanıtın YALNIZCA bir JSON dizisi olsun, başka metin yazma:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"tek cümle\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 103,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "```json\n[\n  {\n    \"name\": \"x1_x2_ratio\",\n    \"formula\": \"x1 / x2\",\n    \"reason\": \"İlk iki özellik arasındaki oran, veri dağılımındaki potansiyel ilişkileri yakalayabilir.\"\n  },\n  {\n    \"name\": \"x3_x4_interaction\",\n    \"formula\": \"x3 * x4\",\n    \"reason\": \"Üçüncü ve dördüncü özelliklerin çarpımı, bu iki değişkenin etkileşimli bir etkisini temsil edebilir.\"\n  },\n  {\n    \"name\": \"x5_x6_diff\",\n    \"formula\": \"Abs(x5 - x6)\",\n    \"reason\": \"Beşinci ve altıncı özellikler arasındaki mutlak fark, bu iki değişkenin ne kadar ayrık olduğunu gösterir.\"\n  },\n  {\n    \"name\": \"x1_sqrt_x6\",\n    \"formula\": \"x1 * sqrt(x6)\",\n    \"reason\": \"x1'in x6'nın karekökü ile çarpımı, iki özelliğin farklı güçlerdeki etkileşimini ölçer.\"\n  },\n  {\n    \"name\": \"x2_div_x5\",\n    \"formula\": \"x2 / x5\",\n    \"reason\": \"x2'nin x5'e oranı, bu iki değişken arasındaki ölçek farklılıklarını normalize etmeye yardımcı olabilir.\"\n  },\n  {\n    \"name\": \"x3_over_x1\",\n    \"formula\": \"x3 / x1\",\n    \"reason\": \"x3'ün x1'e oranı, bu iki temel değişken arasındaki bağımlılığı yakalamaya yardımcı olur.\"\n  },\n  {\n    \"name\": \"high_x4_indicator\",\n    \"formula\": \"(x4 > 40) * (x4 < 60)\",\n    \"reason\": \"x4'ün belirli bir aralıkta (40 ile 60 arasında) olup olmadığını gösteren bir ikili özellik oluşturur.\"\n  },\n  {\n    \"name\": \"x1_x2_x3_product\",\n    \"formula\": \"x1 * x2 * x3\",\n    \"reason\": \"İlk üç özelliğin çarpımı, bu üç değişkenin bir araya geldiğinde oluşturduğu toplam etkiyi yakalamayı amaçlar.\"\n  }\n]\n```",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 753,
+  "eval_count": 543,
+  "elapsed_s": 17.3,
+  "created_utc": "2026-11-26T13:35:45+00:00"
+}

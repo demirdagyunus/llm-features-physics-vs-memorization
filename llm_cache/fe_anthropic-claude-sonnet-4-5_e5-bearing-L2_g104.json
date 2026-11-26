@@ -1,0 +1,57 @@
+{
+  "condition": "e5-bearing-L2",
+  "gen_seed": 104,
+  "prompt_sha256": "aa6fda11a38d2c4bc9e3520763f5fe37a24efdf62570f9d2eae5742773b6eebf",
+  "model": "anthropic/claude-sonnet-4.5",
+  "request": {
+    "model": "anthropic/claude-sonnet-4.5",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced rotating-equipment reliability engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the records of centrifugal pumps, whether the pump's rolling bearing will fail before the next service. Very little labelled data is available.\n\nColumns:\n  btype           bearing type (1 = ball bearing, 2 = roller bearing)\n  C_kN            basic dynamic load rating of the bearing [kN]\n  P_kN            equivalent dynamic load on the bearing [kN]\n  speed_rpm       shaft speed [rev/min]\n  hours_h         operating hours since the bearing was installed [h]\n  visc_cSt        lubricant viscosity at operating temperature [cSt]\n\n10 rows from the training data (failure = 1 means a failure occurred):\n      btype       C_kN       P_kN  speed_rpm    hours_h   visc_cSt    failure\n          1         37       4.77        304      23759       82.7          0\n          2       23.9       4.31        479      28895       81.4          0\n          1       15.1      10.61       2304       3855       70.7          1\n          2       13.7       7.06        975      22890       65.1          0\n          1       14.4      12.19       3041       5959       91.5          1\n          2       93.2       3.02       3524      21014       54.2          0\n          1       40.7       5.35       3540      25904         64          1\n          1       29.5      23.76        916       5084       82.2          1\n          1       68.7       7.56        452       1608         95          0\n          1         11      11.13       1137       8023       88.8          1\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal service intervals.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    }
+  },
+  "response": "```json\n[\n  {\n    \"name\": \"L10_life_hours\",\n    \"formula\": \"(16667 / speed_rpm) * (C_kN / P_kN) ** 3\",\n    \"reason\": \"ISO 281 L10 bearing life calculation estimates when 10% of bearings will fail, directly relevant to failure prediction.\"\n  },\n  {\n    \"name\": \"life_fraction_used\",\n    \"formula\": \"hours_h / ((16667 / speed_rpm) * (C_kN / P_kN) ** 3)\",\n    \"reason\": \"Ratio of actual operating hours to predicted L10 life indicates how much of the bearing's expected life has been consumed.\"\n  },\n  {\n    \"name\": \"load_ratio\",\n    \"formula\": \"P_kN / C_kN\",\n    \"reason\": \"High load relative to bearing capacity is a primary driver of accelerated wear and failure.\"\n  },\n  {\n    \"name\": \"speed_load_severity\",\n    \"formula\": \"(P_kN / C_kN) * sqrt(speed_rpm)\",\n    \"reason\": \"Combined severity metric capturing both mechanical stress and cyclic fatigue rate.\"\n  },\n  {\n    \"name\": \"visc_adequacy\",\n    \"formula\": \"visc_cSt / sqrt(speed_rpm)\",\n    \"reason\": \"Higher speeds require adequate viscosity for film formation; low ratio indicates potential lubrication failure.\"\n  },\n  {\n    \"name\": \"overload_indicator\",\n    \"formula\": \"(P_kN > 0.3 * C_kN) * (hours_h > 10000)\",\n    \"reason\": \"Identifies bearings operating under high load for extended periods, a critical failure mode combination.\"\n  },\n  {\n    \"name\": \"cumulative_stress\",\n    \"formula\": \"hours_h * speed_rpm * (P_kN / C_kN) ** 2\",\n    \"reason\": \"Accumulated damage metric combining operational duration, cycle frequency, and load severity.\"\n  },\n  {\n    \"name\": \"roller_high_load\",\n    \"formula\": \"(btype > 1.5) * (P_kN / C_kN) * sqrt(hours_h)\",\n    \"reason\": \"Roller bearings under high loads accumulate damage differently than ball bearings, especially over time.\"\n  }\n]\n```",
+  "finish_reason": "stop",
+  "returned_model": "anthropic/claude-sonnet-4.5",
+  "provider": "Claude Platform on AWS",
+  "usage": {
+    "prompt_tokens": 708,
+    "completion_tokens": 572,
+    "total_tokens": 1280,
+    "cost": 0.010704,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.010704,
+      "upstream_inference_prompt_cost": 0.002124,
+      "upstream_inference_completions_cost": 0.00858
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795696323-2hHJVUmepQ2YIIPwlw0L",
+  "elapsed_s": 11.37,
+  "created_utc": "2026-11-26T12:32:14+00:00"
+}

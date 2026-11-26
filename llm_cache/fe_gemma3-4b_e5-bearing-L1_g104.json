@@ -1,0 +1,44 @@
+{
+  "model": "gemma3:4b",
+  "model_digest": "a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a",
+  "parameter_size": "4.3B",
+  "quantization": "Q4_K_M",
+  "condition": "e5-bearing-L1",
+  "gen_seed": 104,
+  "prompt_sha256": "61d32bd3e7afb4cdd342ddd8f33515aa359e9c012f400b14eef9b1d08bad04bf",
+  "options": {
+    "temperature": 0.7,
+    "seed": 104,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "gemma3:4b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced rotating-equipment reliability engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the records of centrifugal pumps, whether the pump's rolling bearing will fail before the next service. Very little labelled data is available.\n\nColumns:\n  btype           bearing type (1 = ball bearing, 2 = roller bearing)\n  C_kN            basic dynamic load rating of the bearing [kN]\n  P_kN            equivalent dynamic load on the bearing [kN]\n  speed_rpm       shaft speed [rev/min]\n  hours_h         operating hours since the bearing was installed [h]\n  visc_cSt        lubricant viscosity at operating temperature [cSt]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal service intervals.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 104,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "```json\n[\n  {\"name\": \"C_kN_P_kN_Ratio\", \"formula\": \"C_kN / P_kN\", \"reason\": \"The ratio of basic load to equivalent load can indicate overloading stress on the bearing.\"},\n  {\"name\": \"Visc_cSt_Log\", \"formula\": \"log(visc_cSt)\", \"reason\": \"Logarithmic transformation of viscosity can help capture non-linear relationships and potentially highlight viscosity changes.\"},\n  {\"name\": \"Speed_RPM_Squared\", \"formula\": \"speed_rpm ** 2\", \"reason\": \"Higher speeds generally increase bearing stresses and wear.\"},\n  {\"name\": \"Hours_H_Plus_Visc_cSt\", \"formula\": \"hours_h + visc_cSt\", \"reason\": \"Combining operating hours and viscosity might reveal a combined wear factor.\"},\n  {\"name\": \"C_kN_Times_Speed_RPM\", \"formula\": \"C_kN * speed_rpm\", \"reason\": \"This product represents a combined measure of load and speed, reflecting potential dynamic load.\"},\n  {\"name\": \"P_kN_GreaterThan_C_kN\", \"formula\": \"P_kN > C_kN\", \"reason\": \"If equivalent load exceeds basic load, it indicates increased stress.\"},\n  {\"name\": \"Sqrt_C_kN_Times_Visc_cSt\", \"formula\": \"sqrt(C_kN * visc_cSt)\", \"reason\": \"Combining load and viscosity to capture potential wear rates.\"},\n  {\"name\": \"Hours_H_GreaterThan_100\", \"formula\": \"hours_h > 100\", \"reason\": \"Longer operating hours are generally associated with increased wear, though this is a simple threshold.\"}\n]\n```",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 422,
+  "eval_count": 381,
+  "elapsed_s": 9.65,
+  "created_utc": "2026-11-26T12:36:42+00:00"
+}

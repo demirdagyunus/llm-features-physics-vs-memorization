@@ -1,0 +1,44 @@
+{
+  "model": "gemma3:4b",
+  "model_digest": "a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a",
+  "parameter_size": "4.3B",
+  "quantization": "Q4_K_M",
+  "condition": "e5-bearing-L1",
+  "gen_seed": 102,
+  "prompt_sha256": "61d32bd3e7afb4cdd342ddd8f33515aa359e9c012f400b14eef9b1d08bad04bf",
+  "options": {
+    "temperature": 0.7,
+    "seed": 102,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "gemma3:4b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced rotating-equipment reliability engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the records of centrifugal pumps, whether the pump's rolling bearing will fail before the next service. Very little labelled data is available.\n\nColumns:\n  btype           bearing type (1 = ball bearing, 2 = roller bearing)\n  C_kN            basic dynamic load rating of the bearing [kN]\n  P_kN            equivalent dynamic load on the bearing [kN]\n  speed_rpm       shaft speed [rev/min]\n  hours_h         operating hours since the bearing was installed [h]\n  visc_cSt        lubricant viscosity at operating temperature [cSt]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal service intervals.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 102,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "```json\n[\n  {\"name\": \"Viscosity_Change\", \"formula\": \"log(abs(visc_cSt - visc_cSt_previous))\", \"reason\": \"A significant viscosity change can indicate lubricant degradation and increased bearing stress.\"},\n  {\"name\": \"Load_Ratio\", \"formula\": \"(P_kN / C_kN) * speed_rpm\", \"reason\": \"This ratio represents the operating load intensity, which is a key factor in bearing life.\"},\n  {\"name\": \"Speed_Squared\", \"formula\": \"speed_rpm ** 2\", \"reason\": \"Higher speeds generally lead to increased bearing stresses and potential failure.\"},\n  {\"name\": \"Hours_to_Failure\", \"formula\": \"hours_h / C_kN\", \"reason\": \"This represents the operating hours until the bearing reaches its dynamic load rating.\"},\n  {\"name\": \"Viscosity_Times_Speed\", \"formula\": \"visc_cSt * speed_rpm\", \"reason\": \"Combining viscosity and speed provides a measure of the lubricant's impact on bearing wear.\"},\n  {\"name\": \"Load_Change\", \"formula\": \"abs(P_kN - P_kN_previous)\", \"reason\": \"A change in dynamic load on the bearing can be a precursor to failure.\"},\n  {\"name\": \"Speed_Cst_Ratio\", \"formula\": \"speed_rpm / visc_cSt\", \"reason\": \"This ratio assesses the combined effect of speed and viscosity on load distribution.\"},\n  {\"name\": \"Bearing_Type_Factor\", \"formula\": (btype == 2) * (C_kN ** 0.5)\", \"reason\": \"Roller bearings typically have a different load carrying capacity than ball bearings, and this factor accounts for that difference.\"}\n]\n```",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 422,
+  "eval_count": 383,
+  "elapsed_s": 9.64,
+  "created_utc": "2026-11-26T12:36:23+00:00"
+}

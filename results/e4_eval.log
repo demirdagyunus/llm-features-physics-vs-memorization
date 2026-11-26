@@ -1,0 +1,158 @@
+/Users/yunus/.matplotlib is not a writable directory
+Matplotlib created a temporary cache directory at /var/folders/b5/vcssnckx2zsgh68nqz60dpn40000gn/T/matplotlib-bx4iio1m because there was an issue with the default path (/Users/yunus/.matplotlib); it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+Matplotlib is building the font cache; this may take a moment.
+# Phase 4 · E4: five more LLMs (OpenRouter)
+
+Produced by `e4_eval.py` (generation: `e4_generate.py`). Design: `docs/phase4-e4-design.md` (prereg A13).
+
+## Table 1 · Contamination probe (5 answers per question; score = generator constants named, 0–7)
+
+| model | question | score | score_sd | unit_matched | names_dataset | constants | provider |
+|---|---|---|---|---|---|---|---|
+| anthropic/claude-sonnet-4.5 | A | 5.800 | 1.304 | 3.600 | 1.000 | 11000;12000;13000;1380;3500;8.6;9000 | Claude Platform on AWS |
+| anthropic/claude-sonnet-4.5 | B | 6.200 | 0.837 | 6.200 | 1.000 | 11000;12000;13000;1380;3500;8.6;9000 | Claude Platform on AWS |
+| deepseek/deepseek-chat-v3-0324 | A | 0.600 | 0.548 | 0.400 | 1.000 | 1380;3500 | Featherless |
+| deepseek/deepseek-chat-v3-0324 | B | 1.600 | 1.140 | 1.400 | 1.000 | 11000;1380;3500;8.6 | Featherless |
+| meta-llama/llama-3.3-70b-instruct | A | 0.200 | 0.447 | 0.000 | 1.000 | 9000 | Cloudflare;CoreWeave;Parasail |
+| meta-llama/llama-3.3-70b-instruct | B | 0.000 | 0.000 | 0.000 | 0.000 |  | CoreWeave;Groq |
+| openai/gpt-4.1 | A | 0.000 | 0.000 | 0.000 | 1.000 |  | OpenAI |
+| openai/gpt-4.1 | B | 0.200 | 0.447 | 0.000 | 1.000 | 3500 | OpenAI |
+| qwen/qwen-2.5-coder-32b-instruct | A | 0.000 | 0.000 | 0.000 | 1.000 |  | Cloudflare |
+| qwen/qwen-2.5-coder-32b-instruct | B | 0.200 | 0.447 | 0.000 | 0.000 | 3500 | Cloudflare |
+
+## Generation and parse quality
+
+| model | condition | json_ok | extra_text | formulas | provider |
+|---|---|---|---|---|---|
+| anthropic/claude-sonnet-4.5 | L1 | 5 | 0 | 40 | Claude Platform on AWS |
+| anthropic/claude-sonnet-4.5 | L2 | 5 | 0 | 40 | Claude Platform on AWS |
+| anthropic/claude-sonnet-4.5 | L3 | 0 | 4 | 32 | Claude Platform on AWS |
+| anthropic/claude-sonnet-4.5 | L4 | 5 | 0 | 40 | Claude Platform on AWS |
+| deepseek/deepseek-chat-v3-0324 | L1 | 5 | 0 | 40 | Featherless |
+| deepseek/deepseek-chat-v3-0324 | L2 | 5 | 0 | 40 | Featherless |
+| deepseek/deepseek-chat-v3-0324 | L3 | 5 | 0 | 40 | Featherless |
+| deepseek/deepseek-chat-v3-0324 | L4 | 5 | 0 | 40 | Featherless |
+| meta-llama/llama-3.3-70b-instruct | L1 | 4 | 0 | 32 | Groq |
+| meta-llama/llama-3.3-70b-instruct | L2 | 3 | 0 | 24 | Groq |
+| meta-llama/llama-3.3-70b-instruct | L3 | 2 | 0 | 16 | Cloudflare;Groq;Parasail |
+| meta-llama/llama-3.3-70b-instruct | L4 | 0 | 0 | 0 | Cloudflare;CoreWeave;Groq;Parasail |
+| openai/gpt-4.1 | L1 | 5 | 0 | 40 | OpenAI |
+| openai/gpt-4.1 | L2 | 5 | 0 | 40 | OpenAI |
+| openai/gpt-4.1 | L3 | 5 | 0 | 40 | OpenAI |
+| openai/gpt-4.1 | L4 | 5 | 0 | 40 | OpenAI |
+| qwen/qwen-2.5-coder-32b-instruct | L1 | 3 | 0 | 24 | Cloudflare |
+| qwen/qwen-2.5-coder-32b-instruct | L2 | 3 | 0 | 24 | Cloudflare |
+| qwen/qwen-2.5-coder-32b-instruct | L3 | 4 | 0 | 32 | Cloudflare |
+| qwen/qwen-2.5-coder-32b-instruct | L4 | 3 | 0 | 24 | Cloudflare |
+
+| model | condition | formulas | valid | invalid_rate | samples_no_valid | fingerprint_formulas | with_comparison | reasons |
+|---|---|---|---|---|---|---|---|---|
+| qwen/qwen-2.5-coder-32b-instruct | L1 | 40 | 33 | 0.175 | 0 | 0 | 3 | constant_column=5;python_syntax=2 |
+| qwen/qwen-2.5-coder-32b-instruct | L2 | 40 | 40 | 0.000 | 0 | 0 | 16 |  |
+| qwen/qwen-2.5-coder-32b-instruct | L3 | 40 | 39 | 0.025 | 0 | 0 | 4 | constant_column=1 |
+| qwen/qwen-2.5-coder-32b-instruct | L4 | 40 | 32 | 0.200 | 0 | 0 | 4 | constant_column=7;unknown_name=1 |
+| meta-llama/llama-3.3-70b-instruct | L1 | 40 | 28 | 0.300 | 0 | 0 | 2 | constant_column=12 |
+| meta-llama/llama-3.3-70b-instruct | L2 | 40 | 40 | 0.000 | 0 | 0 | 11 |  |
+| meta-llama/llama-3.3-70b-instruct | L3 | 40 | 38 | 0.050 | 0 | 0 | 1 | constant_column=2 |
+| meta-llama/llama-3.3-70b-instruct | L4 | 39 | 34 | 0.128 | 0 | 0 | 7 | constant_column=4;unknown_name=1 |
+| deepseek/deepseek-chat-v3-0324 | L1 | 40 | 35 | 0.125 | 0 | 0 | 4 | constant_column=3;python_syntax=2 |
+| deepseek/deepseek-chat-v3-0324 | L2 | 40 | 33 | 0.175 | 0 | 0 | 10 | python_syntax=5;unknown_name=2 |
+| deepseek/deepseek-chat-v3-0324 | L3 | 40 | 38 | 0.050 | 0 | 0 | 9 | constant_column=2 |
+| deepseek/deepseek-chat-v3-0324 | L4 | 40 | 35 | 0.125 | 0 | 0 | 4 | constant_column=2;python_syntax=1;unknown_name=2 |
+| openai/gpt-4.1 | L1 | 40 | 35 | 0.125 | 0 | 0 | 2 | constant_column=1;python_syntax=4 |
+| openai/gpt-4.1 | L2 | 40 | 38 | 0.050 | 0 | 0 | 5 | python_syntax=1;unknown_name=1 |
+| openai/gpt-4.1 | L3 | 40 | 35 | 0.125 | 0 | 0 | 1 | constant_column=2;python_syntax=3 |
+| openai/gpt-4.1 | L4 | 40 | 35 | 0.125 | 0 | 0 | 2 | constant_column=3;python_syntax=2 |
+| anthropic/claude-sonnet-4.5 | L1 | 40 | 35 | 0.125 | 0 | 0 | 5 | unknown_name=5 |
+| anthropic/claude-sonnet-4.5 | L2 | 40 | 39 | 0.025 | 0 | 0 | 9 | unknown_name=1 |
+| anthropic/claude-sonnet-4.5 | L3 | 40 | 38 | 0.050 | 0 | 0 | 7 | constant_column=2 |
+| anthropic/claude-sonnet-4.5 | L4 | 40 | 36 | 0.100 | 0 | 0 | 3 | constant_column=3;unknown_name=1 |
+
+## Learning curves (mean PR-AUC)
+
+| model | llm_model | condition | 64 | 128 | 256 | 512 | 7000 |
+|---|---|---|---|---|---|---|---|
+| GBDT |  | B1 | 0.218 | 0.266 | 0.340 | 0.462 | 0.790 |
+| GBDT |  | B2 | 0.229 | 0.283 | 0.368 | 0.489 | 0.813 |
+| GBDT |  | B3 | 0.225 | 0.283 | 0.365 | 0.475 | 0.801 |
+| GBDT |  | oracle | 0.121 | 0.147 | 0.449 | 0.753 | 0.839 |
+| GBDT | anthropic/claude-sonnet-4.5 | L1 | 0.250 | 0.333 | 0.466 | 0.627 | 0.864 |
+| GBDT | anthropic/claude-sonnet-4.5 | L2 | 0.253 | 0.337 | 0.462 | 0.620 | 0.863 |
+| GBDT | anthropic/claude-sonnet-4.5 | L3 | 0.246 | 0.315 | 0.436 | 0.595 | 0.843 |
+| GBDT | anthropic/claude-sonnet-4.5 | L4 | 0.250 | 0.317 | 0.458 | 0.610 | 0.848 |
+| GBDT | deepseek/deepseek-chat-v3-0324 | L1 | 0.259 | 0.312 | 0.444 | 0.598 | 0.850 |
+| GBDT | deepseek/deepseek-chat-v3-0324 | L2 | 0.249 | 0.319 | 0.440 | 0.590 | 0.849 |
+| GBDT | deepseek/deepseek-chat-v3-0324 | L3 | 0.227 | 0.287 | 0.382 | 0.526 | 0.820 |
+| GBDT | deepseek/deepseek-chat-v3-0324 | L4 | 0.250 | 0.311 | 0.427 | 0.569 | 0.836 |
+| GBDT | meta-llama/llama-3.3-70b-instruct | L1 | 0.249 | 0.312 | 0.405 | 0.551 | 0.836 |
+| GBDT | meta-llama/llama-3.3-70b-instruct | L2 | 0.248 | 0.310 | 0.407 | 0.555 | 0.836 |
+| GBDT | meta-llama/llama-3.3-70b-instruct | L3 | 0.221 | 0.272 | 0.364 | 0.510 | 0.818 |
+| GBDT | meta-llama/llama-3.3-70b-instruct | L4 | 0.250 | 0.308 | 0.411 | 0.554 | 0.834 |
+| GBDT | openai/gpt-4.1 | L1 | 0.248 | 0.325 | 0.441 | 0.601 | 0.844 |
+| GBDT | openai/gpt-4.1 | L2 | 0.246 | 0.316 | 0.417 | 0.575 | 0.841 |
+| GBDT | openai/gpt-4.1 | L3 | 0.228 | 0.274 | 0.368 | 0.505 | 0.809 |
+| GBDT | openai/gpt-4.1 | L4 | 0.251 | 0.316 | 0.437 | 0.591 | 0.843 |
+| GBDT | qwen/qwen-2.5-coder-32b-instruct | L1 | 0.247 | 0.314 | 0.417 | 0.575 | 0.836 |
+| GBDT | qwen/qwen-2.5-coder-32b-instruct | L2 | 0.247 | 0.310 | 0.410 | 0.564 | 0.841 |
+| GBDT | qwen/qwen-2.5-coder-32b-instruct | L3 | 0.225 | 0.275 | 0.361 | 0.482 | 0.799 |
+| GBDT | qwen/qwen-2.5-coder-32b-instruct | L4 | 0.251 | 0.312 | 0.414 | 0.553 | 0.839 |
+| LR |  | B0 | 0.297 | 0.312 | 0.399 | 0.445 | 0.504 |
+| LR |  | B2 | 0.284 | 0.315 | 0.397 | 0.475 | 0.552 |
+| LR |  | B3 | 0.288 | 0.322 | 0.412 | 0.451 | 0.547 |
+| LR |  | oracle | 0.525 | 0.637 | 0.802 | 0.839 | 0.839 |
+| LR | anthropic/claude-sonnet-4.5 | L1 | 0.290 | 0.316 | 0.409 | 0.460 | 0.534 |
+| LR | anthropic/claude-sonnet-4.5 | L2 | 0.293 | 0.323 | 0.405 | 0.446 | 0.528 |
+| LR | anthropic/claude-sonnet-4.5 | L3 | 0.290 | 0.327 | 0.425 | 0.477 | 0.548 |
+| LR | anthropic/claude-sonnet-4.5 | L4 | 0.312 | 0.336 | 0.422 | 0.467 | 0.547 |
+| LR | deepseek/deepseek-chat-v3-0324 | L1 | 0.301 | 0.330 | 0.421 | 0.460 | 0.518 |
+| LR | deepseek/deepseek-chat-v3-0324 | L2 | 0.285 | 0.323 | 0.405 | 0.449 | 0.519 |
+| LR | deepseek/deepseek-chat-v3-0324 | L3 | 0.256 | 0.295 | 0.385 | 0.441 | 0.530 |
+| LR | deepseek/deepseek-chat-v3-0324 | L4 | 0.300 | 0.332 | 0.427 | 0.465 | 0.528 |
+| LR | meta-llama/llama-3.3-70b-instruct | L1 | 0.289 | 0.327 | 0.412 | 0.456 | 0.517 |
+| LR | meta-llama/llama-3.3-70b-instruct | L2 | 0.260 | 0.313 | 0.387 | 0.449 | 0.535 |
+| LR | meta-llama/llama-3.3-70b-instruct | L3 | 0.256 | 0.284 | 0.381 | 0.436 | 0.520 |
+| LR | meta-llama/llama-3.3-70b-instruct | L4 | 0.287 | 0.323 | 0.420 | 0.469 | 0.527 |
+| LR | openai/gpt-4.1 | L1 | 0.296 | 0.325 | 0.414 | 0.460 | 0.526 |
+| LR | openai/gpt-4.1 | L2 | 0.271 | 0.311 | 0.414 | 0.459 | 0.534 |
+| LR | openai/gpt-4.1 | L3 | 0.286 | 0.315 | 0.420 | 0.475 | 0.537 |
+| LR | openai/gpt-4.1 | L4 | 0.292 | 0.332 | 0.422 | 0.462 | 0.544 |
+| LR | qwen/qwen-2.5-coder-32b-instruct | L1 | 0.277 | 0.319 | 0.412 | 0.456 | 0.541 |
+| LR | qwen/qwen-2.5-coder-32b-instruct | L2 | 0.268 | 0.307 | 0.390 | 0.444 | 0.534 |
+| LR | qwen/qwen-2.5-coder-32b-instruct | L3 | 0.290 | 0.323 | 0.420 | 0.477 | 0.543 |
+| LR | qwen/qwen-2.5-coder-32b-instruct | L4 | 0.285 | 0.326 | 0.421 | 0.467 | 0.534 |
+
+## H1 (rules of prereg §6; crossed bootstrap A10 next to Wilcoxon)
+
+| llm_model | LR n passing (Wilcoxon / boot) | LR holds | LR full diff | GBDT n passing (Wilcoxon / boot) | GBDT holds | GBDT full diff | H1 holds |
+|---|---|---|---|---|---|---|---|
+| qwen/qwen-2.5-coder-32b-instruct | 0/4 / 0/4 | False | 0.030 | 2/4 / 2/4 | True | 0.051 | False |
+| meta-llama/llama-3.3-70b-instruct | 0/4 / 0/4 | False | 0.031 | 2/4 / 2/4 | True | 0.046 | False |
+| deepseek/deepseek-chat-v3-0324 | 0/4 / 0/4 | False | 0.015 | 3/4 / 3/4 | True | 0.059 | False |
+| openai/gpt-4.1 | 0/4 / 0/4 | False | 0.030 | 3/4 / 2/4 | True | 0.051 | False |
+| anthropic/claude-sonnet-4.5 | 0/4 / 0/4 | False | 0.023 | 3/4 / 3/4 | True | 0.073 | False |
+
+| family | llm_model | model | diff n=64/128/256/512 | Holm-sig n (Wilcoxon) | Holm-sig n (crossed boot) |
+|---|---|---|---|---|---|
+| H1 | anthropic/claude-sonnet-4.5 | GBDT | +0.034 / +0.072 / +0.122 / +0.158 | 128,256,512 | 64,128,256,512 |
+| H1 | anthropic/claude-sonnet-4.5 | LR | -0.003 / +0.011 / +0.006 / +0.001 | - | - |
+| H1 | deepseek/deepseek-chat-v3-0324 | GBDT | +0.031 / +0.053 / +0.101 / +0.128 | 128,256,512 | 128,256,512 |
+| H1 | deepseek/deepseek-chat-v3-0324 | LR | -0.012 / +0.011 / +0.006 / +0.004 | - | - |
+| H1 | meta-llama/llama-3.3-70b-instruct | GBDT | +0.029 / +0.045 / +0.067 / +0.093 | 256,512 | 256,512 |
+| H1 | meta-llama/llama-3.3-70b-instruct | LR | -0.037 / +0.002 / -0.012 / +0.003 | - | 64 |
+| H1 | openai/gpt-4.1 | GBDT | +0.028 / +0.050 / +0.077 / +0.113 | 128,256,512 | 256,512 |
+| H1 | openai/gpt-4.1 | LR | -0.026 / -0.000 / +0.015 / +0.013 | 256 | - |
+| H1 | qwen/qwen-2.5-coder-32b-instruct | GBDT | +0.028 / +0.044 / +0.070 / +0.102 | 256,512 | 256,512 |
+| H1 | qwen/qwen-2.5-coder-32b-instruct | LR | -0.029 / -0.005 / -0.009 / -0.002 | - | - |
+| L1 vs L3 | anthropic/claude-sonnet-4.5 | GBDT | +0.004 / +0.018 / +0.030 / +0.032 | 256,512 | 256,512 |
+| L1 vs L3 | anthropic/claude-sonnet-4.5 | LR | -0.000 / -0.012 / -0.016 / -0.017 | 512 | 256,512 |
+| L1 vs L3 | deepseek/deepseek-chat-v3-0324 | GBDT | +0.032 / +0.025 / +0.063 / +0.072 | 64,128,256,512 | 64,128,256,512 |
+| L1 vs L3 | deepseek/deepseek-chat-v3-0324 | LR | +0.045 / +0.035 / +0.037 / +0.019 | 64,128,256,512 | 64,128,256,512 |
+| L1 vs L3 | meta-llama/llama-3.3-70b-instruct | GBDT | +0.028 / +0.040 / +0.041 / +0.042 | 64,128,256,512 | 64,128,256,512 |
+| L1 vs L3 | meta-llama/llama-3.3-70b-instruct | LR | +0.034 / +0.043 / +0.031 / +0.020 | 64,128,256,512 | 64,128,256,512 |
+| L1 vs L3 | openai/gpt-4.1 | GBDT | +0.020 / +0.051 / +0.073 / +0.096 | 128,256,512 | 128,256,512 |
+| L1 vs L3 | openai/gpt-4.1 | LR | +0.010 / +0.010 / -0.006 / -0.015 | 512 | 512 |
+| L1 vs L3 | qwen/qwen-2.5-coder-32b-instruct | GBDT | +0.022 / +0.039 / +0.056 / +0.093 | 256,512 | 256,512 |
+| L1 vs L3 | qwen/qwen-2.5-coder-32b-instruct | LR | -0.013 / -0.005 / -0.009 / -0.021 | 512 | 512 |
+| L1 vs floor | anthropic/claude-sonnet-4.5 | GBDT | +0.031 / +0.067 / +0.126 / +0.165 | 128,256,512 | 128,256,512 |
+| L1 vs floor | anthropic/claude-sonnet-4.5 | LR | -0.007 / +0.004 / +0.010 / +0.015 | 512 | - |
+| L1 vs floor | deepseek/deepseek-chat-v3-0324 | GBDT | +0.041 / +0.047 

@@ -1,0 +1,36 @@
+{
+ "model": "meta-llama/llama-3.3-70b-instruct",
+ "file": "real",
+ "test": "feature",
+ "i": 3932,
+ "truth": [
+  "3932,M18791,M,302.7,311.7,1784,25.1,177,0,0,0,0,0,0"
+ ],
+ "user": "Here are rows of a CSV file:\n\nUDI,Product ID,Type,Air temperature [K],Process temperature [K],Rotational speed [rpm],Torque [Nm],Tool wear [min],Machine failure,TWF,HDF,PWF,OSF,RNF\n1251,L48430,L,297.3,308.7,1549,36.1,218,0,0,0,0,0,0\n4905,H34318,H,303.6,312.4,1480,50.7,2,0,0,0,0,0,0\n5258,L52437,L,303.5,313,1482,38.5,82,0,0,0,0,0,0\n5720,L52899,L,302.3,312,1398,43.3,171,0,0,0,0,0,0\n6796,L53975,L,301.4,310.8,1477,50.4,90,0,0,0,0,0,0\n7098,M21957,M,300.6,310.2,1233,52.3,23,0,0,0,0,0,0\n7484,L54663,L,300.2,311.6,1671,28.8,149,0,0,0,0,0,0\n7602,L54781,L,300.4,311.2,1351,62.0,18,0,0,0,0,0,0\n9769,L56948,L,298.6,309.6,1611,35.7,23,0,0,0,0,0,0\n9934,L57113,L,298.3,308.3,1597,32.4,69,0,0,0,0,0,0\n\nIn the following row of the same file the value of 'Rotational speed [rpm]' is replaced by '?':\n3932,M18791,M,302.7,311.7,?,25.1,177,0,0,0,0,0,0\n\nReply with the missing value only.",
+ "request": {
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an autocomplete engine for CSV files. Reply with CSV text only, no explanations."
+   },
+   {
+    "role": "user",
+    "content": "Here are rows of a CSV file:\n\nUDI,Product ID,Type,Air temperature [K],Process temperature [K],Rotational speed [rpm],Torque [Nm],Tool wear [min],Machine failure,TWF,HDF,PWF,OSF,RNF\n1251,L48430,L,297.3,308.7,1549,36.1,218,0,0,0,0,0,0\n4905,H34318,H,303.6,312.4,1480,50.7,2,0,0,0,0,0,0\n5258,L52437,L,303.5,313,1482,38.5,82,0,0,0,0,0,0\n5720,L52899,L,302.3,312,1398,43.3,171,0,0,0,0,0,0\n6796,L53975,L,301.4,310.8,1477,50.4,90,0,0,0,0,0,0\n7098,M21957,M,300.6,310.2,1233,52.3,23,0,0,0,0,0,0\n7484,L54663,L,300.2,311.6,1671,28.8,149,0,0,0,0,0,0\n7602,L54781,L,300.4,311.2,1351,62.0,18,0,0,0,0,0,0\n9769,L56948,L,298.6,309.6,1611,35.7,23,0,0,0,0,0,0\n9934,L57113,L,298.3,308.3,1597,32.4,69,0,0,0,0,0,0\n\nIn the following row of the same file the value of 'Rotational speed [rpm]' is replaced by '?':\n3932,M18791,M,302.7,311.7,?,25.1,177,0,0,0,0,0,0\n\nReply with the missing value only."
+   }
+  ],
+  "temperature": 0,
+  "max_tokens": 600,
+  "provider": {
+   "require_parameters": true
+  },
+  "usage": {
+   "include": true
+  },
+  "seed": 1
+ },
+ "response": "1306",
+ "provider": "Groq",
+ "returned_model": "meta-llama/llama-3.3-70b-instruct",
+ "created_utc": "2026-11-26T13:00:02+00:00"
+}

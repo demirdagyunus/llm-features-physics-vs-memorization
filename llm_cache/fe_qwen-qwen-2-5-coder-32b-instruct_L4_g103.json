@@ -1,0 +1,58 @@
+{
+  "condition": "L4",
+  "gen_seed": 103,
+  "prompt_sha256": "0e2ee4d452269e5586ae83f58021daf2053b8e18e68c2f77aafed0d36e1ff527",
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "request": {
+    "model": "qwen/qwen-2.5-coder-32b-instruct",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced climate-control engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the records of a greenhouse climate-control system, whether the system will fail in the next cycle. Very little labelled data is available.\n\nColumns:\n  type_ord        greenhouse class (1, 2, 3)\n  air_temp_K      outside air temperature [K]\n  process_temp_K  greenhouse interior temperature [K]\n  rpm             ventilation fan speed [rev/min]\n  torque_Nm       fan motor torque [Nm]\n  tool_wear_min   age of the air filter [min]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal cycles.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 103
+  },
+  "response": "[\n    {\"name\": \"temp_diff\", \"formula\": \"process_temp_K - air_temp_K\", \"reason\": \"Difference in temperature can indicate poor insulation or malfunctioning heating.\"},\n    {\"name\": \"power_ratio\", \"formula\": \"torque_Nm / rpm\", \"reason\": \"Ratio of torque to RPM indicates efficiency and potential mechanical issues.\"},\n    {\"name\": \"filter_age_threshold\", \"formula\": \"(tool_wear_min > 10000)\", \"reason\": \"High filter age may lead to inefficient air flow and increased failure risk.\"},\n    {\"name\": \"rpm_over_limit\", \"formula\": \"(rpm > 2500)\", \"reason\": \"Exceeding RPM limits can cause motor overheating and failure.\"},\n    {\"name\": \"torque_over_limit\", \"formula\": \"(torque_Nm > 200)\", \"reason\": \"Excessive torque indicates potential mechanical stress on the system.\"},\n    {\"name\": \"temperature_stress\", \"formula\": \"Abs(process_temp_K - 300)\", \"reason\": \"Deviation from optimal temperature (300K) can stress the greenhouse environment.\"},\n    {\"name\": \"heat_load\", \"formula\": \"log(Abs(process_temp_K - air_temp_K))\", \"reason\": \"Logarithmic heat load difference helps in identifying significant temperature changes that might indicate failure.\"},\n    {\"name\": \"fan_efficiency\", \"formula\": \"rpm / (torque_Nm + 1)\", \"reason\": \"Fan efficiency metric to identify underperforming fans that might fail soon.\"}\n]",
+  "finish_reason": "stop",
+  "returned_model": "qwen/qwen-2.5-coder-32b-instruct",
+  "provider": "Cloudflare",
+  "usage": {
+    "prompt_tokens": 380,
+    "completion_tokens": 326,
+    "total_tokens": 706,
+    "cost": 0.0005768,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0005768,
+      "upstream_inference_prompt_cost": 0.0002508,
+      "upstream_inference_completions_cost": 0.000326
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795692670-M1gxNzBShdfYuivW8j7p",
+  "elapsed_s": 10.29,
+  "created_utc": "2026-11-26T11:31:20+00:00"
+}

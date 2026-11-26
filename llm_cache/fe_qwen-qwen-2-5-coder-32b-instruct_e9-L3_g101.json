@@ -1,0 +1,58 @@
+{
+  "condition": "e9-L3",
+  "gen_seed": 101,
+  "prompt_sha256": "d6987395de5b4eb1e54a50cfc71a7bb5e61706fecb4258f639e1e5172c5696b7",
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "request": {
+    "model": "qwen/qwen-2.5-coder-32b-instruct",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a data scientist."
+      },
+      {
+        "role": "user",
+        "content": "Binary classification problem. Columns: x1, x2, x3, x4, x5, x6, x7, x8. Target: y (0/1). Very little labelled data is available.\n\n10 rows from the training data:\n          x1          x2          x3          x4          x5          x6          x7          x8           y\n      643.89     1597.72     1424.50      551.78     2388.19     9162.31       48.09      520.77           1\n      642.95     1586.11     1409.39      553.36     2388.15     9051.41       47.91      521.02           0\n      643.97     1599.82     1432.46      551.51     2388.14     9172.75       48.06      520.22           1\n      643.00     1588.58     1406.92      553.91     2388.06     9066.43       47.29      522.20           0\n      642.47     1603.53     1421.98      552.18     2388.20     9055.78       47.76      520.34           0\n      643.73     1602.28     1430.87      552.20     2388.18     9162.15       48.14      520.54           1\n      643.03     1593.30     1411.09      552.88     2388.13     9086.58       47.64      521.21           0\n      643.63     1594.21     1422.89      551.84     2388.24     9101.42       48.12      519.91           1\n      643.82     1607.15     1427.47      552.50     2388.13     9159.54       47.90      520.48           1\n      642.85     1588.81     1405.82      552.79     2388.10     9064.70       47.63      521.19           0\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate y = 1 from y = 0.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 101
+  },
+  "response": "[\n    {\"name\": \"ratio_x1_x2\", \"formula\": \"x1 / x2\", \"reason\": \"Ratio between x1 and x2 may highlight differences in their relative scales.\"},\n    {\"name\": \"diff_x3_x4\", \"formula\": \"x3 - x4\", \"reason\": \"Difference between x3 and x4 could capture important variations.\"},\n    {\"name\": \"log_x5\", \"formula\": \"log(x5)\", \"reason\": \"Logarithm of x5 can normalize its distribution if it's skewed.\"},\n    {\"name\": \"sqrt_x6\", \"formula\": \"sqrt(x6)\", \"reason\": \"Square root of x6 might reduce its scale and emphasize smaller differences.\"},\n    {\"name\": \"interaction_x1_x8\", \"formula\": \"x1 * x8\", \"reason\": \"Interaction term between x1 and x8 could reveal combined effects on the target.\"},\n    {\"name\": \"threshold_x7\", \"formula\": \"(x7 > 48) *1\",reason: \"Threshold feature for x7 to capture whether it exceeds a certain value.\"},\n    {\"name\": \"max_x2_x4\", \"formula\": \"Max(x2, x4)\", \"reason\": \"Maximum value between x2 and x4 could highlight the larger of the two.\"},\n    {\"name\": \"min_x5_x6\", \"formula\": \"Min(x5, x6)\", \"reason\": \"Minimum value between x5 and x6 could capture the smaller of the two.\"}\n]",
+  "finish_reason": "stop",
+  "returned_model": "qwen/qwen-2.5-coder-32b-instruct",
+  "provider": "Cloudflare",
+  "usage": {
+    "prompt_tokens": 1061,
+    "completion_tokens": 319,
+    "total_tokens": 1380,
+    "cost": 0.00101926,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00101926,
+      "upstream_inference_prompt_cost": 0.00070026,
+      "upstream_inference_completions_cost": 0.000319
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795705951-KVcbLH6BdUfdqxFFbXO7",
+  "elapsed_s": 10.53,
+  "created_utc": "2026-11-26T15:12:41+00:00"
+}

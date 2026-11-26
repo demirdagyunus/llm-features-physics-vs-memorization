@@ -1,0 +1,58 @@
+{
+  "condition": "e5-archard-L1",
+  "gen_seed": 103,
+  "prompt_sha256": "3accfe5e1d04dcf0b67e3fedacd6ca08c319e0a249f8149974d286405c131815",
+  "model": "openai/gpt-4.1",
+  "request": {
+    "model": "openai/gpt-4.1",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced tribology and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the records of a plain-bearing (bushing) test rig, whether the bushing will fail at the next inspection. Very little labelled data is available.\n\nColumns:\n  grade           bushing material grade (1 = soft bronze, 2 = hard bronze, 3 = hardened steel)\n  load_N          normal contact load on the bushing [N]\n  speed_m_s       sliding speed at the contact [m/s]\n  runtime_h       operating time since the bushing was installed [h]\n  oil_temp_C      lubricant temperature [degC]\n  humidity_pct    ambient relative humidity [%]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal inspections.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 103
+  },
+  "response": "[\n  {\"name\": \"pv_factor\", \"formula\": \"load_N * speed_m_s\", \"reason\": \"Combined pressure-velocity load (PV factor) is a well-known failure driver for bushings.\"},\n  {\"name\": \"runtime_temp_product\", \"formula\": \"runtime_h * oil_temp_C\", \"reason\": \"Cumulative thermal exposure accelerates wear and lubricant degradation.\"},\n  {\"name\": \"stressed_runtime\", \"formula\": \"runtime_h * load_N\", \"reason\": \"Integrating load over runtime reflects the total mechanical stress experienced.\"},\n  {\"name\": \"lubrication_risk\", \"formula\": \"load_N / Max(1, oil_temp_C)\", \"reason\": \"Higher loads and lower oil temperatures can indicate poor lubrication film formation.\"},\n  {\"name\": \"humidity_temp_index\", \"formula\": \"humidity_pct * oil_temp_C\", \"reason\": \"High humidity and high temperature can increase corrosion and oil degradation risk.\"},\n  {\"name\": \"speed_to_load_ratio\", \"formula\": \"speed_m_s / Max(1, load_N)\", \"reason\": \"Low speed at high load promotes boundary/mixed lubrication regime, increasing failure risk.\"},\n  {\"name\": \"grade_is_steel\", \"formula\": \"(grade > 2)\", \"reason\": \"Steel bushings tend to fail differently from bronze; this binary feature separates them.\"},\n  {\"name\": \"critical_condition\", \"formula\": \"(oil_temp_C > 80) * (load_N > 1000)\", \"reason\": \"Very high temperature and load together often indicate imminent failure conditions.\"}\n]",
+  "finish_reason": "stop",
+  "returned_model": "openai/gpt-4.1",
+  "provider": "OpenAI",
+  "usage": {
+    "prompt_tokens": 401,
+    "completion_tokens": 331,
+    "total_tokens": 732,
+    "cost": 0.00345,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00345,
+      "upstream_inference_prompt_cost": 0.000802,
+      "upstream_inference_completions_cost": 0.002648
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795695760-8LhMGRRMKksr7Qsd1ZuU",
+  "elapsed_s": 2.92,
+  "created_utc": "2026-11-26T12:22:43+00:00"
+}

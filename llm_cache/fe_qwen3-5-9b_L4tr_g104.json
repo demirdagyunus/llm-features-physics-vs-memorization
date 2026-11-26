@@ -1,0 +1,44 @@
+{
+  "model": "qwen3.5:9b",
+  "model_digest": "6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7",
+  "parameter_size": "9.7B",
+  "quantization": "Q4_K_M",
+  "condition": "L4tr",
+  "gen_seed": 104,
+  "prompt_sha256": "74499310c2c368a9f805d66d220bbd2766601d900080cf684c93b5e9fd9069f0",
+  "options": {
+    "temperature": 0.7,
+    "seed": 104,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "qwen3.5:9b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Deneyimli bir iklimlendirme mühendisi ve veri bilimcisisin."
+      },
+      {
+        "role": "user",
+        "content": "Bir sera iklimlendirme sisteminin kayıtlarından, sistemin bir sonraki döngüde arızalanıp arızalanmayacağını tahmin eden bir model kuruyoruz. Etiketli veri çok az.\n\nSütunlar:\n  type_ord        sera sınıfı (1, 2, 3)\n  air_temp_K      dış hava sıcaklığı [K]\n  process_temp_K  sera içi sıcaklık [K]\n  rpm             havalandırma fanı devri [dev/dk]\n  torque_Nm       fan motoru torku [Nm]\n  tool_wear_min   hava filtresinin yaşı [dk]\n\nGörev: Bu sütunlardan türetilen, arızaları normal döngülerden ayırmaya yardım edecek EN FAZLA 8 yeni özellik öner.\n\nKurallar:\n- Yalnızca şu işlemleri kullan: + - * / ( ) log Abs sqrt Min Max, < ve > karşılaştırmaları ve **2 ya da **3 biçiminde yazılmış üsler\n- Yalnızca yukarıdaki sütun adlarını ve sayıları kullan\n- Her formül bir seferde tek bir satır için, o satırdaki değerlerden hesaplanır. Bir sütunun tamamına ait istatistik kullanma (ortalama ya da toplam yok, tek bir sütunun Min'i ya da Max'ı yok); Min ve Max iki ya da daha fazla değeri karşılaştırmalı, ör. Max(a, b)\n- (a > b) gibi bir karşılaştırma doğruysa 1, yanlışsa 0 verir; koşulları çarparak birleştir, ör. (a > 5) * (b < 3). if/else, and, or, ==, & ya da ?: yazma\n- Karekök için sqrt(...) kullan; **0.5 gibi başka üsler yazma\n- Yanıtın YALNIZCA bir JSON dizisi olsun, başka metin yazma:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"tek cümle\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 104,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "[{\"name\": \"thermodynamic_load_ratio\", \"formula\": \"(process_temp_K - air_temp_K) / (rpm ** 2)\", \"reason\": \"Sera içi ve dış sıcaklık farkının havalandırma kapasitesinin karesine oranını hesaplayarak termal yükün mekanik kapasiteye baskısını ölçer.\"}, {\"name\": \"turbulence_indicator\", \"formula\": \"(torque_Nm / rpm) - (process_temp_K - air_temp_K)\", \"reason\": \"Fan verimliliğini gösteren spesifik tork değerini sıcaklık farkıyla karşılaştırarak motorun aşırı yüklenip olmadığını tespit eder.\"}, {\"name\": \"filter_degradation_factor\", \"formula\": \"tool_wear_min * (air_temp_K / process_temp_K)\", \"reason\": \"Filtre yaşı ile sıcaklık oranının çarpımını alarak yüksek sıcaklıklarda filtrenin daha hızlı yıpranma riskini vurgular.\"}, {\"name\": \"thermal_stress_gradient\", \"formula\": \"(process_temp_K - air_temp_K) * (rpm / torque_Nm)\", \"reason\": \"Sıcaklık farkını fanın verimliliğine göre ölçekleyerek sistemin termal stres altındaki durumunu nicelendirir.\"}, {\"name\": \"cooling_efficiency_drop\", \"formula\": \"(air_temp_K > process_temp_K) * ((process_temp_K - air_temp_K) / tool_wear_min)\", \"reason\": \"Dış hava sıcaklığının sera içi sıcaklıktan yüksek olduğu durumlarda filtre yaşıyla bölünmüş bir verimsizlik metriği üretir.\"}, {\"name\": \"motor_strain_ratio\", \"formula\": \"(torque_Nm ** 2) / (rpm * process_temp_K)\", \"reason\": \"Motor torkunun karesini devir ve sıcaklığa böyerek motorun aşırı ısınma veya aşırı yüklenme eğilimini gösteren bir stres göstergesi oluşturur.\"}, {\"name\": \"extreme_heat_stress\", \"formula\": \"(process_temp_K > 300) * ((process_temp_K - air_temp_K) / tool_wear_min)\", \"reason\": \"Sera içi sıcaklığın 27°C (300K) üstü olduğu durumları tespit edip bu stresin filtre yaşıyla normalize edilmiş halini hesaplar.\"}, {\"name\": \"fan_overload_risk\", \"formula\": \"(torque_Nm / rpm ** 3) * (process_temp_K - air_temp_K)\", \"reason\": \"Fanın devri küpü ile bölünmüş tork değerini sıcaklık farkıyla çarparak fan sisteminin aşırı yüklenme riskine duyarlılığını ölçer.\"}]",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 497,
+  "eval_count": 588,
+  "elapsed_s": 31.42,
+  "created_utc": "2026-11-26T13:31:13+00:00"
+}

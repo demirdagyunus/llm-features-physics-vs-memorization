@@ -1,0 +1,57 @@
+{
+  "condition": "e5-bearing-L1",
+  "gen_seed": 105,
+  "prompt_sha256": "61d32bd3e7afb4cdd342ddd8f33515aa359e9c012f400b14eef9b1d08bad04bf",
+  "model": "anthropic/claude-sonnet-4.5",
+  "request": {
+    "model": "anthropic/claude-sonnet-4.5",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced rotating-equipment reliability engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the records of centrifugal pumps, whether the pump's rolling bearing will fail before the next service. Very little labelled data is available.\n\nColumns:\n  btype           bearing type (1 = ball bearing, 2 = roller bearing)\n  C_kN            basic dynamic load rating of the bearing [kN]\n  P_kN            equivalent dynamic load on the bearing [kN]\n  speed_rpm       shaft speed [rev/min]\n  hours_h         operating hours since the bearing was installed [h]\n  visc_cSt        lubricant viscosity at operating temperature [cSt]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal service intervals.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    }
+  },
+  "response": "```json\n[\n  {\n    \"name\": \"bearing_life_L10_kh\",\n    \"formula\": \"(C_kN / P_kN)**3 * 16667 / speed_rpm\",\n    \"reason\": \"ISO 281 L10 bearing life in thousands of hours, the fundamental reliability metric for rolling bearings under load.\"\n  },\n  {\n    \"name\": \"life_fraction_consumed\",\n    \"formula\": \"hours_h / ((C_kN / P_kN)**3 * 16667 / speed_rpm)\",\n    \"reason\": \"Ratio of actual operating hours to predicted L10 life, indicating proximity to statistical failure threshold.\"\n  },\n  {\n    \"name\": \"load_ratio\",\n    \"formula\": \"P_kN / C_kN\",\n    \"reason\": \"Normalized bearing load intensity, higher values accelerate fatigue damage exponentially.\"\n  },\n  {\n    \"name\": \"PV_factor\",\n    \"formula\": \"P_kN * speed_rpm\",\n    \"reason\": \"Combined pressure-velocity factor indicating thermal and mechanical stress intensity on bearing surfaces.\"\n  },\n  {\n    \"name\": \"lubrication_lambda\",\n    \"formula\": \"visc_cSt / (P_kN * sqrt(speed_rpm))\",\n    \"reason\": \"Approximation of lubricant film parameter; low values indicate boundary lubrication and increased wear risk.\"\n  },\n  {\n    \"name\": \"high_load_speed_flag\",\n    \"formula\": \"(P_kN / C_kN > 0.15) * (speed_rpm > 3000)\",\n    \"reason\": \"Binary indicator for severe combined loading and speed conditions that dramatically reduce bearing life.\"\n  },\n  {\n    \"name\": \"cumulative_stress_cycles_M\",\n    \"formula\": \"hours_h * speed_rpm * 60 / 1000000\",\n    \"reason\": \"Total bearing revolutions in millions, representing accumulated fatigue cycles independent of load.\"\n  },\n  {\n    \"name\": \"inadequate_lubrication_flag\",\n    \"formula\": \"(visc_cSt < 10) * (speed_rpm > 1500) + (visc_cSt > 200) * (speed_rpm < 500)\",\n    \"reason\": \"Flags conditions where viscosity is too low for high speeds or too high for low speeds, both causing lubrication failure.\"\n  }\n]\n```",
+  "finish_reason": "stop",
+  "returned_model": "anthropic/claude-sonnet-4.5",
+  "provider": "Claude Platform on AWS",
+  "usage": {
+    "prompt_tokens": 441,
+    "completion_tokens": 586,
+    "total_tokens": 1027,
+    "cost": 0.010113,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.010113,
+      "upstream_inference_prompt_cost": 0.001323,
+      "upstream_inference_completions_cost": 0.00879
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795696278-WqYUSvkUhwjTWdHdUwwY",
+  "elapsed_s": 11.2,
+  "created_utc": "2026-11-26T12:31:29+00:00"
+}

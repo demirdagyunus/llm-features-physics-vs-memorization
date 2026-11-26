@@ -1,0 +1,44 @@
+{
+  "model": "qwen3.5:9b",
+  "model_digest": "6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7",
+  "parameter_size": "9.7B",
+  "quantization": "Q4_K_M",
+  "condition": "L1",
+  "gen_seed": 103,
+  "prompt_sha256": "61f28dfc1de1e435444ca688100ee9dbe3e26c206b641f85b38b18082a9addeb",
+  "options": {
+    "temperature": 0.7,
+    "seed": 103,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "qwen3.5:9b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced manufacturing and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the process records of a CNC milling machine, whether the machine will fail in the next operation. Very little labelled data is available.\n\nColumns:\n  type_ord        product quality variant (1 = low, 2 = medium, 3 = high)\n  air_temp_K      ambient air temperature [K]\n  process_temp_K  process temperature [K]\n  rpm             spindle rotational speed [rev/min]\n  torque_Nm       spindle torque [Nm]\n  tool_wear_min   total usage time of the cutting tool [min]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal operations.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 103,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "[\n  {\n    \"name\": \"tool_wear_hours\",\n    \"formula\": \"tool_wear_min / 60.0\",\n    \"reason\": \"Converts tool wear to hours to better reflect the long-term degradation trend relative to operational cycles.\"\n  },\n  {\n    \"name\": \"thermal_load_index\",\n    \"formula\": \"(process_temp_K - air_temp_K) ** 2\",\n    \"reason\": \"Amplifies the squared difference between process and ambient temperature to highlight extreme thermal stress conditions that often precede failure.\"\n  },\n  {\n    \"name\": \"specific_power_demand\",\n    \"formula\": \"torque_Nm * rpm / 9549.3\",\n    \"reason\": \"Calculates the approximate power output in kilowatts to identify operations where the machine is under excessive mechanical load.\"\n  },\n  {\n    \"name\": \"cooling_efficiency_gap\",\n    \"formula\": \"(process_temp_K - air_temp_K) / (air_temp_K + 273.15)\",\n    \"reason\": \"Normalizes the temperature rise relative to absolute ambient temperature to detect inefficient cooling scenarios independent of seasonality.\"\n  },\n  {\n    \"name\": \"high_wear_high_load_flag\",\n    \"formula\": \"(tool_wear_min > 1000.0) * (torque_Nm > 80.0)\",\n    \"reason\": \"Identifies the critical high-risk scenario where an aged tool is simultaneously subjected to high mechanical torque.\"\n  },\n  {\n    \"name\": \"rpm_torque_product\",\n    \"formula\": \"rpm * torque_Nm\",\n    \"reason\": \"Creates a composite metric representing the combined effect of speed and load, which often correlates directly with heat generation and tool fatigue rate.\"\n  },\n  {\n    \"name\": \"process_stability_ratio\",\n    \"formula\": \"Abs(process_temp_K - air_temp_K) / (rpm + 1.0)\",\n    \"reason\": \"Measures the thermal instability per unit of spindle speed to detect anomalies where temperature fluctuations are disproportionate to the operating speed.\"\n  },\n  {\n    \"name\": \"low_temp_high_rpm_alert\",\n    \"formula\": \"(air_temp_K < 273.15) * (rpm > 6000.0)\",\n    \"reason\": \"Flags potentially dangerous conditions where high spindle speeds are attempted in freezing ambient temperatures, risking thermal shock or lubrication failure.\"\n  }\n]",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 404,
+  "eval_count": 547,
+  "elapsed_s": 23.76,
+  "created_utc": "2026-11-25T14:46:13+00:00"
+}

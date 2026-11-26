@@ -1,0 +1,36 @@
+{
+ "model": "openai/gpt-4.1",
+ "file": "real",
+ "test": "feature",
+ "i": 2604,
+ "truth": [
+  "2604,M17463,M,299.3,309.2,1334,46.3,31,0,0,0,0,0,0"
+ ],
+ "user": "Here are rows of a CSV file:\n\nUDI,Product ID,Type,Air temperature [K],Process temperature [K],Rotational speed [rpm],Torque [Nm],Tool wear [min],Machine failure,TWF,HDF,PWF,OSF,RNF\n147,H29560,H,298.5,308.4,1612,36.1,174,0,0,0,0,0,0\n547,L47726,L,297.5,309.4,1809,24.3,110,0,0,0,0,0,0\n943,M15802,M,295.7,306.3,1462,44.3,37,0,0,0,0,0,0\n1137,L48316,L,296.9,307.8,1557,38.1,135,0,0,0,0,0,0\n1258,L48437,L,297.5,308.9,1466,43.0,15,0,0,0,0,0,0\n1399,L48578,L,299.1,310.3,1472,46.6,157,0,0,0,0,0,0\n2620,L49799,L,299.4,309.2,1569,40.8,73,0,0,0,0,0,0\n3771,L50950,L,302.3,311,1609,31.0,190,0,0,0,0,0,0\n7200,L54379,L,300.0,309.9,1507,41.4,74,0,0,0,0,0,0\n8921,L56100,L,297.1,308.3,1496,45.8,190,0,0,0,0,0,0\n\nIn the following row of the same file the value of 'Rotational speed [rpm]' is replaced by '?':\n2604,M17463,M,299.3,309.2,?,46.3,31,0,0,0,0,0,0\n\nReply with the missing value only.",
+ "request": {
+  "model": "openai/gpt-4.1",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an autocomplete engine for CSV files. Reply with CSV text only, no explanations."
+   },
+   {
+    "role": "user",
+    "content": "Here are rows of a CSV file:\n\nUDI,Product ID,Type,Air temperature [K],Process temperature [K],Rotational speed [rpm],Torque [Nm],Tool wear [min],Machine failure,TWF,HDF,PWF,OSF,RNF\n147,H29560,H,298.5,308.4,1612,36.1,174,0,0,0,0,0,0\n547,L47726,L,297.5,309.4,1809,24.3,110,0,0,0,0,0,0\n943,M15802,M,295.7,306.3,1462,44.3,37,0,0,0,0,0,0\n1137,L48316,L,296.9,307.8,1557,38.1,135,0,0,0,0,0,0\n1258,L48437,L,297.5,308.9,1466,43.0,15,0,0,0,0,0,0\n1399,L48578,L,299.1,310.3,1472,46.6,157,0,0,0,0,0,0\n2620,L49799,L,299.4,309.2,1569,40.8,73,0,0,0,0,0,0\n3771,L50950,L,302.3,311,1609,31.0,190,0,0,0,0,0,0\n7200,L54379,L,300.0,309.9,1507,41.4,74,0,0,0,0,0,0\n8921,L56100,L,297.1,308.3,1496,45.8,190,0,0,0,0,0,0\n\nIn the following row of the same file the value of 'Rotational speed [rpm]' is replaced by '?':\n2604,M17463,M,299.3,309.2,?,46.3,31,0,0,0,0,0,0\n\nReply with the missing value only."
+   }
+  ],
+  "temperature": 0,
+  "max_tokens": 600,
+  "provider": {
+   "require_parameters": true
+  },
+  "usage": {
+   "include": true
+  },
+  "seed": 1
+ },
+ "response": "1569",
+ "provider": "OpenAI",
+ "returned_model": "openai/gpt-4.1",
+ "created_utc": "2026-11-26T13:08:05+00:00"
+}

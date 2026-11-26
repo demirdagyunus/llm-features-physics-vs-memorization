@@ -1,0 +1,36 @@
+qwen/qwen-2.5-coder-32b-instruct A probe done
+qwen/qwen-2.5-coder-32b-instruct B probe done
+qwen/qwen-2.5-coder-32b-instruct L1 done
+qwen/qwen-2.5-coder-32b-instruct L2 done
+qwen/qwen-2.5-coder-32b-instruct L3 done
+qwen/qwen-2.5-coder-32b-instruct L4 done
+usage so far this run: 0.018 USD
+meta-llama/llama-3.3-70b-instruct A probe done
+meta-llama/llama-3.3-70b-instruct B probe done
+meta-llama/llama-3.3-70b-instruct L1 done
+meta-llama/llama-3.3-70b-instruct L2 done
+meta-llama/llama-3.3-70b-instruct L3 done
+meta-llama/llama-3.3-70b-instruct L4 done
+usage so far this run: 0.033 USD
+deepseek/deepseek-chat-v3-0324 A probe done
+deepseek/deepseek-chat-v3-0324 B probe done
+deepseek/deepseek-chat-v3-0324 L1 done
+deepseek/deepseek-chat-v3-0324 L2 done
+deepseek/deepseek-chat-v3-0324 L3 done
+deepseek/deepseek-chat-v3-0324 L4 done
+usage so far this run: 0.074 USD
+openai/gpt-4.1 A probe done
+openai/gpt-4.1 B probe done
+openai/gpt-4.1 L1 done
+openai/gpt-4.1 L2 done
+openai/gpt-4.1 L3 done
+openai/gpt-4.1 L4 done
+usage so far this run: 0.186 USD
+anthropic/claude-sonnet-4.5 A probe done
+anthropic/claude-sonnet-4.5 B probe done
+anthropic/claude-sonnet-4.5 L1 done
+anthropic/claude-sonnet-4.5 L2 done
+anthropic/claude-sonnet-4.5 L3 done
+anthropic/claude-sonnet-4.5 L4 done
+usage so far this run: 0.439 USD
+total usage this run: 0.439 USD

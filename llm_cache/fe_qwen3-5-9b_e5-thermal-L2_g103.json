@@ -1,0 +1,44 @@
+{
+  "model": "qwen3.5:9b",
+  "model_digest": "6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7",
+  "parameter_size": "9.7B",
+  "quantization": "Q4_K_M",
+  "condition": "e5-thermal-L2",
+  "gen_seed": 103,
+  "prompt_sha256": "58d9bd13d117ce4e5e72ca05150e6b851f61da8d109daa3b574e1a2108934c0b",
+  "options": {
+    "temperature": 0.7,
+    "seed": 103,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "qwen3.5:9b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced machine-tool design and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the records of precision machine spindles, whether the spindle will fail during the next run. Very little labelled data is available.\n\nColumns:\n  material        shaft material (1 = carbon steel, 2 = stainless steel, 3 = aluminium alloy)\n  length_mm       free length of the shaft between its bearings [mm]\n  op_temp_C       shaft operating temperature [degC]\n  amb_temp_C      ambient (housing) temperature [degC]\n  clearance_um    axial clearance at assembly, cold [micrometres]\n  speed_rpm       spindle speed [rev/min]\n\n10 rows from the training data (failure = 1 means a failure occurred):\n   material  length_mm  op_temp_C  amb_temp_C  clearance_um  speed_rpm    failure\n          3        374       54.7        21.6           381       2006          0\n          3        433       66.8        25.6           258       3149          0\n          2        662       61.2        15.5           165       4590          0\n          3        399       92.3        19.5            75       4600          1\n          2        559       67.3        15.6           358       2314          0\n          3        655       56.5        17.8            60       2142          1\n          3        509         76        23.6            65       1197          1\n          2        722        110          16           152       5133          1\n          2        389       77.6        27.4            98       3462          0\n          3        641       81.9        15.9            52       5311          1\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal runs.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 103,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "[{\"name\":\"thermal_ratio\",\"formula\":\"(op_temp_C - amb_temp_C) / sqrt(clearance_um)\",\"reason\":\"Normalizes the operating temperature rise by the square root of clearance, capturing heat dissipation efficiency which often degrades as clearance tightens.\",\"name\":\"speed_clearance_product\",\"formula\":\"speed_rpm * clearance_um\",\"reason\":\"Combines rotational speed with axial clearance to estimate frictional heat generation potential, a key driver for thermal expansion-induced failure.\",\"name\":\"material_length_interaction\",\"formula\":\"material * length_mm / 1000\",\"reason\":\"Scales shaft material type and length to identify susceptibility to deflection or thermal growth in different geometries.\",\"name\":\"high_speed_low_clearance\",\"formula\":\"(speed_rpm > 3000) * (clearance_um < 200)\",\"reason\":\"Identifies the critical operating regime of high speed combined with tight clearance, a known precursor to seizure and failure.\",\"name\":\"thermal_expansion_risk\",\"formula\":\"(op_temp_C - amb_temp_C) / length_mm\",\"reason\":\"Estimates thermal expansion per unit length, which can lead to interference fits if the shaft expands too much relative to its length.\",\"name\":\"stability_index\",\"formula\":\"clearance_um ** 2 / (speed_rpm / 100)\",\"reason\":\"Uses a squared clearance term normalized by speed to penalize scenarios where very small clearances exist at high rotational speeds.\",\"name\":\"cold_start_vulnerability\",\"formula\":\"(amb_temp_C < 20) * (clearance_um < 100)\",\"reason\":\"Detects conditions where low ambient temperatures combined with tight initial clearances might cause excessive stress during operation.\",\"name\":\"material_temp_sensitivity\",\"formula\":\"material * (op_temp_C - amb_temp_C)\",\"reason\":\"Weights the thermal load by material type, as different alloys expand differently and may react distinctively to temperature changes.\")]",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 799,
+  "eval_count": 392,
+  "elapsed_s": 21.67,
+  "created_utc": "2026-11-26T12:09:52+00:00"
+}

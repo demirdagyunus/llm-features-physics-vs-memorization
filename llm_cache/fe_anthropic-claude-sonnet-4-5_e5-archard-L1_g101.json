@@ -1,0 +1,57 @@
+{
+  "condition": "e5-archard-L1",
+  "gen_seed": 101,
+  "prompt_sha256": "3accfe5e1d04dcf0b67e3fedacd6ca08c319e0a249f8149974d286405c131815",
+  "model": "anthropic/claude-sonnet-4.5",
+  "request": {
+    "model": "anthropic/claude-sonnet-4.5",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced tribology and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the records of a plain-bearing (bushing) test rig, whether the bushing will fail at the next inspection. Very little labelled data is available.\n\nColumns:\n  grade           bushing material grade (1 = soft bronze, 2 = hard bronze, 3 = hardened steel)\n  load_N          normal contact load on the bushing [N]\n  speed_m_s       sliding speed at the contact [m/s]\n  runtime_h       operating time since the bushing was installed [h]\n  oil_temp_C      lubricant temperature [degC]\n  humidity_pct    ambient relative humidity [%]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal inspections.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    }
+  },
+  "response": "```json\n[\n  {\n    \"name\": \"PV_factor\",\n    \"formula\": \"(load_N / 1000) * speed_m_s\",\n    \"reason\": \"PV (pressure-velocity) factor is a fundamental tribological parameter that indicates bearing stress intensity and heat generation potential.\"\n  },\n  {\n    \"name\": \"thermal_load_index\",\n    \"formula\": \"(load_N * speed_m_s * runtime_h) / (grade * Max(oil_temp_C, 40))\",\n    \"reason\": \"Combined thermal and mechanical stress accumulated over time, normalized by material grade and temperature, captures cumulative damage with thermal dissipation effects.\"\n  },\n  {\n    \"name\": \"wear_rate_proxy\",\n    \"formula\": \"(load_N * speed_m_s * runtime_h) / (grade**2)\",\n    \"reason\": \"Archard wear equation proxy combining load, velocity, and time with material hardness (grade squared) estimates cumulative wear depth.\"\n  },\n  {\n    \"name\": \"oil_degradation_risk\",\n    \"formula\": \"(oil_temp_C - 60) * runtime_h * (humidity_pct / 100)\",\n    \"reason\": \"High temperature accelerates oil oxidation, while humidity promotes contamination; their product with runtime estimates lubricant degradation.\"\n  },\n  {\n    \"name\": \"critical_speed_regime\",\n    \"formula\": \"(speed_m_s > 2.0) * (load_N > 5000) * (oil_temp_C > 80)\",\n    \"reason\": \"Binary indicator for simultaneous occurrence of high speed, high load, and high temperature conditions that drastically increase failure risk.\"\n  },\n  {\n    \"name\": \"material_capacity_ratio\",\n    \"formula\": \"(load_N * speed_m_s) / (grade * (100 - oil_temp_C + 1))\",\n    \"reason\": \"Ratio of applied stress to material capacity adjusted for temperature-dependent strength reduction in bearing materials.\"\n  },\n  {\n    \"name\": \"fatigue_damage_accumulator\",\n    \"formula\": \"(load_N**2 * runtime_h) / (grade * 1000000)\",\n    \"reason\": \"Contact fatigue damage accumulates with load squared and time, normalized by material grade following Miner's rule concepts.\"\n  },\n  {\n    \"name\": \"boundary_lubrication_indicator\",\n    \"formula\": \"(load_N / (speed_m_s + 0.1)) * (oil_temp_C / 100) * (runtime_h / 1000)\",\n    \"reason\": \"High load-to-speed ratio indicates boundary lubrication regime where direct contact increases wear, amplified by temperature and operating duration.\"\n  }\n]\n```",
+  "finish_reason": "stop",
+  "returned_model": "anthropic/claude-sonnet-4.5",
+  "provider": "Claude Platform on AWS",
+  "usage": {
+    "prompt_tokens": 447,
+    "completion_tokens": 657,
+    "total_tokens": 1104,
+    "cost": 0.011196,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.011196,
+      "upstream_inference_prompt_cost": 0.001341,
+      "upstream_inference_completions_cost": 0.009855
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795695891-iiRhmm4wWaglEIvEoTzL",
+  "elapsed_s": 12.75,
+  "created_utc": "2026-11-26T12:25:03+00:00"
+}

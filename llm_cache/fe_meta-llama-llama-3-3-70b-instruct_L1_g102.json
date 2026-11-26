@@ -1,0 +1,58 @@
+{
+  "condition": "L1",
+  "gen_seed": 102,
+  "prompt_sha256": "61f28dfc1de1e435444ca688100ee9dbe3e26c206b641f85b38b18082a9addeb",
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "request": {
+    "model": "meta-llama/llama-3.3-70b-instruct",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced manufacturing and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the process records of a CNC milling machine, whether the machine will fail in the next operation. Very little labelled data is available.\n\nColumns:\n  type_ord        product quality variant (1 = low, 2 = medium, 3 = high)\n  air_temp_K      ambient air temperature [K]\n  process_temp_K  process temperature [K]\n  rpm             spindle rotational speed [rev/min]\n  torque_Nm       spindle torque [Nm]\n  tool_wear_min   total usage time of the cutting tool [min]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal operations.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 102
+  },
+  "response": "[\n{\"name\": \"temp_diff\", \"formula\": \"Abs(air_temp_K - process_temp_K)\", \"reason\": \"The difference between ambient air temperature and process temperature can indicate abnormal operating conditions.\"},\n{\"name\": \"torque_per_rpm\", \"formula\": \"torque_Nm / rpm\", \"reason\": \"This feature can help identify unusual torque levels for a given spindle speed.\"},\n{\"name\": \"high_torque_flag\", \"formula\": \"(torque_Nm > 50) * (rpm < 500)\", \"reason\": \"High torque at low spindle speeds may indicate a potential failure.\"},\n{\"name\": \"tool_wear_rate\", \"formula\": \"tool_wear_min / Max(1, rpm)\", \"reason\": \"The rate of tool wear can be an indicator of machine health and potential failure.\"},\n{\"name\": \"rpm_to_torque_ratio\", \"formula\": \"rpm / Max(1, torque_Nm)\", \"reason\": \"An unusual ratio of spindle speed to torque can indicate an impending failure.\"},\n{\"name\": \"temp_ratio\", \"formula\": \"process_temp_K / air_temp_K\", \"reason\": \"The ratio of process temperature to ambient air temperature can help identify abnormal thermal conditions.\"},\n{\"name\": \"high_temp_flag\", \"formula\": \"(process_temp_K > 350) * (air_temp_K > 300)\", \"reason\": \"High process temperatures combined with high ambient air temperatures may indicate a potential failure.\"},\n{\"name\": \"low_rpm_flag\", \"formula\": \"(rpm < 100) * (torque_Nm > 20)\", \"reason\": \"Low spindle speeds combined with high torque levels can indicate an impending failure.\"}\n]",
+  "finish_reason": "stop",
+  "returned_model": "meta-llama/llama-3.3-70b-instruct",
+  "provider": "Groq",
+  "usage": {
+    "prompt_tokens": 410,
+    "completion_tokens": 345,
+    "total_tokens": 755,
+    "cost": 0.00051445,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00051445,
+      "upstream_inference_prompt_cost": 0.0002419,
+      "upstream_inference_completions_cost": 0.00027255
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795692746-WoWxcXw31DMMZs9AzxKT",
+  "elapsed_s": 1.47,
+  "created_utc": "2026-11-26T11:32:27+00:00"
+}

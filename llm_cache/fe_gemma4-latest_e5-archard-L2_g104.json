@@ -1,0 +1,44 @@
+{
+  "model": "gemma4:latest",
+  "model_digest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb",
+  "parameter_size": "8.0B",
+  "quantization": "Q4_K_M",
+  "condition": "e5-archard-L2",
+  "gen_seed": 104,
+  "prompt_sha256": "1990136886e251a12775c00c1306b3400378feda3d9efb62dc6f036b705371df",
+  "options": {
+    "temperature": 0.7,
+    "seed": 104,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "gemma4:latest",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced tribology and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the records of a plain-bearing (bushing) test rig, whether the bushing will fail at the next inspection. Very little labelled data is available.\n\nColumns:\n  grade           bushing material grade (1 = soft bronze, 2 = hard bronze, 3 = hardened steel)\n  load_N          normal contact load on the bushing [N]\n  speed_m_s       sliding speed at the contact [m/s]\n  runtime_h       operating time since the bushing was installed [h]\n  oil_temp_C      lubricant temperature [degC]\n  humidity_pct    ambient relative humidity [%]\n\n10 rows from the training data (failure = 1 means a failure occurred):\n      grade     load_N  speed_m_s  runtime_h  oil_temp_C  humidity_pct    failure\n          1       2368       0.23        764        60.6            43          0\n          3       1981       1.14        634          49            59          0\n          2       2442          3       1408          67            63          1\n          1        937       2.27        767        49.8            21          0\n          1       3260       2.23       1717        62.9            40          1\n          2       1219        2.7       1720        51.7            56          0\n          3       3058       2.67        670        62.6            67          1\n          1       4706        2.6       1507        50.1            42          1\n          2       1918       1.94       1941        68.2            61          0\n          2       3805       2.89        675        63.7            35          1\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal inspections.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 104,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "```json\n[\n  {\n    \"name\": \"Speed-Adjusted Load Ratio\",\n    \"formula\": \"load_N / (speed_m_s + 1e-6)\",\n    \"reason\": \"This feature normalizes the load by the sliding speed, which is critical for understanding contact stress independent of speed.\"\n  },\n  {\n    \"name\": \"Runtime-Weighted Temperature\",\n    \"formula\": \"oil_temp_C * log(runtime_h + 1)\",\n    \"reason\": \"This combines the lubricant temperature with the operational time to capture potential thermal degradation effects over time.\"\n  },\n  {\n    \"name\": \"Combined Stress Proxy\",\n    \"formula\": \"load_N * speed_m_s / (runtime_h + 1)\",\n    \"reason\": \"This term attempts to model accumulated mechanical stress by combining load and speed, moderated by the total runtime.\"\n  },\n  {\n    \"name\": \"High Humidity/Low Speed Indicator\",\n    \"formula\": \"(humidity_pct > 70) * (speed_m_s < 0.5)\",\n    \"reason\": \"It creates a binary indicator for conditions known to promote corrosion or adhesion, such as high humidity combined with low sliding speed.\"\n  },\n  {\n    \"name\": \"Grade Interaction Term\",\n    \"formula\": \"grade * (load_N / 1000)\",\n    \"reason\": \"This feature scales the load based on the material grade, hypothesizing that the stress tolerance changes significantly with the bushing material.\"\n  },\n  {\n    \"name\": \"Temperature Deviation from Baseline\",\n    \"formula\": \"Abs(oil_temp_C - 55)\",\n    \"reason\": \"Measuring the absolute deviation of the oil temperature from a typical expected operating point (55°C) can flag overheating or under-lubrication.\"\n  },\n  {\n    \"name\": \"High Load/Short Runtime Interaction\",\n    \"formula\": \"(load_N > 2500) * (runtime_h < 1000)\",\n    \"reason\": \"This flag targets high-stress events that occur early in the bushing's life, which are often failure precursors.\"\n  },\n  {\n    \"name\": \"Speed-Temperature Product\",\n    \"formula\": \"speed_m_s * oil_temp_C\",\n    \"reason\": \"This product serves as a combined indicator of operating energy density, where both high speed and high temperature contribute to wear.\"\n  }\n]\n```",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 739,
+  "eval_count": 559,
+  "elapsed_s": 17.35,
+  "created_utc": "2026-11-26T12:21:35+00:00"
+}

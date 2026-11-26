@@ -1,0 +1,7 @@
+.env
+__pycache__/
+.DS_Store
+data/e5_secret/
+e5_data.py
+features/*.csv
+archive/prompt-v1/features/*.csv

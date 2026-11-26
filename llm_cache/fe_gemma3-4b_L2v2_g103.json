@@ -1,0 +1,44 @@
+{
+  "model": "gemma3:4b",
+  "model_digest": "a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a",
+  "parameter_size": "4.3B",
+  "quantization": "Q4_K_M",
+  "condition": "L2v2",
+  "gen_seed": 103,
+  "prompt_sha256": "bab4a31159e1ec13c18f625407a2f8a0c11d09b0446bb3906bbc0ec28e377147",
+  "options": {
+    "temperature": 0.7,
+    "seed": 103,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "gemma3:4b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a reliability engineer who designs predictive-maintenance models for machine tools."
+      },
+      {
+        "role": "user",
+        "content": "Below are the columns of an operation log from a CNC milling machine. For each operation we want to estimate whether it ends in a machine failure. Only a few labelled operations exist.\n\nColumns:\n  type_ord        product quality variant (1 = low, 2 = medium, 3 = high)\n  air_temp_K      ambient air temperature [K]\n  process_temp_K  process temperature [K]\n  rpm             spindle rotational speed [rev/min]\n  torque_Nm       spindle torque [Nm]\n  tool_wear_min   total usage time of the cutting tool [min]\n\n10 labelled operations (failure = 1 means the machine failed):\n  type_ord  air_temp_K  process_temp_K       rpm  torque_Nm  tool_wear_min   failure\n         1       298.3           309.2    1562.0       37.6          137.0         0\n         2       300.7           309.7    1397.0       51.3          155.0         0\n         2       298.9           309.8    1353.0       53.7           71.0         0\n         1       301.8           310.3    1341.0       50.5           64.0         1\n         2       302.2           311.2    1663.0       29.6          115.0         0\n         3       302.0           309.8    1280.0       57.3          147.0         1\n         1       296.9           307.8    1400.0       57.1          202.0         1\n         2       301.5           310.4    2639.0       12.0           21.0         1\n         1       303.7           312.3    1375.0       46.2           98.0         0\n         1       302.3           310.1    1321.0       52.7          134.0         1\n\nTask: suggest UP TO 8 derived features, each a formula over these columns, that make failed operations easier to tell apart from normal ones.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 103,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "```json\n[\n  {\"name\": \"Temp_Diff\", \"formula\": \"Abs(air_temp_K - process_temp_K)\", \"reason\": \"A large difference in temperature between the ambient and process environments can stress the machine.\"},\n  {\"name\": \"RPM_High\", \"formula\": \"(rpm > 1500) * (torque_Nm < 60)\", \"reason\": \"High RPM combined with low torque can indicate tool issues or excessive vibration.\"},\n  {\"name\": \"Tool_Wear_Ratio\", \"formula\": \"tool_wear_min / rpm\", \"reason\": \"High tool wear relative to speed suggests rapid material removal and potential tool wear issues.\"},\n  {\"name\": \"Temp_Product_High\", \"formula\": \"process_temp_K > 310\", \"reason\": \"High process temperatures can contribute to thermal stress and machine failure.\"},\n  {\"name\": \"Torque_Low\", \"formula\": \"torque_Nm < 30\", \"reason\": \"Low torque values may indicate problems with the cutting process or tool engagement.\"},\n  {\"name\": \"Temp_Diff_High\", \"formula\": \"Temp_Diff > 10\", \"reason\": \"A significant temperature difference can contribute to machine instability.\"},\n  {\"name\": \"RPM_High_Low_Temp\", \"formula\": \"(rpm > 1600) * (air_temp_K < 300)\", \"reason\": \"Combining high RPM with low ambient temperature creates a condition for rapid tool wear.\"},\n  {\"name\": \"Tool_Wear_High\", \"formula\": \"tool_wear_min > 150\", \"reason\": \"High tool wear indicates prolonged cutting and potentially issues with the cutting parameters or tool quality.\"}\n]\n```",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 816,
+  "eval_count": 380,
+  "elapsed_s": 9.37,
+  "created_utc": "2026-11-25T16:33:09+00:00"
+}

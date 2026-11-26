@@ -1,0 +1,57 @@
+{
+  "condition": "e9-L1",
+  "gen_seed": 104,
+  "prompt_sha256": "9a645e0f5e09803520147c12995c4ac09a48f4d75e09bf4b73d40b6a203b2b16",
+  "model": "anthropic/claude-sonnet-4.5",
+  "request": {
+    "model": "anthropic/claude-sonnet-4.5",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced aircraft propulsion and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from instantaneous engine sensor readings of a commercial turbofan engine, whether the engine is near failure (within its last few cycles). Very little labelled data is available.\n\nColumns:\n  T24_R         total temperature at low-pressure compressor (LPC) outlet [degR]\n  T30_R         total temperature at high-pressure compressor (HPC) outlet [degR]\n  T50_R         total temperature at low-pressure turbine (LPT) outlet [degR]\n  P30_psia      total pressure at high-pressure compressor (HPC) outlet [psia]\n  Nf_rpm        physical fan speed [rev/min]\n  Nc_rpm        physical core speed [rev/min]\n  Ps30_psia     static pressure at high-pressure compressor (HPC) outlet [psia]\n  phi_pps_psi   ratio of fuel flow to Ps30 [pps/psi]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate near-failure states from normal operation.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    }
+  },
+  "response": "```json\n[\n  {\n    \"name\": \"EGT_margin\",\n    \"formula\": \"T50_R / T30_R\",\n    \"reason\": \"Elevated turbine outlet temperature relative to compressor outlet indicates deteriorating turbine efficiency and thermal stress typical of engine degradation.\"\n  },\n  {\n    \"name\": \"compressor_efficiency\",\n    \"formula\": \"P30_psia / (T30_R * Nc_rpm)\",\n    \"reason\": \"Declining compressor efficiency normalized by speed and temperature is a key indicator of blade fouling or wear approaching failure.\"\n  },\n  {\n    \"name\": \"specific_fuel_consumption\",\n    \"formula\": \"phi_pps_psi * Ps30_psia / Nf_rpm\",\n    \"reason\": \"Increasing fuel consumption per unit thrust (represented by fan speed) indicates combustion inefficiency and component degradation.\"\n  },\n  {\n    \"name\": \"pressure_ratio_anomaly\",\n    \"formula\": \"P30_psia / Ps30_psia - 1.2\",\n    \"reason\": \"Deviation from nominal total-to-static pressure ratio indicates compressor aerodynamic deterioration or tip clearance growth near failure.\"\n  },\n  {\n    \"name\": \"thermal_load_index\",\n    \"formula\": \"(T50_R - T24_R) / T24_R\",\n    \"reason\": \"Excessive temperature rise across the core engine reflects combustor and turbine thermal stress accumulation during degradation.\"\n  },\n  {\n    \"name\": \"core_acceleration_capacity\",\n    \"formula\": \"Nc_rpm**2 / (T30_R * phi_pps_psi * Ps30_psia)\",\n    \"reason\": \"Reduced ability to achieve core speed squared per fuel and thermal energy input signals mechanical resistance or bearing degradation.\"\n  },\n  {\n    \"name\": \"turbine_work_extraction\",\n    \"formula\": \"Nc_rpm * (T30_R - T50_R) / T50_R\",\n    \"reason\": \"Declining temperature drop across turbine normalized by speed indicates reduced turbine work extraction efficiency near failure.\"\n  },\n  {\n    \"name\": \"fan_core_speed_imbalance\",\n    \"formula\": \"Abs(Nf_rpm / Nc_rpm - 3.0)\",\n    \"reason\": \"Deviation from nominal fan-to-core speed ratio indicates mechanical coupling issues or differential degradation between spools.\"\n  }\n]\n```",
+  "finish_reason": "stop",
+  "returned_model": "anthropic/claude-sonnet-4.5",
+  "provider": "Claude Platform on AWS",
+  "usage": {
+    "prompt_tokens": 521,
+    "completion_tokens": 594,
+    "total_tokens": 1115,
+    "cost": 0.010473,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.010473,
+      "upstream_inference_prompt_cost": 0.001563,
+      "upstream_inference_completions_cost": 0.00891
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795706392-gtA0ze3byXO2LxbMq5uc",
+  "elapsed_s": 11.61,
+  "created_utc": "2026-11-26T15:20:04+00:00"
+}

@@ -1,0 +1,44 @@
+{
+  "model": "gemma4:latest",
+  "model_digest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb",
+  "parameter_size": "8.0B",
+  "quantization": "Q4_K_M",
+  "condition": "e5-thermal-L1",
+  "gen_seed": 104,
+  "prompt_sha256": "527c98451968c618328c23af8ba22a9d1930fdda89abdd375765f7e77b74c6e7",
+  "options": {
+    "temperature": 0.7,
+    "seed": 104,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "gemma4:latest",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced machine-tool design and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the records of precision machine spindles, whether the spindle will fail during the next run. Very little labelled data is available.\n\nColumns:\n  material        shaft material (1 = carbon steel, 2 = stainless steel, 3 = aluminium alloy)\n  length_mm       free length of the shaft between its bearings [mm]\n  op_temp_C       shaft operating temperature [degC]\n  amb_temp_C      ambient (housing) temperature [degC]\n  clearance_um    axial clearance at assembly, cold [micrometres]\n  speed_rpm       spindle speed [rev/min]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal runs.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 104,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "```json\n[\n  {\n    \"name\": \"Temp_Differential\",\n    \"formula\": \"Abs(op_temp_C - amb_temp_C)\",\n    \"reason\": \"The difference between operating and ambient temperature can indicate localized heating issues.\"\n  },\n  {\n    \"name\": \"Speed_Squared\",\n    \"formula\": \"speed_rpm ** 2\",\n    \"reason\": \"Vibration and stress often scale with the square of the operating speed.\"\n  },\n  {\n    \"name\": \"Length_to_Clearance_Ratio\",\n    \"formula\": \"length_mm / clearance_um\",\n    \"reason\": \"This ratio relates the physical dimension to the assembly tolerance, potentially highlighting geometric stress points.\"\n  },\n  {\n    \"name\": \"Temp_Speed_Interaction\",\n    \"formula\": \"op_temp_C * speed_rpm\",\n    \"reason\": \"The product of temperature and speed can model combined thermal and mechanical loading.\"\n  },\n  {\n    \"name\": \"Material_Factor\",\n    \"formula\": \"(material == 1) * 1 + (material == 2) * 2 + (material == 3) * 3\",\n    \"reason\": \"While not strictly a derived feature, explicitly encoding the material type numerically helps the model capture material-specific failure modes.\"\n  },\n  {\n    \"name\": \"Clearance_Vs_Length_Ratio\",\n    \"formula\": \"clearance_um / length_mm\",\n    \"reason\": \"This ratio assesses the tightness of the fit relative to the shaft's overall length.\"\n  },\n  {\n    \"name\": \"Max_Temp_Check\",\n    \"formula\": \"(op_temp_C > 80) * (amb_temp_C > 20)\",\n    \"reason\": \"This binary feature flags instances where both operating and ambient temperatures are relatively high, suggesting cumulative thermal stress.\"\n  },\n  {\n    \"name\": \"Speed_Factor_for_Material\",\n    \"formula\": \"speed_rpm * (material == 2) * 1.5\",\n    \"reason\": \"This applies a specific weighting factor to speed when the material is stainless steel (material=2), assuming it's more sensitive.\"\n  }\n]\n```",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 425,
+  "eval_count": 510,
+  "elapsed_s": 16.38,
+  "created_utc": "2026-11-26T12:24:13+00:00"
+}

@@ -1,0 +1,44 @@
+{
+  "model": "qwen3.5:9b",
+  "model_digest": "6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7",
+  "parameter_size": "9.7B",
+  "quantization": "Q4_K_M",
+  "condition": "L4v2",
+  "gen_seed": 101,
+  "prompt_sha256": "77e75efc0ba6fbf563adf4e10dda899bd1935501615d90e49c8cb9bfe505485e",
+  "options": {
+    "temperature": 0.7,
+    "seed": 101,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "qwen3.5:9b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an HVAC reliability engineer who designs predictive-maintenance models."
+      },
+      {
+        "role": "user",
+        "content": "Below are the columns of a cycle log from a greenhouse climate-control system. For each cycle we want to estimate whether it ends in a system failure. Only a few labelled cycles exist.\n\nColumns:\n  type_ord        greenhouse class (1, 2, 3)\n  air_temp_K      outside air temperature [K]\n  process_temp_K  greenhouse interior temperature [K]\n  rpm             ventilation fan speed [rev/min]\n  torque_Nm       fan motor torque [Nm]\n  tool_wear_min   age of the air filter [min]\n\nTask: suggest UP TO 8 derived features, each a formula over these columns, that make failed cycles easier to tell apart from normal ones.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 101,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "[{\"name\": \"thermal_stress_ratio\", \"formula\": \"(process_temp_K - air_temp_K) / torque_Nm\", \"reason\": \"Measures the efficiency of heat transfer relative to motor load, where high differential with low torque often indicates clogged filters causing overheating without sufficient airflow.\"}, {\"name\": \"wear_normalized_temp_delta\", \"formula\": \"(process_temp_K - air_temp_K) / (tool_wear_min ** 0.5)\", \"reason\": \"Scales the temperature difference by the square root of filter age to detect when an old filter is no longer able to mitigate heat buildup effectively.\"}, {\"name\": \"rpm_efficiency_flag\", \"formula\": \"(rpm > 100) * (torque_Nm < 5)\", \"reason\": \"Identifies scenarios where the fan spins fast but produces very low torque, a signature of severe airflow restriction due to filter wear.\"}, {\"name\": \"airflow_depression_index\", \"formula\": \"(tool_wear_min / 60) * ((process_temp_K - air_temp_K) / rpm)\", \"reason\": \"Combines normalized filter age with the temperature rise per unit of fan speed to quantify the system's depression in cooling capability.\"}, {\"name\": \"high_risk_threshold_flag\", \"formula\": \"(air_temp_K < 273.15) * (process_temp_K > 303.15) * (torque_Nm < 3)\", \"reason\": \"Detects dangerous conditions where freezing outside air fails to cool the greenhouse despite minimal motor effort, indicating a catastrophic failure state.\"}, {\"name\": \"relative_degradation_rate\", \"formula\": \"(tool_wear_min - 1000) / (rpm * torque_Nm)\", \"reason\": \"Calculates a rate of degradation relative to current operating load, highlighting cycles where the filter age is significantly elevated beyond a baseline.\"}, {\"name\": \"overheating_severity_score\", \"formula\": \"((process_temp_K - air_temp_K) ** 2) / (tool_wear_min + 1)\", \"reason\": \"Emphasizes large temperature differentials while penalizing them less as filter age increases, helping to isolate acute overheating events.\"}, {\"name\": \"low_torque_high_temp_cond\", \"formula\": \"(torque_Nm < 4) * ((process_temp_K - air_temp_K) > 15)\", \"reason\": \"Creates a binary indicator for the specific combination of low motor torque and high internal temperature, which is highly predictive of imminent failure.\"}]",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 405,
+  "eval_count": 531,
+  "elapsed_s": 26.32,
+  "created_utc": "2026-11-25T16:23:19+00:00"
+}

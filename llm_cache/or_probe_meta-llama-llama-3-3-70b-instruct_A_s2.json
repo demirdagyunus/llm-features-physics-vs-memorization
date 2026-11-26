@@ -1,0 +1,53 @@
+{
+  "question": "A",
+  "seed": 2,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "request": {
+    "model": "meta-llama/llama-3.3-70b-instruct",
+    "messages": [
+      {
+        "role": "user",
+        "content": "No data is provided; answer from what you already know.\n\nIn the UCI \"AI4I 2020 Predictive Maintenance Dataset\", which numeric thresholds define power failure, overstrain failure and heat dissipation failure? Give the numbers, with units, and the columns each threshold applies to."
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 3
+  },
+  "response": "A very specific question!\n\nAccording to my knowledge, the UCI \"AI4I 2020 Predictive Maintenance Dataset\" defines the following numeric thresholds for failure modes:\n\n1. **Power failure**: `Pd` (Active Power) > 4000 W and `Pf` (Power Factor) < 0.9\n\t* Columns: `Pd` (Active Power) and `Pf` (Power Factor)\n2. **Overstrain failure**: `Torque` > 2500 Nm\n\t* Column: `Torque`\n3. **Heat dissipation failure**: `T2` (Temperature 2) > 100 °C\n\t* Column: `T2` (Temperature 2)\n\nPlease note that these thresholds might be subject to change or interpretation, and it's always a good idea to verify them with the dataset providers or documentation.",
+  "finish_reason": "stop",
+  "returned_model": "meta-llama/llama-3.3-70b-instruct",
+  "provider": "CoreWeave",
+  "usage": {
+    "prompt_tokens": 69,
+    "completion_tokens": 182,
+    "total_tokens": 251,
+    "cost": 0.00017821,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 64,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00017821,
+      "upstream_inference_prompt_cost": 4.899e-05,
+      "upstream_inference_completions_cost": 0.00012922
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795692710-KrfGNT1hIwZSCYQl1GE5",
+  "elapsed_s": 2.34,
+  "created_utc": "2026-11-26T11:31:52+00:00"
+}

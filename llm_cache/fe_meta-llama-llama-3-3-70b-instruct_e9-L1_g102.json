@@ -1,0 +1,58 @@
+{
+  "condition": "e9-L1",
+  "gen_seed": 102,
+  "prompt_sha256": "9a645e0f5e09803520147c12995c4ac09a48f4d75e09bf4b73d40b6a203b2b16",
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "request": {
+    "model": "meta-llama/llama-3.3-70b-instruct",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced aircraft propulsion and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from instantaneous engine sensor readings of a commercial turbofan engine, whether the engine is near failure (within its last few cycles). Very little labelled data is available.\n\nColumns:\n  T24_R         total temperature at low-pressure compressor (LPC) outlet [degR]\n  T30_R         total temperature at high-pressure compressor (HPC) outlet [degR]\n  T50_R         total temperature at low-pressure turbine (LPT) outlet [degR]\n  P30_psia      total pressure at high-pressure compressor (HPC) outlet [psia]\n  Nf_rpm        physical fan speed [rev/min]\n  Nc_rpm        physical core speed [rev/min]\n  Ps30_psia     static pressure at high-pressure compressor (HPC) outlet [psia]\n  phi_pps_psi   ratio of fuel flow to Ps30 [pps/psi]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate near-failure states from normal operation.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 102
+  },
+  "response": "[\n{\"name\": \"Turbine_Inlet_Temperature_Ratio\", \"formula\": \"T30_R / T24_R\", \"reason\": \"This feature helps to identify potential issues with the combustion process by comparing the temperature at the outlet of the high-pressure compressor to the temperature at the outlet of the low-pressure compressor.\"},\n{\"name\": \"Compressor_Efficiency\", \"formula\": \"(T30_R - T24_R) / (P30_psia - Ps30_psia)\", \"reason\": \"This feature estimates the efficiency of the compressor by relating the temperature rise to the pressure increase across the compressor.\"},\n{\"name\": \"Fuel_to_Pressure_Ratio\", \"formula\": \"phi_pps_psi * Ps30_psia\", \"reason\": \"This feature helps to identify potential issues with fuel flow by relating it to the static pressure at the outlet of the high-pressure compressor.\"},\n{\"name\": \"Speed_Ratio\", \"formula\": \"Nc_rpm / Nf_rpm\", \"reason\": \"This feature helps to identify potential issues with the engine's mechanical components by comparing the core speed to the fan speed.\"},\n{\"name\": \"Temperature_Difference\", \"formula\": \"T30_R - T24_R\", \"reason\": \"This feature helps to identify potential issues with the combustion process by comparing the temperature at the outlet of the high-pressure compressor to the temperature at the outlet of the low-pressure compressor.\"},\n{\"name\": \"Pressure_Ratio\", \"formula\": \"P30_psia / Ps30_psia\", \"reason\": \"This feature estimates the pressure ratio across the compressor, which can indicate potential issues with the compressor's performance.\"},\n{\"name\": \"Turbine_Outlet_Temperature_Ratio\", \"formula\": \"T50_R / T30_R\", \"reason\": \"This feature helps to identify potential issues with the turbine by comparing the temperature at the outlet of the low-pressure turbine to the temperature at the outlet of the high-pressure turbine.\"},\n{\"name\": \"High_Pressure_Compressor_Margin\", \"formula\": \"Max(P30_psia - Ps30_psia, 0) / P30_psia\", \"reason\": \"This feature estimates the margin of the high-pressure compressor by relating the pressure difference across the compressor to the total pressure at the outlet of the compressor.\"}\n]",
+  "finish_reason": "stop",
+  "returned_model": "meta-llama/llama-3.3-70b-instruct",
+  "provider": "Groq",
+  "usage": {
+    "prompt_tokens": 487,
+    "completion_tokens": 474,
+    "total_tokens": 961,
+    "cost": 0.00066179,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00066179,
+      "upstream_inference_prompt_cost": 0.00028733,
+      "upstream_inference_completions_cost": 0.00037446
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795706005-hexSOO3lGXmkWYC530Tx",
+  "elapsed_s": 1.78,
+  "created_utc": "2026-11-26T15:13:26+00:00"
+}

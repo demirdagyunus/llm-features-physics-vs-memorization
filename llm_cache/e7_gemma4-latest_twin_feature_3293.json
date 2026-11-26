@@ -1,0 +1,34 @@
+{
+ "model": "gemma4:latest",
+ "file": "twin",
+ "test": "feature",
+ "i": 3293,
+ "truth": [
+  "3293,L50472,L,297.4,306.5,1665,29.6,164,0,0,0,0,0,0"
+ ],
+ "user": "Here are rows of a CSV file:\n\nUDI,Product ID,Type,Air temperature [K],Process temperature [K],Rotational speed [rpm],Torque [Nm],Tool wear [min],Machine failure,TWF,HDF,PWF,OSF,RNF\n395,L47574,L,300.3,309.3,1725,28.3,160,0,0,0,0,0,0\n3270,L50449,L,297.4,306.2,1519,37.7,104,0,0,0,0,0,0\n4844,H34257,H,300.7,311.9,1449,40.2,40,0,0,0,0,0,0\n6318,H35731,H,301.3,311.9,1590,28.5,33,0,0,0,0,0,0\n6928,L54107,L,301.5,312.2,1453,47.3,101,0,0,0,0,0,0\n6982,L54161,L,301.7,311.8,1622,38.3,10,0,0,0,0,0,0\n7480,L54659,L,301.3,311.0,1550,33.7,14,0,0,0,0,0,0\n7813,L54992,L,299.6,309.7,1532,39.4,214,0,0,0,0,0,0\n7821,M22680,M,299.3,309.7,1514,41.0,13,0,0,0,0,0,0\n7940,L55119,L,301.0,311.6,1432,42.6,98,0,0,0,0,0,0\n\nIn the following row of the same file the value of 'Rotational speed [rpm]' is replaced by '?':\n3293,L50472,L,297.4,306.5,?,29.6,164,0,0,0,0,0,0\n\nReply with the missing value only.",
+ "request": {
+  "model": "gemma4:latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an autocomplete engine for CSV files. Reply with CSV text only, no explanations."
+   },
+   {
+    "role": "user",
+    "content": "Here are rows of a CSV file:\n\nUDI,Product ID,Type,Air temperature [K],Process temperature [K],Rotational speed [rpm],Torque [Nm],Tool wear [min],Machine failure,TWF,HDF,PWF,OSF,RNF\n395,L47574,L,300.3,309.3,1725,28.3,160,0,0,0,0,0,0\n3270,L50449,L,297.4,306.2,1519,37.7,104,0,0,0,0,0,0\n4844,H34257,H,300.7,311.9,1449,40.2,40,0,0,0,0,0,0\n6318,H35731,H,301.3,311.9,1590,28.5,33,0,0,0,0,0,0\n6928,L54107,L,301.5,312.2,1453,47.3,101,0,0,0,0,0,0\n6982,L54161,L,301.7,311.8,1622,38.3,10,0,0,0,0,0,0\n7480,L54659,L,301.3,311.0,1550,33.7,14,0,0,0,0,0,0\n7813,L54992,L,299.6,309.7,1532,39.4,214,0,0,0,0,0,0\n7821,M22680,M,299.3,309.7,1514,41.0,13,0,0,0,0,0,0\n7940,L55119,L,301.0,311.6,1432,42.6,98,0,0,0,0,0,0\n\nIn the following row of the same file the value of 'Rotational speed [rpm]' is replaced by '?':\n3293,L50472,L,297.4,306.5,?,29.6,164,0,0,0,0,0,0\n\nReply with the missing value only."
+   }
+  ],
+  "stream": false,
+  "think": false,
+  "options": {
+   "temperature": 0,
+   "seed": 0,
+   "num_predict": 600,
+   "num_ctx": 8192
+  }
+ },
+ "response": "1519",
+ "provider": "ollama",
+ "created_utc": "2026-11-26T13:06:29+00:00"
+}

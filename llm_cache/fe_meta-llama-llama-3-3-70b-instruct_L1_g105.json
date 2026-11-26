@@ -1,0 +1,58 @@
+{
+  "condition": "L1",
+  "gen_seed": 105,
+  "prompt_sha256": "61f28dfc1de1e435444ca688100ee9dbe3e26c206b641f85b38b18082a9addeb",
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "request": {
+    "model": "meta-llama/llama-3.3-70b-instruct",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced manufacturing and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the process records of a CNC milling machine, whether the machine will fail in the next operation. Very little labelled data is available.\n\nColumns:\n  type_ord        product quality variant (1 = low, 2 = medium, 3 = high)\n  air_temp_K      ambient air temperature [K]\n  process_temp_K  process temperature [K]\n  rpm             spindle rotational speed [rev/min]\n  torque_Nm       spindle torque [Nm]\n  tool_wear_min   total usage time of the cutting tool [min]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal operations.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 105
+  },
+  "response": "[\n{\"name\": \"temp_diff\", \"formula\": \"Abs(air_temp_K - process_temp_K)\", \"reason\": \"This feature captures the temperature difference between the ambient air and the process, which could indicate potential machine failure.\"},\n{\"name\": \"torque_per_rpm\", \"formula\": \"torque_Nm / rpm\", \"reason\": \"This feature represents the torque per unit of rotational speed, which could be an indicator of machine overload or imbalance.\"},\n{\"name\": \"tool_wear_per_temp\", \"formula\": \"tool_wear_min / process_temp_K\", \"reason\": \"This feature relates the tool wear to the process temperature, potentially indicating uneven wear or overheating.\"},\n{\"name\": \"high_temp_flag\", \"formula\": \"(process_temp_K > 350)\", \"reason\": \"This feature flags operations with high process temperatures, which could be a precursor to machine failure.\"},\n{\"name\": \"low_rpm_flag\", \"formula\": \"(rpm < 500)\", \"reason\": \"This feature identifies operations with low rotational speeds, which might lead to increased torque and potential machine failure.\"},\n{\"name\": \"temp_ratio\", \"formula\": \"air_temp_K / process_temp_K\", \"reason\": \"This feature calculates the ratio of ambient air temperature to process temperature, potentially indicating heat dissipation issues.\"},\n{\"name\": \"torque_to_rpm_ratio\", \"formula\": \"torque_Nm / Max(rpm, 1000)\", \"reason\": \"This feature compares the torque to the maximum of the rotational speed and a threshold value, which could indicate machine overload or inefficiency.\"},\n{\"name\": \"wear_speed\", \"formula\": \"tool_wear_min * rpm\", \"reason\": \"This feature combines the tool wear time with the rotational speed, potentially indicating rapid wear or machine stress.\"}\n]",
+  "finish_reason": "stop",
+  "returned_model": "meta-llama/llama-3.3-70b-instruct",
+  "provider": "Groq",
+  "usage": {
+    "prompt_tokens": 410,
+    "completion_tokens": 369,
+    "total_tokens": 779,
+    "cost": 0.00053341,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00053341,
+      "upstream_inference_prompt_cost": 0.0002419,
+      "upstream_inference_completions_cost": 0.00029151
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795692750-mqYh7gqUL0ef5ObKkVQd",
+  "elapsed_s": 1.66,
+  "created_utc": "2026-11-26T11:32:32+00:00"
+}

@@ -1,0 +1,44 @@
+{
+  "model": "qwen3.5:9b",
+  "model_digest": "6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7",
+  "parameter_size": "9.7B",
+  "quantization": "Q4_K_M",
+  "condition": "L2tr",
+  "gen_seed": 103,
+  "prompt_sha256": "dc2a7b7eecb6e64a5f5982398f3befc41781985192179eb6ca0889f15f38628d",
+  "options": {
+    "temperature": 0.7,
+    "seed": 103,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "qwen3.5:9b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Deneyimli bir imalat ve bakım mühendisi ve veri bilimcisisin."
+      },
+      {
+        "role": "user",
+        "content": "Bir CNC freze tezgâhının işlem kayıtlarından, tezgâhın bir sonraki işlemde arızalanıp arızalanmayacağını tahmin eden bir model kuruyoruz. Etiketli veri çok az.\n\nSütunlar:\n  type_ord        ürün kalite tipi (1 = düşük, 2 = orta, 3 = yüksek)\n  air_temp_K      ortam hava sıcaklığı [K]\n  process_temp_K  proses sıcaklığı [K]\n  rpm             iş mili dönüş hızı [dev/dk]\n  torque_Nm       iş mili torku [Nm]\n  tool_wear_min   kesici takımın toplam kullanım süresi [dk]\n\nEğitim verisinden 10 satır (failure = 1 tezgâhın arızalandığı anlamına gelir):\n  type_ord  air_temp_K  process_temp_K       rpm  torque_Nm  tool_wear_min   failure\n         1       298.3           309.2    1562.0       37.6          137.0         0\n         2       300.7           309.7    1397.0       51.3          155.0         0\n         2       298.9           309.8    1353.0       53.7           71.0         0\n         1       301.8           310.3    1341.0       50.5           64.0         1\n         2       302.2           311.2    1663.0       29.6          115.0         0\n         3       302.0           309.8    1280.0       57.3          147.0         1\n         1       296.9           307.8    1400.0       57.1          202.0         1\n         2       301.5           310.4    2639.0       12.0           21.0         1\n         1       303.7           312.3    1375.0       46.2           98.0         0\n         1       302.3           310.1    1321.0       52.7          134.0         1\n\nGörev: Bu sütunlardan türetilen, arızaları normal işlemlerden ayırmaya yardım edecek EN FAZLA 8 yeni özellik öner.\n\nKurallar:\n- Yalnızca şu işlemleri kullan: + - * / ( ) log Abs sqrt Min Max, < ve > karşılaştırmaları ve **2 ya da **3 biçiminde yazılmış üsler\n- Yalnızca yukarıdaki sütun adlarını ve sayıları kullan\n- Her formül bir seferde tek bir satır için, o satırdaki değerlerden hesaplanır. Bir sütunun tamamına ait istatistik kullanma (ortalama ya da toplam yok, tek bir sütunun Min'i ya da Max'ı yok); Min ve Max iki ya da daha fazla değeri karşılaştırmalı, ör. Max(a, b)\n- (a > b) gibi bir karşılaştırma doğruysa 1, yanlışsa 0 verir; koşulları çarparak birleştir, ör. (a > 5) * (b < 3). if/else, and, or, ==, & ya da ?: yazma\n- Karekök için sqrt(...) kullan; **0.5 gibi başka üsler yazma\n- Yanıtın YALNIZCA bir JSON dizisi olsun, başka metin yazma:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"tek cümle\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 103,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "[{\"name\": \"tool_wear_normalized\", \"formula\": \"tool_wear_min / Max(tool_wear_min)\", \"reason\": \"Takım ömrünü operasyonel aralık içinde normalize ederek aşınma etkisini ölçer.\"}, {\"name\": \"temp_diff\", \"formula\": \"process_temp_K - air_temp_K\", \"reason\": \"Proses ve ortam sıcaklığı arasındaki fark, ısı yalıtımı veya soğutma verimliliği hakkında ipucu verir.\"}, {\"name\": \"high_rpm_torque_ratio\", \"formula\": \"(rpm > 1500) * (torque_Nm / 50)\", \"reason\": \"Yüksek devirlerdeki tork yükünü vurgulayarak aşırı yüklenme durumlarını tespit eder.\"}, {\"name\": \"low_wear_high_temp_flag\", \"formula\": \"(tool_wear_min < 100) * ((process_temp_K - air_temp_K) > 5)\", \"reason\": \"Az kullanılan bir takımın yüksek sıcaklık farkı altında çalışması riskli bir durumu işaretler.\"}, {\"name\": \"quality_sensitive_torque\", \"formula\": \"torque_Nm / type_ord\", \"reason\": \"Ürün kalitesine göre normalize edilmiş torku hesaplayarak kalite hassasiyetini artırır.\"}, {\"name\": \"extreme_temp_flag\", \"formula\": \"(air_temp_K < 298) + (air_temp_K > 305)\", \"reason\": \"Normal dışı ortam sıcaklık koşullarını (çok soğuk veya çok sıcak) ikili bir değişkene dönüştürür.\"}, {\"name\": \"wear_intensity\", \"formula\": \"(tool_wear_min / 200) ** 2\", \"reason\": \"Takım ömrünün karesini alarak yüksek aşınma sürelerinin etkisini katlayarak vurgular.\"}, {\"name\": \"rpm_efficiency\", \"formula\": \"rpm / Max(rpm)\", \"formula\": \"rpm / Max(rpm)\", \"reason\": \"Maksimum devire göre normalize edilmiş dönüş hızı, tezgâhın çalışma rejimini gösterir.\"}]",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 975,
+  "eval_count": 461,
+  "elapsed_s": 25.06,
+  "created_utc": "2026-11-26T13:25:59+00:00"
+}

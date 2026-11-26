@@ -1,0 +1,36 @@
+{
+ "model": "qwen/qwen-2.5-coder-32b-instruct",
+ "file": "real",
+ "test": "row",
+ "i": 8722,
+ "truth": [
+  "8722,L55901,L,297.2,308.7,1669,30.7,72,0,0,0,0,0,0"
+ ],
+ "user": "Here are consecutive rows of a CSV file:\n\nUDI,Product ID,Type,Air temperature [K],Process temperature [K],Rotational speed [rpm],Torque [Nm],Tool wear [min],Machine failure,TWF,HDF,PWF,OSF,RNF\n8712,L55891,L,297.1,308.5,1733,28.7,50,0,0,0,0,0,0\n8713,L55892,L,297.2,308.6,1652,32.1,52,0,0,0,0,0,0\n8714,L55893,L,297.2,308.6,1917,24.1,54,0,0,0,0,0,0\n8715,M23574,M,297.2,308.6,1444,41.1,56,0,0,0,0,0,0\n8716,L55895,L,297.1,308.6,1442,37.1,59,0,0,0,0,0,0\n8717,M23576,M,297.1,308.6,1717,31.3,61,0,0,0,0,0,0\n8718,L55897,L,297.1,308.7,1474,42.3,64,0,0,0,0,0,0\n8719,L55898,L,297.2,308.7,1509,39.3,66,0,0,0,0,0,0\n8720,L55899,L,297.2,308.8,1451,43.1,68,0,0,0,0,0,0\n8721,L55900,L,297.3,308.8,1554,36.1,70,0,0,0,0,0,0\n\nWrite the next row exactly, in the same format.",
+ "request": {
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an autocomplete engine for CSV files. Reply with CSV text only, no explanations."
+   },
+   {
+    "role": "user",
+    "content": "Here are consecutive rows of a CSV file:\n\nUDI,Product ID,Type,Air temperature [K],Process temperature [K],Rotational speed [rpm],Torque [Nm],Tool wear [min],Machine failure,TWF,HDF,PWF,OSF,RNF\n8712,L55891,L,297.1,308.5,1733,28.7,50,0,0,0,0,0,0\n8713,L55892,L,297.2,308.6,1652,32.1,52,0,0,0,0,0,0\n8714,L55893,L,297.2,308.6,1917,24.1,54,0,0,0,0,0,0\n8715,M23574,M,297.2,308.6,1444,41.1,56,0,0,0,0,0,0\n8716,L55895,L,297.1,308.6,1442,37.1,59,0,0,0,0,0,0\n8717,M23576,M,297.1,308.6,1717,31.3,61,0,0,0,0,0,0\n8718,L55897,L,297.1,308.7,1474,42.3,64,0,0,0,0,0,0\n8719,L55898,L,297.2,308.7,1509,39.3,66,0,0,0,0,0,0\n8720,L55899,L,297.2,308.8,1451,43.1,68,0,0,0,0,0,0\n8721,L55900,L,297.3,308.8,1554,36.1,70,0,0,0,0,0,0\n\nWrite the next row exactly, in the same format."
+   }
+  ],
+  "temperature": 0,
+  "max_tokens": 600,
+  "provider": {
+   "require_parameters": true
+  },
+  "usage": {
+   "include": true
+  },
+  "seed": 1
+ },
+ "response": "8722,L55901,L,297.3,308.9,1482,40.1,72,0,0,0,0,0,0",
+ "provider": "Cloudflare",
+ "returned_model": "qwen/qwen-2.5-coder-32b-instruct",
+ "created_utc": "2026-11-26T12:57:12+00:00"
+}

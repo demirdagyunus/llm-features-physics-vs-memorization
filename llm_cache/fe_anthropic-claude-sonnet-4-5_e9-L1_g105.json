@@ -1,0 +1,57 @@
+{
+  "condition": "e9-L1",
+  "gen_seed": 105,
+  "prompt_sha256": "9a645e0f5e09803520147c12995c4ac09a48f4d75e09bf4b73d40b6a203b2b16",
+  "model": "anthropic/claude-sonnet-4.5",
+  "request": {
+    "model": "anthropic/claude-sonnet-4.5",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced aircraft propulsion and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from instantaneous engine sensor readings of a commercial turbofan engine, whether the engine is near failure (within its last few cycles). Very little labelled data is available.\n\nColumns:\n  T24_R         total temperature at low-pressure compressor (LPC) outlet [degR]\n  T30_R         total temperature at high-pressure compressor (HPC) outlet [degR]\n  T50_R         total temperature at low-pressure turbine (LPT) outlet [degR]\n  P30_psia      total pressure at high-pressure compressor (HPC) outlet [psia]\n  Nf_rpm        physical fan speed [rev/min]\n  Nc_rpm        physical core speed [rev/min]\n  Ps30_psia     static pressure at high-pressure compressor (HPC) outlet [psia]\n  phi_pps_psi   ratio of fuel flow to Ps30 [pps/psi]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate near-failure states from normal operation.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    }
+  },
+  "response": "```json\n[\n  {\n    \"name\": \"compressor_efficiency_proxy\",\n    \"formula\": \"(T30_R - T24_R) / (P30_psia * Nc_rpm)\",\n    \"reason\": \"Degradation in compressor efficiency causes abnormal temperature rise relative to pressure and speed, indicating wear or fouling near failure.\"\n  },\n  {\n    \"name\": \"turbine_work_extraction\",\n    \"formula\": \"(T30_R - T50_R) / T30_R\",\n    \"reason\": \"Reduced temperature drop across turbine indicates loss of work extraction capability due to blade erosion or seal degradation at end of life.\"\n  },\n  {\n    \"name\": \"specific_fuel_consumption\",\n    \"formula\": \"phi_pps_psi * Ps30_psia / (Nc_rpm * sqrt(T30_R))\",\n    \"reason\": \"Elevated fuel consumption normalized by corrected core speed indicates combustion inefficiency or increased parasitic losses in failing engines.\"\n  },\n  {\n    \"name\": \"pressure_ratio_anomaly\",\n    \"formula\": \"P30_psia / (Ps30_psia * (Nc_rpm / 10000)**2)\",\n    \"reason\": \"Deviation from expected static-to-total pressure relationship at given core speed reveals compressor stage deterioration or increased clearances.\"\n  },\n  {\n    \"name\": \"thermal_stress_indicator\",\n    \"formula\": \"(T50_R / T30_R) * (Nc_rpm / Nf_rpm)\",\n    \"reason\": \"Abnormal turbine inlet temperature ratio combined with spool speed mismatch indicates thermal distress or bearing deterioration near failure.\"\n  },\n  {\n    \"name\": \"corrected_fuel_flow\",\n    \"formula\": \"phi_pps_psi * sqrt(T30_R) / P30_psia\",\n    \"reason\": \"Corrected fuel flow anomalies reveal fuel system degradation or combustor inefficiency that worsens as engine approaches failure.\"\n  },\n  {\n    \"name\": \"fan_core_speed_deviation\",\n    \"formula\": \"Abs(Nf_rpm / Nc_rpm - 3.5)\",\n    \"reason\": \"Deviation from nominal fan-to-core speed ratio indicates mechanical issues such as bearing wear or shaft imbalance in degraded engines.\"\n  },\n  {\n    \"name\": \"compressor_loading_factor\",\n    \"formula\": \"(P30_psia / Ps30_psia) / (1 + (Nc_rpm / 10000)**2 / T24_R)\",\n    \"reason\": \"Abnormal compressor loading relative to inlet conditions and speed indicates stall margin erosion or blade damage approaching failure.\"\n  }\n]\n```",
+  "finish_reason": "stop",
+  "returned_model": "anthropic/claude-sonnet-4.5",
+  "provider": "Claude Platform on AWS",
+  "usage": {
+    "prompt_tokens": 521,
+    "completion_tokens": 661,
+    "total_tokens": 1182,
+    "cost": 0.011478,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.011478,
+      "upstream_inference_prompt_cost": 0.001563,
+      "upstream_inference_completions_cost": 0.009915
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795706404-JRmMN4FfeJ1ByWWwtSNl",
+  "elapsed_s": 12.5,
+  "created_utc": "2026-11-26T15:20:16+00:00"
+}

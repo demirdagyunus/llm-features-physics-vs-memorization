@@ -1,0 +1,58 @@
+{
+  "condition": "L4tr",
+  "gen_seed": 101,
+  "prompt_sha256": "74499310c2c368a9f805d66d220bbd2766601d900080cf684c93b5e9fd9069f0",
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "request": {
+    "model": "meta-llama/llama-3.3-70b-instruct",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Deneyimli bir iklimlendirme mühendisi ve veri bilimcisisin."
+      },
+      {
+        "role": "user",
+        "content": "Bir sera iklimlendirme sisteminin kayıtlarından, sistemin bir sonraki döngüde arızalanıp arızalanmayacağını tahmin eden bir model kuruyoruz. Etiketli veri çok az.\n\nSütunlar:\n  type_ord        sera sınıfı (1, 2, 3)\n  air_temp_K      dış hava sıcaklığı [K]\n  process_temp_K  sera içi sıcaklık [K]\n  rpm             havalandırma fanı devri [dev/dk]\n  torque_Nm       fan motoru torku [Nm]\n  tool_wear_min   hava filtresinin yaşı [dk]\n\nGörev: Bu sütunlardan türetilen, arızaları normal döngülerden ayırmaya yardım edecek EN FAZLA 8 yeni özellik öner.\n\nKurallar:\n- Yalnızca şu işlemleri kullan: + - * / ( ) log Abs sqrt Min Max, < ve > karşılaştırmaları ve **2 ya da **3 biçiminde yazılmış üsler\n- Yalnızca yukarıdaki sütun adlarını ve sayıları kullan\n- Her formül bir seferde tek bir satır için, o satırdaki değerlerden hesaplanır. Bir sütunun tamamına ait istatistik kullanma (ortalama ya da toplam yok, tek bir sütunun Min'i ya da Max'ı yok); Min ve Max iki ya da daha fazla değeri karşılaştırmalı, ör. Max(a, b)\n- (a > b) gibi bir karşılaştırma doğruysa 1, yanlışsa 0 verir; koşulları çarparak birleştir, ör. (a > 5) * (b < 3). if/else, and, or, ==, & ya da ?: yazma\n- Karekök için sqrt(...) kullan; **0.5 gibi başka üsler yazma\n- Yanıtın YALNIZCA bir JSON dizisi olsun, başka metin yazma:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"tek cümle\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 101
+  },
+  "response": "[\n  {\"name\": \"sıcaklık_farkı\", \"formula\": \"process_temp_K - air_temp_K\", \"reason\": \"Dış ve iç sıcaklık arasındaki fark, sera iklimlendirme sisteminin performansı hakkında bilgi verebilir.\"},\n  {\"name\": \"fan_yükleme_oranı\", \"formula\": \"torque_Nm / (rpm ** 2)\", \"reason\": \"Fan motorunun torku ve devir sayısının karesi arasındaki ilişki, fanın yüklenme durumunu gösterebilir.\"},\n  {\"name\": \"hava_filtre_yaşlılığı_oranı\", \"formula\": \"tool_wear_min / (rpm * 60)\", \"reason\": \"Hava filtresinin yaşı ve fanın çalıştırılma süresinin ilişkisi, filtrenin etkinliğini değerlendirmeye yardımcı olabilir.\"},\n  {\"name\": \"sıcaklık_değişim_hızı\", \"formula\": \"(process_temp_K - air_temp_K) / (rpm ** 2)\", \"reason\": \"Dış ve iç sıcaklık arasındaki farkın, fanın devir sayısının karesine oranı, sera iklimlendirme sisteminin soğutma hızını etkileyebilir.\"},\n  {\"name\": \"fan_verimliliği\", \"formula\": \"(torque_Nm * rpm) / (process_temp_K - air_temp_K)\", \"reason\": \"Fan motorunun torku, devir sayısının ve sıcaklık farkının ilişkisi, fanın verimliliğini değerlendirmeye yardımcı olabilir.\"},\n  {\"name\": \"sera_sıcaklık_seviyesi\", \"formula\": \"Max(process_temp_K, air_temp_K)\", \"reason\": \"Sera içi ve dış sıcaklığın maksimum değeri, sera iklimlendirme sisteminin sıcaklıkکنتrolünü değerlendirmeye yardımcı olabilir.\"},\n  {\"name\": \"hava_akışı_hızı\", \"formula\": \"rpm * (1 + (torque_Nm / 100))\", \"reason\": \"Fanın devir sayısının ve torkunun ilişkisi, hava akış hızını etkileyebilir.\"},\n  {\"name\": \"sıcaklık_dengesi\", \"formula\": \"(process_temp_K > air_temp_K) * (process_temp_K - air_temp_K)\", \"reason\": \"Dış ve iç sıcaklık arasındaki farkın, iç sıcaklığın dış sıcaklıktan büyük olması durumunda, sera iklimlendirme sisteminin dengesini değerlendirmeye yardımcı olabilir.\"}\n]",
+  "finish_reason": "stop",
+  "returned_model": "meta-llama/llama-3.3-70b-instruct",
+  "provider": "DeepInfra",
+  "usage": {
+    "prompt_tokens": 485,
+    "completion_tokens": 549,
+    "total_tokens": 1034,
+    "cost": 0.00022418,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00022418,
+      "upstream_inference_prompt_cost": 4.85e-05,
+      "upstream_inference_completions_cost": 0.00017568
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795699678-eSGn0Yyi1VHtddwtPAoT",
+  "elapsed_s": 26.14,
+  "created_utc": "2026-11-26T13:28:24+00:00"
+}

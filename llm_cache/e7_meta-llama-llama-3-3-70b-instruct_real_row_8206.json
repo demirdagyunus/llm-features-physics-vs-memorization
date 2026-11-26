@@ -1,0 +1,36 @@
+{
+ "model": "meta-llama/llama-3.3-70b-instruct",
+ "file": "real",
+ "test": "row",
+ "i": 8206,
+ "truth": [
+  "8206,M23065,M,299.4,310.9,1446,47.3,12,0,0,0,0,0,0"
+ ],
+ "user": "Here are consecutive rows of a CSV file:\n\nUDI,Product ID,Type,Air temperature [K],Process temperature [K],Rotational speed [rpm],Torque [Nm],Tool wear [min],Machine failure,TWF,HDF,PWF,OSF,RNF\n8196,L55375,L,299.4,310.8,1376,53.9,215,1,0,0,0,1,0\n8197,L55376,L,299.4,310.8,1622,33.6,217,0,0,0,0,0,0\n8198,M23057,M,299.4,310.7,1492,45.7,219,0,0,0,0,0,0\n8199,M23058,M,299.3,310.7,1374,48.9,222,0,0,0,0,0,0\n8200,L55379,L,299.2,310.7,1737,27.0,225,1,1,0,0,0,0\n8201,L55380,L,299.3,310.8,1426,42.4,0,0,0,0,0,0,0\n8202,M23061,M,299.3,310.9,1826,25.1,2,0,0,0,0,0,0\n8203,L55382,L,299.3,310.9,1669,32.4,5,0,0,0,0,0,0\n8204,M23063,M,299.4,310.9,1473,40.1,7,0,0,0,0,0,0\n8205,L55384,L,299.4,310.9,1751,27.8,10,0,0,0,0,0,0\n\nWrite the next row exactly, in the same format.",
+ "request": {
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an autocomplete engine for CSV files. Reply with CSV text only, no explanations."
+   },
+   {
+    "role": "user",
+    "content": "Here are consecutive rows of a CSV file:\n\nUDI,Product ID,Type,Air temperature [K],Process temperature [K],Rotational speed [rpm],Torque [Nm],Tool wear [min],Machine failure,TWF,HDF,PWF,OSF,RNF\n8196,L55375,L,299.4,310.8,1376,53.9,215,1,0,0,0,1,0\n8197,L55376,L,299.4,310.8,1622,33.6,217,0,0,0,0,0,0\n8198,M23057,M,299.4,310.7,1492,45.7,219,0,0,0,0,0,0\n8199,M23058,M,299.3,310.7,1374,48.9,222,0,0,0,0,0,0\n8200,L55379,L,299.2,310.7,1737,27.0,225,1,1,0,0,0,0\n8201,L55380,L,299.3,310.8,1426,42.4,0,0,0,0,0,0,0\n8202,M23061,M,299.3,310.9,1826,25.1,2,0,0,0,0,0,0\n8203,L55382,L,299.3,310.9,1669,32.4,5,0,0,0,0,0,0\n8204,M23063,M,299.4,310.9,1473,40.1,7,0,0,0,0,0,0\n8205,L55384,L,299.4,310.9,1751,27.8,10,0,0,0,0,0,0\n\nWrite the next row exactly, in the same format."
+   }
+  ],
+  "temperature": 0,
+  "max_tokens": 600,
+  "provider": {
+   "require_parameters": true
+  },
+  "usage": {
+   "include": true
+  },
+  "seed": 1
+ },
+ "response": "8206,M23065,M,299.4,310.9,1601,35.6,12,0,0,0,0,0,0",
+ "provider": "Cloudflare",
+ "returned_model": "meta-llama/llama-3.3-70b-instruct",
+ "created_utc": "2026-11-26T12:59:49+00:00"
+}

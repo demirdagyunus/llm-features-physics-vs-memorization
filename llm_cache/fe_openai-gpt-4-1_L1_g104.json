@@ -1,0 +1,58 @@
+{
+  "condition": "L1",
+  "gen_seed": 104,
+  "prompt_sha256": "61f28dfc1de1e435444ca688100ee9dbe3e26c206b641f85b38b18082a9addeb",
+  "model": "openai/gpt-4.1",
+  "request": {
+    "model": "openai/gpt-4.1",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced manufacturing and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the process records of a CNC milling machine, whether the machine will fail in the next operation. Very little labelled data is available.\n\nColumns:\n  type_ord        product quality variant (1 = low, 2 = medium, 3 = high)\n  air_temp_K      ambient air temperature [K]\n  process_temp_K  process temperature [K]\n  rpm             spindle rotational speed [rev/min]\n  torque_Nm       spindle torque [Nm]\n  tool_wear_min   total usage time of the cutting tool [min]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal operations.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 104
+  },
+  "response": "[\n  {\"name\": \"temp_diff\", \"formula\": \"process_temp_K - air_temp_K\", \"reason\": \"Large temperature differences may indicate overheating or thermal issues linked to failures.\"},\n  {\"name\": \"torque_per_rpm\", \"formula\": \"torque_Nm / rpm\", \"reason\": \"Abnormally high torque per unit speed may reveal tool wear or mechanical problems.\"},\n  {\"name\": \"wear_per_rpm\", \"formula\": \"tool_wear_min / rpm\", \"reason\": \"High tool wear relative to speed can signal imminent tool failure.\"},\n  {\"name\": \"log_torque_times_rpm\", \"formula\": \"log(Max(1, torque_Nm * rpm))\", \"reason\": \"Combines power-related parameters to capture abnormal load conditions.\"},\n  {\"name\": \"temp_ratio\", \"formula\": \"process_temp_K / air_temp_K\", \"reason\": \"High process-to-air temperature ratio may indicate overheating or coolant failure.\"},\n  {\"name\": \"torque_to_wear\", \"formula\": \"torque_Nm / Max(1, tool_wear_min)\", \"reason\": \"Elevated torque for a worn tool may precede tool breakage or machine failure.\"},\n  {\"name\": \"type_high_and_temp_risk\", \"formula\": \"(type_ord == 3) * (process_temp_K > 350)\", \"reason\": \"High-quality products with high process temp may have stricter failure thresholds.\"},\n  {\"name\": \"stress_indicator\", \"formula\": \"(torque_Nm > 50) * (rpm > 1000) * (tool_wear_min > 30)\", \"reason\": \"Multiplicative combination to highlight high mechanical and wear stress situations.\"}\n]",
+  "finish_reason": "stop",
+  "returned_model": "openai/gpt-4.1",
+  "provider": "OpenAI",
+  "usage": {
+    "prompt_tokens": 386,
+    "completion_tokens": 360,
+    "total_tokens": 746,
+    "cost": 0.003652,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.003652,
+      "upstream_inference_prompt_cost": 0.000772,
+      "upstream_inference_completions_cost": 0.00288
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795693149-4ZvYWrdaIFCnwtwY1MHu",
+  "elapsed_s": 3.89,
+  "created_utc": "2026-11-26T11:39:13+00:00"
+}

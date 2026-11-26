@@ -1,0 +1,44 @@
+{
+  "model": "qwen3.5:9b",
+  "model_digest": "6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7",
+  "parameter_size": "9.7B",
+  "quantization": "Q4_K_M",
+  "condition": "e5-archard-L1",
+  "gen_seed": 102,
+  "prompt_sha256": "3accfe5e1d04dcf0b67e3fedacd6ca08c319e0a249f8149974d286405c131815",
+  "options": {
+    "temperature": 0.7,
+    "seed": 102,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "qwen3.5:9b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced tribology and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the records of a plain-bearing (bushing) test rig, whether the bushing will fail at the next inspection. Very little labelled data is available.\n\nColumns:\n  grade           bushing material grade (1 = soft bronze, 2 = hard bronze, 3 = hardened steel)\n  load_N          normal contact load on the bushing [N]\n  speed_m_s       sliding speed at the contact [m/s]\n  runtime_h       operating time since the bushing was installed [h]\n  oil_temp_C      lubricant temperature [degC]\n  humidity_pct    ambient relative humidity [%]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal inspections.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 102,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "[{\"name\": \"PV_ratio\", \"formula\": \"(load_N * speed_m_s) / (oil_temp_C + 273.15)\", \"reason\": \"Calculates the PV value normalized to absolute temperature, a critical factor for lubrication film stability and wear rate.\"}, {\"name\": \"thermal_load_stress\", \"formula\": \"(load_N ** 2) * (humidity_pct / 100)\", \"reason\": \"Estimates thermal stress potential by combining squared load intensity with ambient moisture influence on cooling efficiency.\"}, {\"name\": \"soft_bronze_high_risk\", \"formula\": \"(grade == 1) * ((runtime_h / 500) < 1) * (load_N > 2000)\", \"reason\": \"Identifies high-risk scenarios specifically for soft bronze bushings under heavy load before reaching typical replacement thresholds.\"}, {\"name\": \"speed_damping_factor\", \"formula\": \"log(speed_m_s + 1) / log(oil_temp_C + 1)\", \"reason\": \"Creates a dimensionless ratio comparing the logarithmic growth of speed effects relative to temperature effects on viscosity.\"}, {\"name\": \"humidity_load_interaction\", \"formula\": \"Abs(humidity_pct - 50) * load_N\", \"reason\": \"Quantifies the interaction between deviation from ideal humidity and applied load, which often accelerates corrosion or wear.\"}, {\"name\": \"runtime_speed_product\", \"formula\": \"runtime_h * speed_m_s\", \"parameter\": \"runtime_h * speed_m_s\", \"reason\": \"Represents cumulative sliding distance proxy, where higher values generally correlate with accumulated wear depth.\"}, {\"name\": \"extreme_load_temp_flag\", \"formula\": \"(load_N > 3000) * (oil_temp_C > 60)\", \"reason\": \"Acts as a binary flag for the most severe operating conditions known to cause rapid failure in plain bearings.\"}]",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 420,
+  "eval_count": 402,
+  "elapsed_s": 21.82,
+  "created_utc": "2026-11-26T12:01:57+00:00"
+}

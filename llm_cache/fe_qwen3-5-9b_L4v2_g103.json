@@ -1,0 +1,44 @@
+{
+  "model": "qwen3.5:9b",
+  "model_digest": "6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7",
+  "parameter_size": "9.7B",
+  "quantization": "Q4_K_M",
+  "condition": "L4v2",
+  "gen_seed": 103,
+  "prompt_sha256": "77e75efc0ba6fbf563adf4e10dda899bd1935501615d90e49c8cb9bfe505485e",
+  "options": {
+    "temperature": 0.7,
+    "seed": 103,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "qwen3.5:9b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an HVAC reliability engineer who designs predictive-maintenance models."
+      },
+      {
+        "role": "user",
+        "content": "Below are the columns of a cycle log from a greenhouse climate-control system. For each cycle we want to estimate whether it ends in a system failure. Only a few labelled cycles exist.\n\nColumns:\n  type_ord        greenhouse class (1, 2, 3)\n  air_temp_K      outside air temperature [K]\n  process_temp_K  greenhouse interior temperature [K]\n  rpm             ventilation fan speed [rev/min]\n  torque_Nm       fan motor torque [Nm]\n  tool_wear_min   age of the air filter [min]\n\nTask: suggest UP TO 8 derived features, each a formula over these columns, that make failed cycles easier to tell apart from normal ones.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 103,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "[{\"name\": \"thermal_stress_ratio\", \"formula\": \"(process_temp_K - air_temp_K) / (air_temp_K ** 0.5)\", \"reason\": \"Measures the intensity of internal heat relative to outside temperature, where higher ratios often indicate overheating stress leading to failure.\"}, {\"name\": \"fan_efficiency_drop\", \"formula\": \"torque_Nm / rpm\", \"reason\": \"Calculates specific torque per RPM; a sudden increase or deviation from normal operating curves indicates motor strain or airflow restriction.\"}, {\"name\": \"filter_clog_index\", \"formula\": \"(tool_wear_min ** 2) * (process_temp_K - air_temp_K)\", \"reason\": \"Combines filter age with thermal load to estimate clogging severity, as older filters under high heat drastically reduce cooling efficiency.\"}, {\"name\": \"extreme_heat_event\", \"formula\": \"(air_temp_K > 300) * ((process_temp_K - air_temp_K) > 15)\", \"reason\": \"Identifies rare but critical scenarios where both outside air is very hot and the greenhouse cannot maintain a safe internal differential.\"}, {\"name\": \"low_flow_stress\", \"formula\": \"(rpm < 2000) * (torque_Nm > 50)\", \"reason\": \"Flags conditions where the fan spins too slowly while generating high torque, indicating severe blockage or impending mechanical seizure.\"}, {\"name\": \"thermal_inertia_load\", \"formula\": \"Max(process_temp_K - air_temp_K, 0) / Min(rpm, 3000)\", \"reason\": \"Normalizes the positive temperature difference by the current fan speed (bounded to avoid division by zero), highlighting situations where cooling capacity lags behind heat gain.\"}, {\"name\": \"wear_acceleration\", \"formula\": \"(tool_wear_min > 500) * ((process_temp_K - air_temp_K) / rpm)\", \"reason\": \"Focuses on high-wear periods and amplifies the thermal load per unit of airflow, which is a primary driver for premature component degradation.\"}, {\"name\": \"critical_operating_zone\", \"formula\": \"(air_temp_K < 280) * (process_temp_K > 310) * (torque_Nm / rpm > 0.05)\", \"reason\": \"Detects a specific dangerous state where the outside is cold but the inside is extremely hot while the fan is inefficient, suggesting control system failure.\"}]",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 405,
+  "eval_count": 515,
+  "elapsed_s": 24.39,
+  "created_utc": "2026-11-25T16:24:07+00:00"
+}

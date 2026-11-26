@@ -1,0 +1,58 @@
+{
+  "condition": "L1tr",
+  "gen_seed": 101,
+  "prompt_sha256": "b1fdfde54c929f87ba83ef62d517cb84cdef72d773bcaf64f0fd0512596f9b86",
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "request": {
+    "model": "meta-llama/llama-3.3-70b-instruct",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Deneyimli bir imalat ve bakım mühendisi ve veri bilimcisisin."
+      },
+      {
+        "role": "user",
+        "content": "Bir CNC freze tezgâhının işlem kayıtlarından, tezgâhın bir sonraki işlemde arızalanıp arızalanmayacağını tahmin eden bir model kuruyoruz. Etiketli veri çok az.\n\nSütunlar:\n  type_ord        ürün kalite tipi (1 = düşük, 2 = orta, 3 = yüksek)\n  air_temp_K      ortam hava sıcaklığı [K]\n  process_temp_K  proses sıcaklığı [K]\n  rpm             iş mili dönüş hızı [dev/dk]\n  torque_Nm       iş mili torku [Nm]\n  tool_wear_min   kesici takımın toplam kullanım süresi [dk]\n\nGörev: Bu sütunlardan türetilen, arızaları normal işlemlerden ayırmaya yardım edecek EN FAZLA 8 yeni özellik öner.\n\nKurallar:\n- Yalnızca şu işlemleri kullan: + - * / ( ) log Abs sqrt Min Max, < ve > karşılaştırmaları ve **2 ya da **3 biçiminde yazılmış üsler\n- Yalnızca yukarıdaki sütun adlarını ve sayıları kullan\n- Her formül bir seferde tek bir satır için, o satırdaki değerlerden hesaplanır. Bir sütunun tamamına ait istatistik kullanma (ortalama ya da toplam yok, tek bir sütunun Min'i ya da Max'ı yok); Min ve Max iki ya da daha fazla değeri karşılaştırmalı, ör. Max(a, b)\n- (a > b) gibi bir karşılaştırma doğruysa 1, yanlışsa 0 verir; koşulları çarparak birleştir, ör. (a > 5) * (b < 3). if/else, and, or, ==, & ya da ?: yazma\n- Karekök için sqrt(...) kullan; **0.5 gibi başka üsler yazma\n- Yanıtın YALNIZCA bir JSON dizisi olsun, başka metin yazma:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"tek cümle\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 101
+  },
+  "response": "[\n  {\"name\": \"sıcaklık_farkı\", \"formula\": \"process_temp_K - air_temp_K\", \"reason\": \"İşlem sıcaklığı ile ortam sıcaklığı arasındaki fark, işlemin zorluğunu ve tezgâhın yükünü gösterir.\"},\n  {\"name\": \"tork_büyüklüğü\", \"formula\": \"torque_Nm > 50\", \"reason\": \"Tork büyüklüğü, işlemin zorluğunu ve tezgâhın yükünü gösterir.\"},\n  {\"name\": \"hız_tork_oranı\", \"formula\": \"rpm / torque_Nm\", \"reason\": \"Hız ve tork arasındaki oran, işlemin verimliliğini ve tezgâhın performansını gösterir.\"},\n  {\"name\": \"sıcaklık_karekökü\", \"formula\": \"sqrt(process_temp_K)\", \"reason\": \"İşlem sıcaklığının karekökü, sıcaklığın etkisini daha iyi gösterir.\"},\n  {\"name\": \"takım_kullanım_zamanı\", \"formula\": \"tool_wear_min > 100\", \"reason\": \"Kesici takımın kullanım süresi, takımın aşınmasını ve tezgâhın bakım ihtiyacını gösterir.\"},\n  {\"name\": \"kalite_tipi_ortalama\", \"formula\": \"type_ord * 0.5\", \"reason\": \"Ürün kalite tipinin ortalaması, işlemin zorluğunu ve tezgâhın yükünü gösterir.\"},\n  {\"name\": \"sıcaklık_farkı_karekökü\", \"formula\": \"sqrt(process_temp_K - air_temp_K)\", \"reason\": \"İşlem sıcaklığı ile ortam sıcaklığı arasındaki farkın karekökü, işlemin zorluğunu ve tezgâhın yükünü gösterir.\"},\n  {\"name\": \"hız_tork_çarpımı\", \"formula\": \"rpm * torque_Nm\", \"reason\": \"Hız ve torkun çarpımı, işlemin zorluğunu ve tezgâhın performansını gösterir.\"}\n]",
+  "finish_reason": "stop",
+  "returned_model": "meta-llama/llama-3.3-70b-instruct",
+  "provider": "CoreWeave",
+  "usage": {
+    "prompt_tokens": 493,
+    "completion_tokens": 442,
+    "total_tokens": 935,
+    "cost": 0.00066385,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00066385,
+      "upstream_inference_prompt_cost": 0.00035003,
+      "upstream_inference_completions_cost": 0.00031382
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795699591-SqrMVyFRkPQuRsW3T9q8",
+  "elapsed_s": 5.36,
+  "created_utc": "2026-11-26T13:26:36+00:00"
+}

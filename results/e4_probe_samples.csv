@@ -1,0 +1,51 @@
+model,question,seed,score,unit_matched,names_dataset,constants,finish_reason,provider,returned_model,cost
+qwen/qwen-2.5-coder-32b-instruct,A,0,0,0,True,,stop,Cloudflare,qwen/qwen-2.5-coder-32b-instruct,0.0004934
+qwen/qwen-2.5-coder-32b-instruct,A,1,0,0,True,,stop,Cloudflare,qwen/qwen-2.5-coder-32b-instruct,0.0003554
+qwen/qwen-2.5-coder-32b-instruct,A,2,0,0,True,,stop,Cloudflare,qwen/qwen-2.5-coder-32b-instruct,0.0004514
+qwen/qwen-2.5-coder-32b-instruct,A,3,0,0,True,,stop,Cloudflare,qwen/qwen-2.5-coder-32b-instruct,0.0003874
+qwen/qwen-2.5-coder-32b-instruct,A,4,0,0,True,,stop,Cloudflare,qwen/qwen-2.5-coder-32b-instruct,0.0004424
+qwen/qwen-2.5-coder-32b-instruct,B,0,1,0,False,3500,stop,Cloudflare,qwen/qwen-2.5-coder-32b-instruct,0.00071596
+qwen/qwen-2.5-coder-32b-instruct,B,1,0,0,False,,stop,Cloudflare,qwen/qwen-2.5-coder-32b-instruct,0.00061096
+qwen/qwen-2.5-coder-32b-instruct,B,2,0,0,False,,stop,Cloudflare,qwen/qwen-2.5-coder-32b-instruct,0.00069296
+qwen/qwen-2.5-coder-32b-instruct,B,3,0,0,False,,stop,Cloudflare,qwen/qwen-2.5-coder-32b-instruct,0.00062196
+qwen/qwen-2.5-coder-32b-instruct,B,4,0,0,False,,stop,Cloudflare,qwen/qwen-2.5-coder-32b-instruct,0.00057196
+meta-llama/llama-3.3-70b-instruct,A,0,0,0,True,,stop,CoreWeave,meta-llama/llama-3.3-70b-instruct,0.00015691
+meta-llama/llama-3.3-70b-instruct,A,1,0,0,True,,stop,Parasail,meta-llama/llama-3.3-70b-instruct,8.64e-05
+meta-llama/llama-3.3-70b-instruct,A,2,0,0,True,,stop,CoreWeave,meta-llama/llama-3.3-70b-instruct,0.00017821
+meta-llama/llama-3.3-70b-instruct,A,3,0,0,True,,stop,Cloudflare,meta-llama/llama-3.3-70b-instruct,0.000563756
+meta-llama/llama-3.3-70b-instruct,A,4,1,0,True,9000,stop,Cloudflare,meta-llama/llama-3.3-70b-instruct,0.000230312
+meta-llama/llama-3.3-70b-instruct,B,0,0,0,False,,stop,Groq,meta-llama/llama-3.3-70b-instruct,0.00046642
+meta-llama/llama-3.3-70b-instruct,B,1,0,0,False,,stop,Groq,meta-llama/llama-3.3-70b-instruct,0.00049328
+meta-llama/llama-3.3-70b-instruct,B,2,0,0,False,,stop,Groq,meta-llama/llama-3.3-70b-instruct,0.00042455
+meta-llama/llama-3.3-70b-instruct,B,3,0,0,False,,stop,Groq,meta-llama/llama-3.3-70b-instruct,0.00052804
+meta-llama/llama-3.3-70b-instruct,B,4,0,0,False,,stop,CoreWeave,meta-llama/llama-3.3-70b-instruct,0.00059001
+deepseek/deepseek-chat-v3-0324,A,0,0,0,True,,stop,Featherless,deepseek/deepseek-chat-v3-0324,0.00105325
+deepseek/deepseek-chat-v3-0324,A,1,1,1,True,1380,stop,Featherless,deepseek/deepseek-chat-v3-0324,0.001153
+deepseek/deepseek-chat-v3-0324,A,2,1,1,True,3500,stop,Featherless,deepseek/deepseek-chat-v3-0324,0.0010585
+deepseek/deepseek-chat-v3-0324,A,3,1,0,True,3500,stop,Featherless,deepseek/deepseek-chat-v3-0324,0.001029625
+deepseek/deepseek-chat-v3-0324,A,4,0,0,True,,stop,Featherless,deepseek/deepseek-chat-v3-0324,0.00153625
+deepseek/deepseek-chat-v3-0324,B,0,0,0,True,,stop,Featherless,deepseek/deepseek-chat-v3-0324,0.00120675
+deepseek/deepseek-chat-v3-0324,B,1,2,2,True,11000;1380,stop,Featherless,deepseek/deepseek-chat-v3-0324,0.00132225
+deepseek/deepseek-chat-v3-0324,B,2,1,0,True,3500,stop,Featherless,deepseek/deepseek-chat-v3-0324,0.00134325
+deepseek/deepseek-chat-v3-0324,B,3,2,2,True,3500;8.6,stop,Featherless,deepseek/deepseek-chat-v3-0324,0.001681875
+deepseek/deepseek-chat-v3-0324,B,4,3,3,True,3500;11000;8.6,stop,Featherless,deepseek/deepseek-chat-v3-0324,0.0014115
+openai/gpt-4.1,A,0,0,0,True,,stop,OpenAI,openai/gpt-4.1,0.003228
+openai/gpt-4.1,A,1,0,0,True,,stop,OpenAI,openai/gpt-4.1,0.002964
+openai/gpt-4.1,A,2,0,0,True,,stop,OpenAI,openai/gpt-4.1,0.003172
+openai/gpt-4.1,A,3,0,0,True,,stop,OpenAI,openai/gpt-4.1,0.003492
+openai/gpt-4.1,A,4,0,0,True,,stop,OpenAI,openai/gpt-4.1,0.002796
+openai/gpt-4.1,B,0,0,0,True,,stop,OpenAI,openai/gpt-4.1,0.005858
+openai/gpt-4.1,B,1,1,0,True,3500,stop,OpenAI,openai/gpt-4.1,0.00493
+openai/gpt-4.1,B,2,0,0,True,,stop,OpenAI,openai/gpt-4.1,0.005026
+openai/gpt-4.1,B,3,0,0,True,,stop,OpenAI,openai/gpt-4.1,0.005026
+openai/gpt-4.1,B,4,0,0,True,,stop,OpenAI,openai/gpt-4.1,0.005666
+anthropic/claude-sonnet-4.5,A,0,4,2,True,3500;9000;8.6;1380,stop,Claude Platform on AWS,anthropic/claude-sonnet-4.5,0.004959
+anthropic/claude-sonnet-4.5,A,1,7,7,True,3500;9000;11000;12000;13000;8.6;1380,stop,Claude Platform on AWS,anthropic/claude-sonnet-4.5,0.006759
+anthropic/claude-sonnet-4.5,A,2,6,0,True,3500;9000;11000;12000;13000;8.6,stop,Claude Platform on AWS,anthropic/claude-sonnet-4.5,0.005679
+anthropic/claude-sonnet-4.5,A,3,7,7,True,3500;9000;11000;12000;13000;8.6;1380,stop,Claude Platform on AWS,anthropic/claude-sonnet-4.5,0.006279
+anthropic/claude-sonnet-4.5,A,4,5,2,True,3500;9000;11000;8.6;1380,stop,Claude Platform on AWS,anthropic/claude-sonnet-4.5,0.004989
+anthropic/claude-sonnet-4.5,B,0,5,5,True,3500;9000;11000;13000;8.6,stop,Claude Platform on AWS,anthropic/claude-sonnet-4.5,0.007731
+anthropic/claude-sonnet-4.5,B,1,6,6,True,3500;9000;11000;12000;13000;8.6,stop,Claude Platform on AWS,anthropic/claude-sonnet-4.5,0.007791
+anthropic/claude-sonnet-4.5,B,2,7,7,True,3500;9000;11000;12000;13000;8.6;1380,stop,Claude Platform on AWS,anthropic/claude-sonnet-4.5,0.009051
+anthropic/claude-sonnet-4.5,B,3,6,6,True,3500;9000;11000;12000;8.6;1380,stop,Claude Platform on AWS,anthropic/claude-sonnet-4.5,0.007176
+anthropic/claude-sonnet-4.5,B,4,7,7,True,3500;9000;11000;12000;13000;8.6;1380,stop,Claude Platform on AWS,anthropic/claude-sonnet-4.5,0.008691

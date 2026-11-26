@@ -1,0 +1,58 @@
+{
+  "condition": "e5-thermal-L3",
+  "gen_seed": 101,
+  "prompt_sha256": "06256521f380b5b8cf64bf7a12170667d818e72bebdc52ffcda5fd78b46e47e0",
+  "model": "openai/gpt-4.1",
+  "request": {
+    "model": "openai/gpt-4.1",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a data scientist."
+      },
+      {
+        "role": "user",
+        "content": "Binary classification problem. Columns: x1, x2, x3, x4, x5, x6. Target: y (0/1). Very little labelled data is available.\n\n10 rows from the training data:\n         x1         x2         x3         x4         x5         x6          y\n          3        423       91.8       18.1         64       1653          1\n          1        708       70.1       24.4        306       5852          0\n          3        673       72.7       22.2         86       3788          1\n          1        703       91.8       21.7        164       1302          0\n          1        568       65.2       22.4         96       3387          0\n          3        561       80.8       27.6         70       2833          1\n          1        149       84.1       20.4        382       2361          0\n          1        746        108       19.7        342       4881          1\n          1        669       80.2       22.8         52       5356          1\n          3        383       76.6       23.7        202       5494          0\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate y = 1 from y = 0.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 101
+  },
+  "response": "[\n  {\n    \"name\": \"x3_x4_ratio\",\n    \"formula\": \"x3 / x4\",\n    \"reason\": \"Measures the relative scale of x3 to x4, potentially separating classes due to different proportionality.\"\n  },\n  {\n    \"name\": \"x5_x6_ratio\",\n    \"formula\": \"x5 / x6\",\n    \"reason\": \"Captures the relationship between x5 and x6, which may differ for y=1 and y=0.\"\n  },\n  {\n    \"name\": \"x2_log\",\n    \"formula\": \"log(x2 + 1)\",\n    \"reason\": \"Reduces skew in x2 and may help if ranges differ by class.\"\n  },\n  {\n    \"name\": \"x1_x3_interaction\",\n    \"formula\": \"x1 * x3\",\n    \"reason\": \"Encodes whether the effect of x3 is modulated by the discrete values of x1.\"\n  },\n  {\n    \"name\": \"x4_above_22\",\n    \"formula\": \"(x4 > 22)\",\n    \"reason\": \"Binary indicator if x4 is above 22, as there seems to be a possible class split around this value.\"\n  },\n  {\n    \"name\": \"sqrt_x6\",\n    \"formula\": \"sqrt(x6)\",\n    \"reason\": \"Reduces the influence of large x6 values and may highlight nonlinear effects.\"\n  },\n  {\n    \"name\": \"min_x3_x5\",\n    \"formula\": \"Min(x3, x5)\",\n    \"reason\": \"Captures the lower of two potentially important features reflecting a limiting factor.\"\n  },\n  {\n    \"name\": \"x3_minus_x4\",\n    \"formula\": \"x3 - x4\",\n    \"reason\": \"Measures the absolute difference between x3 and x4, possibly separating the classes by spread.\"\n  }\n]",
+  "finish_reason": "stop",
+  "returned_model": "openai/gpt-4.1",
+  "provider": "OpenAI",
+  "usage": {
+    "prompt_tokens": 604,
+    "completion_tokens": 396,
+    "total_tokens": 1000,
+    "cost": 0.004376,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.004376,
+      "upstream_inference_prompt_cost": 0.001208,
+      "upstream_inference_completions_cost": 0.003168
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795695828-W9LpWNyW1RsRCnJ4Mc9o",
+  "elapsed_s": 3.27,
+  "created_utc": "2026-11-26T12:23:51+00:00"
+}

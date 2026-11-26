@@ -1,0 +1,44 @@
+{
+  "model": "gemma4:latest",
+  "model_digest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb",
+  "parameter_size": "8.0B",
+  "quantization": "Q4_K_M",
+  "condition": "L4v2",
+  "gen_seed": 105,
+  "prompt_sha256": "77e75efc0ba6fbf563adf4e10dda899bd1935501615d90e49c8cb9bfe505485e",
+  "options": {
+    "temperature": 0.7,
+    "seed": 105,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "gemma4:latest",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an HVAC reliability engineer who designs predictive-maintenance models."
+      },
+      {
+        "role": "user",
+        "content": "Below are the columns of a cycle log from a greenhouse climate-control system. For each cycle we want to estimate whether it ends in a system failure. Only a few labelled cycles exist.\n\nColumns:\n  type_ord        greenhouse class (1, 2, 3)\n  air_temp_K      outside air temperature [K]\n  process_temp_K  greenhouse interior temperature [K]\n  rpm             ventilation fan speed [rev/min]\n  torque_Nm       fan motor torque [Nm]\n  tool_wear_min   age of the air filter [min]\n\nTask: suggest UP TO 8 derived features, each a formula over these columns, that make failed cycles easier to tell apart from normal ones.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 105,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "```json\n[\n  {\n    \"name\": \"Temp_Difference_Ratio\",\n    \"formula\": \"(process_temp_K - air_temp_K) / Max(1, air_temp_K)\",\n    \"reason\": \"A large, sustained difference between process and outside air suggests inefficient cooling or heating.\"\n  },\n  {\n    \"name\": \"Fan_Power_Indicator\",\n    \"formula\": \"torque_Nm * rpm / Max(1, tool_wear_min)\",\n    \"reason\": \"This approximates the power draw, normalized by filter wear, which might spike before failure.\"\n  },\n  {\n    \"name\": \"Temperature_Stability_Indicator\",\n    \"formula\": \"Abs(process_temp_K - (air_temp_K + 10))\",\n    \"reason\": \"Measures how far the process temperature deviates from an expected operational setpoint (assuming 10K offset).\"\n  },\n  {\n    \"name\": \"High_Load_Indicator\",\n    \"formula\": \"(rpm > 50) * (torque_Nm > 5)\",\n    \"reason\": \"A simple binary feature indicating operation under high fan speed and high motor torque simultaneously.\"\n  },\n  {\n    \"name\": \"Wear_Interaction_Factor\",\n    \"formula\": \"log(1 + tool_wear_min) * (process_temp_K / 273.15)\",\n    \"reason\": \"Incorporates filter age logarithmically weighted by the normalized process temperature.\"\n  },\n  {\n    \"name\": \"Rapid_Change_Indicator\",\n    \"formula\": \"Abs(process_temp_K - process_temp_K * 0.99)\",\n    \"reason\": \"A proxy for sudden, uncharacteristic temperature fluctuations within the cycle.\"\n  },\n  {\n    \"name\": \"Relative_Fan_Effort\",\n    \"formula\": \"torque_Nm / (rpm + 1)\",\n    \"reason\": \"Measures the torque required per unit of fan speed, potentially revealing bearing or mechanical strain.\"\n  },\n  {\n    \"name\": \"System_Stress_Metric\",\n    \"formula\": \"sqrt(air_temp_K**2 + process_temp_K**2) * (1 + (rpm / 100))\",\n    \"reason\": \"Combines the magnitude of both temperatures with the fan speed to create a combined operational stress score.\"\n  }\n]\n```",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 416,
+  "eval_count": 545,
+  "elapsed_s": 14.69,
+  "created_utc": "2026-11-25T16:31:11+00:00"
+}

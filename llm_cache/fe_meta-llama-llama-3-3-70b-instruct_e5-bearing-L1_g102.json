@@ -1,0 +1,58 @@
+{
+  "condition": "e5-bearing-L1",
+  "gen_seed": 102,
+  "prompt_sha256": "61d32bd3e7afb4cdd342ddd8f33515aa359e9c012f400b14eef9b1d08bad04bf",
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "request": {
+    "model": "meta-llama/llama-3.3-70b-instruct",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced rotating-equipment reliability engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the records of centrifugal pumps, whether the pump's rolling bearing will fail before the next service. Very little labelled data is available.\n\nColumns:\n  btype           bearing type (1 = ball bearing, 2 = roller bearing)\n  C_kN            basic dynamic load rating of the bearing [kN]\n  P_kN            equivalent dynamic load on the bearing [kN]\n  speed_rpm       shaft speed [rev/min]\n  hours_h         operating hours since the bearing was installed [h]\n  visc_cSt        lubricant viscosity at operating temperature [cSt]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal service intervals.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 102
+  },
+  "response": "[\n{\"name\": \"load_ratio\", \"formula\": \"P_kN / C_kN, reason\": \"This feature helps to identify if the bearing is operating under excessive load conditions.\"},\n{name: \"speed_group\", \"formula\": \"(speed_rpm > 1000) * 2 + (speed_rpm > 500) * 1\", \"reason\": \"This feature categorizes the pump's operating speed into different groups.\"},\n{\"name\": \"viscosity_load_product\", \"formula\": \"visc_cSt * P_kN\", \"reason\": \"This feature combines the effects of lubricant viscosity and dynamic load on the bearing.\"},\n{\"name\": \"operating_time_ratio\", \"formula\": \"hours_h / Max(hours_h, 1000)\", \"reason\": \"This feature normalizes the operating hours since installation to a common scale.\"},\n{\"name\": \"bearing_type_factor\", \"formula\": \"btype ** 2\", \"reason\": \"This feature gives more weight to roller bearings, which may have different failure characteristics than ball bearings.\"},\n{\"name\": \"load_speed_ratio\", \"formula\": \"P_kN / speed_rpm\", \"reason\": \"This feature helps to identify if the bearing is operating under high-load and low-speed conditions, which can be detrimental to its health.\"},\n{\"name\": \"viscosity_load_ratio\", \"formula\": \"visc_cSt / P_kN\", \"reason\": \"This feature helps to identify if the lubricant viscosity is sufficient to handle the dynamic load on the bearing.\"},\n{\"name\": \"excessive_load_indicator\", \"formula\": \"(P_kN > C_kN) * 1\", \"reason\": \"This feature indicates if the bearing is operating under excessive load conditions, which can lead to premature failure.\"]\n]",
+  "finish_reason": "stop",
+  "returned_model": "meta-llama/llama-3.3-70b-instruct",
+  "provider": "Cloudflare",
+  "usage": {
+    "prompt_tokens": 423,
+    "completion_tokens": 365,
+    "total_tokens": 788,
+    "cost": 0.000946284,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.000946284,
+      "upstream_inference_prompt_cost": 0.000123939,
+      "upstream_inference_completions_cost": 0.000822345
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795695059-I1CKJjSGlUOcD4vSiF22",
+  "elapsed_s": 7.96,
+  "created_utc": "2026-11-26T12:11:07+00:00"
+}

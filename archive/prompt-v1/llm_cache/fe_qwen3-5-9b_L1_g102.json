@@ -1,0 +1,44 @@
+{
+  "model": "qwen3.5:9b",
+  "model_digest": "6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7",
+  "parameter_size": "9.7B",
+  "quantization": "Q4_K_M",
+  "condition": "L1",
+  "gen_seed": 102,
+  "prompt_sha256": "4a5048cb9842d358bb496eacccca287eab64895f3b02b61673a2e9ce8f492ca5",
+  "options": {
+    "temperature": 0.7,
+    "seed": 102,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "qwen3.5:9b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced manufacturing and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the process records of a CNC milling machine, whether the machine will fail in the next operation. Very little labelled data is available.\n\nColumns:\n  type_ord        product quality variant (1 = low, 2 = medium, 3 = high)\n  air_temp_K      ambient air temperature [K]\n  process_temp_K  process temperature [K]\n  rpm             spindle rotational speed [rev/min]\n  torque_Nm       spindle torque [Nm]\n  tool_wear_min   total usage time of the cutting tool [min]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal operations.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 102,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "[{\"name\": \"tool_wear_minutes_per_op\", \"formula\": \"tool_wear_min / rpm\", \"reason\": \"This feature normalizes tool wear by spindle speed to reveal if the tool is degrading faster than expected for a given cutting intensity.\"}, {\"name\": \"temp_ratio\", \"formula\": \"process_temp_K / air_temp_K\", \"reason\": \"The ratio indicates how much heat is generated internally versus ambient conditions, which often correlates with excessive friction leading to failure.\"}, {\"name\": \"normalized_power\", \"formula\": \"torque_Nm * rpm\", \"reason\": \"Multiplying torque by speed approximates power output; high normalized power relative to tool wear suggests inefficient cutting or impending tool breakage.\"}, {\"name\": \"cooling_efficiency\", \"formula\": \"(process_temp_K - air_temp_K) / (tool_wear_min ** 0.5)\", \"reason\": \"This measures the temperature rise per square root of accumulated wear, helping detect when cooling is insufficient for the tool's age.\"}, {\"name\": \"thermal_stress_index\", \"formula\": \"(process_temp_K - air_temp_K) * rpm\", \"reason\": \"Combining temperature differential with spindle speed highlights scenarios where rapid machining under high heat creates thermal shock risks.\"}, {\"name\": \"specific_energy_estimate\", \"formula\": \"torque_Nm * rpm / tool_wear_min\", \"reason\": \"This estimates the energy consumed per minute of tool life, a strong indicator of abnormal loading or dull tool conditions.\"}, {\"name\": \"wear_rate_acceleration\", \"formula\": \"((tool_wear_min ** 2) - air_temp_K) / (process_temp_K + 1)\", \"reason\": \"Using squared wear time amplifies the effect of long-running tools while normalizing against thermal extremes to catch sudden acceleration in degradation.\"}, {\"name\": \"thermal_velocity_product\", \"formula\": \"air_temp_K * rpm\", \"reason\": \"A composite metric representing the interaction between environmental heat and cutting speed, useful for identifying specific ambient conditions that exacerbate machine stress.\"}]",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 260,
+  "eval_count": 427,
+  "elapsed_s": 18.95,
+  "created_utc": "2026-11-25T13:16:16+00:00"
+}

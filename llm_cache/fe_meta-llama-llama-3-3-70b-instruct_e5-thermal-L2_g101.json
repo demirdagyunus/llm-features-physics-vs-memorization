@@ -1,0 +1,58 @@
+{
+  "condition": "e5-thermal-L2",
+  "gen_seed": 101,
+  "prompt_sha256": "5873d9546e55e19cc632098dca5bc74f7ce7b2f7baea140fca5ee31ef3ed9b1a",
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "request": {
+    "model": "meta-llama/llama-3.3-70b-instruct",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced machine-tool design and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the records of precision machine spindles, whether the spindle will fail during the next run. Very little labelled data is available.\n\nColumns:\n  material        shaft material (1 = carbon steel, 2 = stainless steel, 3 = aluminium alloy)\n  length_mm       free length of the shaft between its bearings [mm]\n  op_temp_C       shaft operating temperature [degC]\n  amb_temp_C      ambient (housing) temperature [degC]\n  clearance_um    axial clearance at assembly, cold [micrometres]\n  speed_rpm       spindle speed [rev/min]\n\n10 rows from the training data (failure = 1 means a failure occurred):\n   material  length_mm  op_temp_C  amb_temp_C  clearance_um  speed_rpm    failure\n          3        423       91.8        18.1            64       1653          1\n          1        708       70.1        24.4           306       5852          0\n          3        673       72.7        22.2            86       3788          1\n          1        703       91.8        21.7           164       1302          0\n          1        568       65.2        22.4            96       3387          0\n          3        561       80.8        27.6            70       2833          1\n          1        149       84.1        20.4           382       2361          0\n          1        746        108        19.7           342       4881          1\n          1        669       80.2        22.8            52       5356          1\n          3        383       76.6        23.7           202       5494          0\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal runs.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 101
+  },
+  "response": "[\n  {\"name\": \"temp_diff\", \"formula\": \"op_temp_C - amb_temp_C\", \"reason\": \"The difference between operating and ambient temperatures may indicate thermal stress on the spindle.\"},\n  {\"name\": \"speed_to_length_ratio\", \"formula\": \"speed_rpm / length_mm\", \"reason\": \"A higher speed-to-length ratio may increase the likelihood of spindle failure due to increased centrifugal forces.\"},\n  {\"name\": \"clearance_to_length_ratio\", \"formula\": \"clearance_um / length_mm\", \"reason\": \"A higher clearance-to-length ratio may indicate a greater risk of spindle failure due to reduced stability.\"},\n  {\"name\": \"log_speed\", \"formula\": \"log(speed_rpm)\", \"reason\": \"The logarithm of speed may help to reduce the effect of extreme values and improve model performance.\"},\n  {\"name\": \"temp_ratio\", \"formula\": \"op_temp_C / amb_temp_C\", \"reason\": \"The ratio of operating to ambient temperatures may indicate the level of thermal stress on the spindle.\"},\n  {\"name\": \"clearance_threshold\", \"formula\": \"(clearance_um > 200) * 1\", \"reason\": \"A clearance greater than 200 micrometres may be a critical threshold for spindle failure.\"},\n  {\"name\": \"speed_threshold\", \"formula\": \"(speed_rpm > 4000) * 1\", \"reason\": \"A speed greater than 4000 rpm may be a critical threshold for spindle failure.\"},\n  {\"name\": \"material_speed_interaction\", \"formula\": \"material * speed_rpm\", \"reason\": \"The interaction between material and speed may capture the effect of different materials on spindle failure at various speeds.\"}\n]",
+  "finish_reason": "stop",
+  "returned_model": "meta-llama/llama-3.3-70b-instruct",
+  "provider": "CoreWeave",
+  "usage": {
+    "prompt_tokens": 711,
+    "completion_tokens": 350,
+    "total_tokens": 1061,
+    "cost": 0.00075331,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 128,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00075331,
+      "upstream_inference_prompt_cost": 0.00050481,
+      "upstream_inference_completions_cost": 0.0002485
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795695007-qDn4QOfuvRCZXYz4T3DH",
+  "elapsed_s": 4.21,
+  "created_utc": "2026-11-26T12:10:11+00:00"
+}

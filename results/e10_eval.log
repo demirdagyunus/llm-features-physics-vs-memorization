@@ -1,0 +1,111 @@
+/Users/yunus/.matplotlib is not a writable directory
+Matplotlib created a temporary cache directory at /var/folders/b5/vcssnckx2zsgh68nqz60dpn40000gn/T/matplotlib-le1qwwcu because there was an issue with the default path (/Users/yunus/.matplotlib); it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+Matplotlib is building the font cache; this may take a moment.
+# Phase 4 · E10: Turkish prompts
+
+Produced by `e10_run.py --eval`. Design: `docs/phase4-e10-design.md` (prereg A17, exploratory).
+
+## Parse quality and fingerprint
+
+| llm_model | condition | formulas | valid | fingerprint | invalid_rate |
+|---|---|---|---|---|---|
+| anthropic/claude-sonnet-4.5 | L1tr | 40 | 38 | 0 | 0.050 |
+| anthropic/claude-sonnet-4.5 | L2tr | 40 | 39 | 0 | 0.025 |
+| anthropic/claude-sonnet-4.5 | L3tr | 40 | 40 | 0 | 0.000 |
+| anthropic/claude-sonnet-4.5 | L4tr | 40 | 33 | 0 | 0.175 |
+| deepseek/deepseek-chat-v3-0324 | L1tr | 40 | 30 | 0 | 0.250 |
+| deepseek/deepseek-chat-v3-0324 | L2tr | 40 | 36 | 0 | 0.100 |
+| deepseek/deepseek-chat-v3-0324 | L3tr | 40 | 39 | 0 | 0.025 |
+| deepseek/deepseek-chat-v3-0324 | L4tr | 40 | 34 | 0 | 0.150 |
+| gemma3:4b | L1tr | 40 | 34 | 0 | 0.150 |
+| gemma3:4b | L2tr | 40 | 32 | 0 | 0.200 |
+| gemma3:4b | L3tr | 40 | 31 | 0 | 0.225 |
+| gemma3:4b | L4tr | 40 | 26 | 0 | 0.350 |
+| gemma4:latest | L1tr | 40 | 32 | 0 | 0.200 |
+| gemma4:latest | L2tr | 40 | 35 | 0 | 0.125 |
+| gemma4:latest | L3tr | 40 | 34 | 0 | 0.150 |
+| gemma4:latest | L4tr | 40 | 32 | 0 | 0.200 |
+| meta-llama/llama-3.3-70b-instruct | L1tr | 40 | 36 | 0 | 0.100 |
+| meta-llama/llama-3.3-70b-instruct | L2tr | 40 | 40 | 0 | 0.000 |
+| meta-llama/llama-3.3-70b-instruct | L3tr | 40 | 39 | 0 | 0.025 |
+| meta-llama/llama-3.3-70b-instruct | L4tr | 40 | 35 | 0 | 0.125 |
+| openai/gpt-4.1 | L1tr | 40 | 32 | 0 | 0.200 |
+| openai/gpt-4.1 | L2tr | 40 | 38 | 0 | 0.050 |
+| openai/gpt-4.1 | L3tr | 40 | 36 | 0 | 0.100 |
+| openai/gpt-4.1 | L4tr | 40 | 37 | 0 | 0.075 |
+| qwen/qwen-2.5-coder-32b-instruct | L1tr | 40 | 27 | 0 | 0.325 |
+| qwen/qwen-2.5-coder-32b-instruct | L2tr | 40 | 38 | 0 | 0.050 |
+| qwen/qwen-2.5-coder-32b-instruct | L3tr | 40 | 39 | 0 | 0.025 |
+| qwen/qwen-2.5-coder-32b-instruct | L4tr | 40 | 29 | 0 | 0.275 |
+| qwen3.5:9b | L1tr | 40 | 24 | 0 | 0.400 |
+| qwen3.5:9b | L2tr | 40 | 34 | 0 | 0.150 |
+| qwen3.5:9b | L3tr | 39 | 31 | 0 | 0.205 |
+| qwen3.5:9b | L4tr | 40 | 33 | 0 | 0.175 |
+
+## Gain over the floor at n = 512 and TR − EN (paired over 20 seeds; Holm over 4 n × 2 learners per condition)
+
+| llm_model | condition | model | EN gain n=512 | TR gain n=512 | TR - EN n=64/128/256/512 | Holm-sig n (Wilcoxon) | Holm-sig n (crossed boot) |
+|---|---|---|---|---|---|---|---|
+| qwen3.5:9b | L1 | LR | -0.011 | -0.004 | -0.010 / -0.000 / +0.001 / +0.007 | - | - |
+| qwen3.5:9b | L1 | GBDT | 0.085 | 0.109 | +0.011 / +0.015 / +0.018 / +0.024 | 512 | 512 |
+| qwen3.5:9b | L2 | LR | 0.017 | -0.015 | -0.045 / -0.043 / -0.044 / -0.032 | 64,128,256,512 | 64,128,256,512 |
+| qwen3.5:9b | L2 | GBDT | 0.056 | 0.073 | -0.002 / -0.003 / -0.004 / +0.017 | 512 | 512 |
+| qwen3.5:9b | L3 | LR | 0.004 | 0.013 | +0.022 / +0.020 / +0.018 / +0.008 | 64,128,256,512 | 64,128,256,512 |
+| qwen3.5:9b | L3 | GBDT | 0.032 | -0.002 | -0.009 / -0.020 / -0.010 / -0.034 | 128,512 | 128,512 |
+| qwen3.5:9b | L4 | LR | 0.028 | 0.013 | -0.017 / -0.006 / -0.018 / -0.015 | - | 64,256,512 |
+| qwen3.5:9b | L4 | GBDT | 0.071 | 0.064 | -0.003 / +0.001 / -0.012 / -0.007 | - | - |
+| gemma4:latest | L1 | LR | -0.004 | 0.008 | +0.024 / +0.018 / +0.025 / +0.011 | 64,128,256,512 | 64,128,256,512 |
+| gemma4:latest | L1 | GBDT | 0.104 | 0.126 | +0.005 / +0.013 / +0.019 / +0.022 | 256,512 | 256,512 |
+| gemma4:latest | L2 | LR | -0.029 | -0.015 | +0.024 / +0.036 / +0.017 / +0.014 | 64,128,512 | 64,128,512 |
+| gemma4:latest | L2 | GBDT | 0.090 | 0.111 | +0.016 / +0.010 / +0.018 / +0.021 | 256,512 | 256,512 |
+| gemma4:latest | L3 | LR | 0.009 | 0.013 | +0.009 / -0.005 / +0.009 / +0.004 | - | - |
+| gemma4:latest | L3 | GBDT | 0.023 | 0.025 | +0.008 / -0.000 / -0.002 / +0.001 | - | - |
+| gemma4:latest | L4 | LR | 0.008 | 0.016 | +0.014 / -0.007 / +0.006 / +0.008 | 512 | 512 |
+| gemma4:latest | L4 | GBDT | 0.094 | 0.104 | +0.009 / +0.006 / +0.005 / +0.009 | - | - |
+| gemma3:4b | L1 | LR | 0.004 | 0.005 | -0.008 / -0.011 / -0.003 / +0.001 | - | 128 |
+| gemma3:4b | L1 | GBDT | 0.138 | 0.107 | -0.003 / -0.018 / -0.029 / -0.031 | 256,512 | 128,256,512 |
+| gemma3:4b | L2 | LR | 0.024 | -0.002 | -0.029 / -0.024 / -0.028 / -0.026 | 64,128,256,512 | 64,128,256,512 |
+| gemma3:4b | L2 | GBDT | 0.110 | 0.088 | -0.005 / -0.009 / -0.029 / -0.021 | 256,512 | 256,512 |
+| gemma3:4b | L3 | LR | 0.029 | 0.021 | +0.004 / +0.000 / -0.012 / -0.009 | - | 256 |
+| gemma3:4b | L3 | GBDT | -0.013 | 0.015 | +0.010 / +0.002 / +0.009 / +0.028 | 512 | 512 |
+| gemma3:4b | L4 | LR | 0.018 | -0.002 | -0.026 / -0.022 / -0.024 / -0.020 | 64,128,256,512 | 64,128,256,512 |
+| gemma3:4b | L4 | GBDT | 0.115 | 0.109 | +0.012 / +0.003 / -0.025 / -0.006 | 256 | 256 |
+| qwen/qwen-2.5-coder-32b-instruct | L1 | LR | 0.010 | 0.011 | +0.016 / +0.012 / +0.003 / +0.001 | 64,128 | 64,128 |
+| qwen/qwen-2.5-coder-32b-instruct | L1 | GBDT | 0.113 | 0.104 | +0.000 / -0.002 / -0.010 / -0.009 | - | - |
+| qwen/qwen-2.5-coder-32b-instruct | L2 | LR | -0.002 | 0.019 | +0.019 / +0.017 / +0.031 / +0.021 | 64,128,256,512 | 64,128,256,512 |
+| qwen/qwen-2.5-coder-32b-instruct | L2 | GBDT | 0.102 | 0.105 | +0.000 / +0.004 / +0.001 / +0.003 | - | - |
+| qwen/qwen-2.5-coder-32b-instruct | L3 | LR | 0.031 | 0.013 | -0.016 / -0.024 / -0.020 / -0.018 | 64,128,256,512 | 64,128,256,512 |
+| qwen/qwen-2.5-coder-32b-instruct | L3 | GBDT | 0.020 | -0.004 | -0.014 / -0.011 / -0.023 / -0.024 | 64,128,256,512 | 64,128,256,512 |
+| qwen/qwen-2.5-coder-32b-instruct | L4 | LR | 0.021 | 0.032 | +0.031 / +0.021 / +0.020 / +0.011 | 64,128,256,512 | 64,128,256,512 |
+| qwen/qwen-2.5-coder-32b-instruct | L4 | GBDT | 0.091 | 0.110 | +0.002 / +0.004 / +0.007 / +0.019 | 512 | 512 |
+| meta-llama/llama-3.3-70b-instruct | L1 | LR | 0.011 | 0.041 | +0.007 / +0.009 / +0.026 / +0.030 | 256,512 | 256,512 |
+| meta-llama/llama-3.3-70b-instruct | L1 | GBDT | 0.090 | 0.112 | -0.003 / +0.006 / +0.014 / +0.023 | 512 | 512 |
+| meta-llama/llama-3.3-70b-instruct | L2 | LR | 0.003 | 0.045 | +0.032 / +0.024 / +0.056 / +0.041 | 64,128,256,512 | 64,128,256,512 |
+| meta-llama/llama-3.3-70b-instruct | L2 | GBDT | 0.093 | 0.102 | +0.004 / +0.002 / -0.002 / +0.009 | - | - |
+| meta-llama/llama-3.3-70b-instruct | L3 | LR | -0.010 | -0.002 | -0.017 / +0.003 / -0.010 / +0.007 | - | - |
+| meta-llama/llama-3.3-70b-instruct | L3 | GBDT | 0.048 | -0.009 | -0.014 / -0.015 / -0.030 / -0.056 | 256,512 | 64,256,512 |
+| meta-llama/llama-3.3-70b-instruct | L4 | LR | 0.023 | 0.009 | -0.007 / -0.012 / -0.014 / -0.014 | 512 | 512 |
+| meta-llama/llama-3.3-70b-instruct | L4 | GBDT | 0.092 | 0.111 | +0.001 / +0.008 / +0.012 / +0.020 | 512 | 512 |
+| deepseek/deepseek-chat-v3-0324 | L1 | LR | 0.014 | 0.015 | -0.009 / -0.005 / -0.006 / +0.001 | - | - |
+| deepseek/deepseek-chat-v3-0324 | L1 | GBDT | 0.136 | 0.126 | -0.011 / +0.007 / -0.008 / -0.010 | - | - |
+| deepseek/deepseek-chat-v3-0324 | L2 | LR | 0.004 | 0.017 | +0.004 / -0.003 / +0.013 / +0.013 | 256,512 | 256,512 |
+| deepseek/deepseek-chat-v3-0324 | L2 | GBDT | 0.128 | 0.110 | -0.000 / -0.010 / -0.019 / -0.018 | 512 | 256,512 |
+| deepseek/deepseek-chat-v3-0324 | L3 | LR | -0.005 | 0.024 | +0.026 / +0.024 / +0.039 / +0.028 | 64,128,256,512 | 64,128,256,512 |
+| deepseek/deepseek-chat-v3-0324 | L3 | GBDT | 0.064 | 0.100 | +0.013 / +0.006 / +0.019 / +0.036 | 256,512 | 64,256,512 |
+| deepseek/deepseek-chat-v3-0324 | L4 | LR | 0.020 | 0.013 | -0.010 / -0.012 / -0.009 / -0.007 | 64,128 | 64,128,256 |
+| deepseek/deepseek-chat-v3-0324 | L4 | GBDT | 0.107 | 0.119 | -0.001 / +0.000 / -0.006 / +0.012 | - | - |
+| openai/gpt-4.1 | L1 | LR | 0.015 | 0.019 | +0.007 / +0.009 / +0.005 / +0.004 | - | - |
+| openai/gpt-4.1 | L1 | GBDT | 0.139 | 0.125 | -0.001 / -0.012 / -0.013 / -0.014 | - | - |
+| openai/gpt-4.1 | L2 | LR | 0.013 | 0.012 | +0.014 / -0.000 / -0.000 / -0.001 | - | 64 |
+| openai/gpt-4.1 | L2 | GBDT | 0.113 | 0.132 | +0.003 / -0.003 / +0.018 / +0.020 | 512 | 256,512 |
+| openai/gpt-4.1 | L3 | LR | 0.029 | 0.038 | -0.003 / -0.003 / -0.003 / +0.008 | 512 | 512 |
+| openai/gpt-4.1 | L3 | GBDT | 0.043 | 0.041 | -0.003 / +0.013 / +0.004 / -0.002 | - | - |
+| openai/gpt-4.1 | L4 | LR | 0.017 | 0.014 | +0.001 / -0.005 / -0.006 / -0.003 | - | - |
+| openai/gpt-4.1 | L4 | GBDT | 0.129 | 0.137 | -0.011 / +0.001 / -0.000 / +0.008 | - | - |
+| anthropic/claude-sonnet-4.5 | L1 | LR | 0.015 | 0.030 | +0.008 / +0.005 / +0.013 / +0.015 | 512 | 512 |
+| anthropic/claude-sonnet-4.5 | L1 | GBDT | 0.165 | 0.150 | -0.003 / -0.010 / -0.023 / -0.015 | - | 512 |
+| anthropic/claude-sonnet-4.5 | L2 | LR | 5.37e-04 | 0.005 | -0.012 / -0.016 / -0.006 / +0.004 | 128 | 64,128 |
+| anthropic/claude-sonnet-4.5 | L2 | GBDT | 0.158 | 0.169 | +0.002 / -0.012 / -0.003 / +0.011 | - | - |
+| anthropic/claude-sonnet-4.5 | L3 | LR | 0.032 | -0.008 | -0.024 / -0.031 / -0.035 / -0.040 | 64,128,256,512 | 64,128,256,512 |
+| anthropic/claude-sonnet-4.5 | L3 | GBDT | 0.133 | 0.125 | +0.006 / -0.006 / -0.009 / -0.007 | - | - |
+| anthropic/claude-sonnet-4.5 | L4 | LR | 0.022 | 0.014 | -0.003 / -0.014 / -0.001 / -0.008 | 512 | 128,51

@@ -1,0 +1,44 @@
+{
+  "model": "qwen3.5:9b",
+  "model_digest": "6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7",
+  "parameter_size": "9.7B",
+  "quantization": "Q4_K_M",
+  "condition": "L3v2",
+  "gen_seed": 101,
+  "prompt_sha256": "f54f1d266c0eec16c6ac1c2df57699ab0fdc43a095cc61baaed60924d4e4d7de",
+  "options": {
+    "temperature": 0.7,
+    "seed": 101,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "qwen3.5:9b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a statistician."
+      },
+      {
+        "role": "user",
+        "content": "Tabular data with six numeric inputs x1, x2, x3, x4, x5, x6 and a binary label y (0/1). Only a few labelled rows exist.\n\n10 labelled rows:\n        x1        x2        x3        x4        x5        x6         y\n         1     302.2     310.6    1346.0      47.5     109.0         1\n         2     300.8     312.3    1535.0      40.3      71.0         0\n         1     301.9     310.6    1331.0      68.6      85.0         1\n         2     297.5     308.4    1685.0      28.1      15.0         0\n         2     297.5     308.4    1369.0      54.8     145.0         0\n         1     302.0     311.2    1270.0      65.3     182.0         1\n         1     301.2     310.7    1644.0      31.6     166.0         0\n         2     298.2     308.5    2678.0      10.7      86.0         1\n         2     303.6     312.8    2659.0      11.4      26.0         1\n         1     300.4     310.0    1769.0      26.1      38.0         0\n\nTask: suggest UP TO 8 derived features, each a formula over these inputs, that make rows with y = 1 easier to tell apart from rows with y = 0.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 101,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "[{\"name\": \"x3_ratio\", \"formula\": \"x3 / x1\", \"reason\": \"Normalizing the large variance in x3 by x1 separates cases where x3 is unusually high relative to x1 (y=1) from others.\"}, {\"name\": \"x6_x4_diff\", \"formula\": \"x6 - x4\", \"reason\": \"The difference between x6 and x4 tends to be smaller for y=0 cases compared to the larger gaps seen in y=1 rows.\"}, {\"name\": \"x2_minus_x1\", \"formula\": \"x2 - x1\", \"reason\": \"This captures a consistent offset pattern where y=1 instances often have a slightly different spread between these two inputs.\"}, {\"name\": \"x5_log_scale\", \"formula\": \"log(x5)\", \"reason\": \"Taking the log of x5 compresses its scale, helping to distinguish the mid-range values typical of y=1 from extremes in y=0.\"}, {\"name\": \"x3_squared_norm\", \"formula\": \"(x3 ** 2) / (x1 + x2)\", \"reason\": \"Scaling the squared magnitude of x3 by the sum of x1 and x2 highlights rows with very large x3 values relative to other inputs (y=1).\"}, {\"name\": \"x6_vs_x5\", \"formula\": \"(x6 > x5) * 1 + ((x6 <= x5) * 0)\", \"reason\": \"Checking if x6 exceeds x5 creates a binary signal that appears true more often for y=1 than y=0 in the provided data.\"}, {\"name\": \"x4_div_x6\", \"formula\": \"x4 / x6\", \"reason\": \"The ratio of x4 to x6 shows distinct clustering, with y=1 rows having higher ratios due to smaller x6 and moderate x4 values.\"}, {\"name\": \"x3_minus_x2\", \"formula\": \"x3 - x2\", \"reason\": \"This simple difference isolates the gap between the two largest inputs, which varies significantly between the classes.\"}]",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 770,
+  "eval_count": 444,
+  "elapsed_s": 22.8,
+  "created_utc": "2026-11-25T16:21:15+00:00"
+}

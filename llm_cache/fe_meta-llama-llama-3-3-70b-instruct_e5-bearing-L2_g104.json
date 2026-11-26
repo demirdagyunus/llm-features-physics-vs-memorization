@@ -1,0 +1,58 @@
+{
+  "condition": "e5-bearing-L2",
+  "gen_seed": 104,
+  "prompt_sha256": "aa6fda11a38d2c4bc9e3520763f5fe37a24efdf62570f9d2eae5742773b6eebf",
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "request": {
+    "model": "meta-llama/llama-3.3-70b-instruct",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced rotating-equipment reliability engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the records of centrifugal pumps, whether the pump's rolling bearing will fail before the next service. Very little labelled data is available.\n\nColumns:\n  btype           bearing type (1 = ball bearing, 2 = roller bearing)\n  C_kN            basic dynamic load rating of the bearing [kN]\n  P_kN            equivalent dynamic load on the bearing [kN]\n  speed_rpm       shaft speed [rev/min]\n  hours_h         operating hours since the bearing was installed [h]\n  visc_cSt        lubricant viscosity at operating temperature [cSt]\n\n10 rows from the training data (failure = 1 means a failure occurred):\n      btype       C_kN       P_kN  speed_rpm    hours_h   visc_cSt    failure\n          1         37       4.77        304      23759       82.7          0\n          2       23.9       4.31        479      28895       81.4          0\n          1       15.1      10.61       2304       3855       70.7          1\n          2       13.7       7.06        975      22890       65.1          0\n          1       14.4      12.19       3041       5959       91.5          1\n          2       93.2       3.02       3524      21014       54.2          0\n          1       40.7       5.35       3540      25904         64          1\n          1       29.5      23.76        916       5084       82.2          1\n          1       68.7       7.56        452       1608         95          0\n          1         11      11.13       1137       8023       88.8          1\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal service intervals.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 104
+  },
+  "response": "[\n{\"name\": \"load_ratio\", \"formula\": \"P_kN / C_kN\", \"reason\": \"This feature helps to identify if the bearing is operating under excessive load conditions.\"},\n{\"name\": \"visc_speed_ratio\", \"formula\": \"visc_cSt / speed_rpm\", \"reason\": \"This feature combines the effects of lubricant viscosity and shaft speed on bearing performance.\"},\n{\"name\": \"hours_per_speed\", \"formula\": \"hours_h / speed_rpm\", \"reason\": \"This feature captures the relationship between operating hours and shaft speed.\"},\n{\"name\": \"load_per_speed\", \"formula\": \"P_kN / speed_rpm\", \"reason\": \"This feature helps to identify if the bearing is operating under excessive load conditions at high speeds.\"},\n{\"name\": \"high_speed_flag\", \"formula\": \"(speed_rpm > 3000) * 1\", \"reason\": \"This feature flags bearings operating at high speeds, which may be more prone to failure.\"},\n{\"name\": \"high_load_flag\", \"formula\": \"(P_kN > C_kN * 0.5) * 1\", \"reason\": \"This feature flags bearings operating under high load conditions, which may lead to premature failure.\"},\n{\"name\": \"low_visc_flag\", \"formula\": \"(visc_cSt < 70) * 1\", \"reason\": \"This feature flags bearings operating with low lubricant viscosity, which may lead to increased wear and failure.\"},\n{\"name\": \"load_ratio_squared\", \"formula\": \"(P_kN / C_kN) ** 2\", \"reason\": \"This feature amplifies the effect of high load ratios, which may be more indicative of failure risk.\"}\n]",
+  "finish_reason": "stop",
+  "returned_model": "meta-llama/llama-3.3-70b-instruct",
+  "provider": "Groq",
+  "usage": {
+    "prompt_tokens": 751,
+    "completion_tokens": 353,
+    "total_tokens": 1104,
+    "cost": 0.00072196,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00072196,
+      "upstream_inference_prompt_cost": 0.00044309,
+      "upstream_inference_completions_cost": 0.00027887
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795695092-pQxH3zIJzbLJxzlbS6iE",
+  "elapsed_s": 1.35,
+  "created_utc": "2026-11-26T12:11:33+00:00"
+}

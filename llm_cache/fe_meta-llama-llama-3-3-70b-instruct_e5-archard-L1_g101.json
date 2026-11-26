@@ -1,0 +1,58 @@
+{
+  "condition": "e5-archard-L1",
+  "gen_seed": 101,
+  "prompt_sha256": "3accfe5e1d04dcf0b67e3fedacd6ca08c319e0a249f8149974d286405c131815",
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "request": {
+    "model": "meta-llama/llama-3.3-70b-instruct",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced tribology and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the records of a plain-bearing (bushing) test rig, whether the bushing will fail at the next inspection. Very little labelled data is available.\n\nColumns:\n  grade           bushing material grade (1 = soft bronze, 2 = hard bronze, 3 = hardened steel)\n  load_N          normal contact load on the bushing [N]\n  speed_m_s       sliding speed at the contact [m/s]\n  runtime_h       operating time since the bushing was installed [h]\n  oil_temp_C      lubricant temperature [degC]\n  humidity_pct    ambient relative humidity [%]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal inspections.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 101
+  },
+  "response": "[\n{\"name\": \"load_per_speed\", \"formula\": \"load_N / speed_m_s\", \"reason\": \"This feature helps to understand the contact pressure which is a critical factor in bushing wear and failure.\"},\n{\"name\": \"runtime_per_grade\", \"formula\": \"runtime_h / grade\", \"reason\": \"This feature may help to identify how the material grade affects the bushing's operating time before failure.\"},\n{\"name\": \"oil_temp_above_50\", \"formula\": \"(oil_temp_C > 50) * 1\", \"reason\": \"High oil temperatures can lead to increased wear and failure, so this feature highlights when the temperature exceeds a potential threshold of 50 degrees Celsius.\"},\n{\"name\": \"speed_load_product\", \"formula\": \"speed_m_s * load_N\", \"reason\": \"The product of speed and load can indicate the severity of the operating conditions and the resulting stress on the bushing.\"},\n{\"name\": \"humidity_below_50\", \"formula\": \"(humidity_pct < 50) * 1\", \"reason\": \"Low humidity may contribute to increased wear due to reduced lubrication effectiveness, so this feature identifies when the humidity is below a potential threshold of 50 percent.\"},\n{\"name\": \"grade_inverse\", \"formula\": \"1 / grade\", \"reason\": \"This feature may help to capture non-linear effects of the material grade on the bushing's performance and failure likelihood.\"},\n{\"name\": \"log_runtime\", \"formula\": \"log(runtime_h)\", \"reason\": \"The logarithm of runtime can help to reveal patterns in the relationship between operating time and failure likelihood that may not be apparent with the raw runtime values.\"},\n{\"name\": \"sqrt_load\", \"formula\": \"sqrt(load_N)\", \"reason\": \"The square root of the load can help to capture non-linear effects of the contact load on the bushing's wear and failure risk.\"}\n]",
+  "finish_reason": "stop",
+  "returned_model": "meta-llama/llama-3.3-70b-instruct",
+  "provider": "Groq",
+  "usage": {
+    "prompt_tokens": 426,
+    "completion_tokens": 386,
+    "total_tokens": 812,
+    "cost": 0.00055628,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00055628,
+      "upstream_inference_prompt_cost": 0.00025134,
+      "upstream_inference_completions_cost": 0.00030494
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795694940-bvqnFBvq3rCbBJa3ntSr",
+  "elapsed_s": 1.54,
+  "created_utc": "2026-11-26T12:09:01+00:00"
+}

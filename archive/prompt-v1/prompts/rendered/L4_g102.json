@@ -1,0 +1,17 @@
+{
+  "condition": "L4",
+  "gen_seed": 102,
+  "system": "You are an experienced climate-control engineer and data scientist.",
+  "user": "We are building a model that predicts, from the records of a greenhouse climate-control system, whether the system will fail in the next cycle. Very little labelled data is available.\n\nColumns:\n  type_ord        greenhouse class (1, 2, 3)\n  air_temp_K      outside air temperature [K]\n  process_temp_K  greenhouse interior temperature [K]\n  rpm             ventilation fan speed [rev/min]\n  torque_Nm       fan motor torque [Nm]\n  tool_wear_min   age of the air filter [min]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal cycles.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]",
+  "row_indices": [],
+  "row_failures": 0,
+  "column_map": {
+    "type_ord": "type_ord",
+    "air_temp_K": "air_temp_K",
+    "process_temp_K": "process_temp_K",
+    "rpm": "rpm",
+    "torque_Nm": "torque_Nm",
+    "tool_wear_min": "tool_wear_min"
+  },
+  "sha256": "cd743cbfbed5ac8ce6302c9150fdf8e720f4bd0f872e0f8bfec583a1be13b9be"
+}

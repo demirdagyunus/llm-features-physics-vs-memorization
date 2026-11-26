@@ -1,0 +1,44 @@
+{
+  "model": "qwen3.5:9b",
+  "model_digest": "6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7",
+  "parameter_size": "9.7B",
+  "quantization": "Q4_K_M",
+  "condition": "e5-bearing-L1",
+  "gen_seed": 102,
+  "prompt_sha256": "61d32bd3e7afb4cdd342ddd8f33515aa359e9c012f400b14eef9b1d08bad04bf",
+  "options": {
+    "temperature": 0.7,
+    "seed": 102,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "qwen3.5:9b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced rotating-equipment reliability engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the records of centrifugal pumps, whether the pump's rolling bearing will fail before the next service. Very little labelled data is available.\n\nColumns:\n  btype           bearing type (1 = ball bearing, 2 = roller bearing)\n  C_kN            basic dynamic load rating of the bearing [kN]\n  P_kN            equivalent dynamic load on the bearing [kN]\n  speed_rpm       shaft speed [rev/min]\n  hours_h         operating hours since the bearing was installed [h]\n  visc_cSt        lubricant viscosity at operating temperature [cSt]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal service intervals.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 102,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "[\n  {\"name\": \"L10_hrs_estimated\", \"formula\": \"(C_kN ** 3) / ((P_kN ** 10) * (speed_rpm ** 6))\", \"reason\": \"Approximates the theoretical L10 life in hours based on standard bearing life equations to normalize for load and speed variations.\"},\n  {\"name\": \"visc_temp_factor\", \"formula\": \"Abs(visc_cSt - 50)\", \"reason\": \"Measures the deviation of current lubricant viscosity from a typical optimal operating range, assuming 50 cSt is a baseline target.\"},\n  {\"name\": \"load_ratio_squared\", \"formula\": \"(P_kN / C_kN) ** 2\", \"reason\": \"Calculates the squared ratio of equivalent load to dynamic load rating, as bearing life is highly sensitive to load levels.\"},\n  {\"name\": \"speed_load_product\", \"formula\": \"speed_rpm * P_kN\", \"reason\": \"Combines speed and load into a single stress metric that often correlates with heat generation and fatigue rates.\"},\n  {\"name\": \"operating_age_ratio\", \"formula\": \"(hours_h / (C_kN ** 3)) * P_kN\", \"reason\": \"Normalizes the operating hours by the cube of the dynamic load rating (adjusted for load) to estimate relative wear progression.\"},\n  {\"name\": \"high_load_flag\", \"formula\": \"(P_kN > C_kN / 2)\", \"reason\": \"Identifies instances where the applied load exceeds half the dynamic load rating, a critical threshold often associated with accelerated failure.\"},\n  {\"name\": \"low_viscosity_flag\", \"formula\": \"(visc_cSt < 40) * (speed_rpm > 1000)\", \"reason\": \"Flags conditions of low lubricant viscosity combined with high speed, which typically leads to boundary lubrication and rapid wear.\"},\n  {\"name\": \"load_speed_interaction\", \"formula\": \"Min(Max(P_kN, 0.5), 2) * Max(speed_rpm / 100, 1)\", \"reason\": \"Creates a bounded interaction term where load impact is capped and speed is normalized to highlight high-speed/high-load combinations.\"}\n]",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 417,
+  "eval_count": 483,
+  "elapsed_s": 23.98,
+  "created_utc": "2026-11-26T12:13:09+00:00"
+}

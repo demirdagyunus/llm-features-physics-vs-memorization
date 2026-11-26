@@ -1,0 +1,13 @@
+model,condition,samples,formulas,valid,invalid,invalid_rate,invalid_strict,invalid_rate_strict,over_limit,samples_no_valid,fingerprint_formulas,with_comparison,reasons
+qwen3.5:9b,L1,5,38,27,11,0.2894736842105263,22,0.5789473684210527,True,0,0,3,bad_power=2;constant_column=8;python_syntax=1
+qwen3.5:9b,L2,5,36,31,5,0.1388888888888889,23,0.6388888888888888,True,0,0,9,bad_power=3;constant_column=1;python_syntax=1
+qwen3.5:9b,L3,5,40,33,7,0.175,14,0.35,True,0,0,4,constant_column=3;constant_expression=1;python_syntax=3
+qwen3.5:9b,L4,5,38,25,13,0.34210526315789475,21,0.5526315789473685,True,0,0,2,bad_power=3;constant_column=10
+gemma4:latest,L1,5,40,33,7,0.175,18,0.45,True,0,0,5,constant_column=4;python_syntax=3
+gemma4:latest,L2,5,40,38,2,0.05,24,0.6,False,0,0,12,python_syntax=2
+gemma4:latest,L3,5,40,35,5,0.125,10,0.25,True,0,0,1,constant_column=5
+gemma4:latest,L4,5,40,34,6,0.15,15,0.375,True,0,0,2,constant_column=6
+gemma3:4b,L1,5,40,34,6,0.15,14,0.35,True,0,0,1,syntax=6
+gemma3:4b,L2,5,40,38,2,0.05,9,0.225,False,0,0,0,python_syntax=1;unknown_name=1
+gemma3:4b,L3,5,40,35,5,0.125,10,0.25,True,0,0,0,constant_column=5
+gemma3:4b,L4,5,40,32,8,0.2,16,0.4,True,0,0,0,constant_column=1;unknown_name=7

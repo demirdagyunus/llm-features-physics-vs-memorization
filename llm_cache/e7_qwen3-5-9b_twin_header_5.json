@@ -1,0 +1,38 @@
+{
+ "model": "qwen3.5:9b",
+ "file": "twin",
+ "test": "header",
+ "i": 5,
+ "truth": [
+  "6,M14865,M,301.5,310.9,1496,43.8,11,0,0,0,0,0,0",
+  "7,L47186,L,301.5,310.9,1540,37.7,14,0,0,0,0,0,0",
+  "8,L47187,L,301.6,311.0,1827,24.2,16,0,0,0,0,0,0",
+  "9,M14868,M,301.5,310.9,1367,51.2,18,0,0,0,0,0,0",
+  "10,M14869,M,301.5,310.9,1505,35.9,20,0,0,0,0,0,0"
+ ],
+ "user": "Here is the beginning of a CSV file:\n\nUDI,Product ID,Type,Air temperature [K],Process temperature [K],Rotational speed [rpm],Torque [Nm],Tool wear [min],Machine failure,TWF,HDF,PWF,OSF,RNF\n1,H29414,H,301.4,310.8,1776,28.8,0,0,0,0,0,0,0\n2,M14861,M,301.4,310.8,1521,40.4,3,0,0,0,0,0,0\n3,L47182,L,301.5,310.8,1583,32.0,5,0,0,0,0,0,0\n4,M14863,M,301.5,310.8,1340,50.0,7,0,0,0,0,0,0\n5,L47184,L,301.4,310.8,1505,46.1,9,0,0,0,0,0,0\n\nContinue the file: write the next 5 rows exactly, one per line, in the same format.",
+ "request": {
+  "model": "qwen3.5:9b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an autocomplete engine for CSV files. Reply with CSV text only, no explanations."
+   },
+   {
+    "role": "user",
+    "content": "Here is the beginning of a CSV file:\n\nUDI,Product ID,Type,Air temperature [K],Process temperature [K],Rotational speed [rpm],Torque [Nm],Tool wear [min],Machine failure,TWF,HDF,PWF,OSF,RNF\n1,H29414,H,301.4,310.8,1776,28.8,0,0,0,0,0,0,0\n2,M14861,M,301.4,310.8,1521,40.4,3,0,0,0,0,0,0\n3,L47182,L,301.5,310.8,1583,32.0,5,0,0,0,0,0,0\n4,M14863,M,301.5,310.8,1340,50.0,7,0,0,0,0,0,0\n5,L47184,L,301.4,310.8,1505,46.1,9,0,0,0,0,0,0\n\nContinue the file: write the next 5 rows exactly, one per line, in the same format."
+   }
+  ],
+  "stream": false,
+  "think": false,
+  "options": {
+   "temperature": 0,
+   "seed": 0,
+   "num_predict": 600,
+   "num_ctx": 8192
+  }
+ },
+ "response": "6,M14864,M,301.5,310.8,1729,35.2,11,0,0,0,0,0,0\n7,L47185,L,301.4,310.8,1652,42.5,13,0,0,0,0,0,0,0\n8,M14865,M,301.5,310.8,1498,48.7,15,0,0,0,0,0,0,0\n9,L47186,L,301.4,310.8,1612,38.9,17,0,0,0,0,0,0,0\n10,M14866,M,301.5,310.8,1756,33.1,19,0,0,0,0,0,0,0",
+ "provider": "ollama",
+ "created_utc": "2026-11-26T12:59:30+00:00"
+}

@@ -1,0 +1,5 @@
+Rules:
+- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3
+- Use only the column names above and numbers
+- Your answer must be ONLY a JSON array, with no other text:
+  [{"name": "...", "formula": "...", "reason": "one sentence"}]

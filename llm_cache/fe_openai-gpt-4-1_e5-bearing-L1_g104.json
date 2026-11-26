@@ -1,0 +1,58 @@
+{
+  "condition": "e5-bearing-L1",
+  "gen_seed": 104,
+  "prompt_sha256": "61d32bd3e7afb4cdd342ddd8f33515aa359e9c012f400b14eef9b1d08bad04bf",
+  "model": "openai/gpt-4.1",
+  "request": {
+    "model": "openai/gpt-4.1",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced rotating-equipment reliability engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the records of centrifugal pumps, whether the pump's rolling bearing will fail before the next service. Very little labelled data is available.\n\nColumns:\n  btype           bearing type (1 = ball bearing, 2 = roller bearing)\n  C_kN            basic dynamic load rating of the bearing [kN]\n  P_kN            equivalent dynamic load on the bearing [kN]\n  speed_rpm       shaft speed [rev/min]\n  hours_h         operating hours since the bearing was installed [h]\n  visc_cSt        lubricant viscosity at operating temperature [cSt]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal service intervals.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 104
+  },
+  "response": "[\n  {\"name\": \"Load_Ratio\", \"formula\": \"P_kN / C_kN\", \"reason\": \"Higher load ratios often accelerate bearing fatigue and failure.\"},\n  {\"name\": \"Life_Factor\", \"formula\": \"(C_kN / P_kN) ** 3\", \"reason\": \"Bearing life is strongly related to the cube of the C/P ratio.\"},\n  {\"name\": \"Speed_Load\", \"formula\": \"speed_rpm * P_kN\", \"reason\": \"Combining speed and load can highlight high-stress operating conditions.\"},\n  {\"name\": \"Viscous_Load\", \"formula\": \"P_kN / visc_cSt\", \"reason\": \"Low viscosity relative to load may indicate insufficient lubrication.\"},\n  {\"name\": \"Elapsed_Life_Fraction\", \"formula\": \"hours_h / (1e6 * (C_kN / P_kN) ** 3 / (60 * speed_rpm))\", \"reason\": \"Compares actual operating hours to calculated bearing life.\"},\n  {\"name\": \"Ball_Bearing_Flag\", \"formula\": \"(btype == 1)\", \"reason\": \"Ball bearings and roller bearings have different failure modes.\"},\n  {\"name\": \"Overload_Flag\", \"formula\": \"(P_kN > C_kN)\", \"reason\": \"Indicates operation above the rated dynamic load.\"},\n  {\"name\": \"Low_Viscosity_Flag\", \"formula\": \"(visc_cSt < 15)\", \"reason\": \"Flag cases where lubricant viscosity is critically low.\"}\n]",
+  "finish_reason": "stop",
+  "returned_model": "openai/gpt-4.1",
+  "provider": "OpenAI",
+  "usage": {
+    "prompt_tokens": 397,
+    "completion_tokens": 328,
+    "total_tokens": 725,
+    "cost": 0.003418,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.003418,
+      "upstream_inference_prompt_cost": 0.000794,
+      "upstream_inference_completions_cost": 0.002624
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795695852-w7ZgggRs6ACOleH0m8nZ",
+  "elapsed_s": 2.8,
+  "created_utc": "2026-11-26T12:24:15+00:00"
+}

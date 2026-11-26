@@ -1,0 +1,57 @@
+{
+  "condition": "e9-L2",
+  "gen_seed": 103,
+  "prompt_sha256": "3082ed1a964f41f9a469a0c20f59c6cdedddc7ae96efec60cdf47caa0bd24eb1",
+  "model": "anthropic/claude-sonnet-4.5",
+  "request": {
+    "model": "anthropic/claude-sonnet-4.5",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced aircraft propulsion and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from instantaneous engine sensor readings of a commercial turbofan engine, whether the engine is near failure (within its last few cycles). Very little labelled data is available.\n\nColumns:\n  T24_R         total temperature at low-pressure compressor (LPC) outlet [degR]\n  T30_R         total temperature at high-pressure compressor (HPC) outlet [degR]\n  T50_R         total temperature at low-pressure turbine (LPT) outlet [degR]\n  P30_psia      total pressure at high-pressure compressor (HPC) outlet [psia]\n  Nf_rpm        physical fan speed [rev/min]\n  Nc_rpm        physical core speed [rev/min]\n  Ps30_psia     static pressure at high-pressure compressor (HPC) outlet [psia]\n  phi_pps_psi   ratio of fuel flow to Ps30 [pps/psi]\n\n10 rows from the training data (failure = 1 means the engine is near failure):\n       T24_R       T30_R       T50_R    P30_psia      Nf_rpm      Nc_rpm   Ps30_psia  phi_pps_psi     failure\n      642.74     1590.84     1408.30      553.63     2388.07     9062.92       47.52       521.59           0\n      642.90     1597.07     1422.22      552.09     2388.17     9057.76       47.75       520.24           0\n      642.83     1594.59     1414.52      552.93     2388.09     9093.85       47.67       521.22           0\n      643.65     1603.50     1433.95      551.13     2388.29     9055.52       48.09       520.48           1\n      643.26     1592.93     1412.85      552.02     2388.18     9054.82       47.86       520.66           0\n      643.40     1604.79     1430.98      552.23     2388.16     9149.24       48.13       520.42           1\n      643.34     1597.46     1429.09      551.43     2388.25     9047.75       48.10       519.32           1\n      643.43     1605.43     1430.21      551.22     2388.23     9078.00       48.15       519.89           1\n      642.46     1585.39     1402.07      554.26     2388.03     9067.52       47.31       522.20           0\n      643.83     1601.88     1428.94      551.48     2388.29     9051.09       48.06       519.30           1\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate near-failure states from normal operation.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    }
+  },
+  "response": "```json\n[\n  {\n    \"name\": \"thermal_efficiency_proxy\",\n    \"formula\": \"(T30_R - T24_R) / (T50_R - T24_R)\",\n    \"reason\": \"Degraded engines show reduced thermal efficiency as the temperature rise through compression relative to expansion changes with turbine deterioration.\"\n  },\n  {\n    \"name\": \"compressor_pressure_ratio\",\n    \"formula\": \"P30_psia / (P30_psia - Ps30_psia)\",\n    \"reason\": \"The ratio of total to dynamic pressure at HPC outlet reflects compressor aerodynamic health and flow characteristics that degrade near failure.\"\n  },\n  {\n    \"name\": \"specific_fuel_consumption\",\n    \"formula\": \"phi_pps_psi * Ps30_psia / (Nc_rpm * (T30_R - T24_R))\",\n    \"reason\": \"Near-failure engines require more fuel per unit work output due to increased clearances and reduced component efficiency.\"\n  },\n  {\n    \"name\": \"turbine_temperature_drop\",\n    \"formula\": \"T30_R - T50_R\",\n    \"reason\": \"Reduced temperature drop across the turbine indicates deteriorated turbine efficiency and reduced work extraction capability in degraded engines.\"\n  },\n  {\n    \"name\": \"core_speed_fuel_ratio\",\n    \"formula\": \"Nc_rpm / (phi_pps_psi * Ps30_psia)\",\n    \"reason\": \"Failing engines need disproportionately more fuel to maintain core speed due to increased internal losses and reduced efficiency.\"\n  },\n  {\n    \"name\": \"compressor_work_proxy\",\n    \"formula\": \"(T30_R - T24_R) / Nc_rpm\",\n    \"reason\": \"Temperature rise per unit core speed indicates compressor efficiency; degraded compressors show altered temperature rise characteristics.\"\n  },\n  {\n    \"name\": \"pressure_temperature_mismatch\",\n    \"formula\": \"P30_psia / (T30_R / T24_R)**3.5\",\n    \"reason\": \"Ideal gas relationships between pressure and temperature ratios deviate in degraded engines due to aerodynamic losses and leakage.\"\n  },\n  {\n    \"name\": \"high_temp_operation_flag\",\n    \"formula\": \"(T30_R > 1600) * (T50_R > 1425)\",\n    \"reason\": \"Near-failure engines often operate at elevated temperatures as control systems compensate for reduced efficiency and increased clearances.\"\n  }\n]\n```",
+  "finish_reason": "stop",
+  "returned_model": "anthropic/claude-sonnet-4.5",
+  "provider": "Claude Platform on AWS",
+  "usage": {
+    "prompt_tokens": 982,
+    "completion_tokens": 614,
+    "total_tokens": 1596,
+    "cost": 0.012156,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.012156,
+      "upstream_inference_prompt_cost": 0.002946,
+      "upstream_inference_completions_cost": 0.00921
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795706440-oTfcCpR059OqzW4OH1HN",
+  "elapsed_s": 10.93,
+  "created_utc": "2026-11-26T15:20:50+00:00"
+}

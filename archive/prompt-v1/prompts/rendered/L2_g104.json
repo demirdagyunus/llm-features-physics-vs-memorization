@@ -1,0 +1,28 @@
+{
+  "condition": "L2",
+  "gen_seed": 104,
+  "system": "You are an experienced manufacturing and maintenance engineer and data scientist.",
+  "user": "We are building a model that predicts, from the process records of a CNC milling machine, whether the machine will fail in the next operation. Very little labelled data is available.\n\nColumns:\n  type_ord        product quality variant (1 = low, 2 = medium, 3 = high)\n  air_temp_K      ambient air temperature [K]\n  process_temp_K  process temperature [K]\n  rpm             spindle rotational speed [rev/min]\n  torque_Nm       spindle torque [Nm]\n  tool_wear_min   total usage time of the cutting tool [min]\n\n10 rows from the training data (failure = 1 means the machine failed):\n  type_ord  air_temp_K  process_temp_K       rpm  torque_Nm  tool_wear_min   failure\n         1       297.8           308.3    1435.0       50.1          189.0         0\n         2       299.4           309.2    1470.0       44.4          135.0         0\n         1       301.0           310.5    1379.0       57.3          204.0         1\n         1       301.6           311.1    1408.0       44.4          106.0         0\n         1       300.8           310.7    1339.0       59.1          203.0         1\n         1       301.0           312.0    1447.0       36.8           31.0         0\n         1       302.3           310.9    1379.0       49.3           34.0         1\n         1       301.6           310.1    1362.0       55.8           70.0         1\n         1       300.9           312.2    1811.0       23.2           72.0         0\n         2       298.2           308.5    2678.0       10.7           86.0         1\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal operations.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]",
+  "row_indices": [
+    9407,
+    2051,
+    6255,
+    5777,
+    6078,
+    7953,
+    3793,
+    4326,
+    7968,
+    194
+  ],
+  "row_failures": 5,
+  "column_map": {
+    "type_ord": "type_ord",
+    "air_temp_K": "air_temp_K",
+    "process_temp_K": "process_temp_K",
+    "rpm": "rpm",
+    "torque_Nm": "torque_Nm",
+    "tool_wear_min": "tool_wear_min"
+  },
+  "sha256": "9b959bf421a814cf0ccc79411014ade35acd588610d3a6950a3756de15f44eb7"
+}

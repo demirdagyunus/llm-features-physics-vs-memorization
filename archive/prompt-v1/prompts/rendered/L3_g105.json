@@ -1,0 +1,28 @@
+{
+  "condition": "L3",
+  "gen_seed": 105,
+  "system": "You are a data scientist.",
+  "user": "Binary classification problem. Columns: x1, x2, x3, x4, x5, x6. Target: y (0/1). Very little labelled data is available.\n\n10 rows from the training data:\n        x1        x2        x3        x4        x5        x6         y\n         1     297.3     308.5    1456.0      54.2     179.0         0\n         1     298.4     308.3    1433.0      62.3      20.0         1\n         1     303.0     311.3    1365.0      56.2     146.0         1\n         1     302.3     310.9    1377.0      46.8     166.0         1\n         1     296.9     307.8    1400.0      57.1     202.0         1\n         1     301.0     310.9    1570.0      34.0     192.0         0\n         3     298.8     309.9    1439.0      45.2      40.0         1\n         1     297.4     308.3    1366.0      45.5      11.0         0\n         1     297.0     308.3    1399.0      59.0     135.0         0\n         2     300.5     311.6    1658.0      30.4     170.0         0\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate y = 1 from y = 0.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]",
+  "row_indices": [
+    8679,
+    168,
+    4611,
+    3760,
+    1162,
+    6160,
+    1437,
+    9024,
+    1222,
+    7662
+  ],
+  "row_failures": 5,
+  "column_map": {
+    "type_ord": "x1",
+    "air_temp_K": "x2",
+    "process_temp_K": "x3",
+    "rpm": "x4",
+    "torque_Nm": "x5",
+    "tool_wear_min": "x6"
+  },
+  "sha256": "00133642235816751b3b685b8535bea0bf0381edd349194fdab2dd4f153dce22"
+}

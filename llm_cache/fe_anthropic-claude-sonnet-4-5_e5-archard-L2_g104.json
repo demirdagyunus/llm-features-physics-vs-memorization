@@ -1,0 +1,57 @@
+{
+  "condition": "e5-archard-L2",
+  "gen_seed": 104,
+  "prompt_sha256": "1990136886e251a12775c00c1306b3400378feda3d9efb62dc6f036b705371df",
+  "model": "anthropic/claude-sonnet-4.5",
+  "request": {
+    "model": "anthropic/claude-sonnet-4.5",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced tribology and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the records of a plain-bearing (bushing) test rig, whether the bushing will fail at the next inspection. Very little labelled data is available.\n\nColumns:\n  grade           bushing material grade (1 = soft bronze, 2 = hard bronze, 3 = hardened steel)\n  load_N          normal contact load on the bushing [N]\n  speed_m_s       sliding speed at the contact [m/s]\n  runtime_h       operating time since the bushing was installed [h]\n  oil_temp_C      lubricant temperature [degC]\n  humidity_pct    ambient relative humidity [%]\n\n10 rows from the training data (failure = 1 means a failure occurred):\n      grade     load_N  speed_m_s  runtime_h  oil_temp_C  humidity_pct    failure\n          1       2368       0.23        764        60.6            43          0\n          3       1981       1.14        634          49            59          0\n          2       2442          3       1408          67            63          1\n          1        937       2.27        767        49.8            21          0\n          1       3260       2.23       1717        62.9            40          1\n          2       1219        2.7       1720        51.7            56          0\n          3       3058       2.67        670        62.6            67          1\n          1       4706        2.6       1507        50.1            42          1\n          2       1918       1.94       1941        68.2            61          0\n          2       3805       2.89        675        63.7            35          1\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal inspections.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    }
+  },
+  "response": "```json\n[\n  {\n    \"name\": \"PV_pressure_velocity\",\n    \"formula\": \"(load_N / 1000) * speed_m_s\",\n    \"reason\": \"The PV factor (pressure times velocity) is a fundamental tribological parameter that predicts bearing failure when it exceeds material limits.\"\n  },\n  {\n    \"name\": \"wear_work\",\n    \"formula\": \"load_N * speed_m_s * runtime_h\",\n    \"reason\": \"Cumulative mechanical work represents total wear energy dissipated in the bearing over its lifetime.\"\n  },\n  {\n    \"name\": \"thermal_load_index\",\n    \"formula\": \"load_N * speed_m_s * oil_temp_C / (grade * 1000)\",\n    \"reason\": \"Combines frictional heating with oil temperature normalized by material grade to capture thermal degradation risk.\"\n  },\n  {\n    \"name\": \"speed_load_ratio\",\n    \"formula\": \"speed_m_s * 1000 / load_N\",\n    \"reason\": \"High speed with low load indicates boundary lubrication risk, while low speed with high load indicates different failure modes.\"\n  },\n  {\n    \"name\": \"soft_material_high_stress\",\n    \"formula\": \"(grade < 2) * (load_N > 3000) * load_N / 1000\",\n    \"reason\": \"Soft bronze under high loads is particularly vulnerable to plastic deformation and accelerated wear.\"\n  },\n  {\n    \"name\": \"runtime_speed_interaction\",\n    \"formula\": \"runtime_h * speed_m_s**2 / 1000\",\n    \"reason\": \"Fatigue damage accumulates with cycles, and higher speeds mean more cycles and more severe contact stresses.\"\n  },\n  {\n    \"name\": \"high_temp_high_humidity\",\n    \"formula\": \"(oil_temp_C > 60) * (humidity_pct > 50) * oil_temp_C * humidity_pct / 1000\",\n    \"reason\": \"Combined high temperature and humidity accelerates oxidation and corrosion of lubricant and bearing surfaces.\"\n  },\n  {\n    \"name\": \"critical_runtime_zone\",\n    \"formula\": \"(runtime_h > 1400) * (runtime_h < 1800) * load_N * speed_m_s / 1000\",\n    \"reason\": \"Many failures cluster around 1400-1700 hours under load, suggesting a critical fatigue life threshold for these conditions.\"\n  }\n]\n```",
+  "finish_reason": "stop",
+  "returned_model": "anthropic/claude-sonnet-4.5",
+  "provider": "Claude Platform on AWS",
+  "usage": {
+    "prompt_tokens": 694,
+    "completion_tokens": 606,
+    "total_tokens": 1300,
+    "cost": 0.011172,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.011172,
+      "upstream_inference_prompt_cost": 0.002082,
+      "upstream_inference_completions_cost": 0.00909
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795695984-wtg7atuTAGo0ZRfo85PB",
+  "elapsed_s": 11.33,
+  "created_utc": "2026-11-26T12:26:35+00:00"
+}

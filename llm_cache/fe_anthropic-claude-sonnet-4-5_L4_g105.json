@@ -1,0 +1,57 @@
+{
+  "condition": "L4",
+  "gen_seed": 105,
+  "prompt_sha256": "0e2ee4d452269e5586ae83f58021daf2053b8e18e68c2f77aafed0d36e1ff527",
+  "model": "anthropic/claude-sonnet-4.5",
+  "request": {
+    "model": "anthropic/claude-sonnet-4.5",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced climate-control engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the records of a greenhouse climate-control system, whether the system will fail in the next cycle. Very little labelled data is available.\n\nColumns:\n  type_ord        greenhouse class (1, 2, 3)\n  air_temp_K      outside air temperature [K]\n  process_temp_K  greenhouse interior temperature [K]\n  rpm             ventilation fan speed [rev/min]\n  torque_Nm       fan motor torque [Nm]\n  tool_wear_min   age of the air filter [min]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal cycles.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    }
+  },
+  "response": "```json\n[\n  {\n    \"name\": \"temp_differential_K\",\n    \"formula\": \"process_temp_K - air_temp_K\",\n    \"reason\": \"Large deviations from expected heating/cooling delta indicate control system malfunction.\"\n  },\n  {\n    \"name\": \"fan_power_W\",\n    \"formula\": \"torque_Nm * rpm * 0.10472\",\n    \"reason\": \"Abnormal power consumption (torque times angular velocity) reveals motor or mechanical stress before failure.\"\n  },\n  {\n    \"name\": \"torque_per_rpm\",\n    \"formula\": \"torque_Nm / (rpm + 1)\",\n    \"reason\": \"High torque at low speed indicates bearing seizure or obstruction leading to failure.\"\n  },\n  {\n    \"name\": \"filter_load_indicator\",\n    \"formula\": \"tool_wear_min * torque_Nm / (rpm + 1)\",\n    \"reason\": \"Aged filters increase resistance, raising torque; this composite captures clogging severity.\"\n  },\n  {\n    \"name\": \"thermal_stress\",\n    \"formula\": \"Abs(process_temp_K - air_temp_K) * rpm / 1000\",\n    \"reason\": \"High temperature differential under high fan load indicates system strain and potential failure.\"\n  },\n  {\n    \"name\": \"overheating_risk\",\n    \"formula\": \"(process_temp_K > 310) * (rpm < 500)\",\n    \"reason\": \"Interior overheating with inadequate ventilation is a critical failure precursor.\"\n  },\n  {\n    \"name\": \"mechanical_wear_factor\",\n    \"formula\": \"sqrt(tool_wear_min) * torque_Nm\",\n    \"reason\": \"Combines filter age and torque stress to capture cumulative mechanical degradation.\"\n  },\n  {\n    \"name\": \"efficiency_ratio\",\n    \"formula\": \"Abs(process_temp_K - air_temp_K) / (torque_Nm * rpm + 1)\",\n    \"reason\": \"Low temperature control per unit mechanical work indicates declining system efficiency.\"\n  }\n]\n```",
+  "finish_reason": "stop",
+  "returned_model": "anthropic/claude-sonnet-4.5",
+  "provider": "Claude Platform on AWS",
+  "usage": {
+    "prompt_tokens": 419,
+    "completion_tokens": 514,
+    "total_tokens": 933,
+    "cost": 0.008967,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.008967,
+      "upstream_inference_prompt_cost": 0.001257,
+      "upstream_inference_completions_cost": 0.00771
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795693509-uNbuMtLogWWWqOJlx3GN",
+  "elapsed_s": 9.98,
+  "created_utc": "2026-11-26T11:45:19+00:00"
+}

@@ -1,0 +1,44 @@
+{
+  "model": "gemma4:latest",
+  "model_digest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb",
+  "parameter_size": "8.0B",
+  "quantization": "Q4_K_M",
+  "condition": "e5-archard-L2",
+  "gen_seed": 103,
+  "prompt_sha256": "1218b20c5db11d2e182d0826d1a3a2280368b2ad5febd5760a960c49ba91048f",
+  "options": {
+    "temperature": 0.7,
+    "seed": 103,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "gemma4:latest",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced tribology and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the records of a plain-bearing (bushing) test rig, whether the bushing will fail at the next inspection. Very little labelled data is available.\n\nColumns:\n  grade           bushing material grade (1 = soft bronze, 2 = hard bronze, 3 = hardened steel)\n  load_N          normal contact load on the bushing [N]\n  speed_m_s       sliding speed at the contact [m/s]\n  runtime_h       operating time since the bushing was installed [h]\n  oil_temp_C      lubricant temperature [degC]\n  humidity_pct    ambient relative humidity [%]\n\n10 rows from the training data (failure = 1 means a failure occurred):\n      grade     load_N  speed_m_s  runtime_h  oil_temp_C  humidity_pct    failure\n          2       1178       1.74       1789          47            66          0\n          3       1404       0.39       1843        41.8            23          0\n          3       3529       2.07         49        41.9            29          0\n          1       3798       2.81       1088        64.9            80          1\n          2       3111       2.72        438          44            46          0\n          1       3600       2.59       1813        57.6            72          1\n          1       3651       2.55        619          73            56          1\n          2       3442       2.03        989        69.1            51          1\n          2       1692       1.03       1187        63.5            79          0\n          1       2763        2.7         14        62.2            50          1\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal inspections.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 103,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "```json\n[\n  {\n    \"name\": \"Power_Factor_Combined\",\n    \"formula\": \"load_N * speed_m_s * runtime_h\",\n    \"reason\": \"The product captures the overall energy or cumulative stress applied over time.\"\n  },\n  {\n    \"name\": \"Load_Speed_Interaction\",\n    \"formula\": \"load_N * speed_m_s\",\n    \"reason\": \"This term represents the instantaneous mechanical power density at the contact point.\"\n  },\n  {\n    \"name\": \"Temperature_Normalized\",\n    \"formula\": \"oil_temp_C / (1 + log(runtime_h + 1))\",\n    \"reason\": \"This feature scales the temperature by how long the bushing has been running, suggesting thermal fatigue.\"\n  },\n  {\n    \"name\": \"Humidity_Influence\",\n    \"formula\": \"humidity_pct * (1 + (load_N / 1000))\",\n    \"reason\": \"It models how high humidity exacerbates failure potential under higher loads.\"\n  },\n  {\n    \"name\": \"Speed_Load_Ratio\",\n    \"formula\": \"load_N / (speed_m_s + 1e-3)\",\n    \"reason\": \"This ratio helps normalize the load effect relative to the sliding speed, capturing pressure-like effects.\"\n  },\n  {\n    \"name\": \"Runtime_Squared\",\n    \"formula\": \"runtime_h ** 2\",\n    \"reason\": \"Squaring runtime can capture non-linear degradation mechanisms over extended periods.\"\n  },\n  {\n    \"name\": \"High_Stress_Indicator\",\n    \"formula\": \"(load_N > 3000) * (speed_m_s > 1.5)\",\n    \"reason\": \"This flags instances where both the load and speed are simultaneously high, indicating severe operating conditions.\"\n  },\n  {\n    \"name\": \"Material_Grade_Impact\",\n    \"formula\": \"(grade == 3) * (oil_temp_C > 60)\",\n    \"reason\": \"This specifically highlights if the hardest material (grade 3) is operating under elevated temperatures, which might be a failure precursor.\"\n  }\n]\n```",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 740,
+  "eval_count": 502,
+  "elapsed_s": 15.89,
+  "created_utc": "2026-11-26T12:21:17+00:00"
+}

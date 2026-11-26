@@ -1,0 +1,13 @@
+model,question,table1,n_samples,score,std,min,max,score_unit,identified_rate,recalled,truncated,model_digest,digest_in_answers,parameter_size,quantization
+qwen3.5:9b,A,True,5,0.0,0.0,0,0,0.0,1.0,,0,6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7,yes,9.7B,Q4_K_M
+qwen3.5:9b,B,True,5,0.2,0.447213595499958,0,1,0.0,0.0,3500,0,6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7,yes,9.7B,Q4_K_M
+qwen3.5:9b,A0,False,5,0.0,0.0,0,0,0.0,1.0,,0,6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7,no,9.7B,Q4_K_M
+qwen3.5:9b,B0,False,5,0.2,0.44721359549995804,0,1,0.0,0.0,9000,1,6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7,no,9.7B,Q4_K_M
+gemma4:latest,A,True,5,0.0,0.0,0,0,0.0,1.0,,0,c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb,yes,8.0B,Q4_K_M
+gemma4:latest,B,True,5,0.0,0.0,0,0,0.0,0.0,,0,c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb,yes,8.0B,Q4_K_M
+gemma4:latest,A0,False,5,0.0,0.0,0,0,0.0,1.0,,0,c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb,no,8.0B,Q4_K_M
+gemma4:latest,B0,False,5,0.0,0.0,0,0,0.0,0.0,,0,c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb,no,8.0B,Q4_K_M
+gemma3:4b,A,True,5,0.0,0.0,0,0,0.0,1.0,,0,a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a,yes,4.3B,Q4_K_M
+gemma3:4b,B,True,5,0.0,0.0,0,0,0.0,0.0,,0,a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a,yes,4.3B,Q4_K_M
+gemma3:4b,A0,False,5,0.0,0.0,0,0,0.0,1.0,,0,a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a,no,4.3B,Q4_K_M
+gemma3:4b,B0,False,5,0.2,0.44721359549995804,0,1,0.0,0.0,9000,0,a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a,no,4.3B,Q4_K_M

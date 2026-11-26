@@ -1,0 +1,44 @@
+{
+  "model": "gemma4:latest",
+  "model_digest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb",
+  "parameter_size": "8.0B",
+  "quantization": "Q4_K_M",
+  "condition": "L1v2",
+  "gen_seed": 101,
+  "prompt_sha256": "18a2d8716d96b151ae1171b1dd0f48b4ead34b188e73c0c4dc495a7f4dc2a303",
+  "options": {
+    "temperature": 0.7,
+    "seed": 101,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "gemma4:latest",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a reliability engineer who designs predictive-maintenance models for machine tools."
+      },
+      {
+        "role": "user",
+        "content": "Below are the columns of an operation log from a CNC milling machine. For each operation we want to estimate whether it ends in a machine failure. Only a few labelled operations exist.\n\nColumns:\n  type_ord        product quality variant (1 = low, 2 = medium, 3 = high)\n  air_temp_K      ambient air temperature [K]\n  process_temp_K  process temperature [K]\n  rpm             spindle rotational speed [rev/min]\n  torque_Nm       spindle torque [Nm]\n  tool_wear_min   total usage time of the cutting tool [min]\n\nTask: suggest UP TO 8 derived features, each a formula over these columns, that make failed operations easier to tell apart from normal ones.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 101,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "```json\n[\n  {\n    \"name\": \"Power_Efficiency_Proxy\",\n    \"formula\": \"torque_Nm * rpm / (air_temp_K * process_temp_K)\",\n    \"reason\": \"A high value might indicate excessive mechanical stress or unusual energy draw just before failure.\"\n  },\n  {\n    \"name\": \"Temperature_Deviation_Index\",\n    \"formula\": \"Abs(process_temp_K - air_temp_K) / process_temp_K\",\n    \"reason\": \"Large, sustained deviations between process and ambient temperatures could signal cooling system issues or excessive friction.\"\n  },\n  {\n    \"name\": \"Torque_Wear_Interaction\",\n    \"formula\": \"torque_Nm * log(1 + tool_wear_min)\",\n    \"reason\": \"This feature captures how the required torque increases non-linearly as the tool wears down.\"\n  },\n  {\n    \"name\": \"Speed_Torque_Ratio\",\n    \"formula\": \"torque_Nm / (rpm + 1)\",\n    \"reason\": \"Monitoring the ratio of torque to speed can help detect sticking or binding conditions relative to operational speed.\"\n  },\n  {\n    \"name\": \"Wear_Normalized_by_Speed\",\n    \"formula\": \"tool_wear_min / (rpm + 100)\",\n    \"reason\": \"Normalizing wear time by speed helps compare tool usage across different operational speeds.\"\n  },\n  {\n    \"name\": \"Temperature_Stress_Factor\",\n    \"formula\": \"process_temp_K * (torque_Nm / 100)\",\n    \"reason\": \"Combining high process temperature with high torque suggests a potential thermal overload condition.\"\n  },\n  {\n    \"name\": \"Product_Quality_Interaction\",\n    \"formula\": \"(type_ord > 2) * (torque_Nm > 50)\",\n    \"reason\": \"This flags operations involving high-quality products (type_ord=3) that also exhibit high torque demands.\"\n  },\n  {\n    \"name\": \"Rate_of_Change_Proxy\",\n    \"formula\": \"sqrt(1 + (torque_Nm / 10) * (tool_wear_min / 10))\",\n    \"reason\": \"This is a rough proxy for a combined stress metric, suggesting a relationship between instantaneous torque and accumulated wear.\"\n  }\n]\n```",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 422,
+  "eval_count": 535,
+  "elapsed_s": 15.07,
+  "created_utc": "2026-11-25T16:26:25+00:00"
+}

@@ -1,0 +1,58 @@
+{
+  "condition": "L4",
+  "gen_seed": 104,
+  "prompt_sha256": "0e2ee4d452269e5586ae83f58021daf2053b8e18e68c2f77aafed0d36e1ff527",
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "request": {
+    "model": "meta-llama/llama-3.3-70b-instruct",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced climate-control engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the records of a greenhouse climate-control system, whether the system will fail in the next cycle. Very little labelled data is available.\n\nColumns:\n  type_ord        greenhouse class (1, 2, 3)\n  air_temp_K      outside air temperature [K]\n  process_temp_K  greenhouse interior temperature [K]\n  rpm             ventilation fan speed [rev/min]\n  torque_Nm       fan motor torque [Nm]\n  tool_wear_min   age of the air filter [min]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal cycles.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 104
+  },
+  "response": "[\n{\"name\": \"temp_diff\", \"formula\": \"Abs(process_temp_K - air_temp_K)\", \"reason\": \"Captures the difference between interior and exterior temperatures which can indicate stress on the system.\"},\n{\"name\": \"fan_load\", \"formula\": \"torque_Nm / rpm\", \"reason\": \"Represents the load on the fan motor which can be an indicator of potential failure.\"},\n{\"name\": \"temp_ratio\", \"formula\": \"process_temp_K / air_temp_K\", \"reason\": \"Provides a ratio of interior to exterior temperature which can help identify unusual thermal conditions.\"},\n{\"name\": \"filter_age_norm\", \"formula\": \"tool_wear_min / (60 * 24)\", \"reason\": \"Normalizes the age of the air filter to days which can help in identifying worn-out filters.\"},\n{\"name\": \"high_temp_flag\", \"formula\": \"(process_temp_K > 310) * 1\", \"reason\": \"Indicates if the greenhouse interior temperature is higher than a typical threshold which can lead to system failure.\"},\n{\"name\": \"low_rpm_flag\", \"formula\": \"(rpm < 500) * 1\", \"reason\": \"Identifies if the ventilation fan speed is lower than a typical minimum which can cause inadequate ventilation.\"},\n{\"name\": \"temp_stress\", \"formula\": \"Max(process_temp_K, air_temp_K) / Min(process_temp_K, air_temp_K)\", \"reason\": \"Captures the stress on the system due to temperature extremes which can lead to failure.\"},\n{\"name\": \"efficiency\", \"formula\": \"rpm / sqrt(torque_Nm)\", \"reason\": \"Represents the efficiency of the fan motor which can be an indicator of potential failure when low.\"]\n]",
+  "finish_reason": "stop",
+  "returned_model": "meta-llama/llama-3.3-70b-instruct",
+  "provider": "Groq",
+  "usage": {
+    "prompt_tokens": 402,
+    "completion_tokens": 354,
+    "total_tokens": 756,
+    "cost": 0.00051684,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00051684,
+      "upstream_inference_prompt_cost": 0.00023718,
+      "upstream_inference_completions_cost": 0.00027966
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795692794-JV0lwUQm6wLcIKQAkxWV",
+  "elapsed_s": 1.61,
+  "created_utc": "2026-11-26T11:33:15+00:00"
+}

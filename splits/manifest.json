@@ -1,0 +1,92 @@
+{
+  "seed_count": 20,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "min_positives": 2,
+  "dropped_from_model_input": [
+    "UDI",
+    "Product ID",
+    "TWF",
+    "HDF",
+    "PWF",
+    "OSF",
+    "RNF"
+  ],
+  "model_columns": [
+    "Type",
+    "Air temperature [K]",
+    "Process temperature [K]",
+    "Rotational speed [rpm]",
+    "Torque [Nm]",
+    "Tool wear [min]",
+    "Machine failure"
+  ],
+  "or_mismatch": 27,
+  "process_or_mismatch": 9,
+  "fewshot_summary": [
+    {
+      "n": 64,
+      "mean_positives": 3.2,
+      "min_positives": 2,
+      "max_positives": 7,
+      "std_positives": 1.472555959083246,
+      "mean_draws": 1.6,
+      "max_draws": 5,
+      "expected_positives": 2.166857142857143,
+      "p_fewer_than_2": 0.35773817061137314
+    },
+    {
+      "n": 128,
+      "mean_positives": 4.45,
+      "min_positives": 2,
+      "max_positives": 8,
+      "std_positives": 1.8202082009311031,
+      "mean_draws": 1.15,
+      "max_draws": 3,
+      "expected_positives": 4.333714285714286,
+      "p_fewer_than_2": 0.06675983960706261
+    },
+    {
+      "n": 256,
+      "mean_positives": 8.2,
+      "min_positives": 3,
+      "max_positives": 13,
+      "std_positives": 2.647739850474263,
+      "mean_draws": 1.0,
+      "max_draws": 1,
+      "expected_positives": 8.667428571428571,
+      "p_fewer_than_2": 0.001476831379658973
+    },
+    {
+      "n": 512,
+      "mean_positives": 17.05,
+      "min_positives": 12,
+      "max_positives": 23,
+      "std_positives": 2.8923674513595623,
+      "mean_draws": 1.0,
+      "max_draws": 1,
+      "expected_positives": 17.334857142857143,
+      "p_fewer_than_2": 4.1553092244091074e-07
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "condition": "L4",
+  "gen_seed": 105,
+  "prompt_sha256": "0e2ee4d452269e5586ae83f58021daf2053b8e18e68c2f77aafed0d36e1ff527",
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "request": {
+    "model": "qwen/qwen-2.5-coder-32b-instruct",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced climate-control engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the records of a greenhouse climate-control system, whether the system will fail in the next cycle. Very little labelled data is available.\n\nColumns:\n  type_ord        greenhouse class (1, 2, 3)\n  air_temp_K      outside air temperature [K]\n  process_temp_K  greenhouse interior temperature [K]\n  rpm             ventilation fan speed [rev/min]\n  torque_Nm       fan motor torque [Nm]\n  tool_wear_min   age of the air filter [min]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal cycles.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 105
+  },
+  "response": "[\n    {\"name\": \"temp_diff\", \"formula\": \"Abs(process_temp_K - air_temp_K)\", \"reason\": \"Temperature difference may indicate poor insulation or malfunctioning heating/cooling systems.\"},\n    {\"name\": \"fan_efficiency\", \"formula\": \"torque_Nm / rpm\", \"reason\": \"Fan efficiency can drop as the fan ages, leading to reduced air flow and potential failure.\"},\n    {\"name\": \"filter_age_ratio\", \"formula\": \"tool_wear_min / 1440\", \"reason\": \"Converts filter age from minutes to days to better understand its impact on system performance.\"},\n    {\"name\": \"overheating_risk\", \"formula\": \"(process_temp_K >310) * (rpm < 1000)\", \"reason\": \"High temperature combined with low fan speed may indicate overheating risk.\"},\n    {\"name\": \"low_torque_alert\", \"formula\": \"(torque_Nm < 10) * (rpm > 1500)\", \"reason\": \"Low torque at high RPM might suggest motor issues or worn bearings.\"},\n    {\"name\": \"cooling_demand\", \"formula\": \"Max(0, process_temp_K - 300)\", \"reason\": \"Excessively high internal temperature indicates higher cooling demand, which could strain the system.\"},\n    {\"name\": \"airflow_stress\", \"formula\": \"rpm * process_temp_K\", \"reason\": \"Higher product of RPM and process temperature suggests increased workload on the ventilation system.\"},\n    {\"name\": \"log_filter_age\", \"formula\": \"log(tool_wear_min + 1)\", \"reason\": \"Logarithmic transformation of filter age to normalize its effect on the system's performance over time.\"}\n]",
+  "finish_reason": "stop",
+  "returned_model": "qwen/qwen-2.5-coder-32b-instruct",
+  "provider": "Cloudflare",
+  "usage": {
+    "prompt_tokens": 380,
+    "completion_tokens": 363,
+    "total_tokens": 743,
+    "cost": 0.0006138,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0006138,
+      "upstream_inference_prompt_cost": 0.0002508,
+      "upstream_inference_completions_cost": 0.000363
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795692692-iTOZA0eD0VYCeWfQaDwa",
+  "elapsed_s": 12.17,
+  "created_utc": "2026-11-26T11:31:44+00:00"
+}

@@ -1,0 +1,58 @@
+{
+  "condition": "e9-L3",
+  "gen_seed": 102,
+  "prompt_sha256": "a9fa6954fe5a3ae245be9263e3b51b93941799e90236b03f9688be76f27aebc6",
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "request": {
+    "model": "qwen/qwen-2.5-coder-32b-instruct",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a data scientist."
+      },
+      {
+        "role": "user",
+        "content": "Binary classification problem. Columns: x1, x2, x3, x4, x5, x6, x7, x8. Target: y (0/1). Very little labelled data is available.\n\n10 rows from the training data:\n          x1          x2          x3          x4          x5          x6          x7          x8           y\n      643.86     1603.43     1421.77      552.17     2388.14     9157.66       47.96      520.34           1\n      642.49     1589.31     1409.30      553.25     2387.98     9090.79       47.38      521.81           0\n      642.18     1588.60     1401.53      554.20     2388.00     9056.60       47.47      522.13           0\n      643.90     1598.11     1424.08      552.29     2388.26     9058.62       48.23      519.83           1\n      643.50     1604.22     1425.67      551.64     2388.16     9120.62       48.19      520.37           1\n      642.65     1583.39     1403.43      554.83     2388.06     9060.00       47.15      522.07           0\n      642.22     1589.19     1406.79      553.44     2388.13     9048.79       47.47      521.47           0\n      643.70     1603.89     1427.77      551.33     2388.27     9055.61       48.17      519.96           1\n      644.30     1601.47     1430.45      550.93     2388.31     9046.45       48.15      519.43           1\n      642.30     1590.38     1412.85      552.59     2388.10     9044.67       47.39      521.82           0\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate y = 1 from y = 0.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 102
+  },
+  "response": "[\n    {\"name\": \"ratio_x2_x1\", \"formula\": \"x2 / x1\", \"reason\": \"Ratio may highlight differences in the relationship between x1 and x2 for different classes.\"},\n    {\"name\": \"log_diff_x6_x5\", \"formula\": \"log(x6 - x5)\", \"reason\": \"Logarithmic difference can capture significant variations between x6 and x5.\"},\n    {\"name\": \"sum_x3_x4\", \"formula\": \"x3 + x4\", \"reason\": \"Sum might reveal combined effects of x3 and x4 on the target class.\"},\n    {\"name\": \"product_x7_x8\", \"formula\": \"x7 * x8\", \"reason\": \"Product could uncover multiplicative interactions between x7 and x8.\"},\n    {\"name\": \"sqrt_x1\", \"formula\": \"sqrt(x1)\", \"reason\": \"Square root transformation may linearize the effect of x1 on the target.\"},\n    {\"name\": \"max_x2_x4\", \"formula\": \"Max(x2, x4)\", \"reason\": \"Maximum value between x2 and x4 might indicate which feature is more influential.\"},\n    {\"name\": \"min_x5_x6\", \"formula\": \"Min(x5, x6)\", \"reason\": \"Minimum value could provide insights into the lower bound influence of x5 and x6.\"},\n    {\"name\": \"condition_x1_x8\", \"formula\": \"(x1 > x8) *1\", \"reason\": \"Binary condition to check if x1 is greater than x8, potentially useful for separating classes.\"}\n]",
+  "finish_reason": "stop",
+  "returned_model": "qwen/qwen-2.5-coder-32b-instruct",
+  "provider": "Cloudflare",
+  "usage": {
+    "prompt_tokens": 1061,
+    "completion_tokens": 336,
+    "total_tokens": 1397,
+    "cost": 0.00103626,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00103626,
+      "upstream_inference_prompt_cost": 0.00070026,
+      "upstream_inference_completions_cost": 0.000336
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795705962-yctthlxr7Iup44UyyTcV",
+  "elapsed_s": 10.95,
+  "created_utc": "2026-11-26T15:12:52+00:00"
+}

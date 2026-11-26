@@ -1,0 +1,57 @@
+{
+  "condition": "L3tr",
+  "gen_seed": 103,
+  "prompt_sha256": "56bf3bd87bcc95fb3d913d96a796722c08fa7e9dd12a53411a25d59423be6505",
+  "model": "anthropic/claude-sonnet-4.5",
+  "request": {
+    "model": "anthropic/claude-sonnet-4.5",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Bir veri bilimcisisin."
+      },
+      {
+        "role": "user",
+        "content": "İkili sınıflandırma problemi. Sütunlar: x1, x2, x3, x4, x5, x6. Hedef: y (0/1). Etiketli veri çok az.\n\nEğitim verisinden 10 satır:\n        x1        x2        x3        x4        x5        x6         y\n         1     298.3     309.2    1562.0      37.6     137.0         0\n         2     300.7     309.7    1397.0      51.3     155.0         0\n         2     298.9     309.8    1353.0      53.7      71.0         0\n         1     301.8     310.3    1341.0      50.5      64.0         1\n         2     302.2     311.2    1663.0      29.6     115.0         0\n         3     302.0     309.8    1280.0      57.3     147.0         1\n         1     296.9     307.8    1400.0      57.1     202.0         1\n         2     301.5     310.4    2639.0      12.0      21.0         1\n         1     303.7     312.3    1375.0      46.2      98.0         0\n         1     302.3     310.1    1321.0      52.7     134.0         1\n\nGörev: Bu sütunlardan türetilen, y = 1'i y = 0'dan ayırmaya yardım edecek EN FAZLA 8 yeni özellik öner.\n\nKurallar:\n- Yalnızca şu işlemleri kullan: + - * / ( ) log Abs sqrt Min Max, < ve > karşılaştırmaları ve **2 ya da **3 biçiminde yazılmış üsler\n- Yalnızca yukarıdaki sütun adlarını ve sayıları kullan\n- Her formül bir seferde tek bir satır için, o satırdaki değerlerden hesaplanır. Bir sütunun tamamına ait istatistik kullanma (ortalama ya da toplam yok, tek bir sütunun Min'i ya da Max'ı yok); Min ve Max iki ya da daha fazla değeri karşılaştırmalı, ör. Max(a, b)\n- (a > b) gibi bir karşılaştırma doğruysa 1, yanlışsa 0 verir; koşulları çarparak birleştir, ör. (a > 5) * (b < 3). if/else, and, or, ==, & ya da ?: yazma\n- Karekök için sqrt(...) kullan; **0.5 gibi başka üsler yazma\n- Yanıtın YALNIZCA bir JSON dizisi olsun, başka metin yazma:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"tek cümle\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    }
+  },
+  "response": "```json\n[\n  {\n    \"name\": \"temp_ratio\",\n    \"formula\": \"x2 / x3\",\n    \"reason\": \"İki sıcaklık değişkeni arasındaki oran, sınıflar arasında farklı fiziksel durumları yansıtabilir.\"\n  },\n  {\n    \"name\": \"x4_per_x5\",\n    \"formula\": \"x4 / (x5 + 1)\",\n    \"reason\": \"x4'ün x5'e göre oranı, y=1 için daha yüksek görünüyor (örn. satır 8: 2639/12).\"\n  },\n  {\n    \"name\": \"x5_x6_interaction\",\n    \"formula\": \"x5 * x6\",\n    \"reason\": \"x5 ve x6'nın çarpımı, bu iki değişkenin birlikte etkisini yakalayarak sınıfları ayırabilir.\"\n  },\n  {\n    \"name\": \"temp_diff\",\n    \"formula\": \"x3 - x2\",\n    \"reason\": \"İki sıcaklık arasındaki fark, sistemin termal durumunu karakterize edebilir.\"\n  },\n  {\n    \"name\": \"x4_x6_ratio\",\n    \"formula\": \"x4 / (x6 + 1)\",\n    \"reason\": \"x4'ün x6'ya oranı, y=1 örneklerinde farklı bir patern gösterebilir.\"\n  },\n  {\n    \"name\": \"low_x5_high_x4\",\n    \"formula\": \"(x5 < 30) * (x4 > 2000)\",\n    \"reason\": \"Düşük x5 ve yüksek x4 kombinasyonu, y=1 için karakteristik olabilir (satır 8 gibi).\"\n  },\n  {\n    \"name\": \"x5_x4_product_norm\",\n    \"formula\": \"x5 * x4 / 100000\",\n    \"reason\": \"x5 ve x4'ün normalize edilmiş çarpımı, bu iki önemli değişkenin birleşik etkisini ölçer.\"\n  },\n  {\n    \"name\": \"high_x5_indicator\",\n    \"formula\": \"(x5 > 50) * x6 / 100\",\n    \"reason\": \"Yüksek x5 değerleri y=0 ve y=1 arasında farklı dağılım gösteriyor, x6 ile etkileşimi önemli olabilir.\"\n  }\n]\n```",
+  "finish_reason": "stop",
+  "returned_model": "anthropic/claude-sonnet-4.5",
+  "provider": "Claude Platform on AWS",
+  "usage": {
+    "prompt_tokens": 779,
+    "completion_tokens": 677,
+    "total_tokens": 1456,
+    "cost": 0.012492,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.012492,
+      "upstream_inference_prompt_cost": 0.002337,
+      "upstream_inference_completions_cost": 0.010155
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795700378-ZTAwKkMSrvXGel69r8iV",
+  "elapsed_s": 12.89,
+  "created_utc": "2026-11-26T13:39:50+00:00"
+}

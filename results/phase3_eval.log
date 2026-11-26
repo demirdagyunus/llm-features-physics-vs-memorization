@@ -1,0 +1,194 @@
+[Parallel(n_jobs=-1)]: Using backend LokyBackend with 10 concurrent workers.
+[Parallel(n_jobs=-1)]: Done  21 tasks      | elapsed:   31.2s
+[Parallel(n_jobs=-1)]: Done  75 out of  75 | elapsed:  1.3min finished
+/Library/Frameworks/Python.framework/Versions/3.11/lib/python3.11/site-packages/numpy/lib/_function_base_impl.py:3023: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+/Library/Frameworks/Python.framework/Versions/3.11/lib/python3.11/site-packages/numpy/lib/_function_base_impl.py:3024: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[None, :]
+# Steps 3.3–3.4: Strong anonymization (L3b) and prompt sensitivity (v2)
+
+Produced by `phase3_eval.py`. Design: `docs/phase3-design.md` (prereg A11). Generation: `llm_generate_phase3.py`.
+
+## Parse quality (Step 1.7 parser, unchanged)
+
+| model | condition | formulas | valid | invalid_rate | samples_no_valid | fingerprint_formulas | with_comparison | reasons |
+|---|---|---|---|---|---|---|---|---|
+| qwen3.5:9b | L3b | 40 | 39 | 0.025 | 0 | 0 | 15 | unknown_name=1 |
+| qwen3.5:9b | L1v2 | 39 | 23 | 0.410 | 0 | 0 | 3 | bad_power=1;constant_column=12;python_syntax=3 |
+| qwen3.5:9b | L2v2 | 40 | 35 | 0.125 | 0 | 0 | 18 | bad_power=1;constant_column=1;python_syntax=3 |
+| qwen3.5:9b | L3v2 | 40 | 37 | 0.075 | 0 | 0 | 4 | constant_column=3 |
+| qwen3.5:9b | L4v2 | 40 | 27 | 0.325 | 0 | 0 | 4 | bad_power=3;constant_column=9;unknown_name=1 |
+| gemma4:latest | L3b | 40 | 40 | 0.000 | 0 | 0 | 6 |  |
+| gemma4:latest | L1v2 | 40 | 33 | 0.175 | 0 | 0 | 3 | constant_column=3;python_syntax=3;unknown_name=1 |
+| gemma4:latest | L2v2 | 40 | 36 | 0.100 | 0 | 0 | 7 | bad_power=1;python_syntax=3 |
+| gemma4:latest | L3v2 | 40 | 38 | 0.050 | 0 | 0 | 0 | constant_column=2 |
+| gemma4:latest | L4v2 | 40 | 36 | 0.100 | 0 | 0 | 4 | constant_column=3;constant_expression=1 |
+| gemma3:4b | L3b | 40 | 40 | 0.000 | 0 | 0 | 0 |  |
+| gemma3:4b | L1v2 | 40 | 33 | 0.175 | 0 | 0 | 0 | unknown_name=7 |
+| gemma3:4b | L2v2 | 40 | 36 | 0.100 | 0 | 0 | 8 | python_syntax=1;unknown_name=3 |
+| gemma3:4b | L3v2 | 40 | 36 | 0.100 | 0 | 0 | 0 | bad_power=1;constant_column=3 |
+| gemma3:4b | L4v2 | 40 | 34 | 0.150 | 0 | 0 | 0 | unknown_name=6 |
+
+## Mean PR-AUC (20 seeds, 5 samples)
+
+| model | llm_model | condition | 64 | 128 | 256 | 512 | 7000 |
+|---|---|---|---|---|---|---|---|
+| GBDT | gemma3:4b | L1 | 0.240 | 0.318 | 0.438 | 0.600 | 0.850 |
+| GBDT | gemma3:4b | L1v2 | 0.241 | 0.315 | 0.413 | 0.570 | 0.837 |
+| GBDT | gemma3:4b | L2 | 0.246 | 0.309 | 0.424 | 0.572 | 0.841 |
+| GBDT | gemma3:4b | L2v2 | 0.241 | 0.310 | 0.406 | 0.557 | 0.840 |
+| GBDT | gemma3:4b | L3 | 0.216 | 0.265 | 0.340 | 0.449 | 0.780 |
+| GBDT | gemma3:4b | L3b | 0.211 | 0.264 | 0.349 | 0.471 | 0.793 |
+| GBDT | gemma3:4b | L3v2 | 0.234 | 0.288 | 0.384 | 0.518 | 0.816 |
+| GBDT | gemma3:4b | L4 | 0.241 | 0.307 | 0.432 | 0.577 | 0.844 |
+| GBDT | gemma3:4b | L4v2 | 0.247 | 0.308 | 0.405 | 0.542 | 0.839 |
+| GBDT | gemma4:latest | L1 | 0.246 | 0.303 | 0.410 | 0.566 | 0.841 |
+| GBDT | gemma4:latest | L1v2 | 0.250 | 0.318 | 0.445 | 0.608 | 0.848 |
+| GBDT | gemma4:latest | L2 | 0.238 | 0.300 | 0.399 | 0.552 | 0.829 |
+| GBDT | gemma4:latest | L2v2 | 0.235 | 0.301 | 0.391 | 0.546 | 0.831 |
+| GBDT | gemma4:latest | L3 | 0.212 | 0.271 | 0.360 | 0.485 | 0.809 |
+| GBDT | gemma4:latest | L3b | 0.225 | 0.274 | 0.361 | 0.494 | 0.811 |
+| GBDT | gemma4:latest | L3v2 | 0.210 | 0.263 | 0.341 | 0.470 | 0.806 |
+| GBDT | gemma4:latest | L4 | 0.240 | 0.307 | 0.408 | 0.556 | 0.834 |
+| GBDT | gemma4:latest | L4v2 | 0.248 | 0.312 | 0.430 | 0.581 | 0.846 |
+| GBDT | qwen3.5:9b | L1 | 0.242 | 0.295 | 0.393 | 0.547 | 0.824 |
+| GBDT | qwen3.5:9b | L1v2 | 0.235 | 0.286 | 0.373 | 0.537 | 0.813 |
+| GBDT | qwen3.5:9b | L2 | 0.236 | 0.295 | 0.380 | 0.518 | 0.805 |
+| GBDT | qwen3.5:9b | L2v2 | 0.228 | 0.292 | 0.381 | 0.525 | 0.810 |
+| GBDT | qwen3.5:9b | L3 | 0.225 | 0.280 | 0.352 | 0.493 | 0.812 |
+| GBDT | qwen3.5:9b | L3b | 0.218 | 0.276 | 0.357 | 0.486 | 0.792 |
+| GBDT | qwen3.5:9b | L3v2 | 0.235 | 0.292 | 0.382 | 0.532 | 0.821 |
+| GBDT | qwen3.5:9b | L4 | 0.244 | 0.304 | 0.393 | 0.533 | 0.822 |
+| GBDT | qwen3.5:9b | L4v2 | 0.252 | 0.308 | 0.402 | 0.533 | 0.821 |
+| LR | gemma3:4b | L1 | 0.291 | 0.326 | 0.409 | 0.450 | 0.517 |
+| LR | gemma3:4b | L1v2 | 0.314 | 0.343 | 0.435 | 0.470 | 0.524 |
+| LR | gemma3:4b | L2 | 0.306 | 0.334 | 0.430 | 0.469 | 0.527 |
+| LR | gemma3:4b | L2v2 | 0.288 | 0.326 | 0.415 | 0.453 | 0.514 |
+| LR | gemma3:4b | L3 | 0.285 | 0.309 | 0.420 | 0.475 | 0.523 |
+| LR | gemma3:4b | L3b | 0.264 | 0.296 | 0.396 | 0.446 | 0.518 |
+| LR | gemma3:4b | L3v2 | 0.281 | 0.311 | 0.409 | 0.458 | 0.521 |
+| LR | gemma3:4b | L4 | 0.298 | 0.329 | 0.423 | 0.463 | 0.530 |
+| LR | gemma3:4b | L4v2 | 0.304 | 0.341 | 0.438 | 0.474 | 0.529 |
+| LR | gemma4:latest | L1 | 0.270 | 0.299 | 0.389 | 0.442 | 0.529 |
+| LR | gemma4:latest | L1v2 | 0.294 | 0.318 | 0.406 | 0.448 | 0.523 |
+| LR | gemma4:latest | L2 | 0.240 | 0.263 | 0.360 | 0.417 | 0.515 |
+| LR | gemma4:latest | L2v2 | 0.265 | 0.300 | 0.384 | 0.441 | 0.522 |
+| LR | gemma4:latest | L3 | 0.268 | 0.305 | 0.401 | 0.454 | 0.525 |
+| LR | gemma4:latest | L3b | 0.280 | 0.309 | 0.409 | 0.461 | 0.521 |
+| LR | gemma4:latest | L3v2 | 0.265 | 0.293 | 0.395 | 0.447 | 0.518 |
+| LR | gemma4:latest | L4 | 0.283 | 0.322 | 0.411 | 0.454 | 0.518 |
+| LR | gemma4:latest | L4v2 | 0.287 | 0.319 | 0.412 | 0.457 | 0.519 |
+| LR | qwen3.5:9b | L1 | 0.276 | 0.311 | 0.393 | 0.434 | 0.541 |
+| LR | qwen3.5:9b | L1v2 | 0.270 | 0.309 | 0.397 | 0.437 | 0.507 |
+| LR | qwen3.5:9b | L2 | 0.292 | 0.333 | 0.425 | 0.462 | 0.538 |
+| LR | qwen3.5:9b | L2v2 | 0.268 | 0.299 | 0.387 | 0.441 | 0.542 |
+| LR | qwen3.5:9b | L3 | 0.256 | 0.291 | 0.395 | 0.450 | 0.519 |
+| LR | qwen3.5:9b | L3b | 0.247 | 0.280 | 0.368 | 0.429 | 0.521 |
+| LR | qwen3.5:9b | L3v2 | 0.272 | 0.316 | 0.405 | 0.451 | 0.536 |
+| LR | qwen3.5:9b | L4 | 0.295 | 0.328 | 0.428 | 0.474 | 0.538 |
+| LR | qwen3.5:9b | L4v2 | 0.296 | 0.326 | 0.424 | 0.479 | 0.555 |
+
+## Paired comparisons (Holm within each family of 8; bootstrap = crossed seeds × samples)
+
+| family | llm_model | model | diff n=64/128/256/512 | Holm-sig n (Wilcoxon) | Holm-sig n (bootstrap) |
+|---|---|---|---|---|---|
+| L1v2 - L1 | gemma3:4b | GBDT | +0.001 / -0.003 / -0.025 / -0.031 | 256,512 | 512 |
+| L1v2 - L1 | gemma3:4b | LR | +0.023 / +0.017 / +0.025 / +0.021 | 64,128,256,512 | 64,128,256,512 |
+| L1v2 - L1 | gemma4:latest | GBDT | +0.005 / +0.016 / +0.035 / +0.041 | 256,512 | - |
+| L1v2 - L1 | gemma4:latest | LR | +0.025 / +0.020 / +0.017 / +0.006 | 64,128,256,512 | - |
+| L1v2 - L1 | qwen3.5:9b | GBDT | -0.007 / -0.009 / -0.020 / -0.010 | - | - |
+| L1v2 - L1 | qwen3.5:9b | LR | -0.005 / -0.002 / +0.004 / +0.002 | - | - |
+| L2v2 - L2 | gemma3:4b | GBDT | -0.005 / +0.001 / -0.018 / -0.015 | 256 | - |
+| L2v2 - L2 | gemma3:4b | LR | -0.018 / -0.008 / -0.015 / -0.016 | 64,256,512 | - |
+| L2v2 - L2 | gemma4:latest | GBDT | -0.003 / +0.001 / -0.008 / -0.006 | - | - |
+| L2v2 - L2 | gemma4:latest | LR | +0.025 / +0.037 / +0.024 / +0.024 | 64,128,256,512 | - |
+| L2v2 - L2 | qwen3.5:9b | GBDT | -0.008 / -0.004 / +0.001 / +0.007 | - | - |
+| L2v2 - L2 | qwen3.5:9b | LR | -0.024 / -0.034 / -0.038 / -0.021 | 128,256,512 | - |
+| L3b - L3 | gemma3:4b | GBDT | -0.005 / -0.001 / +0.010 / +0.021 | 512 | - |
+| L3b - L3 | gemma3:4b | LR | -0.021 / -0.012 / -0.023 / -0.029 | 64,256,512 | 64,256 |
+| L3b - L3 | gemma4:latest | GBDT | +0.014 / +0.002 / +0.001 / +0.008 | - | - |
+| L3b - L3 | gemma4:latest | LR | +0.012 / +0.004 / +0.008 / +0.007 | - | - |
+| L3b - L3 | qwen3.5:9b | GBDT | -0.008 / -0.005 / +0.005 / -0.007 | - | - |
+| L3b - L3 | qwen3.5:9b | LR | -0.010 / -0.010 / -0.027 / -0.021 | 256,512 | - |
+| L3b - floor | gemma3:4b | GBDT | -0.008 / -0.002 / +0.009 / +0.009 | - | - |
+| L3b - floor | gemma3:4b | LR | -0.032 / -0.016 / -0.003 / +0.000 | 64,128 | 64,128 |
+| L3b - floor | gemma4:latest | GBDT | +0.007 / +0.008 / +0.021 / +0.032 | 512 | - |
+| L3b - floor | gemma4:latest | LR | -0.017 / -0.003 / +0.010 / +0.015 | 256,512 | - |
+| L3b - floor | qwen3.5:9b | GBDT | -0.001 / +0.010 / +0.017 / +0.024 | 128,256,512 | - |
+| L3b - floor | qwen3.5:9b | LR | -0.050 / -0.031 / -0.031 / -0.017 | 64,128,256,512 | 64,128,256 |
+| L3v2 - L3 | gemma3:4b | GBDT | +0.018 / +0.023 / +0.044 / +0.069 | 256,512 | 256 |
+| L3v2 - L3 | gemma3:4b | LR | -0.004 / +0.003 / -0.011 / -0.016 | 256,512 | - |
+| L3v2 - L3 | gemma4:latest | GBDT | -0.002 / -0.008 / -0.018 / -0.016 | 256,512 | - |
+| L3v2 - L3 | gemma4:latest | LR | -0.002 / -0.012 / -0.006 / -0.007 | 128 | - |
+| L3v2 - L3 | qwen3.5:9b | GBDT | +0.009 / +0.011 / +0.030 / +0.038 | 256,512 | - |
+| L3v2 - L3 | qwen3.5:9b | LR | +0.016 / +0.026 / +0.010 / +0.002 | 128 | - |
+| L4v2 - L4 | gemma3:4b | GBDT | +0.006 / +0.001 / -0.027 / -0.035 | 256,512 | 256,512 |
+| L4v2 - L4 | gemma3:4b | LR | +0.006 / +0.012 / +0.015 / +0.011 | 128,256,512 | - |
+| L4v2 - L4 | gemma4:latest | GBDT | +0.008 / +0.005 / +0.023 / +0.024 | 256,512 | - |
+| L4v2 - L4 | gemma4:latest | LR | +0.004 / -0.003 / +0.001 / +0.004 | - | - |
+| L4v2 - L4 | qwen3.5:9b | GBDT | +0.008 / +0.004 / +0.009 / +0.000 | - | - |
+| L4v2 - L4 | qwen3.5:9b | LR | +0.001 / -0.002 / -0.004 / +0.005 | - | - |
+
+## Mechanism recovery (mean R over 5 samples)
+
+| llm_model | condition | R_P | R_abs_log_P_P0 | R_S_norm | R_dT |
+|---|---|---|---|---|---|
+| gemma3:4b | L1 | 1.000 | 0.630 | 0.950 | 1.000 |
+| gemma3:4b | L1v2 | 0.990 | 0.619 | 0.957 | 0.999 |
+| gemma3:4b | L2 | 0.975 | 0.604 | 0.932 | 1.000 |
+| gemma3:4b | L2v2 | 0.920 | 0.577 | 0.971 | 1.000 |
+| gemma3:4b | L3 | 0.861 | 0.482 | 0.937 | 0.670 |
+| gemma3:4b | L3b | 0.977 | 0.605 | 0.779 | 0.764 |
+| gemma3:4b | L3v2 | 0.937 | 0.564 | 0.909 | 0.806 |
+| gemma3:4b | L4 | 0.953 | 0.580 | 0.784 | 1.000 |
+| gemma3:4b | L4v2 | 0.958 | 0.585 | 0.917 | 1.000 |
+| gemma4:latest | L1 | 0.979 | 0.608 | 0.906 | 0.911 |
+| gemma4:latest | L1v2 | 1.000 | 0.629 | 0.829 | 0.999 |
+| gemma4:latest | L2 | 0.921 | 0.558 | 0.906 | 0.901 |
+| gemma4:latest | L2v2 | 0.965 | 0.593 | 0.905 | 0.948 |
+| gemma4:latest | L3 | 0.870 | 0.489 | 0.887 | 0.562 |
+| gemma4:latest | L3b | 0.939 | 0.598 | 0.803 | 0.711 |
+| gemma4:latest | L3v2 | 0.876 | 0.498 | 0.923 | 0.681 |
+| gemma4:latest | L4 | 0.971 | 0.599 | 0.833 | 1.000 |
+| gemma4:latest | L4v2 | 0.990 | 0.619 | 0.889 | 0.999 |
+| qwen3.5:9b | L1 | 0.921 | 0.563 | 0.899 | 0.748 |
+| qwen3.5:9b | L1v2 | 0.859 | 0.517 | 0.776 | 0.745 |
+| qwen3.5:9b | L2 | 0.956 | 0.599 | 0.837 | 0.690 |
+| qwen3.5:9b | L2v2 | 0.834 | 0.549 | 0.955 | 0.677 |
+| qwen3.5:9b | L3 | 0.872 | 0.532 | 0.905 | 0.809 |
+| qwen3.5:9b | L3b | 0.795 | 0.517 | 0.858 | 0.655 |
+| qwen3.5:9b | L3v2 | 0.937 | 0.563 | 0.805 | 0.890 |
+| qwen3.5:9b | L4 | 0.942 | 0.570 | 0.818 | 0.921 |
+| qwen3.5:9b | L4v2 | 0.934 | 0.563 | 0.918 | 0.760 |
+
+## Variance shares of PR-AUC at n = 512 (two wordings × 5 samples × 20 seeds; descriptive ANOVA decomposition)
+
+| llm_model | condition | model | v1 mean | v2 mean | share wording | share sample (within wording) | share training seed | share residual |
+|---|---|---|---|---|---|---|---|---|
+| qwen3.5:9b | L1 | LR | 0.434 | 0.437 | 2.41e-04 | 0.075 | 0.788 | 0.136 |
+| qwen3.5:9b | L1 | GBDT | 0.547 | 0.537 | 0.003 | 0.169 | 0.657 | 0.171 |
+| qwen3.5:9b | L2 | LR | 0.462 | 0.441 | 0.023 | 0.097 | 0.724 | 0.155 |
+| qwen3.5:9b | L2 | GBDT | 0.518 | 0.525 | 0.001 | 0.194 | 0.573 | 0.232 |
+| qwen3.5:9b | L3 | LR | 0.450 | 0.451 | 1.55e-04 | 0.080 | 0.777 | 0.143 |
+| qwen3.5:9b | L3 | GBDT | 0.493 | 0.532 | 0.040 | 0.185 | 0.556 | 0.219 |
+| qwen3.5:9b | L4 | LR | 0.474 | 0.479 | 0.001 | 0.039 | 0.823 | 0.137 |
+| qwen3.5:9b | L4 | GBDT | 0.533 | 0.533 | 2.83e-07 | 0.058 | 0.685 | 0.258 |
+| gemma4:latest | L1 | LR | 0.442 | 0.448 | 0.002 | 0.111 | 0.792 | 0.096 |
+| gemma4:latest | L1 | GBDT | 0.566 | 0.608 | 0.045 | 0.146 | 0.697 | 0.112 |
+| gemma4:latest | L2 | LR | 0.417 | 0.441 | 0.031 | 0.039 | 0.764 | 0.166 |
+| gemma4:latest | L2 | GBDT | 0.552 | 0.546 | 0.001 | 0.059 | 0.769 | 0.171 |
+| gemma4:latest | L3 | LR | 0.454 | 0.447 | 0.002 | 0.081 | 0.833 | 0.084 |
+| gemma4:latest | L3 | GBDT | 0.485 | 0.470 | 0.008 | 0.209 | 0.602 | 0.181 |
+| gemma4:latest | L4 | LR | 0.454 | 0.457 | 8.16e-04 | 0.005 | 0.931 | 0.064 |
+| gemma4:latest | L4 | GBDT | 0.556 | 0.581 | 0.019 | 0.057 | 0.802 | 0.122 |
+| gemma3:4b | L1 | LR | 0.450 | 0.470 | 0.025 | 0.049 | 0.874 | 0.052 |
+| gemma3:4b | L1 | GBDT | 0.600 | 0.570 | 0.032 | 0.049 | 0.796 | 0.122 |
+| gemma3:4b | L2 | LR | 0.469 | 0.453 | 0.016 | 0.036 | 0.873 | 0.076 |
+| gemma3:4b | L2 | GBDT | 0.572 | 0.557 | 0.007 | 0.053 | 0.810 | 0.131 |
+| gemma3:4b | L3 | LR | 0.475 | 0.458 | 0.014 | 0.070 | 0.867 | 0.048 |
+| gemma3:4b | L3 | GBDT | 0.449 | 0.518 | 0.153 | 0.158 | 0.491 | 0.198 |
+| gemma3:4b | L4 | LR | 0.463 | 0.474 | 0.008 | 0.019 | 0.909 | 0.064 |
+| gemma3:4b | L4 | GBDT | 0.577 | 0.542 | 0.037 | 0.012 | 0.824 | 0.126 |
+
+Per row: `results/phase3_main.csv`, `results/phase3_pairs.csv`, `results/mechanism_phase3.csv`.
+

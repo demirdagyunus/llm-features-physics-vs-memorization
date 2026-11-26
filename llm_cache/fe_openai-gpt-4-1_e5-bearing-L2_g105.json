@@ -1,0 +1,58 @@
+{
+  "condition": "e5-bearing-L2",
+  "gen_seed": 105,
+  "prompt_sha256": "4c9c44a952f157908ed2d52a9dfeb5587332d02b52a46a9b25651f534c773938",
+  "model": "openai/gpt-4.1",
+  "request": {
+    "model": "openai/gpt-4.1",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced rotating-equipment reliability engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the records of centrifugal pumps, whether the pump's rolling bearing will fail before the next service. Very little labelled data is available.\n\nColumns:\n  btype           bearing type (1 = ball bearing, 2 = roller bearing)\n  C_kN            basic dynamic load rating of the bearing [kN]\n  P_kN            equivalent dynamic load on the bearing [kN]\n  speed_rpm       shaft speed [rev/min]\n  hours_h         operating hours since the bearing was installed [h]\n  visc_cSt        lubricant viscosity at operating temperature [cSt]\n\n10 rows from the training data (failure = 1 means a failure occurred):\n      btype       C_kN       P_kN  speed_rpm    hours_h   visc_cSt    failure\n          1       58.4       8.38       1124      27236       74.3          0\n          1       15.5      16.51       3154      25618       21.7          1\n          2       14.4      10.88       2684      20828       67.1          1\n          1       11.5       8.49       1145      27347       77.2          1\n          1         11      11.13       1137       8023       88.8          1\n          1       24.8       9.05       2082       4179       80.4          0\n          2       36.7      27.07        665      15506       89.6          1\n          1       98.9       7.73        478      14118       84.6          0\n          2       26.6       7.09       1382      10774       74.7          0\n          1       97.3       3.07       3334      19156       98.5          0\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal service intervals.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 105
+  },
+  "response": "[\n  {\n    \"name\": \"life_ratio\",\n    \"formula\": \"C_kN / P_kN\",\n    \"reason\": \"Ratio of bearing capacity to applied load is fundamental to bearing life.\"\n  },\n  {\n    \"name\": \"bearing_load_factor\",\n    \"formula\": \"P_kN / C_kN\",\n    \"reason\": \"Relative load as a fraction of bearing rating directly impacts bearing fatigue.\"\n  },\n  {\n    \"name\": \"L10h\",\n    \"formula\": \"1e6 * (C_kN / P_kN)**3 / (60 * speed_rpm)\",\n    \"reason\": \"Classical bearing L10 life in hours, estimating survival probability.\"\n  },\n  {\n    \"name\": \"relative_run_time\",\n    \"formula\": \"hours_h / (1e6 * (C_kN / P_kN)**3 / (60 * speed_rpm))\",\n    \"reason\": \"Proportion of L10 life consumed, which relates usage to expected life.\"\n  },\n  {\n    \"name\": \"lubrication_index\",\n    \"formula\": \"visc_cSt / speed_rpm\",\n    \"reason\": \"Higher speed requires higher viscosity for adequate lubrication.\"\n  },\n  {\n    \"name\": \"high_load_low_visc_flag\",\n    \"formula\": \"(P_kN > 0.8 * C_kN) * (visc_cSt < 30)\",\n    \"reason\": \"Flags potentially dangerous combination of heavy loading and low lubricant viscosity.\"\n  },\n  {\n    \"name\": \"btype_roller_heavy_load\",\n    \"formula\": \"(btype == 2) * (P_kN > 0.6 * C_kN)\",\n    \"reason\": \"Roller bearings under high load are at increased risk of failure.\"\n  },\n  {\n    \"name\": \"stress_factor\",\n    \"formula\": \"P_kN * speed_rpm / visc_cSt\",\n    \"reason\": \"High load and speed with low viscosity increases bearing stress and failure risk.\"\n  }\n]",
+  "finish_reason": "stop",
+  "returned_model": "openai/gpt-4.1",
+  "provider": "OpenAI",
+  "usage": {
+    "prompt_tokens": 734,
+    "completion_tokens": 425,
+    "total_tokens": 1159,
+    "cost": 0.004868,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.004868,
+      "upstream_inference_prompt_cost": 0.001468,
+      "upstream_inference_completions_cost": 0.0034
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795695872-RJiorwO7vEgOwz8udwkH",
+  "elapsed_s": 3.43,
+  "created_utc": "2026-11-26T12:24:35+00:00"
+}

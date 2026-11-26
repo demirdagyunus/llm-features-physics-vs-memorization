@@ -1,0 +1,58 @@
+{
+  "condition": "L1tr",
+  "gen_seed": 105,
+  "prompt_sha256": "b1fdfde54c929f87ba83ef62d517cb84cdef72d773bcaf64f0fd0512596f9b86",
+  "model": "deepseek/deepseek-chat-v3-0324",
+  "request": {
+    "model": "deepseek/deepseek-chat-v3-0324",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Deneyimli bir imalat ve bakım mühendisi ve veri bilimcisisin."
+      },
+      {
+        "role": "user",
+        "content": "Bir CNC freze tezgâhının işlem kayıtlarından, tezgâhın bir sonraki işlemde arızalanıp arızalanmayacağını tahmin eden bir model kuruyoruz. Etiketli veri çok az.\n\nSütunlar:\n  type_ord        ürün kalite tipi (1 = düşük, 2 = orta, 3 = yüksek)\n  air_temp_K      ortam hava sıcaklığı [K]\n  process_temp_K  proses sıcaklığı [K]\n  rpm             iş mili dönüş hızı [dev/dk]\n  torque_Nm       iş mili torku [Nm]\n  tool_wear_min   kesici takımın toplam kullanım süresi [dk]\n\nGörev: Bu sütunlardan türetilen, arızaları normal işlemlerden ayırmaya yardım edecek EN FAZLA 8 yeni özellik öner.\n\nKurallar:\n- Yalnızca şu işlemleri kullan: + - * / ( ) log Abs sqrt Min Max, < ve > karşılaştırmaları ve **2 ya da **3 biçiminde yazılmış üsler\n- Yalnızca yukarıdaki sütun adlarını ve sayıları kullan\n- Her formül bir seferde tek bir satır için, o satırdaki değerlerden hesaplanır. Bir sütunun tamamına ait istatistik kullanma (ortalama ya da toplam yok, tek bir sütunun Min'i ya da Max'ı yok); Min ve Max iki ya da daha fazla değeri karşılaştırmalı, ör. Max(a, b)\n- (a > b) gibi bir karşılaştırma doğruysa 1, yanlışsa 0 verir; koşulları çarparak birleştir, ör. (a > 5) * (b < 3). if/else, and, or, ==, & ya da ?: yazma\n- Karekök için sqrt(...) kullan; **0.5 gibi başka üsler yazma\n- Yanıtın YALNIZCA bir JSON dizisi olsun, başka metin yazma:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"tek cümle\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 105
+  },
+  "response": "```json\n[\n  {\n    \"name\": \"temp_diff\",\n    \"formula\": \"process_temp_K - air_temp_K\",\n    \"reason\": \"Proses ve ortam sıcaklığı farkı makinenin termal yükünü gösterir.\"\n  },\n  {\n    \"name\": \"torque_to_rpm_ratio\",\n    \"formula\": \"torque_Nm / rpm\",\n    \"reason\": \"Tork-devir oranı makinenin mekanik yükünü yansıtır.\"\n  },\n  {\n    \"name\": \"tool_wear_thermal_effect\",\n    \"formula\": \"tool_wear_min * temp_diff\",\n    \"reason\": \"Takım aşınması ve termal farkın etkileşimi arıza riskini artırabilir.\"\n  },\n  {\n    \"name\": \"torque_rpm_product\",\n    \"formula\": \"torque_Nm * rpm\",\n    \"reason\": \"Tork ve devir çarpımı güç tüketimini gösterir.\"\n  },\n  {\n    \"name\": \"thermal_overload_risk\",\n    \"formula\": \"(process_temp_K > 350) * (temp_diff > 50)\",\n    \"reason\": \"Yüksek proses sıcaklığı ve büyük termal fark arıza riskini artırır.\"\n  },\n  {\n    \"name\": \"tool_wear_rpm_effect\",\n    \"formula\": \"tool_wear_min * (rpm > 2000)\",\n    \"reason\": \"Yüksek devirde takım aşınması daha kritik hale gelir.\"\n  },\n  {\n    \"name\": \"relative_torque\",\n    \"formula\": \"torque_Nm / Max(1, rpm)\",\n    \"reason\": \"Devir başına düşen tork makinenin zorlanma seviyesini gösterir.\"\n  },\n  {\n    \"name\": \"quality_thermal_interaction\",\n    \"formula\": \"type_ord * temp_diff\",\n    \"reason\": \"Ürün kalitesi ile termal farkın etkileşimi arıza belirtisi olabilir.\"\n  }\n]\n```",
+  "finish_reason": "stop",
+  "returned_model": "deepseek/deepseek-chat-v3-0324",
+  "provider": "Featherless",
+  "usage": {
+    "prompt_tokens": 613,
+    "completion_tokens": 497,
+    "total_tokens": 1110,
+    "cost": 0.001917625,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.001917625,
+      "upstream_inference_prompt_cost": 0.000613,
+      "upstream_inference_completions_cost": 0.001304625
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795699832-1Dsm5ft4Y3lKqN9FRQZE",
+  "elapsed_s": 18.67,
+  "created_utc": "2026-11-26T13:30:50+00:00"
+}

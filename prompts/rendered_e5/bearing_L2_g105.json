@@ -1,0 +1,28 @@
+{
+ "dataset": "bearing",
+ "condition": "L2",
+ "gen_seed": 105,
+ "system": "You are an experienced rotating-equipment reliability engineer and data scientist.",
+ "user": "We are building a model that predicts, from the records of centrifugal pumps, whether the pump's rolling bearing will fail before the next service. Very little labelled data is available.\n\nColumns:\n  btype           bearing type (1 = ball bearing, 2 = roller bearing)\n  C_kN            basic dynamic load rating of the bearing [kN]\n  P_kN            equivalent dynamic load on the bearing [kN]\n  speed_rpm       shaft speed [rev/min]\n  hours_h         operating hours since the bearing was installed [h]\n  visc_cSt        lubricant viscosity at operating temperature [cSt]\n\n10 rows from the training data (failure = 1 means a failure occurred):\n      btype       C_kN       P_kN  speed_rpm    hours_h   visc_cSt    failure\n          1       58.4       8.38       1124      27236       74.3          0\n          1       15.5      16.51       3154      25618       21.7          1\n          2       14.4      10.88       2684      20828       67.1          1\n          1       11.5       8.49       1145      27347       77.2          1\n          1         11      11.13       1137       8023       88.8          1\n          1       24.8       9.05       2082       4179       80.4          0\n          2       36.7      27.07        665      15506       89.6          1\n          1       98.9       7.73        478      14118       84.6          0\n          2       26.6       7.09       1382      10774       74.7          0\n          1       97.3       3.07       3334      19156       98.5          0\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal service intervals.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]",
+ "row_indices": [
+  8563,
+  408,
+  5566,
+  3158,
+  1228,
+  6132,
+  2490,
+  9013,
+  1215,
+  7617
+ ],
+ "column_map": {
+  "btype": "btype",
+  "C_kN": "C_kN",
+  "P_kN": "P_kN",
+  "speed_rpm": "speed_rpm",
+  "hours_h": "hours_h",
+  "visc_cSt": "visc_cSt"
+ },
+ "sha256": "4c9c44a952f157908ed2d52a9dfeb5587332d02b52a46a9b25651f534c773938"
+}

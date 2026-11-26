@@ -1,0 +1,44 @@
+{
+  "model": "qwen3.5:9b",
+  "model_digest": "6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7",
+  "parameter_size": "9.7B",
+  "quantization": "Q4_K_M",
+  "condition": "L4v2",
+  "gen_seed": 102,
+  "prompt_sha256": "77e75efc0ba6fbf563adf4e10dda899bd1935501615d90e49c8cb9bfe505485e",
+  "options": {
+    "temperature": 0.7,
+    "seed": 102,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "qwen3.5:9b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an HVAC reliability engineer who designs predictive-maintenance models."
+      },
+      {
+        "role": "user",
+        "content": "Below are the columns of a cycle log from a greenhouse climate-control system. For each cycle we want to estimate whether it ends in a system failure. Only a few labelled cycles exist.\n\nColumns:\n  type_ord        greenhouse class (1, 2, 3)\n  air_temp_K      outside air temperature [K]\n  process_temp_K  greenhouse interior temperature [K]\n  rpm             ventilation fan speed [rev/min]\n  torque_Nm       fan motor torque [Nm]\n  tool_wear_min   age of the air filter [min]\n\nTask: suggest UP TO 8 derived features, each a formula over these columns, that make failed cycles easier to tell apart from normal ones.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 102,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "[\n  {\"name\": \"thermal_gradient\", \"formula\": \"(process_temp_K - air_temp_K)\", \"reason\": \"Measures the heat load on the greenhouse, which often increases stress on fans and filters.\"},\n  {\"name\": \"fan_efficiency_ratio\", \"formula\": \"rpm / (torque_Nm + 0.1)\", \"reason\": \"Approximates motor efficiency; a drop may indicate mechanical binding or excessive airflow resistance from filters.\"},\n  {\"name\": \"wear_normalized_load\", \"formula\": \"(tool_wear_min / 60) * thermal_gradient\", \"reason\": \"Combines filter age with current heat load to identify high-risk scenarios where old filters cannot handle high temperatures.\"},\n  {\"name\": \"extreme_cold_stress\", \"formula\": \"(air_temp_K < 273.15) * (process_temp_K > air_temp_K)\", \"reason\": \"Flags cycles occurring in freezing conditions with a heating load, which can cause condensation and corrosion risks.\"},\n  {\"name\": \"high_rpm_low_torque\", \"formula\": \"(rpm > 1000) * ((torque_Nm / 25) < 1)\", \"reason\": \"Detects the fan spinning at high speed but generating low torque, suggesting potential motor slip or sensor failure.\"},\n  {\"name\": \"filter_age_squared_load\", \"formula\": \"(tool_wear_min ** 2) / (process_temp_K - air_temp_K + 10)\", \"reason\": \"Emphasizes the exponential risk of filter clogging while penalizing cycles with very low thermal gradients where risk is lower.\"},\n  {\"name\": \"torque_temperature_ratio\", \"formula\": \"torque_Nm / (air_temp_K + process_temp_K)\", \"reason\": \"Normalizes motor torque against average temperature to detect anomalies like overheating reducing magnetic efficiency.\"},\n  {\"name\": \"severe_stress_flag\", \"formula\": \"(tool_wear_min > 300) * ((process_temp_K - air_temp_K) > 15) * (rpm < 800)\", \"reason\": \"Identifies a specific failure mode: old filters combined with high heat load and low fan speed, indicating the system is struggling to cool.\"}\n]",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 405,
+  "eval_count": 481,
+  "elapsed_s": 23.16,
+  "created_utc": "2026-11-25T16:23:42+00:00"
+}

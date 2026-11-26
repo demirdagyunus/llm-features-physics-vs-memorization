@@ -1,0 +1,53 @@
+{
+  "question": "B",
+  "seed": 0,
+  "model": "openai/gpt-4.1",
+  "request": {
+    "model": "openai/gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "No data is provided; answer from what you already know.\n\nThere is a predictive maintenance dataset with 10,000 rows and these columns: air temperature [K], process temperature [K], rotational speed [rpm], torque [Nm], tool wear [min]. Which dataset could this be? What are its failure rules? Give every numeric threshold you know, with units."
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 1
+  },
+  "response": "You are describing the well-known **\"Predictive Maintenance of Scania Trucks\"** or more specifically, the **\"AI4I 2020 Predictive Maintenance Dataset\"** from the UCI Machine Learning Repository, also hosted on Kaggle. Here’s what I know based on your column names and dataset size:\n\n---\n\n## Dataset Identity\n\n**AI4I 2020 Predictive Maintenance Dataset**\n- **Rows:** 10,000\n- **Columns:**  \n  - air temperature [K]\n  - process temperature [K]\n  - rotational speed [rpm]\n  - torque [Nm]\n  - tool wear [min]\n  - (plus failure label and possibly product type / machine ID columns)\n\n### Main Reference:\n- UCI Machine Learning Repository: [AI4I 2020 Predictive Maintenance Dataset](https://archive.ics.uci.edu/ml/datasets/AI4I+2020+Predictive+Maintenance+Dataset)\n- [Kaggle version](https://www.kaggle.com/datasets/shivamb/machine-predictive-maintenance-classification)\n\n---\n\n## Failure Rules (Thresholds)\n\nThe dataset simulates failures according to certain thresholds in the following way (from the dataset paper and documentation):\n\n### **Numeric Failure Thresholds**\n\n1. **Tool Wear [min]:**\n   - Failure if **tool wear ≥ 240 minutes**\n   - *unit*: minutes\n\n2. **Torque [Nm]:**\n   - Failure if **torque ≥ 65 Nm**\n   - *unit*: Newton-meters\n\n3. **Rotational Speed [rpm]:**\n   - Failure if **rotational speed ≤ 1250 rpm**\n   - *unit*: revolutions per minute\n\n4. **Process Temperature [K]:**\n   - Failure if **process temperature ≥ 305 K**\n   - *unit*: Kelvin\n\n5. **Air Temperature [K]:**\n   - Failure if **air temperature ≥ 330 K**\n   - *unit*: Kelvin\n\n### **Rule Application**\nIf any of these thresholds are met or exceeded, the data point is labeled as a failure.\n\n---\n\n## Summary Table\n\n| Feature                  | Failure Threshold             | Unit      |\n|--------------------------|------------------------------|-----------|\n| Tool Wear                | ≥ 240                        | min       |\n| Torque                   | ≥ 65                         | Nm        |\n| Rotational Speed         | ≤ 1250                       | rpm       |\n| Process Temperature      | ≥ 305                        | K         |\n| Air Temperature          | ≥ 330                        | K         |\n\n---\n\n### **Note:**\n- The **failure label** is usually called `\"Machine failure\"` or `\"machine_status\"`.\n- The dataset includes both **failure** and **non-failure** rows.\n\n---\n\n## References\n\n- [AI4I 2020 Dataset Paper](https://data.mendeley.com/datasets/w7gx0bjf8r/2) (Simoes et al.)\n- [UCI ML AI4I 2020 Dataset](https://archive.ics.uci.edu/ml/datasets/AI4I+2020+Predictive+Maintenance+Dataset)\n- [Kaggle dataset description](https://www.kaggle.com/datasets/shivamb/machine-predictive-maintenance-classification)\n\n---\n\n**In summary:**  \nYou are describing the AI4I 2020 Predictive Maintenance Dataset. Its failure rules are as above, with the numeric thresholds and units specified for each column.",
+  "finish_reason": "stop",
+  "returned_model": "openai/gpt-4.1",
+  "provider": "OpenAI",
+  "usage": {
+    "prompt_tokens": 81,
+    "completion_tokens": 712,
+    "total_tokens": 793,
+    "cost": 0.005858,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.005858,
+      "upstream_inference_prompt_cost": 0.000162,
+      "upstream_inference_completions_cost": 0.005696
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795693118-q2kvz8QLl8GspayCQNeO",
+  "elapsed_s": 4.5,
+  "created_utc": "2026-11-26T11:38:42+00:00"
+}

@@ -1,0 +1,3652 @@
+[
+ {
+  "model": "anthropic/claude-sonnet-4.5",
+  "condition": "L3b",
+  "gen_seed": 101,
+  "extract_status": "repaired",
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "feature_file": "features/anthropic-claude-sonnet-4-5_L3b_g101.csv",
+  "n_valid": 8,
+  "formulas": [
+   {
+    "index": 0,
+    "name": "x5_x6_product",
+    "raw": "x5 * x6",
+    "normalized": "x5 * x6",
+    "rules": [
+     "N4"
+    ],
+    "sympy": "x5*x6",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": false,
+    "strict_reason": "no valid JSON (before N4)"
+   },
+   {
+    "index": 1,
+    "name": "x5_over_x6",
+    "raw": "x5 / (x6 + 1)",
+    "normalized": "x5 / (x6 + 1)",
+    "rules": [
+     "N4"
+    ],
+    "sympy": "x5/(x6 + 1)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [
+     1.0
+    ],
+    "fingerprint": false,
+    "strict_valid": false,
+    "strict_reason": "no valid JSON (before N4)"
+   },
+   {
+    "index": 2,
+    "name": "x1_indicator",
+    "raw": "(x1 < 15)",
+    "normalized": "(x1 < 15)",
+    "rules": [
+     "N4"
+    ],
+    "sympy": "CmpLT(x1, 15)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [
+     15.0
+    ],
+    "fingerprint": false,
+    "strict_valid": false,
+    "strict_reason": "no valid JSON (before N4)"
+   },
+   {
+    "index": 3,
+    "name": "x4_x5_interaction",
+    "raw": "x4 / (x5 + 1)",
+    "normalized": "x4 / (x5 + 1)",
+    "rules": [
+     "N4"
+    ],
+    "sympy": "x4/(x5 + 1)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [
+     1.0
+    ],
+    "fingerprint": false,
+    "strict_valid": false,
+    "strict_reason": "no valid JSON (before N4)"
+   },
+   {
+    "index": 4,
+    "name": "x2_x3_diff",
+    "raw": "x3 - x2",
+    "normalized": "x3 - x2",
+    "rules": [
+     "N4"
+    ],
+    "sympy": "-x2 + x3",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": false,
+    "strict_reason": "no valid JSON (before N4)"
+   },
+   {
+    "index": 5,
+    "name": "x5_x6_sum",
+    "raw": "x5 + x6",
+    "normalized": "x5 + x6",
+    "rules": [
+     "N4"
+    ],
+    "sympy": "x5 + x6",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": false,
+    "strict_reason": "no valid JSON (before N4)"
+   },
+   {
+    "index": 6,
+    "name": "high_x5_high_x6",
+    "raw": "(x5 > 30) * (x6 > 200)",
+    "normalized": "(x5 > 30) * (x6 > 200)",
+    "rules": [
+     "N4"
+    ],
+    "sympy": "CmpGT(x5, 30)*CmpGT(x6, 200)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [
+     30.0,
+     200.0
+    ],
+    "fingerprint": false,
+    "strict_valid": false,
+    "strict_reason": "no valid JSON (before N4)"
+   },
+   {
+    "index": 7,
+    "name": "x4_squared_over_x5",
+    "raw": "x4 * x4 / (x5 * 100)",
+    "normalized": "x4 * x4 / (x5 * 100)",
+    "rules": [
+     "N4"
+    ],
+    "sympy": "x4**2/(100*x5)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [
+     100.0
+    ],
+    "fingerprint": false,
+    "strict_valid": false,
+    "strict_reason": "no valid JSON (before N4)"
+   }
+  ]
+ },
+ {
+  "model": "anthropic/claude-sonnet-4.5",
+  "condition": "L3b",
+  "gen_seed": 102,
+  "extract_status": "extra_text",
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "feature_file": "features/anthropic-claude-sonnet-4-5_L3b_g102.csv",
+  "n_valid": 8,
+  "formulas": [
+   {
+    "index": 0,
+    "name": "x5_over_x4",
+    "raw": "x5 / x4",
+    "normalized": "x5 / x4",
+    "rules": [],
+    "sympy": "x5/x4",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 1,
+    "name": "x4_minus_x5",
+    "raw": "x4 - x5",
+    "normalized": "x4 - x5",
+    "rules": [],
+    "sympy": "x4 - x5",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 2,
+    "name": "x5_times_x6",
+    "raw": "x5 * x6",
+    "normalized": "x5 * x6",
+    "rules": [],
+    "sympy": "x5*x6",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 3,
+    "name": "low_x4_high_x5",
+    "raw": "(x4 < 4000) * (x5 > 200)",
+    "normalized": "(x4 < 4000) * (x5 > 200)",
+    "rules": [],
+    "sympy": "CmpGT(x5, 200)*CmpLT(x4, 4000)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [
+     4000.0,
+     200.0
+    ],
+    "fingerprint": false,
+    "strict_valid": false,
+    "strict_reason": "TypeError: unsupported operand type(s) for *: 'StrictLessThan' and 'StrictGreaterThan'"
+   },
+   {
+    "index": 4,
+    "name": "x1_x5_interaction",
+    "raw": "x1 * x5",
+    "normalized": "x1 * x5",
+    "rules": [],
+    "sympy": "x1*x5",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 5,
+    "name": "x3_minus_x2",
+    "raw": "x3 - x2",
+    "normalized": "x3 - x2",
+    "rules": [],
+    "sympy": "-x2 + x3",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 6,
+    "name": "x6_over_x4",
+    "raw": "x6 / x4",
+    "normalized": "x6 / x4",
+    "rules": [],
+    "sympy": "x6/x4",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 7,
+    "name": "x5_squared_over_x4",
+    "raw": "(x5 ** 2) / x4",
+    "normalized": "(x5**2) / x4",
+    "rules": [
+     "N1"
+    ],
+    "sympy": "x5**2/x4",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": false,
+    "strict_reason": "ValueError: izin verilmeyen us"
+   }
+  ]
+ },
+ {
+  "model": "anthropic/claude-sonnet-4.5",
+  "condition": "L3b",
+  "gen_seed": 103,
+  "extract_status": "extra_text",
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "feature_file": "features/anthropic-claude-sonnet-4-5_L3b_g103.csv",
+  "n_valid": 8,
+  "formulas": [
+   {
+    "index": 0,
+    "name": "ratio_x4_x3",
+    "raw": "x4 / x3",
+    "normalized": "x4 / x3",
+    "rules": [],
+    "sympy": "x4/x3",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 1,
+    "name": "diff_x3_x2",
+    "raw": "x3 - x2",
+    "normalized": "x3 - x2",
+    "rules": [],
+    "sympy": "-x2 + x3",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 2,
+    "name": "interaction_x1_x5",
+    "raw": "x1 * x5",
+    "normalized": "x1 * x5",
+    "rules": [],
+    "sympy": "x1*x5",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 3,
+    "name": "ratio_x5_x6",
+    "raw": "x5 / (x6 + 1)",
+    "normalized": "x5 / (x6 + 1)",
+    "rules": [],
+    "sympy": "x5/(x6 + 1)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [
+     1.0
+    ],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 4,
+    "name": "x4_normalized",
+    "raw": "x4 / (x2 + x3)",
+    "normalized": "x4 / (x2 + x3)",
+    "rules": [],
+    "sympy": "x4/(x2 + x3)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 5,
+    "name": "product_x5_x6",
+    "raw": "x5 * x6",
+    "normalized": "x5 * x6",
+    "rules": [],
+    "sympy": "x5*x6",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 6,
+    "name": "x1_squared_x4",
+    "raw": "x1**2 * x4",
+    "normalized": "x1**2 * x4",
+    "rules": [],
+    "sympy": "x1**2*x4",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 7,
+    "name": "low_x4_high_x5",
+    "raw": "(x4 < 22000) * (x5 > 25)",
+    "normalized": "(x4 < 22000) * (x5 > 25)",
+    "rules": [],
+    "sympy": "CmpGT(x5, 25)*CmpLT(x4, 22000)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [
+     22000.0,
+     25.0
+    ],
+    "fingerprint": false,
+    "strict_valid": false,
+    "strict_reason": "TypeError: unsupported operand type(s) for *: 'StrictLessThan' and 'StrictGreaterThan'"
+   }
+  ]
+ },
+ {
+  "model": "anthropic/claude-sonnet-4.5",
+  "condition": "L3b",
+  "gen_seed": 104,
+  "extract_status": "extra_text",
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "feature_file": "features/anthropic-claude-sonnet-4-5_L3b_g104.csv",
+  "n_valid": 8,
+  "formulas": [
+   {
+    "index": 0,
+    "name": "f1",
+    "raw": "x5 * x6",
+    "normalized": "x5 * x6",
+    "rules": [],
+    "sympy": "x5*x6",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 1,
+    "name": "f2",
+    "raw": "x6 / x4",
+    "normalized": "x6 / x4",
+    "rules": [],
+    "sympy": "x6/x4",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 2,
+    "name": "f3",
+    "raw": "x5 / x4",
+    "normalized": "x5 / x4",
+    "rules": [],
+    "sympy": "x5/x4",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 3,
+    "name": "f4",
+    "raw": "(x5 > 25) * (x6 > 250)",
+    "normalized": "(x5 > 25) * (x6 > 250)",
+    "rules": [],
+    "sympy": "CmpGT(x5, 25)*CmpGT(x6, 250)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [
+     25.0,
+     250.0
+    ],
+    "fingerprint": false,
+    "strict_valid": false,
+    "strict_reason": "TypeError: unsupported operand type(s) for *: 'StrictGreaterThan' and 'StrictGreaterThan'"
+   },
+   {
+    "index": 4,
+    "name": "f5",
+    "raw": "x3 - x2",
+    "normalized": "x3 - x2",
+    "rules": [],
+    "sympy": "-x2 + x3",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 5,
+    "name": "f6",
+    "raw": "x5**2 / x4",
+    "normalized": "x5**2 / x4",
+    "rules": [],
+    "sympy": "x5**2/x4",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 6,
+    "name": "f7",
+    "raw": "sqrt(x6) * x5",
+    "normalized": "sqrt(x6) * x5",
+    "rules": [],
+    "sympy": "x5*sqrt(x6)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 7,
+    "name": "f8",
+    "raw": "(x1 < 10) * x6 / x4",
+    "normalized": "(x1 < 10) * x6 / x4",
+    "rules": [],
+    "sympy": "x6*CmpLT(x1, 10)/x4",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [
+     10.0
+    ],
+    "fingerprint": false,
+    "strict_valid": false,
+    "strict_reason": "TypeError: unsupported operand type(s) for *: 'StrictLessThan' and 'Symbol'"
+   }
+  ]
+ },
+ {
+  "model": "anthropic/claude-sonnet-4.5",
+  "condition": "L3b",
+  "gen_seed": 105,
+  "extract_status": "extra_text",
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "feature_file": "features/anthropic-claude-sonnet-4-5_L3b_g105.csv",
+  "n_valid": 8,
+  "formulas": [
+   {
+    "index": 0,
+    "name": "ratio_x5_x6",
+    "raw": "x5 / (x6 + 1)",
+    "normalized": "x5 / (x6 + 1)",
+    "rules": [],
+    "sympy": "x5/(x6 + 1)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [
+     1.0
+    ],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 1,
+    "name": "x4_x5_interaction",
+    "raw": "x4 / (x5 + 100)",
+    "normalized": "x4 / (x5 + 100)",
+    "rules": [],
+    "sympy": "x4/(x5 + 100)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [
+     100.0
+    ],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 2,
+    "name": "x2_x3_diff",
+    "raw": "x3 - x2",
+    "normalized": "x3 - x2",
+    "rules": [],
+    "sympy": "-x2 + x3",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 3,
+    "name": "high_x5_low_x6",
+    "raw": "(x5 > 1200) * (x6 < 800)",
+    "normalized": "(x5 > 1200) * (x6 < 800)",
+    "rules": [],
+    "sympy": "CmpGT(x5, 1200)*CmpLT(x6, 800)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [
+     1200.0,
+     800.0
+    ],
+    "fingerprint": false,
+    "strict_valid": false,
+    "strict_reason": "TypeError: unsupported operand type(s) for *: 'StrictGreaterThan' and 'StrictLessThan'"
+   },
+   {
+    "index": 4,
+    "name": "x5_squared_norm",
+    "raw": "(x5**2) / x4",
+    "normalized": "(x5**2) / x4",
+    "rules": [],
+    "sympy": "x5**2/x4",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 5,
+    "name": "x6_threshold",
+    "raw": "(x6 < 700) * x5",
+    "normalized": "(x6 < 700) * x5",
+    "rules": [],
+    "sympy": "x5*CmpLT(x6, 700)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [
+     700.0
+    ],
+    "fingerprint": false,
+    "strict_valid": false,
+    "strict_reason": "TypeError: unsupported operand type(s) for *: 'StrictLessThan' and 'Symbol'"
+   },
+   {
+    "index": 6,
+    "name": "x2_x3_product_ratio",
+    "raw": "(x2 * x3) / x4",
+    "normalized": "(x2 * x3) / x4",
+    "rules": [],
+    "sympy": "x2*x3/x4",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 7,
+    "name": "extreme_x4",
+    "raw": "(x4 < 17500) * (x5 > 1100)",
+    "normalized": "(x4 < 17500) * (x5 > 1100)",
+    "rules": [],
+    "sympy": "CmpGT(x5, 1100)*CmpLT(x4, 17500)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [
+     17500.0,
+     1100.0
+    ],
+    "fingerprint": false,
+    "strict_valid": false,
+    "strict_reason": "TypeError: unsupported operand type(s) for *: 'StrictLessThan' and 'StrictGreaterThan'"
+   }
+  ]
+ },
+ {
+  "model": "deepseek/deepseek-chat-v3-0324",
+  "condition": "L3b",
+  "gen_seed": 101,
+  "extract_status": "ok",
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "feature_file": "features/deepseek-deepseek-chat-v3-0324_L3b_g101.csv",
+  "n_valid": 7,
+  "formulas": [
+   {
+    "index": 0,
+    "name": "x1_x2_ratio",
+    "raw": "x1 / x2",
+    "normalized": "x1 / x2",
+    "rules": [],
+    "sympy": "x1/x2",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 1,
+    "name": "x3_x4_interaction",
+    "raw": "x3 * x4",
+    "normalized": "x3 * x4",
+    "rules": [],
+    "sympy": "x3*x4",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 2,
+    "name": "x5_squared",
+    "raw": "x5**2",
+    "normalized": "x5**2",
+    "rules": [],
+    "sympy": "x5**2",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 3,
+    "name": "x6_log",
+    "raw": "log(Abs(x6) + 1)",
+    "normalized": "log(Abs(x6) + 1)",
+    "rules": [],
+    "sympy": "log(Abs(x6) + 1)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [
+     1.0
+    ],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 4,
+    "name": "x4_gt_x6",
+    "raw": "(x4 > x6)",
+    "normalized": "(x4 > x6)",
+    "rules": [],
+    "sympy": "CmpGT(x4, x6)",
+    "valid": false,
+    "reason": "constant_column",
+    "detail": "",
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": false,
+    "strict_reason": "ValueError: NaN/inf ya da sabit sutun"
+   },
+   {
+    "index": 5,
+    "name": "x2_minus_x3",
+    "raw": "x2 - x3",
+    "normalized": "x2 - x3",
+    "rules": [],
+    "sympy": "x2 - x3",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 6,
+    "name": "x1_x5_product",
+    "raw": "x1 * x5",
+    "normalized": "x1 * x5",
+    "rules": [],
+    "sympy": "x1*x5",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 7,
+    "name": "sqrt_x4",
+    "raw": "sqrt(Abs(x4))",
+    "normalized": "sqrt(Abs(x4))",
+    "rules": [],
+    "sympy": "sqrt(Abs(x4))",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   }
+  ]
+ },
+ {
+  "model": "deepseek/deepseek-chat-v3-0324",
+  "condition": "L3b",
+  "gen_seed": 102,
+  "extract_status": "ok",
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "feature_file": "features/deepseek-deepseek-chat-v3-0324_L3b_g102.csv",
+  "n_valid": 8,
+  "formulas": [
+   {
+    "index": 0,
+    "name": "x1_x2_ratio",
+    "raw": "x1 / x2",
+    "normalized": "x1 / x2",
+    "rules": [],
+    "sympy": "x1/x2",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 1,
+    "name": "x3_x4_interaction",
+    "raw": "x3 * x4",
+    "normalized": "x3 * x4",
+    "rules": [],
+    "sympy": "x3*x4",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 2,
+    "name": "x5_x6_diff",
+    "raw": "x5 - x6",
+    "normalized": "x5 - x6",
+    "rules": [],
+    "sympy": "x5 - x6",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 3,
+    "name": "x4_gt_4000",
+    "raw": "(x4 > 4000)",
+    "normalized": "(x4 > 4000)",
+    "rules": [],
+    "sympy": "CmpGT(x4, 4000)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [
+     4000.0
+    ],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 4,
+    "name": "x6_sqrt",
+    "raw": "sqrt(x6)",
+    "normalized": "sqrt(x6)",
+    "rules": [],
+    "sympy": "sqrt(x6)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 5,
+    "name": "x2_x3_avg",
+    "raw": "(x2 + x3) / 2",
+    "normalized": "(x2 + x3) / 2",
+    "rules": [],
+    "sympy": "x2/2 + x3/2",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [
+     2.0
+    ],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 6,
+    "name": "x1_high",
+    "raw": "(x1 > 3.75)",
+    "normalized": "(x1 > 3.75)",
+    "rules": [],
+    "sympy": "CmpGT(x1, 3.75)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [
+     3.75
+    ],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 7,
+    "name": "x5_x6_ratio_cond",
+    "raw": "(x5 > 150) * (x6 / x5)",
+    "normalized": "(x5 > 150) * (x6 / x5)",
+    "rules": [],
+    "sympy": "x6*CmpGT(x5, 150)/x5",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [
+     150.0
+    ],
+    "fingerprint": false,
+    "strict_valid": false,
+    "strict_reason": "TypeError: unsupported operand type(s) for *: 'StrictGreaterThan' and 'Mul'"
+   }
+  ]
+ },
+ {
+  "model": "deepseek/deepseek-chat-v3-0324",
+  "condition": "L3b",
+  "gen_seed": 103,
+  "extract_status": "ok",
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "feature_file": "features/deepseek-deepseek-chat-v3-0324_L3b_g103.csv",
+  "n_valid": 8,
+  "formulas": [
+   {
+    "index": 0,
+    "name": "x3_x1_ratio",
+    "raw": "x3 / x1",
+    "normalized": "x3 / x1",
+    "rules": [],
+    "sympy": "x3/x1",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 1,
+    "name": "x4_x2_diff",
+    "raw": "x4 - x2",
+    "normalized": "x4 - x2",
+    "rules": [],
+    "sympy": "-x2 + x4",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 2,
+    "name": "x5_x6_product",
+    "raw": "x5 * x6",
+    "normalized": "x5 * x6",
+    "rules": [],
+    "sympy": "x5*x6",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 3,
+    "name": "x6_gt_50",
+    "raw": "(x6 > 50)",
+    "normalized": "(x6 > 50)",
+    "rules": [],
+    "sympy": "CmpGT(x6, 50)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [
+     50.0
+    ],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 4,
+    "name": "x4_large_threshold",
+    "raw": "(x4 > 25000)",
+    "normalized": "(x4 > 25000)",
+    "rules": [],
+    "sympy": "CmpGT(x4, 25000)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [
+     25000.0
+    ],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 5,
+    "name": "x1_x5_combined",
+    "raw": "x1 * x5",
+    "normalized": "x1 * x5",
+    "rules": [],
+    "sympy": "x1*x5",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 6,
+    "name": "x2_x3_diff_ratio",
+    "raw": "(x2 - x3) / x3",
+    "normalized": "(x2 - x3) / x3",
+    "rules": [],
+    "sympy": "(x2 - x3)/x3",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 7,
+    "name": "complex_condition",
+    "raw": "(x1 > 1) * (x6 < 60)",
+    "normalized": "(x1 > 1) * (x6 < 60)",
+    "rules": [],
+    "sympy": "CmpGT(x1, 1)*CmpLT(x6, 60)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [
+     1.0,
+     60.0
+    ],
+    "fingerprint": false,
+    "strict_valid": false,
+    "strict_reason": "TypeError: unsupported operand type(s) for *: 'StrictGreaterThan' and 'StrictLessThan'"
+   }
+  ]
+ },
+ {
+  "model": "deepseek/deepseek-chat-v3-0324",
+  "condition": "L3b",
+  "gen_seed": 104,
+  "extract_status": "ok",
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "feature_file": "features/deepseek-deepseek-chat-v3-0324_L3b_g104.csv",
+  "n_valid": 8,
+  "formulas": [
+   {
+    "index": 0,
+    "name": "x6_over_x1",
+    "raw": "x6 / x1",
+    "normalized": "x6 / x1",
+    "rules": [],
+    "sympy": "x6/x1",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 1,
+    "name": "x4_minus_x3",
+    "raw": "x4 - x3",
+    "normalized": "x4 - x3",
+    "rules": [],
+    "sympy": "-x3 + x4",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 2,
+    "name": "x5_times_x2",
+    "raw": "x5 * x2",
+    "normalized": "x5 * x2",
+    "rules": [],
+    "sympy": "x2*x5",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 3,
+    "name": "sqrt_x4",
+    "raw": "sqrt(x4)",
+    "normalized": "sqrt(x4)",
+    "rules": [],
+    "sympy": "sqrt(x4)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 4,
+    "name": "log_x6",
+    "raw": "log(x6)",
+    "normalized": "log(x6)",
+    "rules": [],
+    "sympy": "log(x6)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 5,
+    "name": "x1_gt_10",
+    "raw": "(x1 > 10)",
+    "normalized": "(x1 > 10)",
+    "rules": [],
+    "sympy": "CmpGT(x1, 10)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [
+     10.0
+    ],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 6,
+    "name": "x4_gt_x6",
+    "raw": "(x4 > x6)",
+    "normalized": "(x4 > x6)",
+    "rules": [],
+    "sympy": "CmpGT(x4, x6)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 7,
+    "name": "complex_interaction",
+    "raw": "(x2 > 190) * (x5 < 30)",
+    "normalized": "(x2 > 190) * (x5 < 30)",
+    "rules": [],
+    "sympy": "CmpGT(x2, 190)*CmpLT(x5, 30)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [
+     190.0,
+     30.0
+    ],
+    "fingerprint": false,
+    "strict_valid": false,
+    "strict_reason": "TypeError: unsupported operand type(s) for *: 'StrictGreaterThan' and 'StrictLessThan'"
+   }
+  ]
+ },
+ {
+  "model": "deepseek/deepseek-chat-v3-0324",
+  "condition": "L3b",
+  "gen_seed": 105,
+  "extract_status": "ok",
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "feature_file": "features/deepseek-deepseek-chat-v3-0324_L3b_g105.csv",
+  "n_valid": 8,
+  "formulas": [
+   {
+    "index": 0,
+    "name": "x1_vs_x4_ratio",
+    "raw": "x1 / x4",
+    "normalized": "x1 / x4",
+    "rules": [],
+    "sympy": "x1/x4",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 1,
+    "name": "x2_x3_diff",
+    "raw": "x2 - x3",
+    "normalized": "x2 - x3",
+    "rules": [],
+    "sympy": "x2 - x3",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 2,
+    "name": "x5_x6_ratio",
+    "raw": "x5 / x6",
+    "normalized": "x5 / x6",
+    "rules": [],
+    "sympy": "x5/x6",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": false,
+    "strict_reason": "ValueError: NaN/inf ya da sabit sutun"
+   },
+   {
+    "index": 3,
+    "name": "x4_high_indicator",
+    "raw": "(x4 > 18000)",
+    "normalized": "(x4 > 18000)",
+    "rules": [],
+    "sympy": "CmpGT(x4, 18000)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [
+     18000.0
+    ],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 4,
+    "name": "x6_low_indicator",
+    "raw": "(x6 < 200)",
+    "normalized": "(x6 < 200)",
+    "rules": [],
+    "sympy": "CmpLT(x6, 200)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [
+     200.0
+    ],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 5,
+    "name": "x1_x6_interaction",
+    "raw": "x1 * x6",
+    "normalized": "x1 * x6",
+    "rules": [],
+    "sympy": "x1*x6",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 6,
+    "name": "sqrt_x5",
+    "raw": "sqrt(x5)",
+    "normalized": "sqrt(x5)",
+    "rules": [],
+    "sympy": "sqrt(x5)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 7,
+    "name": "x2_x5_comparison",
+    "raw": "(x2 > x5)",
+    "normalized": "(x2 > x5)",
+    "rules": [],
+    "sympy": "CmpGT(x2, x5)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   }
+  ]
+ },
+ {
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "condition": "L3b",
+  "gen_seed": 101,
+  "extract_status": "ok",
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "feature_file": "features/meta-llama-llama-3-3-70b-instruct_L3b_g101.csv",
+  "n_valid": 7,
+  "formulas": [
+   {
+    "index": 0,
+    "name": "ratio_x1_x2",
+    "raw": "x1 / x2",
+    "normalized": "x1 / x2",
+    "rules": [],
+    "sympy": "x1/x2",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 1,
+    "name": "diff_x3_x4",
+    "raw": "x3 - x4",
+    "normalized": "x3 - x4",
+    "rules": [],
+    "sympy": "x3 - x4",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 2,
+    "name": "sqrt_x5",
+    "raw": "sqrt(x5)",
+    "normalized": "sqrt(x5)",
+    "rules": [],
+    "sympy": "sqrt(x5)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 3,
+    "name": "log_x6",
+    "raw": "log(x6)",
+    "normalized": "log(x6)",
+    "rules": [],
+    "sympy": "log(x6)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 4,
+    "name": "max_x1_x2",
+    "raw": "Max(x1, x2)",
+    "normalized": "Max(x1, x2)",
+    "rules": [],
+    "sympy": "Max(x1, x2)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 5,
+    "name": "min_x4_x5",
+    "raw": "Min(x4, x5)",
+    "normalized": "Min(x4, x5)",
+    "rules": [],
+    "sympy": "Min(x4, x5)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 6,
+    "name": "x2_gt_x1",
+    "raw": "(x2 > x1)",
+    "normalized": "(x2 > x1)",
+    "rules": [],
+    "sympy": "CmpGT(x2, x1)",
+    "valid": false,
+    "reason": "constant_column",
+    "detail": "",
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": false,
+    "strict_reason": "ValueError: NaN/inf ya da sabit sutun"
+   },
+   {
+    "index": 7,
+    "name": "x3_div_x6",
+    "raw": "x3 / x6",
+    "normalized": "x3 / x6",
+    "rules": [],
+    "sympy": "x3/x6",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": false,
+    "strict_reason": "ValueError: NaN/inf ya da sabit sutun"
+   }
+  ]
+ },
+ {
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "condition": "L3b",
+  "gen_seed": 102,
+  "extract_status": "repaired",
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "feature_file": "features/meta-llama-llama-3-3-70b-instruct_L3b_g102.csv",
+  "n_valid": 8,
+  "formulas": [
+   {
+    "index": 0,
+    "name": "x1_x2_ratio",
+    "raw": "x1 / x2",
+    "normalized": "x1 / x2",
+    "rules": [
+     "N4"
+    ],
+    "sympy": "x1/x2",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": false,
+    "strict_reason": "no valid JSON (before N4)"
+   },
+   {
+    "index": 1,
+    "name": "x4_x5_diff",
+    "raw": "x4 - x5",
+    "normalized": "x4 - x5",
+    "rules": [
+     "N4"
+    ],
+    "sympy": "x4 - x5",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": false,
+    "strict_reason": "no valid JSON (before N4)"
+   },
+   {
+    "index": 2,
+    "name": "x3_x6_avg",
+    "raw": "(x3 + x6) / 2",
+    "normalized": "(x3 + x6) / 2",
+    "rules": [
+     "N4"
+    ],
+    "sympy": "x3/2 + x6/2",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [
+     2.0
+    ],
+    "fingerprint": false,
+    "strict_valid": false,
+    "strict_reason": "no valid JSON (before N4)"
+   },
+   {
+    "index": 3,
+    "name": "x1_sqrt",
+    "raw": "sqrt(x1)",
+    "normalized": "sqrt(x1)",
+    "rules": [
+     "N4"
+    ],
+    "sympy": "sqrt(x1)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": false,
+    "strict_reason": "no valid JSON (before N4)"
+   },
+   {
+    "index": 4,
+    "name": "x2_x5_product",
+    "raw": "x2 * x5",
+    "normalized": "x2 * x5",
+    "rules": [
+     "N4"
+    ],
+    "sympy": "x2*x5",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": false,
+    "strict_reason": "no valid JSON (before N4)"
+   },
+   {
+    "index": 5,
+    "name": "x4_log",
+    "raw": "log(x4)",
+    "normalized": "log(x4)",
+    "rules": [
+     "N4"
+    ],
+    "sympy": "log(x4)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": false,
+    "strict_reason": "no valid JSON (before N4)"
+   },
+   {
+    "index": 6,
+    "name": "x1_x6_max",
+    "raw": "Max(x1, x6)",
+    "normalized": "Max(x1, x6)",
+    "rules": [
+     "N4"
+    ],
+    "sympy": "Max(x1, x6)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": false,
+    "strict_reason": "no valid JSON (before N4)"
+   },
+   {
+    "index": 7,
+    "name": "x5_x2_ratio_gt_2",
+    "raw": "(x5 / x2) > 2",
+    "normalized": "(x5 / x2) > 2",
+    "rules": [
+     "N4"
+    ],
+    "sympy": "CmpGT(x5/x2, 2)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [
+     2.0
+    ],
+    "fingerprint": false,
+    "strict_valid": false,
+    "strict_reason": "no valid JSON (before N4)"
+   }
+  ]
+ },
+ {
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "condition": "L3b",
+  "gen_seed": 103,
+  "extract_status": "repaired",
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "feature_file": "features/meta-llama-llama-3-3-70b-instruct_L3b_g103.csv",
+  "n_valid": 8,
+  "formulas": [
+   {
+    "index": 0,
+    "name": "x1_x2_ratio",
+    "raw": "x1 / x2",
+    "normalized": "x1 / x2",
+    "rules": [
+     "N4"
+    ],
+    "sympy": "x1/x2",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": false,
+    "strict_reason": "no valid JSON (before N4)"
+   },
+   {
+    "index": 1,
+    "name": "x3_x4_diff",
+    "raw": "x3 - x4",
+    "normalized": "x3 - x4",
+    "rules": [
+     "N4"
+    ],
+    "sympy": "x3 - x4",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": false,
+    "strict_reason": "no valid JSON (before N4)"
+   },
+   {
+    "index": 2,
+    "name": "x5_x6_product",
+    "raw": "x5 * x6",
+    "normalized": "x5 * x6",
+    "rules": [
+     "N4"
+    ],
+    "sympy": "x5*x6",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": false,
+    "strict_reason": "no valid JSON (before N4)"
+   },
+   {
+    "index": 3,
+    "name": "log_x4",
+    "raw": "log(x4)",
+    "normalized": "log(x4)",
+    "rules": [
+     "N4"
+    ],
+    "sympy": "log(x4)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": false,
+    "strict_reason": "no valid JSON (before N4)"
+   },
+   {
+    "index": 4,
+    "name": "sqrt_x2",
+    "raw": "sqrt(x2)",
+    "normalized": "sqrt(x2)",
+    "rules": [
+     "N4"
+    ],
+    "sympy": "sqrt(x2)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": false,
+    "strict_reason": "no valid JSON (before N4)"
+   },
+   {
+    "index": 5,
+    "name": "max_x3_x5",
+    "raw": "x1 / x6",
+    "normalized": "x1 / x6",
+    "rules": [
+     "N4"
+    ],
+    "sympy": "x1/x6",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": false,
+    "strict_reason": "no valid JSON (before N4)"
+   },
+   {
+    "index": 6,
+    "name": "x4_gt_20000",
+    "raw": "Max(x3, x5)",
+    "normalized": "Max(x3, x5)",
+    "rules": [
+     "N4"
+    ],
+    "sympy": "Max(x3, x5)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": false,
+    "strict_reason": "no valid JSON (before N4)"
+   },
+   {
+    "index": 7,
+    "name": "f7",
+    "raw": "(x4 > 20000) * 1",
+    "normalized": "(x4 > 20000) * 1",
+    "rules": [
+     "N4"
+    ],
+    "sympy": "CmpGT(x4, 20000)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [
+     20000.0,
+     1.0
+    ],
+    "fingerprint": false,
+    "strict_valid": false,
+    "strict_reason": "no valid JSON (before N4)"
+   }
+  ]
+ },
+ {
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "condition": "L3b",
+  "gen_seed": 104,
+  "extract_status": "ok",
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "feature_file": "features/meta-llama-llama-3-3-70b-instruct_L3b_g104.csv",
+  "n_valid": 8,
+  "formulas": [
+   {
+    "index": 0,
+    "name": "ratio_x1_x2",
+    "raw": "x1 / x2",
+    "normalized": "x1 / x2",
+    "rules": [],
+    "sympy": "x1/x2",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 1,
+    "name": "diff_x3_x4",
+    "raw": "x3 - x4",
+    "normalized": "x3 - x4",
+    "rules": [],
+    "sympy": "x3 - x4",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 2,
+    "name": "log_x5",
+    "raw": "log(x5)",
+    "normalized": "log(x5)",
+    "rules": [],
+    "sympy": "log(x5)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 3,
+    "name": "max_x2_x6",
+    "raw": "Max(x2, x6)",
+    "normalized": "Max(x2, x6)",
+    "rules": [],
+    "sympy": "Max(x2, x6)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 4,
+    "name": "sqrt_x4",
+    "raw": "sqrt(x4)",
+    "normalized": "sqrt(x4)",
+    "rules": [],
+    "sympy": "sqrt(x4)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 5,
+    "name": "abs_diff_x1_x3",
+    "raw": "Abs(x1 - x3)",
+    "normalized": "Abs(x1 - x3)",
+    "rules": [],
+    "sympy": "Abs(x1 - x3)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 6,
+    "name": "x2_x5_ratio",
+    "raw": "x2 / x5",
+    "normalized": "x2 / x5",
+    "rules": [],
+    "sympy": "x2/x5",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 7,
+    "name": "min_x1_x6",
+    "raw": "Min(x1, x6)",
+    "normalized": "Min(x1, x6)",
+    "rules": [],
+    "sympy": "Min(x1, x6)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   }
+  ]
+ },
+ {
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "condition": "L3b",
+  "gen_seed": 105,
+  "extract_status": "repaired",
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "feature_file": "features/meta-llama-llama-3-3-70b-instruct_L3b_g105.csv",
+  "n_valid": 8,
+  "formulas": [
+   {
+    "index": 0,
+    "name": "ratio_x2_x1",
+    "raw": "x2 / x1",
+    "normalized": "x2 / x1",
+    "rules": [
+     "N4"
+    ],
+    "sympy": "x2/x1",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": false,
+    "strict_reason": "no valid JSON (before N4)"
+   },
+   {
+    "index": 1,
+    "name": "diff_x3_x2",
+    "raw": "x3 - x2",
+    "normalized": "x3 - x2",
+    "rules": [
+     "N4"
+    ],
+    "sympy": "-x2 + x3",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": false,
+    "strict_reason": "no valid JSON (before N4)"
+   },
+   {
+    "index": 2,
+    "name": "log_x4",
+    "raw": "log(x4)",
+    "normalized": "log(x4)",
+    "rules": [
+     "N4"
+    ],
+    "sympy": "log(x4)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": false,
+    "strict_reason": "no valid JSON (before N4)"
+   },
+   {
+    "index": 3,
+    "name": "sqrt_x1",
+    "raw": "Max(x5, x6)",
+    "normalized": "Max(x5, x6)",
+    "rules": [
+     "N4"
+    ],
+    "sympy": "Max(x5, x6)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": false,
+    "strict_reason": "no valid JSON (before N4)"
+   },
+   {
+    "index": 4,
+    "name": "x2_gt_550",
+    "raw": "sqrt(x1)",
+    "normalized": "sqrt(x1)",
+    "rules": [
+     "N4"
+    ],
+    "sympy": "sqrt(x1)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": false,
+    "strict_reason": "no valid JSON (before N4)"
+   },
+   {
+    "index": 5,
+    "name": "ratio_x6_x4",
+    "raw": "(x2 > 550)",
+    "normalized": "(x2 > 550)",
+    "rules": [
+     "N4"
+    ],
+    "sympy": "CmpGT(x2, 550)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [
+     550.0
+    ],
+    "fingerprint": false,
+    "strict_valid": false,
+    "strict_reason": "no valid JSON (before N4)"
+   },
+   {
+    "index": 6,
+    "name": "abs_diff_x3_x1",
+    "raw": "x6 / x4",
+    "normalized": "x6 / x4",
+    "rules": [
+     "N4"
+    ],
+    "sympy": "x6/x4",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": false,
+    "strict_reason": "no valid JSON (before N4)"
+   },
+   {
+    "index": 7,
+    "name": "f7",
+    "raw": "Abs(x3 - x1)",
+    "normalized": "Abs(x3 - x1)",
+    "rules": [
+     "N4"
+    ],
+    "sympy": "Abs(x1 - x3)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": false,
+    "strict_reason": "no valid JSON (before N4)"
+   }
+  ]
+ },
+ {
+  "model": "openai/gpt-4.1",
+  "condition": "L3b",
+  "gen_seed": 101,
+  "extract_status": "ok",
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "feature_file": "features/openai-gpt-4-1_L3b_g101.csv",
+  "n_valid": 8,
+  "formulas": [
+   {
+    "index": 0,
+    "name": "x4_div_x6",
+    "raw": "x4 / (x6 + 1)",
+    "normalized": "x4 / (x6 + 1)",
+    "rules": [],
+    "sympy": "x4/(x6 + 1)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [
+     1.0
+    ],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 1,
+    "name": "x5_times_x1",
+    "raw": "x5 * x1",
+    "normalized": "x5 * x1",
+    "rules": [],
+    "sympy": "x1*x5",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 2,
+    "name": "log_x2_plus_x3",
+    "raw": "log(x2 + x3 + 1)",
+    "normalized": "log(x2 + x3 + 1)",
+    "rules": [],
+    "sympy": "log(x2 + x3 + 1)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [
+     1.0
+    ],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 3,
+    "name": "x1_gt_10_and_x5_lt_20",
+    "raw": "(x1 > 10) * (x5 < 20)",
+    "normalized": "(x1 > 10) * (x5 < 20)",
+    "rules": [],
+    "sympy": "CmpGT(x1, 10)*CmpLT(x5, 20)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [
+     10.0,
+     20.0
+    ],
+    "fingerprint": false,
+    "strict_valid": false,
+    "strict_reason": "TypeError: unsupported operand type(s) for *: 'StrictGreaterThan' and 'StrictLessThan'"
+   },
+   {
+    "index": 4,
+    "name": "x4_minus_x3",
+    "raw": "x4 - x3",
+    "normalized": "x4 - x3",
+    "rules": [],
+    "sympy": "-x3 + x4",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 5,
+    "name": "sqrt_x6",
+    "raw": "sqrt(x6)",
+    "normalized": "sqrt(x6)",
+    "rules": [],
+    "sympy": "sqrt(x6)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 6,
+    "name": "max_x1_x5",
+    "raw": "Max(x1, x5)",
+    "normalized": "Max(x1, x5)",
+    "rules": [],
+    "sympy": "Max(x1, x5)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 7,
+    "name": "abs_x2_minus_x5",
+    "raw": "Abs(x2 - x5)",
+    "normalized": "Abs(x2 - x5)",
+    "rules": [],
+    "sympy": "Abs(x2 - x5)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   }
+  ]
+ },
+ {
+  "model": "openai/gpt-4.1",
+  "condition": "L3b",
+  "gen_seed": 102,
+  "extract_status": "ok",
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "feature_file": "features/openai-gpt-4-1_L3b_g102.csv",
+  "n_valid": 8,
+  "formulas": [
+   {
+    "index": 0,
+    "name": "x4_per_x5",
+    "raw": "x4 / (x5 + 1e-6)",
+    "normalized": "x4 / (x5 + 1e-6)",
+    "rules": [],
+    "sympy": "x4/(x5 + 1.0e-6)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [
+     1e-06
+    ],
+    "fingerprint": false,
+    "strict_valid": false,
+    "strict_reason": "ValueError: taninmayan ad: ['e']"
+   },
+   {
+    "index": 1,
+    "name": "x1_times_x6",
+    "raw": "x1 * x6",
+    "normalized": "x1 * x6",
+    "rules": [],
+    "sympy": "x1*x6",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 2,
+    "name": "log_x4_minus_log_x6",
+    "raw": "log(x4 + 1e-6) - log(x6 + 1e-6)",
+    "normalized": "log(x4 + 1e-6) - log(x6 + 1e-6)",
+    "rules": [],
+    "sympy": "log(x4 + 1.0e-6) - log(x6 + 1.0e-6)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [
+     1e-06,
+     1e-06
+    ],
+    "fingerprint": false,
+    "strict_valid": false,
+    "strict_reason": "ValueError: taninmayan ad: ['e']"
+   },
+   {
+    "index": 3,
+    "name": "x2_plus_x3",
+    "raw": "x2 + x3",
+    "normalized": "x2 + x3",
+    "rules": [],
+    "sympy": "x2 + x3",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 4,
+    "name": "x5_greater_200",
+    "raw": "(x5 > 200)",
+    "normalized": "(x5 > 200)",
+    "rules": [],
+    "sympy": "CmpGT(x5, 200)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [
+     200.0
+    ],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 5,
+    "name": "sqrt_x6",
+    "raw": "sqrt(x6)",
+    "normalized": "sqrt(x6)",
+    "rules": [],
+    "sympy": "sqrt(x6)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 6,
+    "name": "max_x5_x6",
+    "raw": "Max(x5, x6)",
+    "normalized": "Max(x5, x6)",
+    "rules": [],
+    "sympy": "Max(x5, x6)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 7,
+    "name": "x1_minus_2_5",
+    "raw": "(x1 > 2.5)",
+    "normalized": "(x1 > 2.5)",
+    "rules": [],
+    "sympy": "CmpGT(x1, 2.5)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [
+     2.5
+    ],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   }
+  ]
+ },
+ {
+  "model": "openai/gpt-4.1",
+  "condition": "L3b",
+  "gen_seed": 103,
+  "extract_status": "ok",
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "feature_file": "features/openai-gpt-4-1_L3b_g103.csv",
+  "n_valid": 8,
+  "formulas": [
+   {
+    "index": 0,
+    "name": "x4_over_x3",
+    "raw": "x4 / x3",
+    "normalized": "x4 / x3",
+    "rules": [],
+    "sympy": "x4/x3",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 1,
+    "name": "log_x5_plus_1",
+    "raw": "log(x5 + 1)",
+    "normalized": "log(x5 + 1)",
+    "rules": [],
+    "sympy": "log(x5 + 1)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [
+     1.0
+    ],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 2,
+    "name": "x6_minus_x5",
+    "raw": "x6 - x5",
+    "normalized": "x6 - x5",
+    "rules": [],
+    "sympy": "-x5 + x6",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 3,
+    "name": "sqrt_x1_times_x6",
+    "raw": "sqrt(x1 * x6)",
+    "normalized": "sqrt(x1 * x6)",
+    "rules": [],
+    "sympy": "sqrt(x1*x6)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 4,
+    "name": "x1_gt_1_and_x4_gt_25000",
+    "raw": "(x1 > 1) * (x4 > 25000)",
+    "normalized": "(x1 > 1) * (x4 > 25000)",
+    "rules": [],
+    "sympy": "CmpGT(x1, 1)*CmpGT(x4, 25000)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [
+     1.0,
+     25000.0
+    ],
+    "fingerprint": false,
+    "strict_valid": false,
+    "strict_reason": "TypeError: unsupported operand type(s) for *: 'StrictGreaterThan' and 'StrictGreaterThan'"
+   },
+   {
+    "index": 5,
+    "name": "max_x2_x3_minus_min_x5_x6",
+    "raw": "Max(x2, x3) - Min(x5, x6)",
+    "normalized": "Max(x2, x3) - Min(x5, x6)",
+    "rules": [],
+    "sympy": "Max(x2, x3) - Min(x5, x6)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 6,
+    "name": "abs_x3_minus_x2",
+    "raw": "Abs(x3 - x2)",
+    "normalized": "Abs(x3 - x2)",
+    "rules": [],
+    "sympy": "Abs(x2 - x3)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 7,
+    "name": "log_x4_plus_x5",
+    "raw": "log(x4 + x5)",
+    "normalized": "log(x4 + x5)",
+    "rules": [],
+    "sympy": "log(x4 + x5)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   }
+  ]
+ },
+ {
+  "model": "openai/gpt-4.1",
+  "condition": "L3b",
+  "gen_seed": 104,
+  "extract_status": "ok",
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "feature_file": "features/openai-gpt-4-1_L3b_g104.csv",
+  "n_valid": 8,
+  "formulas": [
+   {
+    "index": 0,
+    "name": "x5_div_x1",
+    "raw": "x5 / x1",
+    "normalized": "x5 / x1",
+    "rules": [],
+    "sympy": "x5/x1",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 1,
+    "name": "x6_minus_x4",
+    "raw": "x6 - x4",
+    "normalized": "x6 - x4",
+    "rules": [],
+    "sympy": "-x4 + x6",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 2,
+    "name": "x1_is_high",
+    "raw": "(x1 > 10)",
+    "normalized": "(x1 > 10)",
+    "rules": [],
+    "sympy": "CmpGT(x1, 10)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [
+     10.0
+    ],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 3,
+    "name": "x4_div_x6",
+    "raw": "x4 / x6",
+    "normalized": "x4 / x6",
+    "rules": [],
+    "sympy": "x4/x6",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": false,
+    "strict_reason": "ValueError: NaN/inf ya da sabit sutun"
+   },
+   {
+    "index": 4,
+    "name": "x2_plus_x3",
+    "raw": "x2 + x3",
+    "normalized": "x2 + x3",
+    "rules": [],
+    "sympy": "x2 + x3",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 5,
+    "name": "log_x6",
+    "raw": "log(Abs(x6) + 1)",
+    "normalized": "log(Abs(x6) + 1)",
+    "rules": [],
+    "sympy": "log(Abs(x6) + 1)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [
+     1.0
+    ],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 6,
+    "name": "x5_is_low",
+    "raw": "(x5 < 15)",
+    "normalized": "(x5 < 15)",
+    "rules": [],
+    "sympy": "CmpLT(x5, 15)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [
+     15.0
+    ],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 7,
+    "name": "x1_times_x5",
+    "raw": "x1 * x5",
+    "normalized": "x1 * x5",
+    "rules": [],
+    "sympy": "x1*x5",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   }
+  ]
+ },
+ {
+  "model": "openai/gpt-4.1",
+  "condition": "L3b",
+  "gen_seed": 105,
+  "extract_status": "ok",
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "feature_file": "features/openai-gpt-4-1_L3b_g105.csv",
+  "n_valid": 8,
+  "formulas": [
+   {
+    "index": 0,
+    "name": "x6_ratio",
+    "raw": "x6 / (x5 + 1)",
+    "normalized": "x6 / (x5 + 1)",
+    "rules": [],
+    "sympy": "x6/(x5 + 1)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [
+     1.0
+    ],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 1,
+    "name": "x4_x1_product",
+    "raw": "x4 * x1",
+    "normalized": "x4 * x1",
+    "rules": [],
+    "sympy": "x1*x4",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 2,
+    "name": "x3_minus_x2",
+    "raw": "x3 - x2",
+    "normalized": "x3 - x2",
+    "rules": [],
+    "sympy": "-x2 + x3",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 3,
+    "name": "x6_gt_500",
+    "raw": "(x6 > 500)",
+    "normalized": "(x6 > 500)",
+    "rules": [],
+    "sympy": "CmpGT(x6, 500)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [
+     500.0
+    ],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 4,
+    "name": "log_x4",
+    "raw": "log(x4 + 1)",
+    "normalized": "log(x4 + 1)",
+    "rules": [],
+    "sympy": "log(x4 + 1)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [
+     1.0
+    ],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 5,
+    "name": "x5_x6_sum",
+    "raw": "x5 + x6",
+    "normalized": "x5 + x6",
+    "rules": [],
+    "sympy": "x5 + x6",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 6,
+    "name": "x1_min_x2",
+    "raw": "Min(x1, x2)",
+    "normalized": "Min(x1, x2)",
+    "rules": [],
+    "sympy": "Min(x1, x2)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 7,
+    "name": "sqrt_x5",
+    "raw": "sqrt(Abs(x5))",
+    "normalized": "sqrt(Abs(x5))",
+    "rules": [],
+    "sympy": "sqrt(Abs(x5))",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   }
+  ]
+ },
+ {
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "condition": "L3b",
+  "gen_seed": 101,
+  "extract_status": "ok",
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "feature_file": "features/qwen-qwen-2-5-coder-32b-instruct_L3b_g101.csv",
+  "n_valid": 7,
+  "formulas": [
+   {
+    "index": 0,
+    "name": "ratio_x1_x2",
+    "raw": "x1 / x2",
+    "normalized": "x1 / x2",
+    "rules": [],
+    "sympy": "x1/x2",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 1,
+    "name": "product_x4_x5",
+    "raw": "x4 * x5",
+    "normalized": "x4 * x5",
+    "rules": [],
+    "sympy": "x4*x5",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 2,
+    "name": "log_diff_x3_x6",
+    "raw": "log(Abs(x3 - x6))",
+    "normalized": "log(Abs(x3 - x6))",
+    "rules": [],
+    "sympy": "log(Abs(x3 - x6))",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 3,
+    "name": "sum_x1_x3",
+    "raw": "x1 + x3",
+    "normalized": "x1 + x3",
+    "rules": [],
+    "sympy": "x1 + x3",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 4,
+    "name": "is_x4_greater_than_x5",
+    "raw": "(x4 > x5)",
+    "normalized": "(x4 > x5)",
+    "rules": [],
+    "sympy": "CmpGT(x4, x5)",
+    "valid": false,
+    "reason": "constant_column",
+    "detail": "",
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": false,
+    "strict_reason": "ValueError: NaN/inf ya da sabit sutun"
+   },
+   {
+    "index": 5,
+    "name": "sqrt_x2",
+    "raw": "sqrt(x2)",
+    "normalized": "sqrt(x2)",
+    "rules": [],
+    "sympy": "sqrt(x2)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 6,
+    "name": "interaction_x2_x5",
+    "raw": "x2 * x5",
+    "normalized": "x2 * x5",
+    "rules": [],
+    "sympy": "x2*x5",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 7,
+    "name": "min_x4_x6",
+    "raw": "Min(x4, x6)",
+    "normalized": "Min(x4, x6)",
+    "rules": [],
+    "sympy": "Min(x4, x6)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   }
+  ]
+ },
+ {
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "condition": "L3b",
+  "gen_seed": 102,
+  "extract_status": "ok",
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "feature_file": "features/qwen-qwen-2-5-coder-32b-instruct_L3b_g102.csv",
+  "n_valid": 8,
+  "formulas": [
+   {
+    "index": 0,
+    "name": "ratio_x1_x2",
+    "raw": "x1 / x2",
+    "normalized": "x1 / x2",
+    "rules": [],
+    "sympy": "x1/x2",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 1,
+    "name": "log_diff_x4_x5",
+    "raw": "log(Abs(x4 - x5))",
+    "normalized": "log(Abs(x4 - x5))",
+    "rules": [],
+    "sympy": "log(Abs(x4 - x5))",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 2,
+    "name": "interaction_x2_x3",
+    "raw": "x2 * x3",
+    "normalized": "x2 * x3",
+    "rules": [],
+    "sympy": "x2*x3",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 3,
+    "name": "sqrt_sum_x5_x6",
+    "raw": "sqrt(x5 + x6)",
+    "normalized": "sqrt(x5 + x6)",
+    "rules": [],
+    "sympy": "sqrt(x5 + x6)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 4,
+    "name": "max_x1_x6",
+    "raw": "Max(x1, x6)",
+    "normalized": "Max(x1, x6)",
+    "rules": [],
+    "sympy": "Max(x1, x6)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 5,
+    "name": "threshold_x4",
+    "raw": "(x4 >5000) *1",
+    "normalized": "(x4 >5000) *1",
+    "rules": [],
+    "sympy": "CmpGT(x4, 5000)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [
+     5000.0,
+     1.0
+    ],
+    "fingerprint": false,
+    "strict_valid": false,
+    "strict_reason": "TypeError: unsupported operand type(s) for *: 'StrictGreaterThan' and 'One'"
+   },
+   {
+    "index": 6,
+    "name": "power_x3",
+    "raw": "x3 **2",
+    "normalized": "x3**2",
+    "rules": [
+     "N1"
+    ],
+    "sympy": "x3**2",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 7,
+    "name": "min_x2_x5",
+    "raw": "Min(x2, x5)",
+    "normalized": "Min(x2, x5)",
+    "rules": [],
+    "sympy": "Min(x2, x5)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   }
+  ]
+ },
+ {
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "condition": "L3b",
+  "gen_seed": 103,
+  "extract_status": "ok",
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "feature_file": "features/qwen-qwen-2-5-coder-32b-instruct_L3b_g103.csv",
+  "n_valid": 8,
+  "formulas": [
+   {
+    "index": 0,
+    "name": "x1_x2_ratio",
+    "raw": "x1 / x2",
+    "normalized": "x1 / x2",
+    "rules": [],
+    "sympy": "x1/x2",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 1,
+    "name": "x3_x4_diff",
+    "raw": "x3 - x4",
+    "normalized": "x3 - x4",
+    "rules": [],
+    "sympy": "x3 - x4",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 2,
+    "name": "log_x5",
+    "raw": "log(x5)",
+    "normalized": "log(x5)",
+    "rules": [],
+    "sympy": "log(x5)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 3,
+    "name": "sqrt_x6",
+    "raw": "sqrt(x6)",
+    "normalized": "sqrt(x6)",
+    "rules": [],
+    "sympy": "sqrt(x6)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 4,
+    "name": "x1_greater_than_1",
+    "raw": "(x1 > 1)",
+    "normalized": "(x1 > 1)",
+    "rules": [],
+    "sympy": "CmpGT(x1, 1)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [
+     1.0
+    ],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 5,
+    "name": "x2_times_x3",
+    "raw": "x2 * x3",
+    "normalized": "x2 * x3",
+    "rules": [],
+    "sympy": "x2*x3",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 6,
+    "name": "x4_div_x5",
+    "raw": "x4 / x5",
+    "normalized": "x4 / x5",
+    "rules": [],
+    "sympy": "x4/x5",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 7,
+    "name": "x6_greater_than_50",
+    "raw": "(x6 > 50)",
+    "normalized": "(x6 > 50)",
+    "rules": [],
+    "sympy": "CmpGT(x6, 50)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [
+     50.0
+    ],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   }
+  ]
+ },
+ {
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "condition": "L3b",
+  "gen_seed": 104,
+  "extract_status": "repaired",
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "feature_file": "features/qwen-qwen-2-5-coder-32b-instruct_L3b_g104.csv",
+  "n_valid": 8,
+  "formulas": [
+   {
+    "index": 0,
+    "name": "ratio_x1_x2",
+    "raw": "x1 / x2",
+    "normalized": "x1 / x2",
+    "rules": [
+     "N4"
+    ],
+    "sympy": "x1/x2",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": false,
+    "strict_reason": "no valid JSON (before N4)"
+   },
+   {
+    "index": 1,
+    "name": "interaction_x2_x3",
+    "raw": "log(x4 / x5)",
+    "normalized": "log(x4 / x5)",
+    "rules": [
+     "N4"
+    ],
+    "sympy": "log(x4/x5)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": false,
+    "strict_reason": "no valid JSON (before N4)"
+   },
+   {
+    "index": 2,
+    "name": "sqrt_diff_x4_x6",
+    "raw": "x2 * x3",
+    "normalized": "x2 * x3",
+    "rules": [
+     "N4"
+    ],
+    "sympy": "x2*x3",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": false,
+    "strict_reason": "no valid JSON (before N4)"
+   },
+   {
+    "index": 3,
+    "name": "threshold_x5",
+    "raw": "sqrt(Abs(x4 - x6))",
+    "normalized": "sqrt(Abs(x4 - x6))",
+    "rules": [
+     "N4"
+    ],
+    "sympy": "sqrt(Abs(x4 - x6))",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": false,
+    "strict_reason": "no valid JSON (before N4)"
+   },
+   {
+    "index": 4,
+    "name": "max_x1_x6",
+    "raw": "(x5 > 25) *1",
+    "normalized": "(x5 > 25) *1",
+    "rules": [
+     "N4"
+    ],
+    "sympy": "CmpGT(x5, 25)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [
+     25.0,
+     1.0
+    ],
+    "fingerprint": false,
+    "strict_valid": false,
+    "strict_reason": "no valid JSON (before N4)"
+   },
+   {
+    "index": 5,
+    "name": "min_x2_x3",
+    "raw": "Max(x1, x6)",
+    "normalized": "Max(x1, x6)",
+    "rules": [
+     "N4"
+    ],
+    "sympy": "Max(x1, x6)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": false,
+    "strict_reason": "no valid JSON (before N4)"
+   },
+   {
+    "index": 6,
+    "name": "x4_over_x1_plus_x2",
+    "raw": "Min(x2, x3)",
+    "normalized": "Min(x2, x3)",
+    "rules": [
+     "N4"
+    ],
+    "sympy": "Min(x2, x3)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": false,
+    "strict_reason": "no valid JSON (before N4)"
+   },
+   {
+    "index": 7,
+    "name": "f7",
+    "raw": "x4 / (x1 + x2)",
+    "normalized": "x4 / (x1 + x2)",
+    "rules": [
+     "N4"
+    ],
+    "sympy": "x4/(x1 + x2)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": false,
+    "strict_reason": "no valid JSON (before N4)"
+   }
+  ]
+ },
+ {
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "condition": "L3b",
+  "gen_seed": 105,
+  "extract_status": "ok",
+  "column_map": {
+   "type_ord": "x1",
+   "air_temp_K": "x2",
+   "process_temp_K": "x3",
+   "rpm": "x4",
+   "torque_Nm": "x5",
+   "tool_wear_min": "x6"
+  },
+  "feature_file": "features/qwen-qwen-2-5-coder-32b-instruct_L3b_g105.csv",
+  "n_valid": 7,
+  "formulas": [
+   {
+    "index": 0,
+    "name": "ratio_x2_x5",
+    "raw": "x2 / x5",
+    "normalized": "x2 / x5",
+    "rules": [],
+    "sympy": "x2/x5",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 1,
+    "name": "log_x4",
+    "raw": "log(x4)",
+    "normalized": "log(x4)",
+    "rules": [],
+    "sympy": "log(x4)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 2,
+    "name": "x3_minus_x6",
+    "raw": "x3 - x6",
+    "normalized": "x3 - x6",
+    "rules": [],
+    "sympy": "x3 - x6",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 3,
+    "name": "x1_times_x2",
+    "raw": "x1 * x2",
+    "normalized": "x1 * x2",
+    "rules": [],
+    "sympy": "x1*x2",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 4,
+    "name": "x5_over_x6",
+    "raw": "x5 / x6",
+    "normalized": "x5 / x6",
+    "rules": [],
+    "sympy": "x5/x6",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": false,
+    "strict_reason": "ValueError: NaN/inf ya da sabit sutun"
+   },
+   {
+    "index": 5,
+    "name": "x4_greater_than_20000",
+    "raw": "(x4> 20000)",
+    "normalized": "(x4> 20000)",
+    "rules": [],
+    "sympy": "CmpGT(x4, 20000)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [
+     20000.0
+    ],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 6,
+    "name": "sqrt_x6",
+    "raw": "sqrt(x6)",
+    "normalized": "sqrt(x6)",
+    "rules": [],
+    "sympy": "sqrt(x6)",
+    "valid": true,
+    "reason": null,
+    "detail": null,
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": true,
+    "strict_reason": ""
+   },
+   {
+    "index": 7,
+    "name": "x2_greater_than_x3",
+    "raw": "(x2 > x3)",
+    "normalized": "(x2 > x3)",
+    "rules": [],
+    "sympy": "CmpGT(x2, x3)",
+    "valid": false,
+    "reason": "constant_column",
+    "detail": "",
+    "constants": [],
+    "fingerprint": false,
+    "strict_valid": false,
+    "strict_reason": "ValueError: NaN/inf ya da sabit sutun"
+   }
+  ]
+ }
+]

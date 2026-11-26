@@ -1,0 +1,57 @@
+{
+  "condition": "e9-L1",
+  "gen_seed": 102,
+  "prompt_sha256": "9a645e0f5e09803520147c12995c4ac09a48f4d75e09bf4b73d40b6a203b2b16",
+  "model": "anthropic/claude-sonnet-4.5",
+  "request": {
+    "model": "anthropic/claude-sonnet-4.5",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced aircraft propulsion and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from instantaneous engine sensor readings of a commercial turbofan engine, whether the engine is near failure (within its last few cycles). Very little labelled data is available.\n\nColumns:\n  T24_R         total temperature at low-pressure compressor (LPC) outlet [degR]\n  T30_R         total temperature at high-pressure compressor (HPC) outlet [degR]\n  T50_R         total temperature at low-pressure turbine (LPT) outlet [degR]\n  P30_psia      total pressure at high-pressure compressor (HPC) outlet [psia]\n  Nf_rpm        physical fan speed [rev/min]\n  Nc_rpm        physical core speed [rev/min]\n  Ps30_psia     static pressure at high-pressure compressor (HPC) outlet [psia]\n  phi_pps_psi   ratio of fuel flow to Ps30 [pps/psi]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate near-failure states from normal operation.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    }
+  },
+  "response": "```json\n[\n  {\n    \"name\": \"thermal_efficiency_proxy\",\n    \"formula\": \"(T30_R - T24_R) / (T50_R - T24_R)\",\n    \"reason\": \"Degradation reduces the temperature rise efficiency across the compressor relative to total cycle temperature span, indicating thermodynamic performance loss.\"\n  },\n  {\n    \"name\": \"compressor_pressure_ratio\",\n    \"formula\": \"P30_psia / (P30_psia - Ps30_psia + 1)\",\n    \"reason\": \"The ratio between total and dynamic pressure at HPC outlet changes with compressor degradation and tip clearance increases near failure.\"\n  },\n  {\n    \"name\": \"specific_fuel_consumption\",\n    \"formula\": \"phi_pps_psi * Ps30_psia / (Nc_rpm * T50_R)\",\n    \"reason\": \"Fuel flow normalized by core work output increases as engine efficiency degrades approaching failure.\"\n  },\n  {\n    \"name\": \"turbine_temperature_margin\",\n    \"formula\": \"T50_R / (T30_R + 1)\",\n    \"reason\": \"Elevated turbine inlet temperature relative to compressor exit indicates deteriorated cooling effectiveness or combustor issues near failure.\"\n  },\n  {\n    \"name\": \"core_mechanical_stress\",\n    \"formula\": \"(Nc_rpm**2) * T30_R / P30_psia\",\n    \"reason\": \"Centrifugal stress combined with thermal load normalized by pressure capability indicates mechanical degradation risk.\"\n  },\n  {\n    \"name\": \"fan_core_speed_deviation\",\n    \"formula\": \"Abs(Nf_rpm / Nc_rpm - 3)\",\n    \"reason\": \"Deviation from nominal gear ratio of approximately 3:1 indicates mechanical wear or bearing degradation in rotating assemblies.\"\n  },\n  {\n    \"name\": \"compressor_work_anomaly\",\n    \"formula\": \"(T30_R - T24_R) / (Nc_rpm / 1000)**2\",\n    \"reason\": \"Temperature rise per unit of mechanical work input decreases with fouling, erosion, or tip clearance growth indicating compressor health.\"\n  },\n  {\n    \"name\": \"combustion_pressure_loss\",\n    \"formula\": \"P30_psia / (phi_pps_psi * Ps30_psia * sqrt(T30_R) + 1)\",\n    \"reason\": \"Pressure drop across combustor normalized by fuel flow and inlet conditions increases with liner degradation or nozzle fouling near failure.\"\n  }\n]\n```",
+  "finish_reason": "stop",
+  "returned_model": "anthropic/claude-sonnet-4.5",
+  "provider": "Claude Platform on AWS",
+  "usage": {
+    "prompt_tokens": 521,
+    "completion_tokens": 625,
+    "total_tokens": 1146,
+    "cost": 0.010938,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.010938,
+      "upstream_inference_prompt_cost": 0.001563,
+      "upstream_inference_completions_cost": 0.009375
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795706368-bYq3drgQEcsOLHpmjMeQ",
+  "elapsed_s": 12.43,
+  "created_utc": "2026-11-26T15:19:40+00:00"
+}

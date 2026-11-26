@@ -1,0 +1,58 @@
+{
+  "condition": "e5-thermal-L1",
+  "gen_seed": 104,
+  "prompt_sha256": "527c98451968c618328c23af8ba22a9d1930fdda89abdd375765f7e77b74c6e7",
+  "model": "openai/gpt-4.1",
+  "request": {
+    "model": "openai/gpt-4.1",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced machine-tool design and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the records of precision machine spindles, whether the spindle will fail during the next run. Very little labelled data is available.\n\nColumns:\n  material        shaft material (1 = carbon steel, 2 = stainless steel, 3 = aluminium alloy)\n  length_mm       free length of the shaft between its bearings [mm]\n  op_temp_C       shaft operating temperature [degC]\n  amb_temp_C      ambient (housing) temperature [degC]\n  clearance_um    axial clearance at assembly, cold [micrometres]\n  speed_rpm       spindle speed [rev/min]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal runs.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 104
+  },
+  "response": "[  \n  {\"name\": \"thermal_expansion_risk\", \"formula\": \"(op_temp_C - amb_temp_C) * length_mm / 1000\", \"reason\": \"Captures shaft expansion risk from temperature difference over shaft length which can affect bearing preload and failure.\"},  \n  {\"name\": \"thermal_clearance_ratio\", \"formula\": \"(op_temp_C - amb_temp_C) / (clearance_um + 1)\", \"reason\": \"Relates thermal expansion potential to assembly clearance, indicating risk of clearance loss.\"},  \n  {\"name\": \"speed_to_length_ratio\", \"formula\": \"speed_rpm / (length_mm + 1)\", \"reason\": \"Relates spindle speed to shaft length, which impacts critical speed and vibration risk.\"},  \n  {\"name\": \"clearance_to_length\", \"formula\": \"clearance_um / (length_mm + 1)\", \"reason\": \"Normalizes clearance by shaft length, indicating sensitivity to misalignment or thermal effects.\"},  \n  {\"name\": \"speed_temp_stress\", \"formula\": \"speed_rpm * (op_temp_C - amb_temp_C)\", \"reason\": \"Combines thermal and dynamic stresses which together can accelerate wear or failure.\"},  \n  {\"name\": \"material_temp_index\", \"formula\": \"material * (op_temp_C - amb_temp_C)\", \"reason\": \"Captures interaction between shaft material and thermal load, as different materials respond differently to temperature.\"},  \n  {\"name\": \"high_speed_and_low_clearance\", \"formula\": \"(speed_rpm > 20000) * (clearance_um < 10)\", \"reason\": \"Flags high risk condition: high speed combined with low assembly clearance.\"},  \n  {\"name\": \"log_speed_over_clearance\", \"formula\": \"log(speed_rpm + 1) / (clearance_um + 1)\", \"reason\": \"Highlights situations where high speed and low clearance together may indicate elevated failure risk.\"}  \n]",
+  "finish_reason": "stop",
+  "returned_model": "openai/gpt-4.1",
+  "provider": "OpenAI",
+  "usage": {
+    "prompt_tokens": 400,
+    "completion_tokens": 406,
+    "total_tokens": 806,
+    "cost": 0.004048,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.004048,
+      "upstream_inference_prompt_cost": 0.0008,
+      "upstream_inference_completions_cost": 0.003248
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795695807-iemIGW7wOjKsH41rHABX",
+  "elapsed_s": 2.96,
+  "created_utc": "2026-11-26T12:23:29+00:00"
+}

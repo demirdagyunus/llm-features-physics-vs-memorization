@@ -1,0 +1,28 @@
+{
+ "dataset": "thermal",
+ "condition": "L2",
+ "gen_seed": 105,
+ "system": "You are an experienced machine-tool design and maintenance engineer and data scientist.",
+ "user": "We are building a model that predicts, from the records of precision machine spindles, whether the spindle will fail during the next run. Very little labelled data is available.\n\nColumns:\n  material        shaft material (1 = carbon steel, 2 = stainless steel, 3 = aluminium alloy)\n  length_mm       free length of the shaft between its bearings [mm]\n  op_temp_C       shaft operating temperature [degC]\n  amb_temp_C      ambient (housing) temperature [degC]\n  clearance_um    axial clearance at assembly, cold [micrometres]\n  speed_rpm       spindle speed [rev/min]\n\n10 rows from the training data (failure = 1 means a failure occurred):\n   material  length_mm  op_temp_C  amb_temp_C  clearance_um  speed_rpm    failure\n          3        535       65.8        30.9           352       2799          0\n          1        604       93.6        20.7           218       5237          1\n          1        693       91.2          19            88       4402          1\n          2        540       90.8        23.6            65       1736          1\n          1        236       90.7        15.3           331       5796          1\n          1        438       75.3        22.5           130       4698          0\n          3        711       44.3        15.6            53       3097          1\n          1        265       71.5        18.6           226       2351          0\n          2        704       29.1        24.6           278       1298          0\n          3        758         54        26.4           111       4602          0\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal runs.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]",
+ "row_indices": [
+  8612,
+  395,
+  7203,
+  5676,
+  1282,
+  6106,
+  4388,
+  8976,
+  1200,
+  7537
+ ],
+ "column_map": {
+  "material": "material",
+  "length_mm": "length_mm",
+  "op_temp_C": "op_temp_C",
+  "amb_temp_C": "amb_temp_C",
+  "clearance_um": "clearance_um",
+  "speed_rpm": "speed_rpm"
+ },
+ "sha256": "61203dcde509856dc9b04efc746a076150f436133d1208f994cfa0f1d332f1fc"
+}

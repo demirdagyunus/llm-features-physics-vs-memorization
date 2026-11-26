@@ -1,0 +1,44 @@
+{
+  "model": "qwen3.5:9b",
+  "model_digest": "6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7",
+  "parameter_size": "9.7B",
+  "quantization": "Q4_K_M",
+  "condition": "L4",
+  "gen_seed": 104,
+  "prompt_sha256": "0e2ee4d452269e5586ae83f58021daf2053b8e18e68c2f77aafed0d36e1ff527",
+  "options": {
+    "temperature": 0.7,
+    "seed": 104,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "qwen3.5:9b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced climate-control engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the records of a greenhouse climate-control system, whether the system will fail in the next cycle. Very little labelled data is available.\n\nColumns:\n  type_ord        greenhouse class (1, 2, 3)\n  air_temp_K      outside air temperature [K]\n  process_temp_K  greenhouse interior temperature [K]\n  rpm             ventilation fan speed [rev/min]\n  torque_Nm       fan motor torque [Nm]\n  tool_wear_min   age of the air filter [min]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal cycles.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 104,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "[\n  {\"name\": \"thermal_gradient\", \"formula\": \"process_temp_K - air_temp_K\", \"reason\": \"Measures the heat load inside the greenhouse, where high values often indicate stress on ventilation systems.\"},\n  {\"name\": \"heat_load_ratio\", \"formula\": \"(process_temp_K - air_temp_K) / rpm\", \"reason\": \"Normalizes the thermal gradient by fan speed to identify cycles where fans are underpowered relative to the heat load.\"},\n  {\"name\": \"filter_efficiency_factor\", \"formula\": \"tool_wear_min ** -1\", \"reason\": \"Inversely scales with filter age, highlighting rows where old filters significantly impact airflow dynamics.\"},\n  {\"name\": \"torque_per_rpm\", \"formula\": \"torque_Nm / rpm\", \"reason\": \"Calculates the load efficiency of the fan motor; high values may indicate clogging or mechanical failure before shutdown.\"},\n  {\"name\": \"extreme_heat_stress\", \"formula\": \"(air_temp_K > 300) * (process_temp_K - air_temp_K)\", \"reason\": \"Isolates high-temperature cycles with significant internal heating, a common precursor to system overload.\"},\n  {\"name\": \"low_airflow_condition\", \"formula\": \"(rpm < 100) * (tool_wear_min > 5000)\", \"reason\": \"Identifies the dangerous combination of very slow fans and heavily worn filters that often leads to immediate failure.\"},\n  {\"name\": \"thermal_lag_indicator\", \"formula\": \"Abs(process_temp_K - air_temp_K) / sqrt(tool_wear_min + 1)\", \"reason\": \"Combines temperature difference and filter age (with epsilon for stability) to detect deteriorating thermal response times.\"},\n  {\"name\": \"combined_failure_risk\", \"formula\": \"(process_temp_K - air_temp_K) * torque_Nm / rpm\", \"reason\": \"A composite metric multiplying heat load by motor effort relative to speed, signaling severe strain on the system.\"}\n]",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 396,
+  "eval_count": 431,
+  "elapsed_s": 18.88,
+  "created_utc": "2026-11-25T14:51:31+00:00"
+}

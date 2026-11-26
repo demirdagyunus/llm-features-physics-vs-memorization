@@ -1,0 +1,58 @@
+{
+  "condition": "e5-thermal-L2",
+  "gen_seed": 102,
+  "prompt_sha256": "06af2c85e75f13205e7fa5b3b5a25dd8cabeaf0f34c6853234315d602c430cb3",
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "request": {
+    "model": "qwen/qwen-2.5-coder-32b-instruct",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced machine-tool design and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the records of precision machine spindles, whether the spindle will fail during the next run. Very little labelled data is available.\n\nColumns:\n  material        shaft material (1 = carbon steel, 2 = stainless steel, 3 = aluminium alloy)\n  length_mm       free length of the shaft between its bearings [mm]\n  op_temp_C       shaft operating temperature [degC]\n  amb_temp_C      ambient (housing) temperature [degC]\n  clearance_um    axial clearance at assembly, cold [micrometres]\n  speed_rpm       spindle speed [rev/min]\n\n10 rows from the training data (failure = 1 means a failure occurred):\n   material  length_mm  op_temp_C  amb_temp_C  clearance_um  speed_rpm    failure\n          3        581       92.2        19.3            70       2428          1\n          2        159       84.1        20.9           389       3794          0\n          1        512       67.5        14.1           112       2855          0\n          2        759       88.9          24            67       1346          1\n          1        646        100          14           135       4448          1\n          2        160       86.5        21.2            63       2356          0\n          3        498       58.3        18.6            92       4276          0\n          3        240         98        20.8            99       5251          1\n          3        717       74.3        16.7            53       1871          1\n          2        103       70.4        23.4           228        712          0\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal runs.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 102
+  },
+  "response": "[\n  {\"name\": \"temp_diff\", \"formula\": \"op_temp_C - amb_temp_C\", \"reason\": \"Difference in operating and ambient temperatures can indicate thermal stress on the spindle.\"},\n  {\"name\": \"temp_ratio\", \"formula\": \"op_temp_C / amb_temp_C\", \"reason\": \"Ratio of operating to ambient temperature helps understand thermal load on the spindle.\"},\n  {\"name\": \"speed_squared\", \"formula\": \"speed_rpm **2\", \"reason\": \"High rotational speeds squared emphasize the impact of centrifugal forces on spindle failure.\"},\n  {\"name\": \"clearance_over_length\", \"formula\": \"clearance_um / length_mm\", \"reason\": \"Axial clearance relative to length indicates potential misalignment issues.\"},\n  {\"name\": \"material_op_temp_interaction\", \"formula\": \"material * op_temp_C\",reason: \"Different materials react differently to temperature; this interaction captures that variability.\"},\n  {\"name\": \"thermal_stress_indicator\", \"formula\": \"log(op_temp_C) * speed_rpm\", \"reason\": \"Logarithm of operating temperature multiplied by speed gives a measure of thermal stress.\"},\n  {\"name\": \"temp_clearance_product\", \"formula\": \"op_temp_C * clearance_um\", \"reason\": \"Product of operating temperature and clearance may highlight areas prone to failure due to thermal expansion.\"},\n  {\"name\": \"high_speed_high_temp\", \"formula\": \"(speed_rpm >3000) * (op_temp_C > 80)\", \"reason\": \"Combines high-speed and high-temperature conditions known to contribute to spindle failure.\"}\n]",
+  "finish_reason": "stop",
+  "returned_model": "qwen/qwen-2.5-coder-32b-instruct",
+  "provider": "Cloudflare",
+  "usage": {
+    "prompt_tokens": 778,
+    "completion_tokens": 331,
+    "total_tokens": 1109,
+    "cost": 0.00084448,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00084448,
+      "upstream_inference_prompt_cost": 0.00051348,
+      "upstream_inference_completions_cost": 0.000331
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795694685-KcLIEuXo8o2kEj8DLg0Q",
+  "elapsed_s": 10.36,
+  "created_utc": "2026-11-26T12:04:55+00:00"
+}

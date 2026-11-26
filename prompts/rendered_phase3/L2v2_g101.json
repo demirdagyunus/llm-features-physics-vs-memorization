@@ -1,0 +1,29 @@
+{
+ "condition": "L2v2",
+ "gen_seed": 101,
+ "system": "You are a reliability engineer who designs predictive-maintenance models for machine tools.",
+ "user": "Below are the columns of an operation log from a CNC milling machine. For each operation we want to estimate whether it ends in a machine failure. Only a few labelled operations exist.\n\nColumns:\n  type_ord        product quality variant (1 = low, 2 = medium, 3 = high)\n  air_temp_K      ambient air temperature [K]\n  process_temp_K  process temperature [K]\n  rpm             spindle rotational speed [rev/min]\n  torque_Nm       spindle torque [Nm]\n  tool_wear_min   total usage time of the cutting tool [min]\n\n10 labelled operations (failure = 1 means the machine failed):\n  type_ord  air_temp_K  process_temp_K       rpm  torque_Nm  tool_wear_min   failure\n         1       302.2           310.6    1346.0       47.5          109.0         1\n         2       300.8           312.3    1535.0       40.3           71.0         0\n         1       301.9           310.6    1331.0       68.6           85.0         1\n         2       297.5           308.4    1685.0       28.1           15.0         0\n         2       297.5           308.4    1369.0       54.8          145.0         0\n         1       302.0           311.2    1270.0       65.3          182.0         1\n         1       301.2           310.7    1644.0       31.6          166.0         0\n         2       298.2           308.5    2678.0       10.7           86.0         1\n         2       303.6           312.8    2659.0       11.4           26.0         1\n         1       300.4           310.0    1769.0       26.1           38.0         0\n\nTask: suggest UP TO 8 derived features, each a formula over these columns, that make failed operations easier to tell apart from normal ones.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]",
+ "row_indices": [
+  4164,
+  7879,
+  4071,
+  9026,
+  9156,
+  3684,
+  6239,
+  194,
+  4997,
+  6436
+ ],
+ "row_failures": 5,
+ "column_map": {
+  "type_ord": "type_ord",
+  "air_temp_K": "air_temp_K",
+  "process_temp_K": "process_temp_K",
+  "rpm": "rpm",
+  "torque_Nm": "torque_Nm",
+  "tool_wear_min": "tool_wear_min"
+ },
+ "scale": null,
+ "sha256": "7ce703f464a8c40a6357d0cbab6e929aa4da9d49e504a2f8dc21ec563ef28411"
+}

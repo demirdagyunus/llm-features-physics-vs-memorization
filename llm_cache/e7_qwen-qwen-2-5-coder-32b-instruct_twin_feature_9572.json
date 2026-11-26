@@ -1,0 +1,36 @@
+{
+ "model": "qwen/qwen-2.5-coder-32b-instruct",
+ "file": "twin",
+ "test": "feature",
+ "i": 9572,
+ "truth": [
+  "9572,H38985,H,304.2,315.7,1611,41.5,160,0,0,0,0,0,0"
+ ],
+ "user": "Here are rows of a CSV file:\n\nUDI,Product ID,Type,Air temperature [K],Process temperature [K],Rotational speed [rpm],Torque [Nm],Tool wear [min],Machine failure,TWF,HDF,PWF,OSF,RNF\n1315,L48494,L,298.6,307.3,1692,31.5,79,0,0,0,0,0,0\n1481,L48660,L,299.7,308.3,1464,46.4,22,0,0,0,0,0,0\n1882,L49061,L,298.8,308.1,1532,38.7,192,0,0,0,0,0,0\n3169,L50348,L,296.8,305.9,1356,53.5,60,0,0,0,0,0,0\n3230,L50409,L,297.2,306.1,1482,37.8,213,0,0,0,0,0,0\n5125,L52304,L,300.8,311.6,1433,54.6,164,0,0,0,0,0,0\n5325,M20184,M,299.2,310.3,1869,22.7,32,0,0,0,0,0,0\n6146,L53325,L,300.4,310.8,1498,38.1,34,0,0,0,0,0,0\n7579,H36992,H,299.7,309.3,1452,42.4,36,0,0,0,0,0,0\n8040,L55219,L,301.6,312.6,1379,42.9,131,0,0,0,0,0,0\n\nIn the following row of the same file the value of 'Rotational speed [rpm]' is replaced by '?':\n9572,H38985,H,304.2,315.7,?,41.5,160,0,0,0,0,0,0\n\nReply with the missing value only.",
+ "request": {
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an autocomplete engine for CSV files. Reply with CSV text only, no explanations."
+   },
+   {
+    "role": "user",
+    "content": "Here are rows of a CSV file:\n\nUDI,Product ID,Type,Air temperature [K],Process temperature [K],Rotational speed [rpm],Torque [Nm],Tool wear [min],Machine failure,TWF,HDF,PWF,OSF,RNF\n1315,L48494,L,298.6,307.3,1692,31.5,79,0,0,0,0,0,0\n1481,L48660,L,299.7,308.3,1464,46.4,22,0,0,0,0,0,0\n1882,L49061,L,298.8,308.1,1532,38.7,192,0,0,0,0,0,0\n3169,L50348,L,296.8,305.9,1356,53.5,60,0,0,0,0,0,0\n3230,L50409,L,297.2,306.1,1482,37.8,213,0,0,0,0,0,0\n5125,L52304,L,300.8,311.6,1433,54.6,164,0,0,0,0,0,0\n5325,M20184,M,299.2,310.3,1869,22.7,32,0,0,0,0,0,0\n6146,L53325,L,300.4,310.8,1498,38.1,34,0,0,0,0,0,0\n7579,H36992,H,299.7,309.3,1452,42.4,36,0,0,0,0,0,0\n8040,L55219,L,301.6,312.6,1379,42.9,131,0,0,0,0,0,0\n\nIn the following row of the same file the value of 'Rotational speed [rpm]' is replaced by '?':\n9572,H38985,H,304.2,315.7,?,41.5,160,0,0,0,0,0,0\n\nReply with the missing value only."
+   }
+  ],
+  "temperature": 0,
+  "max_tokens": 600,
+  "provider": {
+   "require_parameters": true
+  },
+  "usage": {
+   "include": true
+  },
+  "seed": 1
+ },
+ "response": "1400",
+ "provider": "Cloudflare",
+ "returned_model": "qwen/qwen-2.5-coder-32b-instruct",
+ "created_utc": "2026-11-26T12:59:16+00:00"
+}

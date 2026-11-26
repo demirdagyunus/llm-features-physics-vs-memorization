@@ -1,0 +1,58 @@
+{
+  "condition": "L1tr",
+  "gen_seed": 101,
+  "prompt_sha256": "b1fdfde54c929f87ba83ef62d517cb84cdef72d773bcaf64f0fd0512596f9b86",
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "request": {
+    "model": "qwen/qwen-2.5-coder-32b-instruct",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Deneyimli bir imalat ve bakım mühendisi ve veri bilimcisisin."
+      },
+      {
+        "role": "user",
+        "content": "Bir CNC freze tezgâhının işlem kayıtlarından, tezgâhın bir sonraki işlemde arızalanıp arızalanmayacağını tahmin eden bir model kuruyoruz. Etiketli veri çok az.\n\nSütunlar:\n  type_ord        ürün kalite tipi (1 = düşük, 2 = orta, 3 = yüksek)\n  air_temp_K      ortam hava sıcaklığı [K]\n  process_temp_K  proses sıcaklığı [K]\n  rpm             iş mili dönüş hızı [dev/dk]\n  torque_Nm       iş mili torku [Nm]\n  tool_wear_min   kesici takımın toplam kullanım süresi [dk]\n\nGörev: Bu sütunlardan türetilen, arızaları normal işlemlerden ayırmaya yardım edecek EN FAZLA 8 yeni özellik öner.\n\nKurallar:\n- Yalnızca şu işlemleri kullan: + - * / ( ) log Abs sqrt Min Max, < ve > karşılaştırmaları ve **2 ya da **3 biçiminde yazılmış üsler\n- Yalnızca yukarıdaki sütun adlarını ve sayıları kullan\n- Her formül bir seferde tek bir satır için, o satırdaki değerlerden hesaplanır. Bir sütunun tamamına ait istatistik kullanma (ortalama ya da toplam yok, tek bir sütunun Min'i ya da Max'ı yok); Min ve Max iki ya da daha fazla değeri karşılaştırmalı, ör. Max(a, b)\n- (a > b) gibi bir karşılaştırma doğruysa 1, yanlışsa 0 verir; koşulları çarparak birleştir, ör. (a > 5) * (b < 3). if/else, and, or, ==, & ya da ?: yazma\n- Karekök için sqrt(...) kullan; **0.5 gibi başka üsler yazma\n- Yanıtın YALNIZCA bir JSON dizisi olsun, başka metin yazma:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"tek cümle\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 101
+  },
+  "response": "[\n    {\"name\": \"TemperatureDifference\", \"formula\": \"Abs(air_temp_K - process_temp_K)\", \"reason\": \"Ortam ve proses sıcaklıklarının farkı, malzemenin davranışını etkileyebilir.\"},\n    {\"name\": \"TorquePerRPM\", \"formula\": \"torque_Nm / rpm\", \"reason\": \"Tork ve dönüş hızı arasındaki ilişki, motorun verimliliğini gösterir.\"},\n    {\"name: ToolWearRate\", \"formula\": \"tool_wear_min / (rpm * 60)\", \"reason\": \"Kesici takımın kullanım süresi ve dönme hızı arasındaki oran, takımın yıpranma hızını belirtir.\"},\n    {\"name: HighTempFlag\", \"formula\": \"(process_temp_K >1200) *1\", \"reason\": \"Proses sıcaklığının belirli bir eşiği aşması, arızaya yol açabilir.\"},\n    {\"name\": \"LowTorqueFlag\", \"formula\": \"(torque_Nm < 10) *1\", \"reason\": \"Düşük tork değeri, motorun düzgün çalışmaması veya takılma durumunu gösterebilir.\"},\n    {\"name\": \"ToolWearExcess\", \"formula\": \"Max(tool_wear_min - 1000, 0)\", \"reason\": \"Kesici takımın kullanım süresinin belirli bir sınırı aşması, arızaya yol açabilir.\"},\n    {\"name\": \"ProcessOverload\", \"formula\": \"rpm * torque_Nm > 100000\", \"reason\": \"İş mili dönüş hızı ile tork çarpımının belirli bir eşiği aşması, motorun aşırı yüklenmesini gösterir.\"},\n    {\"name\": \"QualityStress\", \"formula\": \"type_ord * (process_temp_K - 1000)\", \"reason: Ürün kalitesinin proses sıcaklığına göre değişimi, malzemenin mekanik stresini belirtir.\"}\n]",
+  "finish_reason": "stop",
+  "returned_model": "qwen/qwen-2.5-coder-32b-instruct",
+  "provider": "Cloudflare",
+  "usage": {
+    "prompt_tokens": 532,
+    "completion_tokens": 453,
+    "total_tokens": 985,
+    "cost": 0.00080412,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00080412,
+      "upstream_inference_prompt_cost": 0.00035112,
+      "upstream_inference_completions_cost": 0.000453
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795699319-FWOf4QSdcgi0woq82gkY",
+  "elapsed_s": 15.22,
+  "created_utc": "2026-11-26T13:22:14+00:00"
+}

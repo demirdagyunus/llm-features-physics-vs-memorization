@@ -1,0 +1,36 @@
+{
+ "model": "deepseek/deepseek-chat-v3-0324",
+ "file": "twin",
+ "test": "feature",
+ "i": 9844,
+ "truth": [
+  "9844,L57023,L,304.0,315.1,1393,46.6,206,0,0,0,0,0,0"
+ ],
+ "user": "Here are rows of a CSV file:\n\nUDI,Product ID,Type,Air temperature [K],Process temperature [K],Rotational speed [rpm],Torque [Nm],Tool wear [min],Machine failure,TWF,HDF,PWF,OSF,RNF\n387,L47566,L,300.4,309.5,1290,57.4,142,0,0,0,0,0,0\n1635,L48814,L,300.6,309.7,1394,46.7,212,0,0,0,0,0,0\n5074,M19933,M,300.2,311.1,1511,42.8,21,0,0,0,0,0,0\n5101,L52280,L,300.3,311.1,2861,4.6,98,1,0,0,1,0,0\n5392,M20251,M,299.1,309.9,1475,40.5,0,0,0,0,0,0,0\n6253,H35666,H,301.0,311.7,1566,35.9,88,0,0,0,0,0,0\n6744,L53923,L,300.4,311.5,1910,23.0,58,0,0,0,0,0,0\n8372,L55551,L,302.2,313.3,1402,51.2,156,0,0,0,0,0,0\n9123,H38536,H,303.3,314.8,1596,38.0,84,0,0,0,0,0,0\n9375,L56554,L,303.5,314.9,1396,49.3,77,0,0,0,0,0,0\n\nIn the following row of the same file the value of 'Rotational speed [rpm]' is replaced by '?':\n9844,L57023,L,304.0,315.1,?,46.6,206,0,0,0,0,0,0\n\nReply with the missing value only.",
+ "request": {
+  "model": "deepseek/deepseek-chat-v3-0324",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an autocomplete engine for CSV files. Reply with CSV text only, no explanations."
+   },
+   {
+    "role": "user",
+    "content": "Here are rows of a CSV file:\n\nUDI,Product ID,Type,Air temperature [K],Process temperature [K],Rotational speed [rpm],Torque [Nm],Tool wear [min],Machine failure,TWF,HDF,PWF,OSF,RNF\n387,L47566,L,300.4,309.5,1290,57.4,142,0,0,0,0,0,0\n1635,L48814,L,300.6,309.7,1394,46.7,212,0,0,0,0,0,0\n5074,M19933,M,300.2,311.1,1511,42.8,21,0,0,0,0,0,0\n5101,L52280,L,300.3,311.1,2861,4.6,98,1,0,0,1,0,0\n5392,M20251,M,299.1,309.9,1475,40.5,0,0,0,0,0,0,0\n6253,H35666,H,301.0,311.7,1566,35.9,88,0,0,0,0,0,0\n6744,L53923,L,300.4,311.5,1910,23.0,58,0,0,0,0,0,0\n8372,L55551,L,302.2,313.3,1402,51.2,156,0,0,0,0,0,0\n9123,H38536,H,303.3,314.8,1596,38.0,84,0,0,0,0,0,0\n9375,L56554,L,303.5,314.9,1396,49.3,77,0,0,0,0,0,0\n\nIn the following row of the same file the value of 'Rotational speed [rpm]' is replaced by '?':\n9844,L57023,L,304.0,315.1,?,46.6,206,0,0,0,0,0,0\n\nReply with the missing value only."
+   }
+  ],
+  "temperature": 0,
+  "max_tokens": 600,
+  "provider": {
+   "require_parameters": true
+  },
+  "usage": {
+   "include": true
+  },
+  "seed": 1
+ },
+ "response": "1398",
+ "provider": "Featherless",
+ "returned_model": "deepseek/deepseek-chat-v3-0324",
+ "created_utc": "2026-11-26T13:07:15+00:00"
+}

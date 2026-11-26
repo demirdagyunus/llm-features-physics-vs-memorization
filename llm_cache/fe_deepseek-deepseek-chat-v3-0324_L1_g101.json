@@ -1,0 +1,58 @@
+{
+  "condition": "L1",
+  "gen_seed": 101,
+  "prompt_sha256": "61f28dfc1de1e435444ca688100ee9dbe3e26c206b641f85b38b18082a9addeb",
+  "model": "deepseek/deepseek-chat-v3-0324",
+  "request": {
+    "model": "deepseek/deepseek-chat-v3-0324",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced manufacturing and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the process records of a CNC milling machine, whether the machine will fail in the next operation. Very little labelled data is available.\n\nColumns:\n  type_ord        product quality variant (1 = low, 2 = medium, 3 = high)\n  air_temp_K      ambient air temperature [K]\n  process_temp_K  process temperature [K]\n  rpm             spindle rotational speed [rev/min]\n  torque_Nm       spindle torque [Nm]\n  tool_wear_min   total usage time of the cutting tool [min]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal operations.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 101
+  },
+  "response": "```json\n[\n  {\"name\": \"temp_diff\", \"formula\": \"Abs(air_temp_K - process_temp_K)\", \"reason\": \"Large temperature differences may indicate thermal stress\"},\n  {\"name\": \"torque_per_rpm\", \"formula\": \"torque_Nm / rpm\", \"reason\": \"Abnormal torque-to-speed ratio can signal mechanical issues\"},\n  {\"name\": \"heat_gen\", \"formula\": \"torque_Nm * rpm\", \"reason\": \"Heat generation from friction correlates with wear\"},\n  {\"name\": \"tool_wear_per_temp\", \"formula\": \"tool_wear_min / process_temp_K\", \"reason\": \"Tool wear accelerated by high temperatures\"},\n  {\"name\": \"high_wear_low_quality\", \"formula\": \"(tool_wear_min > 100) * (type_ord == 1)\", \"reason\": \"High wear on low-quality products increases failure risk\"},\n  {\"name\": \"torque_sq_per_temp\", \"formula\": \"(torque_Nm**2) / process_temp_K\", \"reason\": \"Squared torque normalized by temperature detects abnormal loads\"},\n  {\"name\": \"speed_temp_ratio\", \"formula\": \"rpm / process_temp_K\", \"reason\": \"Speed-temperature imbalance may cause failures\"},\n  {\"name\": \"wear_torque_interaction\", \"formula\": \"tool_wear_min * torque_Nm\", \"reason\": \"Combined effect of wear and torque predicts failure\"}\n]\n```",
+  "finish_reason": "stop",
+  "returned_model": "deepseek/deepseek-chat-v3-0324",
+  "provider": "Featherless",
+  "usage": {
+    "prompt_tokens": 381,
+    "completion_tokens": 314,
+    "total_tokens": 695,
+    "cost": 0.00120525,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00120525,
+      "upstream_inference_prompt_cost": 0.000381,
+      "upstream_inference_completions_cost": 0.00082425
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795692918-oK3hPi9TxhxaxhplanNh",
+  "elapsed_s": 8.01,
+  "created_utc": "2026-11-26T11:35:26+00:00"
+}

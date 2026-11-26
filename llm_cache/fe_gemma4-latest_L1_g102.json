@@ -1,0 +1,44 @@
+{
+  "model": "gemma4:latest",
+  "model_digest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb",
+  "parameter_size": "8.0B",
+  "quantization": "Q4_K_M",
+  "condition": "L1",
+  "gen_seed": 102,
+  "prompt_sha256": "61f28dfc1de1e435444ca688100ee9dbe3e26c206b641f85b38b18082a9addeb",
+  "options": {
+    "temperature": 0.7,
+    "seed": 102,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "gemma4:latest",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced manufacturing and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the process records of a CNC milling machine, whether the machine will fail in the next operation. Very little labelled data is available.\n\nColumns:\n  type_ord        product quality variant (1 = low, 2 = medium, 3 = high)\n  air_temp_K      ambient air temperature [K]\n  process_temp_K  process temperature [K]\n  rpm             spindle rotational speed [rev/min]\n  torque_Nm       spindle torque [Nm]\n  tool_wear_min   total usage time of the cutting tool [min]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal operations.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 102,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "```json\n[\n  {\n    \"name\": \"Torque-to-Speed Ratio\",\n    \"formula\": \"torque_Nm / (rpm + 1e-6)\",\n    \"reason\": \"This ratio indicates the mechanical load experienced by the tool relative to the cutting speed.\"\n  },\n  {\n    \"name\": \"Temperature Differential Index\",\n    \"formula\": \"process_temp_K - air_temp_K\",\n    \"reason\": \"A large positive or negative differential suggests unusual thermal conditions during machining.\"\n  },\n  {\n    \"name\": \"Tool Wear Acceleration Factor\",\n    \"formula\": \"torque_Nm * tool_wear_min\",\n    \"reason\": \"This feature captures how the torque requirement changes as the tool wears down.\"\n  },\n  {\n    \"name\": \"Power Density Indicator (Normalized)\",\n    \"formula\": \"sqrt(torque_Nm * rpm) / (air_temp_K + 10)\",\n    \"reason\": \"It normalizes the instantaneous power (related to torque*rpm) by the ambient temperature.\"\n  },\n  {\n    \"name\": \"High Wear/High Load Indicator\",\n    \"formula\": \"(tool_wear_min > 5) * (torque_Nm > 50)\",\n    \"reason\": \"This flags operations where both significant tool usage and high instantaneous torque coincide.\"\n  },\n  {\n    \"name\": \"Process Temperature Stability Index\",\n    \"formula\": \"Abs(process_temp_K - 300) / (air_temp_K + 1)\",\n    \"reason\": \"Measures how much the process temperature deviates from a baseline (300K) relative to ambient temperature.\"\n  },\n  {\n    \"name\": \"Low Speed/High Load Alert\",\n    \"formula\": \"(rpm < 500) * (torque_Nm > 20)\",\n    \"reason\": \"This targets potential binding or excessive resistance at low cutting speeds.\"\n  },\n  {\n    \"name\": \"Quality Sensitivity Multiplier\",\n    \"formula\": \"type_ord * (torque_Nm / 10)\",\n    \"reason\": \"It weights the observed torque by the required quality level, hypothesizing higher sensitivity for higher quality parts.\"\n  }\n]\n```",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 413,
+  "eval_count": 505,
+  "elapsed_s": 13.4,
+  "created_utc": "2026-11-25T14:52:24+00:00"
+}

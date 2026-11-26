@@ -1,0 +1,44 @@
+{
+  "model": "gemma3:4b",
+  "model_digest": "a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a",
+  "parameter_size": "4.3B",
+  "quantization": "Q4_K_M",
+  "condition": "L1",
+  "gen_seed": 103,
+  "prompt_sha256": "61f28dfc1de1e435444ca688100ee9dbe3e26c206b641f85b38b18082a9addeb",
+  "options": {
+    "temperature": 0.7,
+    "seed": 103,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "gemma3:4b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced manufacturing and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the process records of a CNC milling machine, whether the machine will fail in the next operation. Very little labelled data is available.\n\nColumns:\n  type_ord        product quality variant (1 = low, 2 = medium, 3 = high)\n  air_temp_K      ambient air temperature [K]\n  process_temp_K  process temperature [K]\n  rpm             spindle rotational speed [rev/min]\n  torque_Nm       spindle torque [Nm]\n  tool_wear_min   total usage time of the cutting tool [min]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal operations.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 103,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "```json\n[\n  {\"name\": \"Temperature_Ratio\", \"formula\": \"log((process_temp_K - air_temp_K) / process_temp_K))\", \"reason\": \"A significant temperature difference between the process and ambient air could indicate cooling issues contributing to failure.\"},\n  {\"name\": \"RPM_Torque_Product\", \"formula\": \"rpm * torque_Nm\", \"reason\": \"Higher torque at a given RPM might stress the spindle and increase failure risk.\"},\n  {\"name\": \"Tool_Wear_Squared\", \"formula\": \"(tool_wear_min ** 2) + (tool_wear_min * rpm)\", \"reason\": \"Increased tool wear combined with RPM creates a higher cutting load and accelerates tool degradation.\"},\n  {\"name\": \"Temperature_RPM_Interaction\", \"formula\": \"rpm + (process_temp_K * 0.5)\", \"reason\": \"Interaction between RPM and temperature can be a critical factor in tool wear and vibration.\"},\n  {\"name\": \"Torque_RPM_Ratio\", \"formula\": \"torque_Nm / rpm\", \"reason\": \"A high torque-to-RPM ratio can indicate excessive cutting forces.\"},\n  {\"name\": \"Wear_Temp_Diff\", \"formula\": \"abs(process_temp_K - air_temp_K)\", \"reason\": \"Large temperature differences exacerbate tool wear.\"},\n  {\"name\": \"RPM_Squared\", \"formula\": \"rpm ** 2\", \"reason\": \"Higher RPM values can induce greater vibrations and stresses.\"},\n  {\"name\": \"Torque_RPM_Product_Quality\", \"formula\": \"torque_Nm * rpm * (type_ord - 1)\", \"reason\": \"Combining torque, RPM and product quality variant can capture the specific load characteristics related to failure.\"}\n]\n```",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 415,
+  "eval_count": 385,
+  "elapsed_s": 8.54,
+  "created_utc": "2026-11-25T14:57:17+00:00"
+}

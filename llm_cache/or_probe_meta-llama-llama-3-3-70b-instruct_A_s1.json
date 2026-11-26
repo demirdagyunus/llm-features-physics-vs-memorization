@@ -1,0 +1,53 @@
+{
+  "question": "A",
+  "seed": 1,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "request": {
+    "model": "meta-llama/llama-3.3-70b-instruct",
+    "messages": [
+      {
+        "role": "user",
+        "content": "No data is provided; answer from what you already know.\n\nIn the UCI \"AI4I 2020 Predictive Maintenance Dataset\", which numeric thresholds define power failure, overstrain failure and heat dissipation failure? Give the numbers, with units, and the columns each threshold applies to."
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 2
+  },
+  "response": "A very specific question!\n\nAccording to my knowledge, the UCI \"AI4I 2020 Predictive Maintenance Dataset\" defines the following numeric thresholds for different types of failures:\n\n1. **Power failure**: `Pd` (Active Power) > 4100 W and `Pf` (Power Factor) < 0.9\n\t* Columns: `Pd` (Active Power) and `Pf` (Power Factor)\n2. **Overstrain failure**: `Torque` > 1200 Nm\n\t* Column: `Torque`\n3. **Heat dissipation failure**: `Temperature` > 80 °C\n\t* Column: `Temperature`",
+  "finish_reason": "stop",
+  "returned_model": "meta-llama/llama-3.3-70b-instruct",
+  "provider": "Parasail",
+  "usage": {
+    "prompt_tokens": 70,
+    "completion_tokens": 142,
+    "total_tokens": 212,
+    "cost": 8.64e-05,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 8.64e-05,
+      "upstream_inference_prompt_cost": 1.54e-05,
+      "upstream_inference_completions_cost": 7.1e-05
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795692706-Wu4s6Sqo6GyKhALzGWyn",
+  "elapsed_s": 3.86,
+  "created_utc": "2026-11-26T11:31:50+00:00"
+}

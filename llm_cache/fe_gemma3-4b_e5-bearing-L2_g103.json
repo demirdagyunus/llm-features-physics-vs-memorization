@@ -1,0 +1,44 @@
+{
+  "model": "gemma3:4b",
+  "model_digest": "a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a",
+  "parameter_size": "4.3B",
+  "quantization": "Q4_K_M",
+  "condition": "e5-bearing-L2",
+  "gen_seed": 103,
+  "prompt_sha256": "11d3df30be27c18eaef598f0b3bd1b7c09d5806f6571b4e384baa7e64b76e3c7",
+  "options": {
+    "temperature": 0.7,
+    "seed": 103,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "gemma3:4b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced rotating-equipment reliability engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the records of centrifugal pumps, whether the pump's rolling bearing will fail before the next service. Very little labelled data is available.\n\nColumns:\n  btype           bearing type (1 = ball bearing, 2 = roller bearing)\n  C_kN            basic dynamic load rating of the bearing [kN]\n  P_kN            equivalent dynamic load on the bearing [kN]\n  speed_rpm       shaft speed [rev/min]\n  hours_h         operating hours since the bearing was installed [h]\n  visc_cSt        lubricant viscosity at operating temperature [cSt]\n\n10 rows from the training data (failure = 1 means a failure occurred):\n      btype       C_kN       P_kN  speed_rpm    hours_h   visc_cSt    failure\n          1       92.1       3.47       2678      25590       97.9          0\n          1         56        7.8       2923      27759       76.1          0\n          1       21.2       3.84        899       4330       60.4          0\n          2       35.7      28.88       2157      17851       58.8          1\n          1       63.6       3.37        940      15553         65          0\n          1       10.8       9.42        806      19243       66.5          1\n          2       11.5       8.36       3556      27575       83.1          1\n          2       16.2      15.66       1726       2921       76.1          1\n          1       32.7       4.55        584      11200       63.2          0\n          2       10.8       9.12        829      17074       51.3          1\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal service intervals.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 103,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "```json\n[\n  {\"name\": \"LoadFactor\", \"formula\": \"P_kN / C_kN\", \"reason\": \"A higher load factor indicates increased stress on the bearing, a key indicator of potential failure.\"},\n  {\"name\": \"SpeedStress\", \"formula\": \"speed_rpm * sqrt(P_kN)\", \"reason\": \"Combining speed and load to estimate the dynamic stress experienced by the bearing.\"},\n  {\"name\": \"ViscosityRatio\", \"formula\": \"visc_cSt / 100\", \"reason\": \"Scaling viscosity for potentially better numerical stability and to represent relative viscosity levels.\"},\n  {\"name\": \"HoursToLife\", \"formula\": \"hours_h / (C_kN * speed_rpm)\", \"reason\": \"Estimates the cumulative stress experienced based on operating hours and load characteristics.\"},\n  {\"name\": \"SpeedLoadRatio\", \"formula\": \"speed_rpm / C_kN\", \"reason\": \"Ratio of speed to bearing capacity, potentially indicative of stress buildup.\"},\n  {\"name\": \"ViscositySquared\", \"formula\": \"visc_cSt ** 2\", \"reason\": \"Captures the impact of viscosity on bearing performance.\"},\n  {\"name\": \"LoadCapacityRatio\", \"formula\": \"C_kN / P_kN\", \"reason\": \"Ratio of bearing's static capacity to dynamic load, reflecting the load-bearing capability.\"},\n  {\"name\": \"SpeedViscosity\", \"formula\": \"speed_rpm * visc_cSt\", \"reason\": \"Combining speed and viscosity to capture the potential for increased friction and heat generation.\"}\n]\n```",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 768,
+  "eval_count": 344,
+  "elapsed_s": 9.41,
+  "created_utc": "2026-11-26T12:37:21+00:00"
+}

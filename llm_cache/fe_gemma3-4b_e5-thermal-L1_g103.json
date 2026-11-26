@@ -1,0 +1,44 @@
+{
+  "model": "gemma3:4b",
+  "model_digest": "a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a",
+  "parameter_size": "4.3B",
+  "quantization": "Q4_K_M",
+  "condition": "e5-thermal-L1",
+  "gen_seed": 103,
+  "prompt_sha256": "527c98451968c618328c23af8ba22a9d1930fdda89abdd375765f7e77b74c6e7",
+  "options": {
+    "temperature": 0.7,
+    "seed": 103,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "gemma3:4b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced machine-tool design and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the records of precision machine spindles, whether the spindle will fail during the next run. Very little labelled data is available.\n\nColumns:\n  material        shaft material (1 = carbon steel, 2 = stainless steel, 3 = aluminium alloy)\n  length_mm       free length of the shaft between its bearings [mm]\n  op_temp_C       shaft operating temperature [degC]\n  amb_temp_C      ambient (housing) temperature [degC]\n  clearance_um    axial clearance at assembly, cold [micrometres]\n  speed_rpm       spindle speed [rev/min]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal runs.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 103,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "```json\n[\n  {\"name\": \"Temperature_Difference\", \"formula\": \"abs(op_temp_C - amb_temp_C)\", \"reason\": \"Significant temperature differences could indicate thermal stress and potential failure.\"},\n  {\"name\": \"Clearance_to_Speed\", \"formula\": \"clearance_um / speed_rpm\", \"reason\": \"Higher speeds with tight clearances may increase vibration and wear.\"},\n  {\"name\": \"Length_Squared\", \"formula\": \"length_mm ** 2\", \"reason\": \"Shaft length contributes to bending moments during operation.\"},\n  {\"name\": \"Material_Carbon_Index\", \"formula\": \"material * (op_temp_C > 20)\", \"reason\": \"Carbon steel is more susceptible to temperature-related degradation.\"},\n  {\"name\": \"Clearance_Max_Temp\", \"formula\": \"Max(clearance_um, abs(op_temp_C))\", \"reason\": \"Combining clearance with temperature to represent a worst-case scenario.\"},\n  {\"name\": \"Speed_Plus_Clearance\", \"formula\": \"speed_rpm + clearance_um\", \"reason\": \"A combined metric representing the magnitude of the forces acting on the spindle.\"},\n  {\"name\": \"Aluminium_Plus_Temp\", \"formula\": \"material * (length_mm > 50) + op_temp_C\", \"reason\": \"Aluminium alloys are sensitive to temperature and length, so this captures their combined effect.\"},\n  {\"name\": \"Stainless_Plus_Clearance\", \"formula\": \"material * (speed_rpm > 1000) + clearance_um\", \"reason\": \"Stainless steel is more tolerant to speed and clearance variations\"}\n]\n```",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 427,
+  "eval_count": 370,
+  "elapsed_s": 10.22,
+  "created_utc": "2026-11-26T12:34:06+00:00"
+}

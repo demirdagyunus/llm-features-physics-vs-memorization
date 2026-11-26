@@ -1,0 +1,19 @@
+[SYSTEM]
+You are an experienced manufacturing and maintenance engineer and data scientist.
+[USER]
+We are building a model that predicts, from the process records of a CNC milling machine, whether the machine will fail in the next operation. Very little labelled data is available.
+
+Columns:
+  type_ord        product quality variant (1 = low, 2 = medium, 3 = high)
+  air_temp_K      ambient air temperature [K]
+  process_temp_K  process temperature [K]
+  rpm             spindle rotational speed [rev/min]
+  torque_Nm       spindle torque [Nm]
+  tool_wear_min   total usage time of the cutting tool [min]
+
+10 rows from the training data (failure = 1 means the machine failed):
+{ROWS}
+
+Task: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal operations.
+
+{RULES}

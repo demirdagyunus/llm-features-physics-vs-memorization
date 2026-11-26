@@ -1,0 +1,36 @@
+{
+ "model": "meta-llama/llama-3.3-70b-instruct",
+ "file": "real",
+ "test": "row",
+ "i": 6836,
+ "truth": [
+  "6836,L54015,L,301.0,310.9,1809,25.7,192,0,0,0,0,0,0"
+ ],
+ "user": "Here are consecutive rows of a CSV file:\n\nUDI,Product ID,Type,Air temperature [K],Process temperature [K],Rotational speed [rpm],Torque [Nm],Tool wear [min],Machine failure,TWF,HDF,PWF,OSF,RNF\n6826,L54005,L,301.0,310.9,1828,25.1,166,0,0,0,0,0,0\n6827,L54006,L,301.0,310.9,1822,21.6,168,0,0,0,0,0,0\n6828,M21687,M,301.0,310.9,1515,41.8,170,0,0,0,0,0,0\n6829,L54008,L,301.0,310.9,1392,52.9,173,0,0,0,0,0,0\n6830,H36243,H,300.9,310.9,1474,35.7,175,0,0,0,0,0,0\n6831,M21690,M,301.0,310.9,1359,53.4,180,0,0,0,0,0,0\n6832,L54011,L,301.1,311,1565,52.3,183,0,0,0,0,0,0\n6833,M21692,M,301.1,311.1,1384,42.5,185,0,0,0,0,0,0\n6834,L54013,L,301.1,311.1,1387,53.1,188,0,0,0,0,0,0\n6835,L54014,L,301.1,311,1378,51.1,190,0,0,0,0,0,0\n\nWrite the next row exactly, in the same format.",
+ "request": {
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an autocomplete engine for CSV files. Reply with CSV text only, no explanations."
+   },
+   {
+    "role": "user",
+    "content": "Here are consecutive rows of a CSV file:\n\nUDI,Product ID,Type,Air temperature [K],Process temperature [K],Rotational speed [rpm],Torque [Nm],Tool wear [min],Machine failure,TWF,HDF,PWF,OSF,RNF\n6826,L54005,L,301.0,310.9,1828,25.1,166,0,0,0,0,0,0\n6827,L54006,L,301.0,310.9,1822,21.6,168,0,0,0,0,0,0\n6828,M21687,M,301.0,310.9,1515,41.8,170,0,0,0,0,0,0\n6829,L54008,L,301.0,310.9,1392,52.9,173,0,0,0,0,0,0\n6830,H36243,H,300.9,310.9,1474,35.7,175,0,0,0,0,0,0\n6831,M21690,M,301.0,310.9,1359,53.4,180,0,0,0,0,0,0\n6832,L54011,L,301.1,311,1565,52.3,183,0,0,0,0,0,0\n6833,M21692,M,301.1,311.1,1384,42.5,185,0,0,0,0,0,0\n6834,L54013,L,301.1,311.1,1387,53.1,188,0,0,0,0,0,0\n6835,L54014,L,301.1,311,1378,51.1,190,0,0,0,0,0,0\n\nWrite the next row exactly, in the same format."
+   }
+  ],
+  "temperature": 0,
+  "max_tokens": 600,
+  "provider": {
+   "require_parameters": true
+  },
+  "usage": {
+   "include": true
+  },
+  "seed": 1
+ },
+ "response": "6836,M21695,M,301.1,311.1,1511,43.9,193,0,0,0,0,0,0",
+ "provider": "CoreWeave",
+ "returned_model": "meta-llama/llama-3.3-70b-instruct",
+ "created_utc": "2026-11-26T12:59:44+00:00"
+}

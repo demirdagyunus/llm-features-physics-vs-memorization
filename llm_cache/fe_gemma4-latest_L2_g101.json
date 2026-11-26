@@ -1,0 +1,44 @@
+{
+  "model": "gemma4:latest",
+  "model_digest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb",
+  "parameter_size": "8.0B",
+  "quantization": "Q4_K_M",
+  "condition": "L2",
+  "gen_seed": 101,
+  "prompt_sha256": "43fb9162585fa708ca61c7a0e40ca860b888498edcc8ee17c3c0ed52c8c4d976",
+  "options": {
+    "temperature": 0.7,
+    "seed": 101,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "gemma4:latest",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced manufacturing and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the process records of a CNC milling machine, whether the machine will fail in the next operation. Very little labelled data is available.\n\nColumns:\n  type_ord        product quality variant (1 = low, 2 = medium, 3 = high)\n  air_temp_K      ambient air temperature [K]\n  process_temp_K  process temperature [K]\n  rpm             spindle rotational speed [rev/min]\n  torque_Nm       spindle torque [Nm]\n  tool_wear_min   total usage time of the cutting tool [min]\n\n10 rows from the training data (failure = 1 means the machine failed):\n  type_ord  air_temp_K  process_temp_K       rpm  torque_Nm  tool_wear_min   failure\n         1       302.2           310.6    1346.0       47.5          109.0         1\n         2       300.8           312.3    1535.0       40.3           71.0         0\n         1       301.9           310.6    1331.0       68.6           85.0         1\n         2       297.5           308.4    1685.0       28.1           15.0         0\n         2       297.5           308.4    1369.0       54.8          145.0         0\n         1       302.0           311.2    1270.0       65.3          182.0         1\n         1       301.2           310.7    1644.0       31.6          166.0         0\n         2       298.2           308.5    2678.0       10.7           86.0         1\n         2       303.6           312.8    2659.0       11.4           26.0         1\n         1       300.4           310.0    1769.0       26.1           38.0         0\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal operations.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 101,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "```json\n[\n  {\n    \"name\": \"Torque_Efficiency_Ratio\",\n    \"formula\": \"torque_Nm / (rpm * tool_wear_min + 1e-3)\",\n    \"reason\": \"This ratio attempts to normalize torque by the product of speed and wear, suggesting an efficiency metric that might degrade before failure.\"\n  },\n  {\n    \"name\": \"Temp_Differential_High_Stress\",\n    \"formula\": \"(process_temp_K - air_temp_K) * (rpm / 1000.0) * (torque_Nm / 50.0)\",\n    \"reason\": \"Combines the temperature gradient, normalized speed, and torque to create a composite stress indicator that might spike before failure.\"\n  },\n  {\n    \"name\": \"High_Wear_Low_Torque_Indicator\",\n    \"formula\": \"(tool_wear_min > 100.0) * (torque_Nm < 40.0)\",\n    \"reason\": \"Flags operations where the tool is significantly worn and the torque is unusually low, which could indicate binding or impending failure.\"\n  },\n  {\n    \"name\": \"Speed_Deviation_from_Norm\",\n    \"formula\": \"abs(rpm - 1400.0) / (rpm + 1.0)\",\n    \"reason\": \"Calculates how much the current speed deviates from a mid-range operating speed, which might be critical during failure modes.\"\n  },\n  {\n    \"name\": \"Combined_Thermal_Load\",\n    \"formula\": \"process_temp_K * (torque_Nm / 10.0) + air_temp_K * (rpm / 1000.0)\",\n    \"reason\": \"Creates a weighted sum of thermal and mechanical loads, assuming both contribute linearly to failure risk.\"\n  },\n  {\n    \"name\": \"Low_Speed_High_Wear_Indicator\",\n    \"formula\": \"(rpm < 1400.0) * (tool_wear_min > 100.0)\",\n    \"reason\": \"Highlights conditions where the machine is running slow while the tool is already significantly worn, potentially causing overheating or binding.\"\n  },\n  {\n    \"name\": \"Torque_to_RPM_Product\",\n    \"formula\": \"torque_Nm * rpm\",\n    \"reason\": \"A simple proxy for the instantaneous power being consumed, which is often a leading indicator of stress accumulation.\"\n  },\n  {\n    \"name\": \"Product_Type_Interaction_Factor\",\n    \"formula\": \"(type_ord == 1) * (torque_Nm / 50.0) * (tool_wear_min / 50.0)\",\n    \"reason\": \"Weights the stress indicators (torque and wear) based on the product type, assuming certain product types are inherently more stressful.\"\n  }\n]\n```",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 806,
+  "eval_count": 646,
+  "elapsed_s": 18.08,
+  "created_utc": "2026-11-25T14:53:27+00:00"
+}

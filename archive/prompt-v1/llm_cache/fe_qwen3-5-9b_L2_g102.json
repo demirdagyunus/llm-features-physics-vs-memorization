@@ -1,0 +1,44 @@
+{
+  "model": "qwen3.5:9b",
+  "model_digest": "6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7",
+  "parameter_size": "9.7B",
+  "quantization": "Q4_K_M",
+  "condition": "L2",
+  "gen_seed": 102,
+  "prompt_sha256": "4e13385f9d248538b3023c3a4d5f1eb9e1f9f9b69eef2fe0abcf7e676a6dec49",
+  "options": {
+    "temperature": 0.7,
+    "seed": 102,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "qwen3.5:9b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced manufacturing and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the process records of a CNC milling machine, whether the machine will fail in the next operation. Very little labelled data is available.\n\nColumns:\n  type_ord        product quality variant (1 = low, 2 = medium, 3 = high)\n  air_temp_K      ambient air temperature [K]\n  process_temp_K  process temperature [K]\n  rpm             spindle rotational speed [rev/min]\n  torque_Nm       spindle torque [Nm]\n  tool_wear_min   total usage time of the cutting tool [min]\n\n10 rows from the training data (failure = 1 means the machine failed):\n  type_ord  air_temp_K  process_temp_K       rpm  torque_Nm  tool_wear_min   failure\n         2       302.9           311.2    1330.0       53.7          200.0         1\n         1       297.7           309.1    1477.0       38.3           60.0         0\n         2       298.6           309.9    1818.0       24.9            9.0         0\n         1       297.8           308.9    1871.0       25.6          200.0         1\n         1       301.9           310.5    1340.0       55.7          204.0         1\n         2       300.4           309.3    1467.0       40.3          166.0         0\n         1       302.0           310.8    2143.0       17.3          227.0         0\n         1       302.4           310.2    1346.0       62.4          106.0         1\n         1       303.5           311.9    1344.0       49.3           93.0         1\n         1       298.2           309.1    1568.0       36.3          166.0         0\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal operations.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 102,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "[{\"name\": \"torque_wear_ratio\",\"formula\":\"torque_Nm / tool_wear_min\",\"reason\":\"High torque at low tool wear often indicates a sudden mechanical seizure or breakage, whereas normal failure progression shows high wear with stable torque.\"},{\"name\": \"temp_differential\",\"formula\":\"process_temp_K - air_temp_K\",\"reason\":\"This delta isolates internal process heat from ambient conditions; abnormal spikes can indicate friction-induced overheating leading to tool failure.\"},{\"name\": \"specific_energy_proxy\",\"formula\":\"rpm * torque_Nm / tool_wear_min\",\"reason\":\"Combines load and speed normalized by wear time to identify excessive energy consumption per unit of tool life, a strong predictor of rapid degradation.\"},{\"name\": \"high_load_flag\",\"formula\":\"(torque_Nm > 50) * (tool_wear_min < 10)\",\"reason\":\"Creates a binary indicator for high torque events occurring early in the tool's life, which is a distinct signature of catastrophic failure modes.\"},{\"name\": \"normalized_power\",\"formula\":\"(rpm * torque_Nm) / process_temp_K\",\"reason\":\"Relates mechanical power input to thermal output; deviations from expected ratios suggest inefficient cutting or friction-dominated regimes.\"},{\"name\": \"wear_rate_approx\",\"formula\":\"tool_wear_min / 200.0\",\"reason\":\"Normalizes tool wear against the maximum observed value in the dataset to create a relative scale for detecting accelerated wear rates.\"},{\"name\": \"low_temp_high_torque\",\"formula\":\"(air_temp_K < 301) * (torque_Nm > 45)\",\"reason\":\"Captures scenarios where operations run cold but under high load, which may indicate tool breakage due to brittle fracture rather than thermal fatigue.\"},{\"name\": \"speed_squared_load\",\"formula\":\"rpm ** 2 * torque_Nm / 1000.0\",\"reason\":\"Emphasizes the combined effect of speed and load squared, which often correlates with vibration-induced failures that standard linear features miss.\"}]",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 719,
+  "eval_count": 414,
+  "elapsed_s": 19.48,
+  "created_utc": "2026-11-25T13:17:43+00:00"
+}

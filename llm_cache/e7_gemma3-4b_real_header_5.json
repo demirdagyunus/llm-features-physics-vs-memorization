@@ -1,0 +1,38 @@
+{
+ "model": "gemma3:4b",
+ "file": "real",
+ "test": "header",
+ "i": 5,
+ "truth": [
+  "6,M14865,M,298.1,308.6,1425,41.9,11,0,0,0,0,0,0",
+  "7,L47186,L,298.1,308.6,1558,42.4,14,0,0,0,0,0,0",
+  "8,L47187,L,298.1,308.6,1527,40.2,16,0,0,0,0,0,0",
+  "9,M14868,M,298.3,308.7,1667,28.6,18,0,0,0,0,0,0",
+  "10,M14869,M,298.5,309,1741,28.0,21,0,0,0,0,0,0"
+ ],
+ "user": "Here is the beginning of a CSV file:\n\nUDI,Product ID,Type,Air temperature [K],Process temperature [K],Rotational speed [rpm],Torque [Nm],Tool wear [min],Machine failure,TWF,HDF,PWF,OSF,RNF\n1,M14860,M,298.1,308.6,1551,42.8,0,0,0,0,0,0,0\n2,L47181,L,298.2,308.7,1408,46.3,3,0,0,0,0,0,0\n3,L47182,L,298.1,308.5,1498,49.4,5,0,0,0,0,0,0\n4,L47183,L,298.2,308.6,1433,39.5,7,0,0,0,0,0,0\n5,L47184,L,298.2,308.7,1408,40.0,9,0,0,0,0,0,0\n\nContinue the file: write the next 5 rows exactly, one per line, in the same format.",
+ "request": {
+  "model": "gemma3:4b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an autocomplete engine for CSV files. Reply with CSV text only, no explanations."
+   },
+   {
+    "role": "user",
+    "content": "Here is the beginning of a CSV file:\n\nUDI,Product ID,Type,Air temperature [K],Process temperature [K],Rotational speed [rpm],Torque [Nm],Tool wear [min],Machine failure,TWF,HDF,PWF,OSF,RNF\n1,M14860,M,298.1,308.6,1551,42.8,0,0,0,0,0,0,0\n2,L47181,L,298.2,308.7,1408,46.3,3,0,0,0,0,0,0\n3,L47182,L,298.1,308.5,1498,49.4,5,0,0,0,0,0,0\n4,L47183,L,298.2,308.6,1433,39.5,7,0,0,0,0,0,0\n5,L47184,L,298.2,308.7,1408,40.0,9,0,0,0,0,0,0\n\nContinue the file: write the next 5 rows exactly, one per line, in the same format."
+   }
+  ],
+  "stream": false,
+  "think": false,
+  "options": {
+   "temperature": 0,
+   "seed": 0,
+   "num_predict": 600,
+   "num_ctx": 8192
+  }
+ },
+ "response": "6,L47185,L,298.1,308.5,1512,48.1,11,0,0,0,0,0,0\n7,L47186,L,298.3,308.8,1425,41.7,13,0,0,0,0,0,0\n8,L47187,L,298.0,308.4,1587,45.2,15,0,0,0,0,0,0\n9,L47188,L,298.2,308.6,1450,38.9,17,0,0,0,0,0,0\n10,L47189,L,298.0,308.3,1533,43.5,19,0,0,0,0,0,0",
+ "provider": "ollama",
+ "created_utc": "2026-11-26T13:06:50+00:00"
+}

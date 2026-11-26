@@ -1,0 +1,34 @@
+{
+ "model": "qwen3.5:9b",
+ "file": "twin",
+ "test": "feature",
+ "i": 2375,
+ "truth": [
+  "2375,L49554,L,297.8,307.4,1406,47.1,175,0,0,0,0,0,0"
+ ],
+ "user": "Here are rows of a CSV file:\n\nUDI,Product ID,Type,Air temperature [K],Process temperature [K],Rotational speed [rpm],Torque [Nm],Tool wear [min],Machine failure,TWF,HDF,PWF,OSF,RNF\n21,M14880,M,301.2,310.5,1426,40.1,54,0,0,0,0,0,0\n1694,L48873,L,299.6,309.0,1601,32.9,148,0,0,0,0,0,0\n1892,L49071,L,298.6,307.8,1438,51.0,15,0,0,0,0,0,0\n2240,L49419,L,297.9,307.6,1627,36.7,48,0,0,0,0,0,0\n2545,L49724,L,297.3,307.1,1522,41.0,206,0,0,0,0,0,0\n2675,L49854,L,297.4,306.9,1419,50.0,92,0,0,0,0,0,0\n3322,M18181,M,297.4,306.6,1567,34.7,4,0,0,0,0,0,0\n5945,L53124,L,299.0,308.8,1458,44.1,153,0,0,0,0,0,0\n5956,L53135,L,299.4,309.2,1539,37.4,180,0,0,0,0,0,0\n8914,L56093,L,302.6,314.5,1470,44.0,2,0,0,0,0,0,0\n\nIn the following row of the same file the value of 'Rotational speed [rpm]' is replaced by '?':\n2375,L49554,L,297.8,307.4,?,47.1,175,0,0,0,0,0,0\n\nReply with the missing value only.",
+ "request": {
+  "model": "qwen3.5:9b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an autocomplete engine for CSV files. Reply with CSV text only, no explanations."
+   },
+   {
+    "role": "user",
+    "content": "Here are rows of a CSV file:\n\nUDI,Product ID,Type,Air temperature [K],Process temperature [K],Rotational speed [rpm],Torque [Nm],Tool wear [min],Machine failure,TWF,HDF,PWF,OSF,RNF\n21,M14880,M,301.2,310.5,1426,40.1,54,0,0,0,0,0,0\n1694,L48873,L,299.6,309.0,1601,32.9,148,0,0,0,0,0,0\n1892,L49071,L,298.6,307.8,1438,51.0,15,0,0,0,0,0,0\n2240,L49419,L,297.9,307.6,1627,36.7,48,0,0,0,0,0,0\n2545,L49724,L,297.3,307.1,1522,41.0,206,0,0,0,0,0,0\n2675,L49854,L,297.4,306.9,1419,50.0,92,0,0,0,0,0,0\n3322,M18181,M,297.4,306.6,1567,34.7,4,0,0,0,0,0,0\n5945,L53124,L,299.0,308.8,1458,44.1,153,0,0,0,0,0,0\n5956,L53135,L,299.4,309.2,1539,37.4,180,0,0,0,0,0,0\n8914,L56093,L,302.6,314.5,1470,44.0,2,0,0,0,0,0,0\n\nIn the following row of the same file the value of 'Rotational speed [rpm]' is replaced by '?':\n2375,L49554,L,297.8,307.4,?,47.1,175,0,0,0,0,0,0\n\nReply with the missing value only."
+   }
+  ],
+  "stream": false,
+  "think": false,
+  "options": {
+   "temperature": 0,
+   "seed": 0,
+   "num_predict": 600,
+   "num_ctx": 8192
+  }
+ },
+ "response": "1567",
+ "provider": "ollama",
+ "created_utc": "2026-11-26T13:02:24+00:00"
+}

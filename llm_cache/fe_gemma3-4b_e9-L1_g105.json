@@ -1,0 +1,44 @@
+{
+  "model": "gemma3:4b",
+  "model_digest": "a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a",
+  "parameter_size": "4.3B",
+  "quantization": "Q4_K_M",
+  "condition": "e9-L1",
+  "gen_seed": 105,
+  "prompt_sha256": "9a645e0f5e09803520147c12995c4ac09a48f4d75e09bf4b73d40b6a203b2b16",
+  "options": {
+    "temperature": 0.7,
+    "seed": 105,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "gemma3:4b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced aircraft propulsion and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from instantaneous engine sensor readings of a commercial turbofan engine, whether the engine is near failure (within its last few cycles). Very little labelled data is available.\n\nColumns:\n  T24_R         total temperature at low-pressure compressor (LPC) outlet [degR]\n  T30_R         total temperature at high-pressure compressor (HPC) outlet [degR]\n  T50_R         total temperature at low-pressure turbine (LPT) outlet [degR]\n  P30_psia      total pressure at high-pressure compressor (HPC) outlet [psia]\n  Nf_rpm        physical fan speed [rev/min]\n  Nc_rpm        physical core speed [rev/min]\n  Ps30_psia     static pressure at high-pressure compressor (HPC) outlet [psia]\n  phi_pps_psi   ratio of fuel flow to Ps30 [pps/psi]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate near-failure states from normal operation.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 105,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "```json\n[\n  {\"name\": \"T30_R_minus_T50_R\", \"formula\": \"T30_R - T50_R\", \"reason\": \"The difference in HPC and LPT outlet temperatures can indicate imbalances or issues in the turbine section.\"},\n  {\"name\": \"Nc_rpm_divided_by_Nf_rpm\", \"formula\": \"Nc_rpm / Nf_rpm\", \"reason\": \"The ratio of core speed to fan speed reveals potential inefficiencies or imbalances in the engine's airflow.\"},\n  {\"name\": \"phi_pps_psi_squared\", \"formula\": \"phi_pps_psi ** 2\", \"reason\": \"Increased fuel flow ratio squared can be a strong indicator of increased stress on the engine.\"},\n  {\"name\": \"T30_R_times_Ps30_minus_T50_R\", \"formula\": \"T30_R * Ps30 - T50_R\", \"reason\": \"Combining temperature and pressure ratios can highlight deviations from optimal thermodynamic conditions.\"},\n  {\"name\": \"sqrt(T24_R) * phi_pps_psi\", \"formula\": \"sqrt(T24_R) * phi_pps_psi\", \"reason\": \"The square root of LPC temperature scaled by fuel flow ratio may capture the impact of temperature on fuel consumption.\"},\n  {\"name\": \"T30_R_minus_T24_R\", \"formula\": \"T30_R - T24_R\", \"reason\": \"The difference between HPC and LPC outlet temperatures can point to compressor inefficiencies or problems.\"},\n  {\"name\": \"Nf_rpm_times_Ps30_psia\", \"formula\": \"Nf_rpm * Ps30_psia\", \"reason\": \"The product of fan speed and static pressure indicates the overall airflow magnitude and can be correlated with performance.\"},\n  {\"name\": \"log(T30_R) - log(T50_R)\", \"formula\": \"log(T30_R) - log(T50_R)\", \"reason\": \"The logarithmic difference in high and low-pressure temperatures can capture non-linear relationships and potential anomalies.\"}\n]\n```",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 498,
+  "eval_count": 482,
+  "elapsed_s": 12.66,
+  "created_utc": "2026-11-26T15:22:45+00:00"
+}

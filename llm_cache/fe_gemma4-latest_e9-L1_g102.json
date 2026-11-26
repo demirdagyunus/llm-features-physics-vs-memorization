@@ -1,0 +1,44 @@
+{
+  "model": "gemma4:latest",
+  "model_digest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb",
+  "parameter_size": "8.0B",
+  "quantization": "Q4_K_M",
+  "condition": "e9-L1",
+  "gen_seed": 102,
+  "prompt_sha256": "9a645e0f5e09803520147c12995c4ac09a48f4d75e09bf4b73d40b6a203b2b16",
+  "options": {
+    "temperature": 0.7,
+    "seed": 102,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "gemma4:latest",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced aircraft propulsion and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from instantaneous engine sensor readings of a commercial turbofan engine, whether the engine is near failure (within its last few cycles). Very little labelled data is available.\n\nColumns:\n  T24_R         total temperature at low-pressure compressor (LPC) outlet [degR]\n  T30_R         total temperature at high-pressure compressor (HPC) outlet [degR]\n  T50_R         total temperature at low-pressure turbine (LPT) outlet [degR]\n  P30_psia      total pressure at high-pressure compressor (HPC) outlet [psia]\n  Nf_rpm        physical fan speed [rev/min]\n  Nc_rpm        physical core speed [rev/min]\n  Ps30_psia     static pressure at high-pressure compressor (HPC) outlet [psia]\n  phi_pps_psi   ratio of fuel flow to Ps30 [pps/psi]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate near-failure states from normal operation.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 102,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "```json\n[\n  {\n    \"name\": \"HPC Efficiency Proxy\",\n    \"formula\": \"(P30_psia / T30_R) * (Nf_rpm / 1000)\",\n    \"reason\": \"Changes in the ratio of pressure to temperature at the HPC outlet, scaled by fan speed, often indicate aerodynamic inefficiencies preceding failure.\"\n  },\n  {\n    \"name\": \"LPC Outlet Temperature Deviation\",\n    \"formula\": \"T24_R / T30_R\",\n    \"reason\": \"The ratio of temperatures across the LPC section can reveal changes in component performance or internal flow path degradation.\"\n  },\n  {\n    \"name\": \"Overall Pressure Ratio Proxy\",\n    \"formula\": \"P30_psia / (T24_R * 0.001)\",\n    \"reason\": \"Combining the HPC outlet pressure with the LPC temperature provides a metric sensitive to overall core pressure management.\"\n  },\n  {\n    \"name\": \"Fuel Flow Specific Work Index\",\n    \"formula\": \"phi_pps_psi * Nf_rpm / Nc_rpm\",\n    \"reason\": \"This feature combines fuel consumption with the speed ratio to estimate work input per unit of relative speed, which degrades with failure.\"\n  },\n  {\n    \"name\": \"Speed Differential Indicator\",\n    \"formula\": \"Abs(Nf_rpm - Nc_rpm)\",\n    \"reason\": \"A significant deviation from the expected speed coupling between fan and core can signal mechanical or aerodynamic issues.\"\n  },\n  {\n    \"name\": \"Turbine Outlet Temperature Ratio\",\n    \"formula\": \"T50_R / T30_R\",\n    \"reason\": \"Monitoring the ratio of LPT outlet to HPC outlet temperature can highlight thermal path imbalances indicative of component wear.\"\n  },\n  {\n    \"name\": \"HPC Outlet Pressure Drop Proxy\",\n    \"formula\": \"Abs(P30_psia - Ps30_psia)\",\n    \"reason\": \"The difference between the measured and static HPC outlet pressures can detect internal leakage or fouling within the core.\"\n  },\n  {\n    \"name\": \"High-Speed Power Indicator\",\n    \"formula\": \"sqrt(Nf_rpm * Nc_rpm) * phi_pps_psi\",\n    \"reason\": \"This feature combines the geometric mean of the speeds with fuel flow, creating a metric sensitive to coupled rotational and chemical energy states.\"\n  }\n]\n```",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 496,
+  "eval_count": 545,
+  "elapsed_s": 16.73,
+  "created_utc": "2026-11-26T15:18:03+00:00"
+}

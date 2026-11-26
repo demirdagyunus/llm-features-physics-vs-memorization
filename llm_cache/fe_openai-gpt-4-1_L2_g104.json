@@ -1,0 +1,58 @@
+{
+  "condition": "L2",
+  "gen_seed": 104,
+  "prompt_sha256": "5c90c364b1b9317952ac078dff4eef7611f14de6c51b0bcde0305dcf20d9a7a3",
+  "model": "openai/gpt-4.1",
+  "request": {
+    "model": "openai/gpt-4.1",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced manufacturing and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the process records of a CNC milling machine, whether the machine will fail in the next operation. Very little labelled data is available.\n\nColumns:\n  type_ord        product quality variant (1 = low, 2 = medium, 3 = high)\n  air_temp_K      ambient air temperature [K]\n  process_temp_K  process temperature [K]\n  rpm             spindle rotational speed [rev/min]\n  torque_Nm       spindle torque [Nm]\n  tool_wear_min   total usage time of the cutting tool [min]\n\n10 rows from the training data (failure = 1 means the machine failed):\n  type_ord  air_temp_K  process_temp_K       rpm  torque_Nm  tool_wear_min   failure\n         1       297.8           308.3    1435.0       50.1          189.0         0\n         2       299.4           309.2    1470.0       44.4          135.0         0\n         1       301.0           310.5    1379.0       57.3          204.0         1\n         1       301.6           311.1    1408.0       44.4          106.0         0\n         1       300.8           310.7    1339.0       59.1          203.0         1\n         1       301.0           312.0    1447.0       36.8           31.0         0\n         1       302.3           310.9    1379.0       49.3           34.0         1\n         1       301.6           310.1    1362.0       55.8           70.0         1\n         1       300.9           312.2    1811.0       23.2           72.0         0\n         2       298.2           308.5    2678.0       10.7           86.0         1\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal operations.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 104
+  },
+  "response": "[\n  {\"name\": \"temp_diff\", \"formula\": \"process_temp_K - air_temp_K\", \"reason\": \"Large temperature differences may indicate abnormal heating and potential failure risk.\"},\n  {\"name\": \"torque_rpm_ratio\", \"formula\": \"torque_Nm / rpm\", \"reason\": \"Unusual torque-to-speed ratios can reflect mechanical issues or tool wear.\"},\n  {\"name\": \"wear_temp_product\", \"formula\": \"tool_wear_min * process_temp_K\", \"reason\": \"High wear at high temperatures may accelerate failure.\"},\n  {\"name\": \"log_rpm_torque\", \"formula\": \"log(rpm + 1) * log(torque_Nm + 1)\", \"reason\": \"Captures combined non-linear effects of speed and torque on the process.\"},\n  {\"name\": \"temp_over_wear\", \"formula\": \"process_temp_K / (tool_wear_min + 1)\", \"reason\": \"High temperatures with low wear may indicate process instability.\"},\n  {\"name\": \"torque_deviation_high\", \"formula\": \"(torque_Nm > 55) * 1\", \"reason\": \"Flag for high torque events, which are often precursors to failure.\"},\n  {\"name\": \"wear_squared\", \"formula\": \"tool_wear_min ** 2\", \"reason\": \"Emphasizes the effect of high tool wear on failure likelihood.\"},\n  {\"name\": \"rpm_temp_sum\", \"formula\": \"rpm + process_temp_K\", \"reason\": \"Combined process stress from speed and temperature may indicate risk.\"}\n]",
+  "finish_reason": "stop",
+  "returned_model": "openai/gpt-4.1",
+  "provider": "OpenAI",
+  "usage": {
+    "prompt_tokens": 757,
+    "completion_tokens": 329,
+    "total_tokens": 1086,
+    "cost": 0.004146,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.004146,
+      "upstream_inference_prompt_cost": 0.001514,
+      "upstream_inference_completions_cost": 0.002632
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795693165-gmOKz8dG25SYWvrHvKWQ",
+  "elapsed_s": 2.94,
+  "created_utc": "2026-11-26T11:39:28+00:00"
+}

@@ -1,0 +1,13 @@
+model,condition,samples,formulas,valid,invalid,invalid_rate,invalid_strict,invalid_rate_strict,over_limit,samples_no_valid,fingerprint_formulas,with_comparison,reasons
+qwen3.5:9b,L1,5,38,32,6,0.15789473684210525,18,0.47368421052631576,True,0,0,0,bad_power=1;constant_column=1;python_syntax=4
+qwen3.5:9b,L2,5,37,34,3,0.08108108108108109,19,0.5135135135135135,False,0,0,10,bad_power=1;one_arg_minmax=1;python_syntax=1
+qwen3.5:9b,L3,5,39,35,4,0.10256410256410256,18,0.46153846153846156,True,0,0,5,constant_column=4
+qwen3.5:9b,L4,5,38,32,6,0.15789473684210525,18,0.47368421052631576,True,0,0,1,bad_power=1;constant_column=3;python_syntax=2
+gemma4:latest,L1,5,40,38,2,0.05,11,0.275,False,0,0,0,bad_power=1;python_syntax=1
+gemma4:latest,L2,5,40,38,2,0.05,5,0.125,False,0,0,0,bad_power=2
+gemma4:latest,L3,5,40,40,0,0.0,3,0.075,False,0,0,0,
+gemma4:latest,L4,5,40,39,1,0.025,7,0.175,False,0,0,0,constant_column=1
+gemma3:4b,L1,5,40,31,9,0.225,11,0.275,True,0,0,0,one_arg_minmax=4;unknown_name=5
+gemma3:4b,L2,5,40,33,7,0.175,10,0.25,True,0,0,0,bad_power=1;one_arg_minmax=6
+gemma3:4b,L3,5,40,40,0,0.0,4,0.1,False,0,0,0,
+gemma3:4b,L4,5,40,28,12,0.3,9,0.225,True,0,0,0,one_arg_minmax=10;unknown_name=2

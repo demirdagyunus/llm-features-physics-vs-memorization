@@ -1,0 +1,44 @@
+{
+  "model": "gemma4:latest",
+  "model_digest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb",
+  "parameter_size": "8.0B",
+  "quantization": "Q4_K_M",
+  "condition": "L1v2",
+  "gen_seed": 105,
+  "prompt_sha256": "18a2d8716d96b151ae1171b1dd0f48b4ead34b188e73c0c4dc495a7f4dc2a303",
+  "options": {
+    "temperature": 0.7,
+    "seed": 105,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "gemma4:latest",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a reliability engineer who designs predictive-maintenance models for machine tools."
+      },
+      {
+        "role": "user",
+        "content": "Below are the columns of an operation log from a CNC milling machine. For each operation we want to estimate whether it ends in a machine failure. Only a few labelled operations exist.\n\nColumns:\n  type_ord        product quality variant (1 = low, 2 = medium, 3 = high)\n  air_temp_K      ambient air temperature [K]\n  process_temp_K  process temperature [K]\n  rpm             spindle rotational speed [rev/min]\n  torque_Nm       spindle torque [Nm]\n  tool_wear_min   total usage time of the cutting tool [min]\n\nTask: suggest UP TO 8 derived features, each a formula over these columns, that make failed operations easier to tell apart from normal ones.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 105,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "```json\n[\n  {\n    \"name\": \"Power/Torque Ratio\",\n    \"formula\": \"torque_Nm / (rpm * tool_wear_min)\",\n    \"reason\": \"A sudden drop in this ratio might indicate increased friction or tool degradation leading to failure.\"\n  },\n  {\n    \"name\": \"Temperature Differential\",\n    \"formula\": \"Abs(process_temp_K - air_temp_K)\",\n    \"reason\": \"An abnormally high temperature difference could signal inefficient cooling or excessive localized heating before failure.\"\n  },\n  {\n    \"name\": \"High Load Indicator\",\n    \"formula\": \"(torque_Nm > 50) * (rpm > 1500)\",\n    \"reason\": \"High torque combined with high speed suggests the machine is operating under extreme stress, potentially leading to failure.\"\n  },\n  {\n    \"name\": \"Wear Rate Proxy\",\n    \"formula\": \"torque_Nm * tool_wear_min\",\n    \"reason\": \"This metric estimates the cumulative mechanical load experienced by the tool, which often correlates with failure.\"\n  },\n  {\n    \"name\": \"Process Stability Index\",\n    \"formula\": \"sqrt(air_temp_K) * (1 / (1 + tool_wear_min))\",\n    \"reason\": \"This feature combines ambient conditions with tool usage, penalizing high wear to flag impending issues.\"\n  },\n  {\n    \"name\": \"Speed vs Torque Interaction\",\n    \"formula\": \"rpm * (torque_Nm / 10)\",\n    \"reason\": \"It models the combined effect of rotational speed and torque, which is a key indicator of cutting forces.\"\n  },\n  {\n    \"name\": \"Low Quality/High Stress Flag\",\n    \"formula\": \"(type_ord == 1) * (torque_Nm > 80) * (process_temp_K > 320)\",\n    \"reason\": \"This flags operations involving low product quality under high mechanical and thermal stress.\"\n  },\n  {\n    \"name\": \"Wear and Temperature Interaction\",\n    \"formula\": \"tool_wear_min * (process_temp_K / 10)\",\n    \"reason\": \"A product of wear time and process temperature might indicate thermal fatigue accumulation over time.\"\n  }\n]\n```",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 422,
+  "eval_count": 513,
+  "elapsed_s": 14.25,
+  "created_utc": "2026-11-25T16:27:21+00:00"
+}

@@ -1,0 +1,58 @@
+{
+  "condition": "e5-thermal-L1",
+  "gen_seed": 103,
+  "prompt_sha256": "527c98451968c618328c23af8ba22a9d1930fdda89abdd375765f7e77b74c6e7",
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "request": {
+    "model": "meta-llama/llama-3.3-70b-instruct",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced machine-tool design and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the records of precision machine spindles, whether the spindle will fail during the next run. Very little labelled data is available.\n\nColumns:\n  material        shaft material (1 = carbon steel, 2 = stainless steel, 3 = aluminium alloy)\n  length_mm       free length of the shaft between its bearings [mm]\n  op_temp_C       shaft operating temperature [degC]\n  amb_temp_C      ambient (housing) temperature [degC]\n  clearance_um    axial clearance at assembly, cold [micrometres]\n  speed_rpm       spindle speed [rev/min]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal runs.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 103
+  },
+  "response": "[{\"name\": temp_diff, formula: \"op_temp_C - amb_temp_C\", \"reason\": \"The temperature difference between the shaft and ambient can indicate heat-related stress on the spindle.\"}, \n{\"name\": \"clearance_per_length\", \"formula\": \"clearance_um / length_mm\", \"reason\": \"The ratio of axial clearance to shaft length can affect the spindle's stability and vibration.\"}, \n{\"name\": \"speed_over_length\", \"formula\": \"speed_rpm / length_mm\", \"reason\": \"The ratio of spindle speed to shaft length can influence the spindle's dynamics and potential for failure.\"}, \n{\"name\": \"temp_ratio\", \"formula\": \"op_temp_C / amb_temp_C\", \"reason\": \"The ratio of operating temperature to ambient temperature can indicate thermal expansion and potential for spindle failure.\"}, \n{\"name\": \"is_high_speed\", \"formula\": \"(speed_rpm > 10000)\", \"reason\": \"High-speed operations can increase the likelihood of spindle failure due to increased stress and vibration.\"}, \n{\"name\": \"is_low_clearance\", \"formula\": \"(clearance_um < 50)\", \"reason\": \"Low axial clearance can lead to increased friction and heat generation, potentially causing spindle failure.\"}, \n{\"name\": \"material_speed_interaction\", \"formula\": \"material * speed_rpm\", \"reason\": \"The interaction between shaft material and spindle speed can affect the spindle's performance and failure likelihood.\"}, \n{\"name\": \"thermal_stress\", \"formula\": \"Abs(op_temp_C - amb_temp_C) * speed_rpm\", \"reason\": \"The combination of thermal stress and high speed can increase the risk of spindle failure.\"}]",
+  "finish_reason": "stop",
+  "returned_model": "meta-llama/llama-3.3-70b-instruct",
+  "provider": "Cloudflare",
+  "usage": {
+    "prompt_tokens": 424,
+    "completion_tokens": 349,
+    "total_tokens": 773,
+    "cost": 0.000910529,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.000910529,
+      "upstream_inference_prompt_cost": 0.000124232,
+      "upstream_inference_completions_cost": 0.000786297
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795694992-5JLgdMZCfSPKorOzyWdR",
+  "elapsed_s": 9.54,
+  "created_utc": "2026-11-26T12:10:01+00:00"
+}

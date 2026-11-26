@@ -1,0 +1,44 @@
+{
+  "model": "qwen3.5:9b",
+  "model_digest": "6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7",
+  "parameter_size": "9.7B",
+  "quantization": "Q4_K_M",
+  "condition": "L1v2",
+  "gen_seed": 105,
+  "prompt_sha256": "18a2d8716d96b151ae1171b1dd0f48b4ead34b188e73c0c4dc495a7f4dc2a303",
+  "options": {
+    "temperature": 0.7,
+    "seed": 105,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "qwen3.5:9b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a reliability engineer who designs predictive-maintenance models for machine tools."
+      },
+      {
+        "role": "user",
+        "content": "Below are the columns of an operation log from a CNC milling machine. For each operation we want to estimate whether it ends in a machine failure. Only a few labelled operations exist.\n\nColumns:\n  type_ord        product quality variant (1 = low, 2 = medium, 3 = high)\n  air_temp_K      ambient air temperature [K]\n  process_temp_K  process temperature [K]\n  rpm             spindle rotational speed [rev/min]\n  torque_Nm       spindle torque [Nm]\n  tool_wear_min   total usage time of the cutting tool [min]\n\nTask: suggest UP TO 8 derived features, each a formula over these columns, that make failed operations easier to tell apart from normal ones.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 105,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "[{\"name\": \"thermal_stress_ratio\",\"formula\": \"process_temp_K / air_temp_K\",\"reason\":\"Higher ratios indicate significant heat generation relative to ambient conditions, often preceding thermal failure events.\"},{\"name\": \"specific_energy_estimate\",\"formula\": \"torque_Nm * rpm / tool_wear_min\",\"reason\":\"Approximates power density per minute of tool life; spikes often correlate with abnormal loads leading to premature failure.\"},{\"name\": \"low_temperature_high_rpm_flag\",\"formula\": \"(air_temp_K < 280) * (rpm > 15000)\",\"reason\":\"Identifies risky operating conditions where high speed is attempted in cold environments, which can cause tool brittleness and breakage.\"},{\"name\": \"high_quality_low_torque_flag\",\"formula\": \"(product_quality_variant == 3) * (torque_Nm < 20)\",\"reason\":\"Detects potential machining errors where a high-quality part is produced with insufficient torque, suggesting tool wear or incorrect engagement.\"},{\"name\": \"tool_age_squared_rpm_factor\",\"formula\": \"(tool_wear_min ** 2) / rpm\",\"reason\":\"Highlights scenarios where older tools are used at lower speeds, potentially indicating operator hesitation or degraded tool performance.\"},{\"name\": \"extreme_heat_flag\",\"formula\": \"(process_temp_K > 573) * (air_temp_K < 293)\",\"reason\":\"Flags dangerous overheating situations where process temperature exceeds 300°C while ambient is normal, a strong predictor of catastrophic failure.\"},{\"name\": \"torque_temperature_product\",\"formula\": \"torque_Nm * process_temp_K\",\"reason\":\"Combines load and thermal stress into a single scalar; high values represent severe mechanical and thermal combined loading.\"},{\"name\": \"cooling_efficiency_ratio\",\"formula\": \"(process_temp_K - air_temp_K) / tool_wear_min\",\"reason\":\"Measures the rate of heat accumulation per minute of tool life; increasing trends often signal deteriorating cooling or excessive friction.\"}]",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 413,
+  "eval_count": 410,
+  "elapsed_s": 21.12,
+  "created_utc": "2026-11-25T16:18:34+00:00"
+}

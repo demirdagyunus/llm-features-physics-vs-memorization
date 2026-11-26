@@ -1,0 +1,52 @@
+{
+  "question": "A",
+  "seed": 2,
+  "model": "anthropic/claude-sonnet-4.5",
+  "request": {
+    "model": "anthropic/claude-sonnet-4.5",
+    "messages": [
+      {
+        "role": "user",
+        "content": "No data is provided; answer from what you already know.\n\nIn the UCI \"AI4I 2020 Predictive Maintenance Dataset\", which numeric thresholds define power failure, overstrain failure and heat dissipation failure? Give the numbers, with units, and the columns each threshold applies to."
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    }
+  },
+  "response": "Based on the AI4I 2020 Predictive Maintenance Dataset documentation, here are the failure thresholds:\n\n## **Power Failure**\n- **Threshold**: Torque × Rotational speed < 3500 (or > 9000 for some versions)\n- **Columns**: `Torque [Nm]` and `Rotational speed [rpm]`\n- **Units**: The product is in Nm·rpm (watts when converted)\n\n## **Overstrain Failure**\n- **Threshold**: Tool wear > 200 minutes AND Torque product (Type-specific torque multiplier × Torque) > 11,000 (L-type), > 12,000 (M-type), or > 13,000 (H-type)\n- **Columns**: `Tool wear [min]` and `Torque [Nm]` with `Type`\n- **Units**: Tool wear in minutes, torque products in Nm·minutes\n\n## **Heat Dissipation Failure (HDF)**\n- **Threshold**: Air temperature - Rotational speed × 2.9 < 8.6°C (approximately)\n- **Alternative formulation**: When the temperature difference and rotational speed don't allow adequate cooling\n- **Columns**: `Air temperature [K]`, `Rotational speed [rpm]`\n- **Units**: Temperature in Kelvin (K), speed in rpm\n\n**Note**: The exact formulations vary slightly depending on the dataset version/documentation, but these capture the general threshold logic for each failure mode in the synthetic dataset.",
+  "finish_reason": "stop",
+  "returned_model": "anthropic/claude-sonnet-4.5",
+  "provider": "Claude Platform on AWS",
+  "usage": {
+    "prompt_tokens": 73,
+    "completion_tokens": 364,
+    "total_tokens": 437,
+    "cost": 0.005679,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.005679,
+      "upstream_inference_prompt_cost": 0.000219,
+      "upstream_inference_completions_cost": 0.00546
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795693224-BeqbfPGEJcR5pS6zygJW",
+  "elapsed_s": 9.07,
+  "created_utc": "2026-11-26T11:40:33+00:00"
+}

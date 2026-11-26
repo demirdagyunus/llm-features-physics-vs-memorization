@@ -1,0 +1,58 @@
+{
+  "condition": "e5-archard-L3",
+  "gen_seed": 101,
+  "prompt_sha256": "71985b115976f38a29a4ebc6e59e2bc1c13831895a74855df8765febfb25024b",
+  "model": "openai/gpt-4.1",
+  "request": {
+    "model": "openai/gpt-4.1",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a data scientist."
+      },
+      {
+        "role": "user",
+        "content": "Binary classification problem. Columns: x1, x2, x3, x4, x5, x6. Target: y (0/1). Very little labelled data is available.\n\n10 rows from the training data:\n         x1         x2         x3         x4         x5         x6          y\n          1       5083        1.9       1987         44         53          1\n          2       1552       2.47        584       66.7         30          0\n          1       3519       2.95       1344       53.9         43          1\n          1       2591       1.01        512       72.7         54          0\n          1       1865       0.71        147       50.7         22          0\n          1       3806       2.66        463       65.6         40          1\n          2       1208       0.92        327       46.6         61          0\n          3       3349       2.36       1623       68.2         67          1\n          1       5642       1.88         86       62.5         79          1\n          2       2314       1.07       1907       35.2         30          0\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate y = 1 from y = 0.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 101
+  },
+  "response": "[\n  {\"name\": \"x2_div_x4\", \"formula\": \"x2 / (x4 + 1)\", \"reason\": \"Ratio of x2 to x4 may highlight cases where one grows faster than the other for y=1.\"},\n  {\"name\": \"x5_times_x6\", \"formula\": \"x5 * x6\", \"reason\": \"The interaction of x5 and x6 could indicate multiplicative effects important for the target.\"},\n  {\"name\": \"log_x3_plus_1\", \"formula\": \"log(x3 + 1)\", \"reason\": \"Log transformation of x3 may help normalize skewed distributions.\"},\n  {\"name\": \"x1_eq_1_and_high_x6\", \"formula\": \"(x1 == 1) * (x6 > 50)\", \"reason\": \"Rows with x1=1 and high x6 may be more likely to be y=1.\"},\n  {\"name\": \"x2_minus_x4\", \"formula\": \"x2 - x4\", \"reason\": \"Difference between x2 and x4 could capture contrastive patterns for the classes.\"},\n  {\"name\": \"sqrt_x5\", \"formula\": \"sqrt(x5)\", \"reason\": \"Square root of x5 may reduce skew and highlight non-linear relationships.\"},\n  {\"name\": \"max_x5_x6_div_min_x2_x4\", \"formula\": \"Max(x5, x6) / (Min(x2, x4) + 1)\", \"reason\": \"Comparing high values of x5 or x6 to low x2 or x4 may surface discriminative ratios.\"},\n  {\"name\": \"x3_gt_2_and_x5_gt_60\", \"formula\": \"(x3 > 2) * (x5 > 60)\", \"reason\": \"Rows with both x3 > 2 and x5 > 60 may align with y=1.\"}\n]",
+  "finish_reason": "stop",
+  "returned_model": "openai/gpt-4.1",
+  "provider": "OpenAI",
+  "usage": {
+    "prompt_tokens": 608,
+    "completion_tokens": 405,
+    "total_tokens": 1013,
+    "cost": 0.004456,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.004456,
+      "upstream_inference_prompt_cost": 0.001216,
+      "upstream_inference_completions_cost": 0.00324
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795695783-6dKISZe4DTH3TqnNqgir",
+  "elapsed_s": 2.83,
+  "created_utc": "2026-11-26T12:23:05+00:00"
+}

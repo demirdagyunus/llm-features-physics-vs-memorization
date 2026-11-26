@@ -1,0 +1,44 @@
+{
+  "model": "gemma3:4b",
+  "model_digest": "a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a",
+  "parameter_size": "4.3B",
+  "quantization": "Q4_K_M",
+  "condition": "e9-L1",
+  "gen_seed": 103,
+  "prompt_sha256": "9a645e0f5e09803520147c12995c4ac09a48f4d75e09bf4b73d40b6a203b2b16",
+  "options": {
+    "temperature": 0.7,
+    "seed": 103,
+    "num_predict": 3072,
+    "num_ctx": 8192
+  },
+  "think": false,
+  "request": {
+    "model": "gemma3:4b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced aircraft propulsion and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from instantaneous engine sensor readings of a commercial turbofan engine, whether the engine is near failure (within its last few cycles). Very little labelled data is available.\n\nColumns:\n  T24_R         total temperature at low-pressure compressor (LPC) outlet [degR]\n  T30_R         total temperature at high-pressure compressor (HPC) outlet [degR]\n  T50_R         total temperature at low-pressure turbine (LPT) outlet [degR]\n  P30_psia      total pressure at high-pressure compressor (HPC) outlet [psia]\n  Nf_rpm        physical fan speed [rev/min]\n  Nc_rpm        physical core speed [rev/min]\n  Ps30_psia     static pressure at high-pressure compressor (HPC) outlet [psia]\n  phi_pps_psi   ratio of fuel flow to Ps30 [pps/psi]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate near-failure states from normal operation.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "options": {
+      "temperature": 0.7,
+      "seed": 103,
+      "num_predict": 3072,
+      "num_ctx": 8192
+    }
+  },
+  "response": "```json\n[\n  {\"name\": \"T30_R_minus_T50_R\", \"formula\": \"T30_R - T50_R\", \"reason\": \"The difference between HPC and LPT outlet temperatures can indicate imbalances and potential issues.\"},\n  {\"name\": \"Nc_rpm_over_Nf_rpm\", \"formula\": \"Nc_rpm / Nf_rpm\", \"reason\": \"The ratio of core speed to fan speed can highlight abnormal core speed excursions.\"},\n  {\"name\": \"phi_pps_psi_squared\", \"formula\": \"phi_pps_psi ** 2\", \"reason\": \"Increased fuel flow ratio squared can indicate a higher demand on the engine.\"},\n  {\"name\": \"T30_R_times_Ps30\", \"formula\": \"T30_R * Ps30\", \"reason\": \"Combining temperature and pressure provides a more comprehensive measure of thermodynamic conditions.\"},\n  {\"name\": \"sqrt(T24_R) * Nf_rpm\", \"formula\": \"sqrt(T24_R) * Nf_rpm\", \"reason\": \"Combining temperature and fan speed could represent a key indicator of LPC performance.\"},\n  {\"name\": \"T30_R_minus_T24_R\", \"formula\": \"T30_R - T24_R\", \"reason\": \"Difference in HPC and LPC temperatures provides information about compressor performance.\"},\n  {\"name\": \"Ps30_plus_T30_R\", \"formula\": \"Ps30 + T30_R\", \"reason\": \"Combining pressure and temperature at the HPC outlet can capture significant thermodynamic stress.\"},\n  {\"name\": \"phi_pps_psi_times_Nc_rpm\", \"formula\": \"phi_pps_psi * Nc_rpm\", \"reason\": \"The product of fuel flow ratio and core speed may reveal anomalous operational conditions.\"}\n]\n```",
+  "thinking": "",
+  "done_reason": "stop",
+  "prompt_eval_count": 498,
+  "eval_count": 415,
+  "elapsed_s": 10.8,
+  "created_utc": "2026-11-26T15:22:21+00:00"
+}

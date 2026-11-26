@@ -1,0 +1,58 @@
+{
+  "condition": "e5-archard-L2",
+  "gen_seed": 105,
+  "prompt_sha256": "246a2c27b3335669e13579d20b703282fcc62aea2cc5ecda4daf47c6a7746f19",
+  "model": "deepseek/deepseek-chat-v3-0324",
+  "request": {
+    "model": "deepseek/deepseek-chat-v3-0324",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced tribology and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the records of a plain-bearing (bushing) test rig, whether the bushing will fail at the next inspection. Very little labelled data is available.\n\nColumns:\n  grade           bushing material grade (1 = soft bronze, 2 = hard bronze, 3 = hardened steel)\n  load_N          normal contact load on the bushing [N]\n  speed_m_s       sliding speed at the contact [m/s]\n  runtime_h       operating time since the bushing was installed [h]\n  oil_temp_C      lubricant temperature [degC]\n  humidity_pct    ambient relative humidity [%]\n\n10 rows from the training data (failure = 1 means a failure occurred):\n      grade     load_N  speed_m_s  runtime_h  oil_temp_C  humidity_pct    failure\n          1       1620       1.93       1232        59.5            50          0\n          1       2697       2.61       1856          54            21          1\n          1       2601       2.78       1894        42.2            61          1\n          1       3007        2.3         12        76.2            65          1\n          1       5971       2.06       1382          48            72          1\n          1       3217       0.63        952        59.9            30          0\n          1       4565       2.13       1814        59.4            59          1\n          1       1787       2.55        526        54.8            21          0\n          1       1306       2.55        681        56.7            67          0\n          1       1402       1.75       1381        56.8            32          0\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal inspections.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 105
+  },
+  "response": "```json\n[\n    {\"name\": \"pv_factor\", \"formula\": \"load_N * speed_m_s\", \"reason\": \"Combines load and speed to model the pressure-velocity (PV) factor, critical in bushing wear.\"},\n    {\"name\": \"temp_humidity_interaction\", \"formula\": \"oil_temp_C * humidity_pct / 100\", \"reason\": \"Captures interaction between lubricant temperature and humidity, which affects oxidation and corrosion.\"},\n    {\"name\": \"runtime_speed_ratio\", \"formula\": \"runtime_h / (speed_m_s + 0.001)\", \"reason\": \"Normalizes runtime by speed to estimate wear cycles.\"},\n    {\"name\": \"grade_load_interaction\", \"formula\": \"grade * load_N\", \"reason\": \"Models how material grade interacts with load to influence wear resistance.\"},\n    {\"name\": \"high_temp_high_load\", \"formula\": \"(oil_temp_C > 60) * (load_N > 3000)\", \"reason\": \"Flags high-risk combinations of temperature and load that accelerate failure.\"},\n    {\"name\": \"speed_squared\", \"formula\": \"speed_m_s **2\", \"reason\": \"Non-linear effect of speed on wear (e.g., viscous heating).\"},\n    {\"name\": \"load_per_grade\", \"formula\": \"load_N / grade\", \"reason\": \"Adjusts load by material strength (higher grade = more durable).\"},\n    {\"name\": \"thermal_stress\", \"formula\": \"Abs(oil_temp_C - 50) * load_N\", \"reason\": \"Measures deviation from ideal lubricant temperature (50°C) under load.\"}\n]\n```",
+  "finish_reason": "stop",
+  "returned_model": "deepseek/deepseek-chat-v3-0324",
+  "provider": "Featherless",
+  "usage": {
+    "prompt_tokens": 639,
+    "completion_tokens": 359,
+    "total_tokens": 998,
+    "cost": 0.001581375,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.001581375,
+      "upstream_inference_prompt_cost": 0.000639,
+      "upstream_inference_completions_cost": 0.000942375
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795695222-3sP4squVwbUsuauMQcdE",
+  "elapsed_s": 12.03,
+  "created_utc": "2026-11-26T12:13:53+00:00"
+}

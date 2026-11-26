@@ -1,0 +1,57 @@
+{
+  "condition": "L3tr",
+  "gen_seed": 101,
+  "prompt_sha256": "4dc2517cdbcf915931319ef91b3516f3b36d0feb23d6bcfe6f19462b0e6b5309",
+  "model": "anthropic/claude-sonnet-4.5",
+  "request": {
+    "model": "anthropic/claude-sonnet-4.5",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Bir veri bilimcisisin."
+      },
+      {
+        "role": "user",
+        "content": "İkili sınıflandırma problemi. Sütunlar: x1, x2, x3, x4, x5, x6. Hedef: y (0/1). Etiketli veri çok az.\n\nEğitim verisinden 10 satır:\n        x1        x2        x3        x4        x5        x6         y\n         1     302.2     310.6    1346.0      47.5     109.0         1\n         2     300.8     312.3    1535.0      40.3      71.0         0\n         1     301.9     310.6    1331.0      68.6      85.0         1\n         2     297.5     308.4    1685.0      28.1      15.0         0\n         2     297.5     308.4    1369.0      54.8     145.0         0\n         1     302.0     311.2    1270.0      65.3     182.0         1\n         1     301.2     310.7    1644.0      31.6     166.0         0\n         2     298.2     308.5    2678.0      10.7      86.0         1\n         2     303.6     312.8    2659.0      11.4      26.0         1\n         1     300.4     310.0    1769.0      26.1      38.0         0\n\nGörev: Bu sütunlardan türetilen, y = 1'i y = 0'dan ayırmaya yardım edecek EN FAZLA 8 yeni özellik öner.\n\nKurallar:\n- Yalnızca şu işlemleri kullan: + - * / ( ) log Abs sqrt Min Max, < ve > karşılaştırmaları ve **2 ya da **3 biçiminde yazılmış üsler\n- Yalnızca yukarıdaki sütun adlarını ve sayıları kullan\n- Her formül bir seferde tek bir satır için, o satırdaki değerlerden hesaplanır. Bir sütunun tamamına ait istatistik kullanma (ortalama ya da toplam yok, tek bir sütunun Min'i ya da Max'ı yok); Min ve Max iki ya da daha fazla değeri karşılaştırmalı, ör. Max(a, b)\n- (a > b) gibi bir karşılaştırma doğruysa 1, yanlışsa 0 verir; koşulları çarparak birleştir, ör. (a > 5) * (b < 3). if/else, and, or, ==, & ya da ?: yazma\n- Karekök için sqrt(...) kullan; **0.5 gibi başka üsler yazma\n- Yanıtın YALNIZCA bir JSON dizisi olsun, başka metin yazma:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"tek cümle\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    }
+  },
+  "response": "```json\n[\n  {\n    \"name\": \"temp_spread\",\n    \"formula\": \"x2 - x3\",\n    \"reason\": \"İki sıcaklık değişkeni arasındaki fark, sınıflar arasında sistematik bir ayrım gösterebilir.\"\n  },\n  {\n    \"name\": \"x4_x5_ratio\",\n    \"formula\": \"x4 / (x5 + 1)\",\n    \"reason\": \"x4 yüksek ve x5 düşük olduğunda y=1 eğilimi görünüyor, bu oran bu ilişkiyi yakalar.\"\n  },\n  {\n    \"name\": \"x6_temp_interaction\",\n    \"formula\": \"x6 * x2\",\n    \"reason\": \"x6 yüksek değerleri y=1 ile ilişkili görünüyor ve sıcaklık ile etkileşimi ayırt edici olabilir.\"\n  },\n  {\n    \"name\": \"x4_threshold\",\n    \"formula\": \"(x4 > 2000) * x5\",\n    \"reason\": \"Yüksek x4 değerlerinde x5'in düşük olması y=1 işaret ediyor, bu eşik tabanlı özellik bunu yakalar.\"\n  },\n  {\n    \"name\": \"x5_x6_product\",\n    \"formula\": \"x5 * x6\",\n    \"reason\": \"Her iki değişkenin birlikte yüksek olması y=1 için güçlü bir sinyal olabilir.\"\n  },\n  {\n    \"name\": \"normalized_x4\",\n    \"formula\": \"x4 / (x2 + x3)\",\n    \"reason\": \"x4'ün sıcaklık toplamına normalize edilmesi, sınıflar arası varyansı azaltabilir.\"\n  },\n  {\n    \"name\": \"low_x5_high_x6\",\n    \"formula\": \"(x5 < 50) * (x6 > 100)\",\n    \"reason\": \"x5 düşük ve x6 yüksek kombinasyonu y=1 için karakteristik bir patern olabilir.\"\n  },\n  {\n    \"name\": \"temp_x4_interaction\",\n    \"formula\": \"(x2 - 300) * (x4 / 1000)\",\n    \"reason\": \"Sıcaklık sapması ve ölçeklenmiş x4'ün çarpımı, kompleks doğrusal olmayan ilişkileri yakalayabilir.\"\n  }\n]\n```",
+  "finish_reason": "stop",
+  "returned_model": "anthropic/claude-sonnet-4.5",
+  "provider": "Claude Platform on AWS",
+  "usage": {
+    "prompt_tokens": 779,
+    "completion_tokens": 665,
+    "total_tokens": 1444,
+    "cost": 0.012312,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.012312,
+      "upstream_inference_prompt_cost": 0.002337,
+      "upstream_inference_completions_cost": 0.009975
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795700354-rIHBk4kssEkEfOlnOKTP",
+  "elapsed_s": 12.86,
+  "created_utc": "2026-11-26T13:39:27+00:00"
+}

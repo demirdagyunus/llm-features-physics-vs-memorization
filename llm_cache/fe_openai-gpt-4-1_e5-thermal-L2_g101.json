@@ -1,0 +1,58 @@
+{
+  "condition": "e5-thermal-L2",
+  "gen_seed": 101,
+  "prompt_sha256": "5873d9546e55e19cc632098dca5bc74f7ce7b2f7baea140fca5ee31ef3ed9b1a",
+  "model": "openai/gpt-4.1",
+  "request": {
+    "model": "openai/gpt-4.1",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced machine-tool design and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from the records of precision machine spindles, whether the spindle will fail during the next run. Very little labelled data is available.\n\nColumns:\n  material        shaft material (1 = carbon steel, 2 = stainless steel, 3 = aluminium alloy)\n  length_mm       free length of the shaft between its bearings [mm]\n  op_temp_C       shaft operating temperature [degC]\n  amb_temp_C      ambient (housing) temperature [degC]\n  clearance_um    axial clearance at assembly, cold [micrometres]\n  speed_rpm       spindle speed [rev/min]\n\n10 rows from the training data (failure = 1 means a failure occurred):\n   material  length_mm  op_temp_C  amb_temp_C  clearance_um  speed_rpm    failure\n          3        423       91.8        18.1            64       1653          1\n          1        708       70.1        24.4           306       5852          0\n          3        673       72.7        22.2            86       3788          1\n          1        703       91.8        21.7           164       1302          0\n          1        568       65.2        22.4            96       3387          0\n          3        561       80.8        27.6            70       2833          1\n          1        149       84.1        20.4           382       2361          0\n          1        746        108        19.7           342       4881          1\n          1        669       80.2        22.8            52       5356          1\n          3        383       76.6        23.7           202       5494          0\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate failures from normal runs.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 101
+  },
+  "response": "[\n  {\"name\": \"temp_rise\", \"formula\": \"op_temp_C - amb_temp_C\", \"reason\": \"High temperature rise may indicate excessive friction or poor cooling, linked to failures.\"},\n  {\"name\": \"clearance_to_length\", \"formula\": \"clearance_um / length_mm\", \"reason\": \"Relative clearance may affect shaft stability and bearing performance.\"},\n  {\"name\": \"speed_to_clearance\", \"formula\": \"speed_rpm / clearance_um\", \"reason\": \"High speed with low clearance may increase risk of contact or instability.\"},\n  {\"name\": \"thermal_expansion_factor\", \"formula\": \"(op_temp_C - amb_temp_C) * length_mm\", \"reason\": \"Longer shafts and higher temperature differences may cause more thermal expansion, stressing components.\"},\n  {\"name\": \"material_temp_interaction\", \"formula\": \"material * op_temp_C\", \"reason\": \"Material properties interact with temperature to affect failure likelihood.\"},\n  {\"name\": \"normalized_speed\", \"formula\": \"speed_rpm / Max(1, length_mm)\", \"reason\": \"High speed relative to shaft length may indicate higher dynamic loads.\"},\n  {\"name\": \"excessive_temp_flag\", \"formula\": \"(op_temp_C > 90) * 1\", \"reason\": \"Temperatures above 90°C may be critical for spindle integrity.\"},\n  {\"name\": \"axial_stress_proxy\", \"formula\": \"clearance_um * speed_rpm / length_mm\", \"reason\": \"This proxy combines key mechanical and geometric stress contributors.\"}\n]",
+  "finish_reason": "stop",
+  "returned_model": "openai/gpt-4.1",
+  "provider": "OpenAI",
+  "usage": {
+    "prompt_tokens": 707,
+    "completion_tokens": 326,
+    "total_tokens": 1033,
+    "cost": 0.004022,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.004022,
+      "upstream_inference_prompt_cost": 0.001414,
+      "upstream_inference_completions_cost": 0.002608
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795695812-wDkQGE2y48quZL3kQUDA",
+  "elapsed_s": 2.56,
+  "created_utc": "2026-11-26T12:23:35+00:00"
+}

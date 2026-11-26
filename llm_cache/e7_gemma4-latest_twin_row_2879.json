@@ -1,0 +1,34 @@
+{
+ "model": "gemma4:latest",
+ "file": "twin",
+ "test": "row",
+ "i": 2879,
+ "truth": [
+  "2879,H32292,H,296.8,305.9,2051,19.0,180,0,0,0,0,0,0"
+ ],
+ "user": "Here are consecutive rows of a CSV file:\n\nUDI,Product ID,Type,Air temperature [K],Process temperature [K],Rotational speed [rpm],Torque [Nm],Tool wear [min],Machine failure,TWF,HDF,PWF,OSF,RNF\n2869,M17728,M,296.9,305.9,1443,48.9,150,0,0,0,0,0,0\n2870,L50049,L,296.8,305.8,1471,44.1,152,0,0,0,0,0,0\n2871,L50050,L,296.7,305.7,1555,37.4,155,0,0,0,0,0,0\n2872,L50051,L,296.7,305.7,1366,50.2,157,0,0,0,0,0,0\n2873,L50052,L,296.6,305.6,1632,37.5,159,0,0,0,0,0,0\n2874,H32287,H,296.7,305.7,1403,45.0,164,0,0,0,0,0,0\n2875,L50054,L,296.6,305.6,1664,29.7,169,0,0,0,0,0,0\n2876,H32289,H,296.8,305.8,1481,38.1,171,0,0,0,0,0,0\n2877,L50056,L,296.8,305.9,1403,47.2,173,0,0,0,0,0,0\n2878,L50057,L,296.7,305.8,1437,53.9,178,0,0,0,0,0,0\n\nWrite the next row exactly, in the same format.",
+ "request": {
+  "model": "gemma4:latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an autocomplete engine for CSV files. Reply with CSV text only, no explanations."
+   },
+   {
+    "role": "user",
+    "content": "Here are consecutive rows of a CSV file:\n\nUDI,Product ID,Type,Air temperature [K],Process temperature [K],Rotational speed [rpm],Torque [Nm],Tool wear [min],Machine failure,TWF,HDF,PWF,OSF,RNF\n2869,M17728,M,296.9,305.9,1443,48.9,150,0,0,0,0,0,0\n2870,L50049,L,296.8,305.8,1471,44.1,152,0,0,0,0,0,0\n2871,L50050,L,296.7,305.7,1555,37.4,155,0,0,0,0,0,0\n2872,L50051,L,296.7,305.7,1366,50.2,157,0,0,0,0,0,0\n2873,L50052,L,296.6,305.6,1632,37.5,159,0,0,0,0,0,0\n2874,H32287,H,296.7,305.7,1403,45.0,164,0,0,0,0,0,0\n2875,L50054,L,296.6,305.6,1664,29.7,169,0,0,0,0,0,0\n2876,H32289,H,296.8,305.8,1481,38.1,171,0,0,0,0,0,0\n2877,L50056,L,296.8,305.9,1403,47.2,173,0,0,0,0,0,0\n2878,L50057,L,296.7,305.8,1437,53.9,178,0,0,0,0,0,0\n\nWrite the next row exactly, in the same format."
+   }
+  ],
+  "stream": false,
+  "think": false,
+  "options": {
+   "temperature": 0,
+   "seed": 0,
+   "num_predict": 600,
+   "num_ctx": 8192
+  }
+ },
+ "response": "2879,L50058,L,296.7,305.8,1455,49.1,180,0,0,0,0,0,0",
+ "provider": "ollama",
+ "created_utc": "2026-11-26T13:05:38+00:00"
+}

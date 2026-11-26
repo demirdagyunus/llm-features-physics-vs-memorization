@@ -1,0 +1,3281 @@
+{
+  "qwen3.5:9b|L1|101": {
+    "model": "qwen3.5:9b",
+    "condition": "L1",
+    "gen_seed": 101,
+    "column_map": {
+      "type_ord": "type_ord",
+      "air_temp_K": "air_temp_K",
+      "process_temp_K": "process_temp_K",
+      "rpm": "rpm",
+      "torque_Nm": "torque_Nm",
+      "tool_wear_min": "tool_wear_min"
+    },
+    "status": "ok",
+    "features": [
+      {
+        "name": "tool_wear_per_rpm",
+        "formula": "tool_wear_min / rpm",
+        "reason": "Normalizes tool wear by spindle speed to account for varying cutting conditions affecting failure risk."
+      },
+      {
+        "name": "process_temp_minus_air_temp",
+        "formula": "process_temp_K - air_temp_K",
+        "reason": "Measures internal heat generation relative to ambient, indicating cooling system efficiency or overheating stress."
+      },
+      {
+        "name": "torque_squared",
+        "formula": "torque_Nm **2",
+        "reason": "Amplifies high torque values which often precede tool breakage or motor overload failures."
+      },
+      {
+        "name": "rpm_times_torque",
+        "formula": "rpm * torque_Nm",
+        "reason": "Calculates power load (proportional), where extreme combinations of speed and torque are strong failure indicators."
+      },
+      {
+        "name": "tool_wear_squared",
+        "formula": "tool_wear_min **2",
+        "reason": "Emphasizes the severity of high tool usage time, as wear often follows a non-linear degradation curve leading to failure."
+      },
+      {
+        "name": "air_temp_ratio",
+        "formula": "air_temp_K / (process_temp_K + 1)",
+        "reason": "Creates a ratio representing heat dissipation capability; values dropping significantly may indicate thermal runaway before failure."
+      },
+      {
+        "name": "low_temperature_flag",
+        "formula": "(air_temp_K < 273.0) or (process_temp_K < 293.0)",
+        "reason": "Flags operations at unusually low temperatures which can cause material brittleness, seal hardening, or lubrication thickening issues."
+      }
+    ]
+  },
+  "qwen3.5:9b|L1|102": {
+    "model": "qwen3.5:9b",
+    "condition": "L1",
+    "gen_seed": 102,
+    "column_map": {
+      "type_ord": "type_ord",
+      "air_temp_K": "air_temp_K",
+      "process_temp_K": "process_temp_K",
+      "rpm": "rpm",
+      "torque_Nm": "torque_Nm",
+      "tool_wear_min": "tool_wear_min"
+    },
+    "status": "ok",
+    "features": [
+      {
+        "name": "tool_wear_minutes_per_op",
+        "formula": "tool_wear_min / rpm",
+        "reason": "This feature normalizes tool wear by spindle speed to reveal if the tool is degrading faster than expected for a given cutting intensity."
+      },
+      {
+        "name": "temp_ratio",
+        "formula": "process_temp_K / air_temp_K",
+        "reason": "The ratio indicates how much heat is generated internally versus ambient conditions, which often correlates with excessive friction leading to failure."
+      },
+      {
+        "name": "normalized_power",
+        "formula": "torque_Nm * rpm",
+        "reason": "Multiplying torque by speed approximates power output; high normalized power relative to tool wear suggests inefficient cutting or impending tool breakage."
+      },
+      {
+        "name": "cooling_efficiency",
+        "formula": "(process_temp_K - air_temp_K) / (tool_wear_min ** 0.5)",
+        "reason": "This measures the temperature rise per square root of accumulated wear, helping detect when cooling is insufficient for the tool's age."
+      },
+      {
+        "name": "thermal_stress_index",
+        "formula": "(process_temp_K - air_temp_K) * rpm",
+        "reason": "Combining temperature differential with spindle speed highlights scenarios where rapid machining under high heat creates thermal shock risks."
+      },
+      {
+        "name": "specific_energy_estimate",
+        "formula": "torque_Nm * rpm / tool_wear_min",
+        "reason": "This estimates the energy consumed per minute of tool life, a strong indicator of abnormal loading or dull tool conditions."
+      },
+      {
+        "name": "wear_rate_acceleration",
+        "formula": "((tool_wear_min ** 2) - air_temp_K) / (process_temp_K + 1)",
+        "reason": "Using squared wear time amplifies the effect of long-running tools while normalizing against thermal extremes to catch sudden acceleration in degradation."
+      },
+      {
+        "name": "thermal_velocity_product",
+        "formula": "air_temp_K * rpm",
+        "reason": "A composite metric representing the interaction between environmental heat and cutting speed, useful for identifying specific ambient conditions that exacerbate machine stress."
+      }
+    ]
+  },
+  "qwen3.5:9b|L1|103": {
+    "model": "qwen3.5:9b",
+    "condition": "L1",
+    "gen_seed": 103,
+    "column_map": {
+      "type_ord": "type_ord",
+      "air_temp_K": "air_temp_K",
+      "process_temp_K": "process_temp_K",
+      "rpm": "rpm",
+      "torque_Nm": "torque_Nm",
+      "tool_wear_min": "tool_wear_min"
+    },
+    "status": "ok",
+    "features": [
+      {
+        "name": "tool_wear_ratio",
+        "formula": "tool_wear_min / (rpm * type_ord)",
+        "reason": "Normalizes tool wear by operational intensity and product complexity to identify excessive degradation rates."
+      },
+      {
+        "name": "temp_diff_K",
+        "formula": "process_temp_K - air_temp_K",
+        "reason": "Captures the thermal load generated during machining, which often correlates with friction-induced failures."
+      },
+      {
+        "name": "specific_power_approx",
+        "formula": "(torque_Nm * rpm) / (process_temp_K ** 2)",
+        "reason": "Estimates specific power consumption relative to thermal energy squared to detect anomalous energy dissipation patterns."
+      },
+      {
+        "name": "low_quality_risk",
+        "formula": "1 if type_ord == 1 else 0",
+        "reason": "Flags low-quality variants which are statistically more prone to process instabilities and tool breakage."
+      },
+      {
+        "name": "high_temp_threshold_flag",
+        "formula": "1 if process_temp_K > 350 else 0",
+        "reason": "Identifies operations where temperature exceeds a critical safety threshold known to accelerate wear."
+      },
+      {
+        "name": "rpm_squared_load",
+        "formula": "rpm ** 2 * torque_Nm",
+        "reason": "Amplifies the effect of high speed combined with high torque, highlighting conditions leading to catastrophic tool failure."
+      },
+      {
+        "name": "normalized_wear_rate",
+        "formula": "tool_wear_min / sqrt(rpm)",
+        "reason": "Adjusts cumulative wear time by the square root of spindle speed to account for non-linear wear mechanisms."
+      }
+    ]
+  },
+  "qwen3.5:9b|L1|104": {
+    "model": "qwen3.5:9b",
+    "condition": "L1",
+    "gen_seed": 104,
+    "column_map": {
+      "type_ord": "type_ord",
+      "air_temp_K": "air_temp_K",
+      "process_temp_K": "process_temp_K",
+      "rpm": "rpm",
+      "torque_Nm": "torque_Nm",
+      "tool_wear_min": "tool_wear_min"
+    },
+    "status": "ok",
+    "features": [
+      {
+        "name": "tool_wear_rpm_ratio",
+        "formula": "tool_wear_min / rpm",
+        "reason": "Normalizes tool wear by spindle speed to reveal if high RPM is masking excessive accumulated wear leading to failure."
+      },
+      {
+        "name": "cooling_efficiency",
+        "formula": "(process_temp_K - air_temp_K)",
+        "reason": "Calculates the temperature rise across the process, indicating heat generation efficiency or cooling system degradation before failure."
+      },
+      {
+        "name": "torque_rpm_product",
+        "formula": "torque_Nm * rpm",
+        "reason": "Proportional to power load (kW), helping identify if the machine is being overloaded beyond safe limits for the current tool state."
+      },
+      {
+        "name": "thermal_load_index",
+        "formula": "(process_temp_K - air_temp_K) ** 2 / rpm",
+        "reason": "Highlights scenarios where high heat generation at lower speeds might indicate severe friction or tool dullness preceding failure."
+      },
+      {
+        "name": "wear_per_degree_celsius",
+        "formula": "tool_wear_min / (process_temp_K - air_temp_K)",
+        "reason": "Measures how quickly tool life is consumed per unit of thermal stress, a strong indicator of impending tool breakage."
+      },
+      {
+        "name": "high_load_threshold_check",
+        "formula": "(torque_Nm * rpm) > 10000",
+        "reason": "Creates a binary flag for extreme operating conditions where the risk of catastrophic failure spikes significantly."
+      },
+      {
+        "name": "low_temp_high_torque_flag",
+        "formula": "((process_temp_K - air_temp_K) < 20) & (torque_Nm > 50)",
+        "reason": "Identifies anomalous states with high load but insufficient thermal expansion, often signaling a broken or seized tool."
+      },
+      {
+        "name": "wear_squared_ratio",
+        "formula": "(tool_wear_min ** 2) / rpm",
+        "reason": "Amplifies the impact of very old tools relative to speed, capturing non-linear degradation patterns near failure points."
+      }
+    ]
+  },
+  "qwen3.5:9b|L1|105": {
+    "model": "qwen3.5:9b",
+    "condition": "L1",
+    "gen_seed": 105,
+    "column_map": {
+      "type_ord": "type_ord",
+      "air_temp_K": "air_temp_K",
+      "process_temp_K": "process_temp_K",
+      "rpm": "rpm",
+      "torque_Nm": "torque_Nm",
+      "tool_wear_min": "tool_wear_min"
+    },
+    "status": "ok",
+    "features": [
+      {
+        "name": "tool_wear_ratio",
+        "formula": "torque_Nm / (rpm * tool_wear_min)",
+        "reason": "Normalizes torque against spindle speed and cumulative wear to detect early degradation patterns before total failure."
+      },
+      {
+        "name": "thermal_efficiency",
+        "formula": "process_temp_K - air_temp_K",
+        "reason": "Measures the heat generation relative to ambient conditions, which often spikes when tool wear causes excessive friction leading to failure."
+      },
+      {
+        "name": "power_density",
+        "formula": "(torque_Nm * rpm) / 60",
+        "reason": "Calculates approximate power output (scaled) to identify abnormal load increases that precede catastrophic tool breakage or machine fault."
+      },
+      {
+        "name": "wear_normalized_torque",
+        "formula": "torque_Nm / sqrt(tool_wear_min)",
+        "reason": "Accounts for the natural increase in torque as tools wear out, isolating anomalies where torque rises faster than expected from wear alone."
+      },
+      {
+        "name": "cooling_gradient",
+        "formula": "(air_temp_K - process_temp_K) / tool_wear_min",
+        "reason": "Analyzes how effectively heat is dissipated over time; a decreasing gradient indicates cooling system inefficiency or excessive internal heat generation."
+      },
+      {
+        "name": "speed_squared_load",
+        "formula": "(rpm ** 2) * torque_Nm",
+        "reason": "Highlights non-linear load increases that are often indicative of unstable cutting conditions leading to immediate failure in the next operation."
+      },
+      {
+        "name": "temp_variance_proxy",
+        "formula": "Abs(process_temp_K - air_temp_K) / tool_wear_min",
+        "reason": "Uses absolute difference as a proxy for thermal stress, normalized by wear time to flag operations where temperature spikes are accelerating."
+      },
+      {
+        "name": "high_quality_stress",
+        "formula": "(torque_Nm * rpm) / (tool_wear_min ** 2)",
+        "reason": "Specifically tuned for high quality variants (implied context) to detect excessive stress accumulation that might cause failure sooner in precision operations."
+      }
+    ]
+  },
+  "qwen3.5:9b|L2|101": {
+    "model": "qwen3.5:9b",
+    "condition": "L2",
+    "gen_seed": 101,
+    "column_map": {
+      "type_ord": "type_ord",
+      "air_temp_K": "air_temp_K",
+      "process_temp_K": "process_temp_K",
+      "rpm": "rpm",
+      "torque_Nm": "torque_Nm",
+      "tool_wear_min": "tool_wear_min"
+    },
+    "status": "ok",
+    "features": [
+      {
+        "name": "tool_wear_rpm_ratio",
+        "formula": "tool_wear_min / rpm",
+        "reason": "Normalizes tool usage time by spindle speed to account for different operating regimes where wear rates vary."
+      },
+      {
+        "name": "torque_per_minute",
+        "formula": "torque_Nm / (rpm ** 2)",
+        "reason": "Scales torque by the square of rotational speed to estimate load intensity relative to inertial forces."
+      },
+      {
+        "name": "temp_difference",
+        "formula": "process_temp_K - air_temp_K",
+        "reason": "Captures the heat generated during operation, which is a primary indicator of friction and potential tool failure."
+      },
+      {
+        "name": "tool_wear_squared",
+        "formula": "tool_wear_min ** 2",
+        "reason": "Emphasizes extreme tool wear values where the risk of catastrophic failure increases non-linearly."
+      },
+      {
+        "name": "rpm_threshold_flag",
+        "formula": "(rpm > 1600) * (rpm < 3000)",
+        "reason": "Identifies high-speed operations that may induce vibration or heat accumulation leading to failure."
+      },
+      {
+        "name": "low_torque_high_wear",
+        "formula": "(torque_Nm < 40) + (tool_wear_min > 100)",
+        "reason": "Flags dangerous combinations of low torque (potential slip/overload) and excessive tool wear."
+      },
+      {
+        "name": "efficiency_index",
+        "formula": "rpm / (process_temp_K - air_temp_K)",
+        "reason": "Measures operational efficiency by relating speed to heat generation, identifying overheating under high speed."
+      }
+    ]
+  },
+  "qwen3.5:9b|L2|102": {
+    "model": "qwen3.5:9b",
+    "condition": "L2",
+    "gen_seed": 102,
+    "column_map": {
+      "type_ord": "type_ord",
+      "air_temp_K": "air_temp_K",
+      "process_temp_K": "process_temp_K",
+      "rpm": "rpm",
+      "torque_Nm": "torque_Nm",
+      "tool_wear_min": "tool_wear_min"
+    },
+    "status": "ok",
+    "features": [
+      {
+        "name": "torque_wear_ratio",
+        "formula": "torque_Nm / tool_wear_min",
+        "reason": "High torque at low tool wear often indicates a sudden mechanical seizure or breakage, whereas normal failure progression shows high wear with stable torque."
+      },
+      {
+        "name": "temp_differential",
+        "formula": "process_temp_K - air_temp_K",
+        "reason": "This delta isolates internal process heat from ambient conditions; abnormal spikes can indicate friction-induced overheating leading to tool failure."
+      },
+      {
+        "name": "specific_energy_proxy",
+        "formula": "rpm * torque_Nm / tool_wear_min",
+        "reason": "Combines load and speed normalized by wear time to identify excessive energy consumption per unit of tool life, a strong predictor of rapid degradation."
+      },
+      {
+        "name": "high_load_flag",
+        "formula": "(torque_Nm > 50) * (tool_wear_min < 10)",
+        "reason": "Creates a binary indicator for high torque events occurring early in the tool's life, which is a distinct signature of catastrophic failure modes."
+      },
+      {
+        "name": "normalized_power",
+        "formula": "(rpm * torque_Nm) / process_temp_K",
+        "reason": "Relates mechanical power input to thermal output; deviations from expected ratios suggest inefficient cutting or friction-dominated regimes."
+      },
+      {
+        "name": "wear_rate_approx",
+        "formula": "tool_wear_min / 200.0",
+        "reason": "Normalizes tool wear against the maximum observed value in the dataset to create a relative scale for detecting accelerated wear rates."
+      },
+      {
+        "name": "low_temp_high_torque",
+        "formula": "(air_temp_K < 301) * (torque_Nm > 45)",
+        "reason": "Captures scenarios where operations run cold but under high load, which may indicate tool breakage due to brittle fracture rather than thermal fatigue."
+      },
+      {
+        "name": "speed_squared_load",
+        "formula": "rpm ** 2 * torque_Nm / 1000.0",
+        "reason": "Emphasizes the combined effect of speed and load squared, which often correlates with vibration-induced failures that standard linear features miss."
+      }
+    ]
+  },
+  "qwen3.5:9b|L2|103": {
+    "model": "qwen3.5:9b",
+    "condition": "L2",
+    "gen_seed": 103,
+    "column_map": {
+      "type_ord": "type_ord",
+      "air_temp_K": "air_temp_K",
+      "process_temp_K": "process_temp_K",
+      "rpm": "rpm",
+      "torque_Nm": "torque_Nm",
+      "tool_wear_min": "tool_wear_min"
+    },
+    "status": "ok",
+    "features": [
+      {
+        "name": "tool_wear_ratio",
+        "formula": "tool_wear_min / rpm",
+        "reason": "Normalizes tool wear relative to spindle speed to identify excessive consumption per revolution"
+      },
+      {
+        "name": "torque_density",
+        "formula": "torque_Nm / rpm",
+        "reason": "Measures mechanical load efficiency; high torque at low RPM often indicates tool failure or binding"
+      },
+      {
+        "name": "thermal_gradient",
+        "formula": "process_temp_K - air_temp_K",
+        "reason": "Captures the machine's internal heat buildup which correlates with friction-induced failures"
+      },
+      {
+        "name": "cooling_efficiency",
+        "formula": "(process_temp_K - air_temp_K) / tool_wear_min",
+        "reason": "Indicates how effectively the system dissipates heat relative to tool usage duration"
+      },
+      {
+        "name": "high_speed_flag",
+        "formula": "rpm > 1600",
+        "reason": "Flags operation at high RPM where instability and failure risk often increase due to centrifugal forces"
+      },
+      {
+        "name": "low_load_high_wear",
+        "formula": "(torque_Nm < 30) AND (tool_wear_min > 50)",
+        "reason": "Identifies suspicious conditions where significant tool wear occurs despite low mechanical load"
+      },
+      {
+        "name": "temperature_variance_proxy",
+        "formula": "Abs(process_temp_K - 310.0)",
+        "reason": "Measures deviation from an optimal process temperature baseline of 310K to catch thermal anomalies"
+      }
+    ]
+  },
+  "qwen3.5:9b|L2|104": {
+    "model": "qwen3.5:9b",
+    "condition": "L2",
+    "gen_seed": 104,
+    "column_map": {
+      "type_ord": "type_ord",
+      "air_temp_K": "air_temp_K",
+      "process_temp_K": "process_temp_K",
+      "rpm": "rpm",
+      "torque_Nm": "torque_Nm",
+      "tool_wear_min": "tool_wear_min"
+    },
+    "status": "ok",
+    "features": [
+      {
+        "name": "tool_wear_rpm_ratio",
+        "formula": "tool_wear_min / rpm",
+        "reason": "Normalizes tool wear by spindle speed to detect if the tool is degrading abnormally fast relative to its usage intensity."
+      },
+      {
+        "name": "torque_per_rpm",
+        "formula": "torque_Nm / rpm",
+        "reason": "Calculates specific mechanical load per unit of rotational speed, a common indicator of tool wear or cutting difficulties."
+      },
+      {
+        "name": "temp_difference",
+        "formula": "process_temp_K - air_temp_K",
+        "reason": "Measures the heat dissipation capability; a large difference might indicate poor cooling or excessive friction leading to failure."
+      },
+      {
+        "name": "low_rpm_high_torque_flag",
+        "formula": "(rpm < 1500) * (torque_Nm > 40)",
+        "reason": "Identifies dangerous operating conditions where low speed is combined with high torque, often a precursor to tool breakage."
+      },
+      {
+        "name": "high_temp_process_flag",
+        "formula": "(process_temp_K > 312)",
+        "reason": "Flags instances where the process temperature exceeds a critical threshold known to cause thermal failure in this dataset."
+      },
+      {
+        "name": "new_tool_high_load",
+        "formula": "(tool_wear_min < 50) * (torque_Nm > 50)",
+        "reason": "Detects failures occurring early in tool life under high load, suggesting a quality variant or setup issue rather than wear-out."
+      },
+      {
+        "name": "extreme_rpm_flag",
+        "formula": "(rpm > 2600)",
+        "reason": "Flags operation at maximum spindle speeds which may stress the machine beyond its safe operational limits."
+      },
+      {
+        "name": "wear_squared_by_temp",
+        "formula": "(tool_wear_min ** 2) / (process_temp_K - air_temp_K + 1)",
+        "reason": "Emphasizes the impact of accumulated wear when thermal conditions are favorable, potentially highlighting latent tool degradation."
+      }
+    ]
+  },
+  "qwen3.5:9b|L2|105": {
+    "model": "qwen3.5:9b",
+    "condition": "L2",
+    "gen_seed": 105,
+    "column_map": {
+      "type_ord": "type_ord",
+      "air_temp_K": "air_temp_K",
+      "process_temp_K": "process_temp_K",
+      "rpm": "rpm",
+      "torque_Nm": "torque_Nm",
+      "tool_wear_min": "tool_wear_min"
+    },
+    "status": "ok",
+    "features": [
+      {
+        "name": "tool_wear_ratio",
+        "formula": "torque_Nm / (rpm * tool_wear_min)",
+        "reason": "Normalizes torque relative to speed and total wear to identify abnormal friction conditions early in tool life."
+      },
+      {
+        "name": "temp_gradient",
+        "formula": "(process_temp_K - air_temp_K) / rpm",
+        "reason": "Measures the efficiency of heat dissipation relative to spindle speed, where a low gradient suggests overheating or tool wear issues."
+      },
+      {
+        "name": "wear_efficiency",
+        "formula": "tool_wear_min / (rpm * torque_Nm)",
+        "reason": "Estimates how quickly the tool is consumed under current load; high values might indicate dull tools failing prematurely."
+      },
+      {
+        "name": "thermal_load",
+        "formula": "(process_temp_K - air_temp_K) ** 2",
+        "reason": "Amplifies the impact of temperature differentials, which often correlate strongly with cutting efficiency and failure risk."
+      },
+      {
+        "name": "torque_speed_factor",
+        "formula": "torque_Nm / (rpm ** 0.5)",
+        "reason": "Adjusts torque by the square root of speed to better reflect mechanical stress on the spindle independent of RPM scaling."
+      },
+      {
+        "name": "low_rpm_high_torque_flag",
+        "formula": "(rpm < 1450) * (torque_Nm > 50)",
+        "reason": "Creates a binary flag for dangerous operating conditions where low speed combined with high torque suggests tool binding or breakage."
+      },
+      {
+        "name": "normalized_wear_load",
+        "formula": "tool_wear_min / Max(tool_wear_min)",
+        "reason": "Scales total tool usage time to a 0-1 range to compare current wear against the maximum observed in the dataset for anomaly detection."
+      }
+    ]
+  },
+  "qwen3.5:9b|L3|101": {
+    "model": "qwen3.5:9b",
+    "condition": "L3",
+    "gen_seed": 101,
+    "column_map": {
+      "type_ord": "x1",
+      "air_temp_K": "x2",
+      "process_temp_K": "x3",
+      "rpm": "x4",
+      "torque_Nm": "x5",
+      "tool_wear_min": "x6"
+    },
+    "status": "ok",
+    "features": [
+      {
+        "name": "x1_norm",
+        "formula": "(x1 - 0.5)",
+        "reason": "Normalizes the binary indicator x1 to a small range for potential linear interaction effects."
+      },
+      {
+        "name": "x4_ratio_high",
+        "formula": "x4 / (x4 + 1)",
+        "reason": "Creates a bounded feature that emphasizes high values of x4, which appear in positive class samples."
+      },
+      {
+        "name": "x6_log",
+        "formula": "log(x6 + 1)",
+        "reason": "Log transformation handles the wide range of x6 values and may linearize relationships with the target."
+      },
+      {
+        "name": "x3_high_flag",
+        "formula": "(x3 > 2000)",
+        "reason": "Flags the specific high x3 values (2678, 2659) seen in positive class samples to act as a direct indicator."
+      },
+      {
+        "name": "x4_x6_interaction",
+        "formula": "x4 * x6",
+        "reason": "Captures potential synergy between low x4 and low x6 which characterizes some positive instances."
+      },
+      {
+        "name": "x2_std_proxy",
+        "formula": "(x2 - 300) ** 2",
+        "reason": "Highlights deviations from the mean of x2, potentially capturing non-linear patterns in class separation."
+      },
+      {
+        "name": "complex_poly",
+        "formula": "(x1 * x5) / (x4 + 1)",
+        "reason": "Combines indicators and continuous variables to model complex boundary shapes observed in the data."
+      }
+    ]
+  },
+  "qwen3.5:9b|L3|102": {
+    "model": "qwen3.5:9b",
+    "condition": "L3",
+    "gen_seed": 102,
+    "column_map": {
+      "type_ord": "x1",
+      "air_temp_K": "x2",
+      "process_temp_K": "x3",
+      "rpm": "x4",
+      "torque_Nm": "x5",
+      "tool_wear_min": "x6"
+    },
+    "status": "ok",
+    "features": [
+      {
+        "name": "x1_ratio",
+        "formula": "x1 / x2",
+        "reason": "Captures the relative scarcity of x1 compared to the large magnitude of x2, which appears distinct for y=1 samples."
+      },
+      {
+        "name": "x3_normalized",
+        "formula": "x3 / 2000",
+        "reason": "Scales the highly variable x3 column to a comparable range to highlight its contribution relative to a baseline."
+      },
+      {
+        "name": "x5_density",
+        "formula": "x5 / x6",
+        "reason": "Represents the ratio of x5 to x6, which shows high values for y=1 and low/zero for most y=0 samples."
+      },
+      {
+        "name": "x4_log_scaled",
+        "formula": "log(x4)",
+        "reason": "Logarithmic transformation compresses the large range of x4, potentially revealing non-linear patterns in separation."
+      },
+      {
+        "name": "x2_minus_x3",
+        "formula": "x2 - x3",
+        "reason": "The difference between x2 and x3 is consistently small for y=0 and larger for y=1 in the provided data."
+      },
+      {
+        "name": "x6_squared_ratio",
+        "formula": "(x6 ** 2) / x5",
+        "reason": "Amplifies the variance of x6 relative to x5, which seems critical for distinguishing the classes given the data points."
+      },
+      {
+        "name": "x1_times_x4",
+        "formula": "x1 * x4",
+        "reason": "Combines the binary-like x1 indicator with the varying x4 to create a feature sensitive to both magnitude and class."
+      },
+      {
+        "name": "x5_div_x4",
+        "formula": "x5 / x4",
+        "reason": "This ratio appears unstable or distinct across classes, potentially capturing an interaction effect between these two variables."
+      }
+    ]
+  },
+  "qwen3.5:9b|L3|103": {
+    "model": "qwen3.5:9b",
+    "condition": "L3",
+    "gen_seed": 103,
+    "column_map": {
+      "type_ord": "x1",
+      "air_temp_K": "x2",
+      "process_temp_K": "x3",
+      "rpm": "x4",
+      "torque_Nm": "x5",
+      "tool_wear_min": "x6"
+    },
+    "status": "ok",
+    "features": [
+      {
+        "name": "x1_minus_1",
+        "formula": "x1 - 1",
+        "reason": "Normalizes x1 since it appears to be an indicator where 2 often correlates with y=0 in the minority of cases, separating the '1' group."
+      },
+      {
+        "name": "x3_high",
+        "formula": "(x3 > 1500)",
+        "reason": "Captures the high x3 values (e.g., 1663, 2639) which seem to correlate with positive outcomes in the provided rows."
+      },
+      {
+        "name": "x4_low",
+        "formula": "(x4 < 60)",
+        "reason": "Identifies low x4 values like 12.0 and 29.6 which are present in positive examples, distinguishing them from higher baseline values."
+      },
+      {
+        "name": "x5_very_low",
+        "formula": "(x5 < 75)",
+        "reason": "Highlights very small x5 values (e.g., 64.0) found in y=1 cases versus the generally higher or mid-range values in y=0."
+      },
+      {
+        "name": "x6_extreme_low",
+        "formula": "(x6 < 50)",
+        "reason": "Detects the extremely low x6 value of 21.0 associated with a positive outcome, distinct from other rows."
+      },
+      {
+        "name": "ratio_x3_x4",
+        "formula": "x3 / x4",
+        "reason": "Creates a signal-to-noise ratio feature; high x3 combined with low x4 (seen in row 8) creates a unique spike for y=1."
+      },
+      {
+        "name": "combined_penalty",
+        "formula": "(x1 - 1) * ((x3 > 1500) + (x4 < 60))",
+        "reason": "Combines multiple discriminative conditions to create a high-value score only when the specific 'positive' pattern exists."
+      },
+      {
+        "name": "log_x3",
+        "formula": "log(x3)",
+        "reason": "Log transformation may help linearize relationships if x3 has an exponential effect, potentially improving separation for tree-based models."
+      }
+    ]
+  },
+  "qwen3.5:9b|L3|104": {
+    "model": "qwen3.5:9b",
+    "condition": "L3",
+    "gen_seed": 104,
+    "column_map": {
+      "type_ord": "x1",
+      "air_temp_K": "x2",
+      "process_temp_K": "x3",
+      "rpm": "x4",
+      "torque_Nm": "x5",
+      "tool_wear_min": "x6"
+    },
+    "status": "bad_items",
+    "features": []
+  },
+  "qwen3.5:9b|L3|105": {
+    "model": "qwen3.5:9b",
+    "condition": "L3",
+    "gen_seed": 105,
+    "column_map": {
+      "type_ord": "x1",
+      "air_temp_K": "x2",
+      "process_temp_K": "x3",
+      "rpm": "x4",
+      "torque_Nm": "x5",
+      "tool_wear_min": "x6"
+    },
+    "status": "ok",
+    "features": [
+      {
+        "name": "x1_cat",
+        "formula": "x1 > 2",
+        "reason": "Creates a categorical indicator for x1 values that differ significantly between the classes."
+      },
+      {
+        "name": "x5_high",
+        "formula": "x5 > 40",
+        "reason": "Highlights samples where x5 is relatively large, which appears to correlate with y=1."
+      },
+      {
+        "name": "x6_low",
+        "formula": "x6 < 50",
+        "reason": "Captures the low values of x6 seen in several positive (y=1) instances."
+      },
+      {
+        "name": "ratio_x4_x5",
+        "formula": "x4 / x5",
+        "reason": "Creates a ratio feature that may capture the inverse relationship between these variables in different classes."
+      },
+      {
+        "name": "prod_x2_x3",
+        "formula": "(x2 + x3) ** 2",
+        "reason": "Combines and scales the two largest magnitude features to potentially amplify class separation."
+      },
+      {
+        "name": "diff_x1_x4",
+        "formula": "Abs(x1 - (x4 / 100))",
+        "reason": "Measures the deviation of a scaled x4 from x1, which might reveal non-linear patterns."
+      },
+      {
+        "name": "log_x4",
+        "formula": "Log(x4)",
+        "reason": "Applies log transformation to normalize the large scale of x4, potentially improving model linearity."
+      },
+      {
+        "name": "x5_squared",
+        "formula": "x5 ** 2",
+        "reason": "Emphasizes the high values of x5 which seem discriminative for the positive class."
+      }
+    ]
+  },
+  "qwen3.5:9b|L4|101": {
+    "model": "qwen3.5:9b",
+    "condition": "L4",
+    "gen_seed": 101,
+    "column_map": {
+      "type_ord": "type_ord",
+      "air_temp_K": "air_temp_K",
+      "process_temp_K": "process_temp_K",
+      "rpm": "rpm",
+      "torque_Nm": "torque_Nm",
+      "tool_wear_min": "tool_wear_min"
+    },
+    "status": "ok",
+    "features": [
+      {
+        "name": "temp_gradient",
+        "formula": "(process_temp_K - air_temp_K) / tool_wear_min",
+        "reason": "Normalizes the temperature difference by filter age to detect when thermal stress accelerates as maintenance intervals increase."
+      },
+      {
+        "name": "fan_efficiency_ratio",
+        "formula": "rpm ** 2 / torque_Nm",
+        "reason": "Estimates fan aerodynamic efficiency; a drop indicates increasing mechanical drag or clogging before total failure."
+      },
+      {
+        "name": "thermal_load_index",
+        "formula": "(process_temp_K - air_temp_K) * rpm",
+        "reason": "Combines the temperature differential with airflow speed to quantify the instantaneous cooling load on the system."
+      },
+      {
+        "name": "wear_normalized_torque",
+        "formula": "torque_Nm / (tool_wear_min ** 0.5)",
+        "reason": "Adjusts motor torque by the square root of filter age to isolate mechanical strain from gradual clogging effects."
+      },
+      {
+        "name": "cooling_power_ratio",
+        "formula": "(process_temp_K - air_temp_K) * rpm / air_temp_K",
+        "reason": "Represents a dimensionless cooling capacity relative to ambient temperature, useful for detecting performance degradation."
+      },
+      {
+        "name": "high_stress_threshold",
+        "formula": "1 if (process_temp_K - air_temp_K) > 20 and rpm < 150 else 0",
+        "reason": "Binary flag identifying high-temperature, low-flow conditions where system failure risk spikes rapidly."
+      },
+      {
+        "name": "filter_age_squared_load",
+        "formula": "(tool_wear_min ** 2) / (rpm * torque_Nm)",
+        "reason": "Highlights cycles where accumulated filter wear significantly outweighs the current mechanical response of the fan."
+      }
+    ]
+  },
+  "qwen3.5:9b|L4|102": {
+    "model": "qwen3.5:9b",
+    "condition": "L4",
+    "gen_seed": 102,
+    "column_map": {
+      "type_ord": "type_ord",
+      "air_temp_K": "air_temp_K",
+      "process_temp_K": "process_temp_K",
+      "rpm": "rpm",
+      "torque_Nm": "torque_Nm",
+      "tool_wear_min": "tool_wear_min"
+    },
+    "status": "ok",
+    "features": [
+      {
+        "name": "temp_diff",
+        "formula": "process_temp_K - air_temp_K",
+        "reason": "The temperature difference inside and outside is a primary indicator of ventilation efficiency and heat load, often increasing when filters are clogged or fans fail."
+      },
+      {
+        "name": "thermal_efficiency",
+        "formula": "(process_temp_K - air_temp_K) / rpm",
+        "reason": "This ratio measures how much temperature rise occurs per unit of fan speed; a high value suggests restricted airflow due to wear or failure."
+      },
+      {
+        "name": "torque_load_ratio",
+        "formula": "torque_Nm / (rpm ** 2)",
+        "reason": "Torque increasing disproportionately with the square of speed indicates mechanical strain, often an early sign of motor or bearing issues leading to failure."
+      },
+      {
+        "name": "wear_factor",
+        "formula": "tool_wear_min / (process_temp_K - air_temp_K)",
+        "reason": "Combining filter age with temperature difference normalizes wear impact against current thermal stress, helping identify when maintenance is overdue relative to operating conditions."
+      },
+      {
+        "name": "cooling_capacity",
+        "formula": "rpm * (process_temp_K - air_temp_K)",
+        "reason": "This estimates the effective cooling load the system is currently handling; sudden drops or spikes relative to normal operations can signal impending failure."
+      },
+      {
+        "name": "torque_temp_interaction",
+        "formula": "torque_Nm * (process_temp_K / air_temp_K)",
+        "reason": "Multiplying torque by the relative temperature ratio captures how motor strain scales with thermal gradients, highlighting combined stress points."
+      },
+      {
+        "name": "normalized_wear_stress",
+        "formula": "tool_wear_min ** 2 / (rpm + 1)",
+        "reason": "Squaring wear time emphasizes the accelerating degradation of filters while dividing by fan speed normalizes for ventilation intensity."
+      },
+      {
+        "name": "thermal_gradient_slope",
+        "formula": "(process_temp_K - air_temp_K) / tool_wear_min",
+        "reason": "Measuring how quickly the internal temperature rises per unit of filter age helps detect when filtration efficiency has critically degraded."
+      }
+    ]
+  },
+  "qwen3.5:9b|L4|103": {
+    "model": "qwen3.5:9b",
+    "condition": "L4",
+    "gen_seed": 103,
+    "column_map": {
+      "type_ord": "type_ord",
+      "air_temp_K": "air_temp_K",
+      "process_temp_K": "process_temp_K",
+      "rpm": "rpm",
+      "torque_Nm": "torque_Nm",
+      "tool_wear_min": "tool_wear_min"
+    },
+    "status": "ok",
+    "features": [
+      {
+        "name": "temp_diff_K",
+        "formula": "process_temp_K - air_temp_K",
+        "reason": "Measures the thermal load on the greenhouse, which is a primary driver for fan speed and potential system stress."
+      },
+      {
+        "name": "efficiency_ratio",
+        "formula": "rpm / torque_Nm",
+        "reason": "Approximates mechanical efficiency; a sharp drop often indicates bearing wear or motor issues before complete failure."
+      },
+      {
+        "name": "wear_intensity",
+        "formula": "tool_wear_min / (process_temp_K - air_temp_K)",
+        "reason": "Normalizes filter age by thermal load to identify conditions where clogging is more likely to occur under high stress."
+      },
+      {
+        "name": "thermal_stress_factor",
+        "formula": "(process_temp_K - air_temp_K) ** 2 / tool_wear_min",
+        "reason": "Highlights scenarios with high temperature differentials relative to filter life, a common precursor to overheating failures."
+      },
+      {
+        "name": "motor_load_ratio",
+        "formula": "torque_Nm / (rpm * tool_wear_min)",
+        "reason": "Combines mechanical load, speed, and wear to detect motors struggling against restricted airflow due to dirty filters."
+      },
+      {
+        "name": "extreme_cold_stress",
+        "formula": "air_temp_K < 273.15 ? 1 : 0",
+        "reason": "Flags sub-zero outside temperatures which can cause condensation issues and increased strain on heating/ventilation cycles."
+      },
+      {
+        "name": "high_heat_risk",
+        "formula": "process_temp_K > air_temp_K + 10",
+        "reason": "Identifies extreme internal overheating conditions where the system is operating near its thermal limits."
+      },
+      {
+        "name": "filter_efficiency_decline",
+        "formula": "tool_wear_min ** 2 / (rpm * torque_Nm)",
+        "reason": "A composite metric showing how filter age impacts performance relative to fan output, useful for predicting airflow restriction failures."
+      }
+    ]
+  },
+  "qwen3.5:9b|L4|104": {
+    "model": "qwen3.5:9b",
+    "condition": "L4",
+    "gen_seed": 104,
+    "column_map": {
+      "type_ord": "type_ord",
+      "air_temp_K": "air_temp_K",
+      "process_temp_K": "process_temp_K",
+      "rpm": "rpm",
+      "torque_Nm": "torque_Nm",
+      "tool_wear_min": "tool_wear_min"
+    },
+    "status": "ok",
+    "features": [
+      {
+        "name": "temp_gradient",
+        "formula": "(process_temp_K - air_temp_K)",
+        "reason": "Measures the thermal load on the greenhouse, which often drives fan stress and potential overheating issues."
+      },
+      {
+        "name": "thermal_ratio",
+        "formula": "(process_temp_K / air_temp_K)",
+        "reason": "Normalizes the temperature difference relative to absolute outside temperature to detect efficiency drops under varying ambient conditions."
+      },
+      {
+        "name": "wear_normalized_torque",
+        "formula": "(torque_Nm * tool_wear_min) / rpm",
+        "reason": "Combines filter age, motor effort, and speed to identify if the system is struggling excessively as components wear out."
+      },
+      {
+        "name": "high_temp_stress",
+        "formula": "Abs((process_temp_K - air_temp_K) - 10)",
+        "reason": "Highlights cycles where the internal temperature deviates significantly from a safe baseline relative to outside conditions."
+      },
+      {
+        "name": "low_speed_high_torque",
+        "formula": "(torque_Nm / rpm)",
+        "reason": "Identifies inefficient operation where high motor torque is required at low fan speeds, indicating blocked airflow or impending failure."
+      },
+      {
+        "name": "extreme_cold_load",
+        "formula": "Min(0, air_temp_K - 273.15)",
+        "reason": "Captures the risk of freezing or excessive heating demand when outside temperatures drop below the freezing point of water."
+      },
+      {
+        "name": "wear_squared_impact",
+        "formula": "(tool_wear_min ** 2) / (process_temp_K + air_temp_K)",
+        "reason": "Amplifies the effect of filter age while normalizing against total thermal energy, useful for detecting non-linear degradation patterns."
+      },
+      {
+        "name": "efficiency_drop_indicator",
+        "formula": "(rpm * (process_temp_K - air_temp_K)) / torque_Nm",
+        "reason": "Estimates a proxy for system efficiency; a sharp drop suggests the fan is unable to maintain temperature gradients despite high power consumption."
+      }
+    ]
+  },
+  "qwen3.5:9b|L4|105": {
+    "model": "qwen3.5:9b",
+    "condition": "L4",
+    "gen_seed": 105,
+    "column_map": {
+      "type_ord": "type_ord",
+      "air_temp_K": "air_temp_K",
+      "process_temp_K": "process_temp_K",
+      "rpm": "rpm",
+      "torque_Nm": "torque_Nm",
+      "tool_wear_min": "tool_wear_min"
+    },
+    "status": "ok",
+    "features": [
+      {
+        "name": "temp_delta_K",
+        "formula": "(process_temp_K - air_temp_K)",
+        "reason": "Represents the thermal load the system must manage, a primary driver of fan stress and potential overheating failures."
+      },
+      {
+        "name": "fan_efficiency_ratio",
+        "formula": "torque_Nm / (rpm ** 2)",
+        "reason": "Normalizes motor torque relative to rotational speed squared to identify abnormal mechanical friction or motor degradation indicating impending failure."
+      },
+      {
+        "name": "normalized_wear_rate",
+        "formula": "tool_wear_min / (air_temp_K - 273.15)",
+        "reason": "Adjusts filter age by outside temperature to account for thermal expansion effects on sensor readings or differential pressure changes."
+      },
+      {
+        "name": "thermal_stress_index",
+        "formula": "(process_temp_K - air_temp_K) * rpm",
+        "reason": "Combines thermal gradient and fan speed to estimate total heat rejection workload, where high values correlate with filter clogging risk."
+      },
+      {
+        "name": "low_temperature_flag",
+        "formula": "air_temp_K < 273.15",
+        "reason": "Binary indicator for freezing conditions which can cause icing on fans or sensors, a common cause of system failure."
+      },
+      {
+        "name": "high_heat_load_flag",
+        "formula": "(process_temp_K - air_temp_K) > 15",
+        "reason": "Flags excessive temperature differences that push the cooling system beyond its safe operating limits."
+      },
+      {
+        "name": "filter_efficiency_decline",
+        "formula": "tool_wear_min ** 2 / (rpm * torque_Nm)",
+        "reason": "Models the non-linear degradation of filtration efficiency relative to airflow and motor load, predicting when clogging will cause failure."
+      }
+    ]
+  },
+  "gemma4:latest|L1|101": {
+    "model": "gemma4:latest",
+    "condition": "L1",
+    "gen_seed": 101,
+    "column_map": {
+      "type_ord": "type_ord",
+      "air_temp_K": "air_temp_K",
+      "process_temp_K": "process_temp_K",
+      "rpm": "rpm",
+      "torque_Nm": "torque_Nm",
+      "tool_wear_min": "tool_wear_min"
+    },
+    "status": "ok",
+    "features": [
+      {
+        "name": "Torque_Efficiency_Ratio",
+        "formula": "torque_Nm / (rpm * tool_wear_min + 1e-6)",
+        "reason": "This ratio attempts to normalize torque by the combined effect of speed and tool wear, potentially highlighting mechanical resistance changes."
+      },
+      {
+        "name": "Temperature_Deviation",
+        "formula": "Abs(process_temp_K - air_temp_K)",
+        "reason": "A large deviation between process and ambient temperature might indicate inefficient heat dissipation or abnormal process conditions leading to failure."
+      },
+      {
+        "name": "Power_Proxy_Metric",
+        "formula": "torque_Nm * rpm",
+        "reason": "The product of torque and RPM is a proxy for instantaneous power consumption, which often spikes before failure."
+      },
+      {
+        "name": "Wear_Rate_Indicator",
+        "formula": "torque_Nm / (tool_wear_min + 1e-6)",
+        "reason": "This metric estimates the torque required per unit of tool wear, which should stabilize or change predictably."
+      },
+      {
+        "name": "Process_Temp_Change_Rate",
+        "formula": "process_temp_K / (1 + tool_wear_min)",
+        "reason": "Dividing process temperature by a function of wear can capture how temperature changes as the tool ages."
+      },
+      {
+        "name": "Speed_Torque_Interaction",
+        "formula": "rpm * (1 + log(torque_Nm + 1))",
+        "reason": "This non-linear combination captures how the required torque influences the operational speed, potentially flagging binding."
+      },
+      {
+        "name": "Quality_Weighted_Torque",
+        "formula": "torque_Nm * (type_ord / 3.0)",
+        "reason": "Weighting the torque by the quality variant suggests that the required effort might differ significantly based on the material being processed."
+      },
+      {
+        "name": "Normalized_Efficiency",
+        "formula": "sqrt(process_temp_K) / (rpm + 1e-6)",
+        "reason": "This combines thermal and kinetic energy signatures in a scale-invariant manner, useful for detecting operational shifts."
+      }
+    ]
+  },
+  "gemma4:latest|L1|102": {
+    "model": "gemma4:latest",
+    "condition": "L1",
+    "gen_seed": 102,
+    "column_map": {
+      "type_ord": "type_ord",
+      "air_temp_K": "air_temp_K",
+      "process_temp_K": "process_temp_K",
+      "rpm": "rpm",
+      "torque_Nm": "torque_Nm",
+      "tool_wear_min": "tool_wear_min"
+    },
+    "status": "ok",
+    "features": [
+      {
+        "name": "Torque_to_Speed_Ratio",
+        "formula": "Abs(torque_Nm / rpm)",
+        "reason": "This ratio can indicate excessive resistance or sticking if it deviates significantly from normal operating conditions."
+      },
+      {
+        "name": "Temperature_Gradient",
+        "formula": "Abs(process_temp_K - air_temp_K)",
+        "reason": "A large or rapidly changing difference between process and ambient temperature might signal inefficient cooling or overheating."
+      },
+      {
+        "name": "Wear_Impact_Factor",
+        "formula": "log(1 + tool_wear_min) * torque_Nm",
+        "reason": "This feature combines the accumulated wear with the current load, suggesting the cumulative stress on the tool/spindle system."
+      },
+      {
+        "name": "Power_Proxy_Metric",
+        "formula": "rpm * torque_Nm",
+        "reason": "The product of RPM and Torque serves as a proxy for the mechanical power being delivered during the operation."
+      },
+      {
+        "name": "Normalized_Torque_Deviation",
+        "formula": "Abs(torque_Nm - (torque_Nm * (type_ord / 3.0)))",
+        "reason": "This attempts to normalize the torque based on the product quality variant, assuming different quality levels require different stable torques."
+      },
+      {
+        "name": "Speed_Stability_Index",
+        "formula": "sqrt(rpm)",
+        "reason": "Using the square root helps dampen the influence of very high RPM values while still capturing the magnitude of the spindle speed."
+      },
+      {
+        "name": "Thermal_Stress_Metric",
+        "formula": "process_temp_K / (air_temp_K + 1)",
+        "reason": "This ratio helps assess the degree of thermal confinement or insulation relative to the ambient conditions."
+      },
+      {
+        "name": "Wear_Rate_Indicator",
+        "formula": "1 / (1 + tool_wear_min)",
+        "reason": "This inverse relationship highlights the change in operating context as the tool approaches its end of life."
+      }
+    ]
+  },
+  "gemma4:latest|L1|103": {
+    "model": "gemma4:latest",
+    "condition": "L1",
+    "gen_seed": 103,
+    "column_map": {
+      "type_ord": "type_ord",
+      "air_temp_K": "air_temp_K",
+      "process_temp_K": "process_temp_K",
+      "rpm": "rpm",
+      "torque_Nm": "torque_Nm",
+      "tool_wear_min": "tool_wear_min"
+    },
+    "status": "ok",
+    "features": [
+      {
+        "name": "Power_Input_Metric",
+        "formula": "torque_Nm * rpm",
+        "reason": "This metric captures the mechanical power being exerted, which is often critical right before failure."
+      },
+      {
+        "name": "Temperature_Differential",
+        "formula": "process_temp_K - air_temp_K",
+        "reason": "A large deviation between process and ambient temperature can indicate excessive energy dissipation or friction."
+      },
+      {
+        "name": "Torque_Efficiency_Index",
+        "formula": "torque_Nm / (rpm + 1e-6)",
+        "reason": "This ratio normalizes torque by speed, potentially highlighting load issues independent of spindle speed changes."
+      },
+      {
+        "name": "Wear_Rate_Impact",
+        "formula": "torque_Nm / (1 + tool_wear_min * 0.01)",
+        "reason": "This feature models how torque changes relative to accumulated tool wear, suggesting degradation effects."
+      },
+      {
+        "name": "Speed_Torque_Ratio",
+        "formula": "rpm / (torque_Nm + 1e-6)",
+        "reason": "A high ratio might indicate the machine is running at unexpectedly high speeds for the measured torque."
+      },
+      {
+        "name": "Thermal_Stress_Indicator",
+        "formula": "(process_temp_K - air_temp_K) * log(rpm + 1)",
+        "reason": "This combines temperature difference with spindle speed, suggesting accumulated thermal stress during operation."
+      },
+      {
+        "name": "Wear_Accelerated_Stress",
+        "formula": "torque_Nm * (1 + tool_wear_min ** 0.2)",
+        "reason": "This weights the current torque by a power of tool wear, emphasizing the impact of wear on peak stress."
+      },
+      {
+        "name": "Process_Conditioning_Factor",
+        "formula": "log(air_temp_K + 1) * (type_ord + 1)",
+        "reason": "This attempts to incorporate the product quality variant in conjunction with ambient conditions, which might affect process stability."
+      }
+    ]
+  },
+  "gemma4:latest|L1|104": {
+    "model": "gemma4:latest",
+    "condition": "L1",
+    "gen_seed": 104,
+    "column_map": {
+      "type_ord": "type_ord",
+      "air_temp_K": "air_temp_K",
+      "process_temp_K": "process_temp_K",
+      "rpm": "rpm",
+      "torque_Nm": "torque_Nm",
+      "tool_wear_min": "tool_wear_min"
+    },
+    "status": "ok",
+    "features": [
+      {
+        "name": "Power_Ratio",
+        "formula": "torque_Nm / rpm",
+        "reason": "Torque normalized by speed can indicate increased resistance or binding issues."
+      },
+      {
+        "name": "Temperature_Differential",
+        "formula": "process_temp_K - air_temp_K",
+        "reason": "A large deviation between process and ambient temperature might signal abnormal energy dissipation or cooling failure."
+      },
+      {
+        "name": "Torque_Squared",
+        "formula": "torque_Nm ** 2",
+        "reason": "The square of torque can emphasize non-linear increases in cutting forces leading up to failure."
+      },
+      {
+        "name": "Wear_Normalized_RPM",
+        "formula": "rpm / (1 + tool_wear_min)",
+        "reason": "This feature scales the operational speed by tool wear, potentially highlighting performance degradation at high wear levels."
+      },
+      {
+        "name": "Temp_Product_Interaction",
+        "formula": "process_temp_K * type_ord",
+        "reason": "Interacting process temperature with product quality variant might reveal process windows sensitive to thermal stress."
+      },
+      {
+        "name": "Torque_Rate_of_Change_Proxy",
+        "formula": "Abs(torque_Nm - 100) / (1 + tool_wear_min)",
+        "reason": "Using a proxy for the rate of change of torque relative to wear can capture sudden changes indicative of impending failure."
+      },
+      {
+        "name": "Energy_Proxy",
+        "formula": "torque_Nm * rpm",
+        "reason": "The product of torque and RPM is a proxy for mechanical power being consumed by the cutting process."
+      },
+      {
+        "name": "Wear_Temperature_Interaction",
+        "formula": "tool_wear_min * air_temp_K",
+        "reason": "This interaction term captures how cumulative wear affects the thermal environment of the machine."
+      }
+    ]
+  },
+  "gemma4:latest|L1|105": {
+    "model": "gemma4:latest",
+    "condition": "L1",
+    "gen_seed": 105,
+    "column_map": {
+      "type_ord": "type_ord",
+      "air_temp_K": "air_temp_K",
+      "process_temp_K": "process_temp_K",
+      "rpm": "rpm",
+      "torque_Nm": "torque_Nm",
+      "tool_wear_min": "tool_wear_min"
+    },
+    "status": "ok",
+    "features": [
+      {
+        "name": "Torque_to_RPM_Ratio",
+        "formula": "torque_Nm / (rpm + 1e-6)",
+        "reason": "A low ratio might indicate insufficient cutting force or impending tool failure."
+      },
+      {
+        "name": "Temperature_Difference",
+        "formula": "process_temp_K - air_temp_K",
+        "reason": "The difference between process and ambient temperature can signal abnormal thermal energy dissipation."
+      },
+      {
+        "name": "Torque_vs_Wear_Interaction",
+        "formula": "torque_Nm * tool_wear_min",
+        "reason": "The product of torque and wear time can capture accumulated mechanical stress."
+      },
+      {
+        "name": "Power_Estimate",
+        "formula": "torque_Nm * rpm / 60.0",
+        "reason": "Estimating the cutting power provides a holistic measure of the instantaneous cutting load."
+      },
+      {
+        "name": "Normalized_Wear_Effect",
+        "formula": "torque_Nm / (1 + log(tool_wear_min + 1e-6))",
+        "reason": "This feature helps normalize the torque reading based on the accumulated tool wear."
+      },
+      {
+        "name": "Temp_Rate_of_Change_Proxy",
+        "formula": "Abs(process_temp_K - air_temp_K) / (1 + rpm / 1000.0)",
+        "reason": "A high value suggests rapid or disproportionate temperature changes relative to speed."
+      },
+      {
+        "name": "Torque_Squared_Ratio",
+        "formula": "torque_Nm**2 / (rpm + 1e-6)",
+        "reason": "Squaring the torque emphasizes large momentary spikes in cutting resistance."
+      },
+      {
+        "name": "High_Product_Quality_Factor",
+        "formula": "torque_Nm * (type_ord == 3 ? 1.5 : 1.0)",
+        "reason": "Adjusting the expected torque based on required product quality level."
+      }
+    ]
+  },
+  "gemma4:latest|L2|101": {
+    "model": "gemma4:latest",
+    "condition": "L2",
+    "gen_seed": 101,
+    "column_map": {
+      "type_ord": "type_ord",
+      "air_temp_K": "air_temp_K",
+      "process_temp_K": "process_temp_K",
+      "rpm": "rpm",
+      "torque_Nm": "torque_Nm",
+      "tool_wear_min": "tool_wear_min"
+    },
+    "status": "ok",
+    "features": [
+      {
+        "name": "Torque_to_RPM_Ratio",
+        "formula": "torque_Nm / rpm",
+        "reason": "A low ratio might indicate high friction or inefficient cutting, potentially preceding failure."
+      },
+      {
+        "name": "Wear_Interaction_Term",
+        "formula": "tool_wear_min * torque_Nm",
+        "reason": "Multiplying wear time by torque captures the cumulative stress or degradation factor."
+      },
+      {
+        "name": "Temperature_Difference",
+        "formula": "process_temp_K - air_temp_K",
+        "reason": "The difference between process and ambient temperature can indicate localized heating issues."
+      },
+      {
+        "name": "High_Speed_Low_Torque_Indicator",
+        "formula": "rpm * (1 - (torque_Nm / 50))",
+        "reason": "This feature penalizes high RPM combined with very low torque, suggesting potential operational instability."
+      },
+      {
+        "name": "Wear_Rate_Indicator",
+        "formula": "torque_Nm / (tool_wear_min + 1)",
+        "reason": "A higher value suggests that the machine is exerting more force for the amount of wear accumulated."
+      },
+      {
+        "name": "Combined_Thermal_Load",
+        "formula": "(process_temp_K + air_temp_K) / 2",
+        "reason": "A simple average provides a measure of the overall thermal environment during the operation."
+      },
+      {
+        "name": "High_Wear_Stress_Factor",
+        "formula": "torque_Nm / (tool_wear_min ** 0.5 + 1)",
+        "reason": "This feature scales torque by the square root of wear, emphasizing stress relative to moderate wear."
+      },
+      {
+        "name": "Product_Quality_Adjustment",
+        "formula": "type_ord * (rpm / 1000)",
+        "reason": "Incorporates the product type into the energy expenditure calculation based on spindle speed."
+      }
+    ]
+  },
+  "gemma4:latest|L2|102": {
+    "model": "gemma4:latest",
+    "condition": "L2",
+    "gen_seed": 102,
+    "column_map": {
+      "type_ord": "type_ord",
+      "air_temp_K": "air_temp_K",
+      "process_temp_K": "process_temp_K",
+      "rpm": "rpm",
+      "torque_Nm": "torque_Nm",
+      "tool_wear_min": "tool_wear_min"
+    },
+    "status": "ok",
+    "features": [
+      {
+        "name": "Torque_to_Speed_Ratio",
+        "formula": "torque_Nm / (rpm + 1)",
+        "reason": "A lower ratio might indicate inefficient cutting or impending tool failure under similar loads."
+      },
+      {
+        "name": "Wear_Weighted_Torque",
+        "formula": "torque_Nm * log(tool_wear_min + 1)",
+        "reason": "This captures how the torque changes relative to the accumulated tool wear."
+      },
+      {
+        "name": "Temp_Difference",
+        "formula": "process_temp_K - air_temp_K",
+        "reason": "The difference between process and ambient temperature can indicate heat generation efficiency or abnormal thermal loading."
+      },
+      {
+        "name": "High_Wear_Indicator",
+        "formula": "tool_wear_min / 100.0",
+        "reason": "Scaling tool wear helps normalize its impact, potentially highlighting critical wear thresholds."
+      },
+      {
+        "name": "Speed_Torque_Product",
+        "formula": "rpm * torque_Nm",
+        "reason": "This product is related to the instantaneous power draw and can reveal unexpected load spikes."
+      },
+      {
+        "name": "Temp_Deviation_from_Mean",
+        "formula": "(process_temp_K + air_temp_K) / 2",
+        "reason": "A combined, smoothed temperature reading might capture general thermal stress patterns."
+      },
+      {
+        "name": "Torque_vs_Wear_Interaction",
+        "formula": "torque_Nm / (tool_wear_min + 1)",
+        "reason": "This ratio assesses the torque required for a given amount of tool usage."
+      },
+      {
+        "name": "Low_Speed_High_Torque_Flag",
+        "formula": "torque_Nm / (rpm + 100)",
+        "reason": "A high value here suggests the machine is fighting high resistance at lower operating speeds."
+      }
+    ]
+  },
+  "gemma4:latest|L2|103": {
+    "model": "gemma4:latest",
+    "condition": "L2",
+    "gen_seed": 103,
+    "column_map": {
+      "type_ord": "type_ord",
+      "air_temp_K": "air_temp_K",
+      "process_temp_K": "process_temp_K",
+      "rpm": "rpm",
+      "torque_Nm": "torque_Nm",
+      "tool_wear_min": "tool_wear_min"
+    },
+    "status": "ok",
+    "features": [
+      {
+        "name": "Torque_Efficiency",
+        "formula": "torque_Nm / (rpm * tool_wear_min)",
+        "reason": "This feature estimates the mechanical efficiency per unit of time and speed, which might change before failure."
+      },
+      {
+        "name": "Temp_Difference",
+        "formula": "process_temp_K - air_temp_K",
+        "reason": "The difference between process and ambient temperature can indicate thermal stress buildup in the cutting zone."
+      },
+      {
+        "name": "Wear_Rate_Indicator",
+        "formula": "tool_wear_min / (rpm + 1)",
+        "reason": "Normalizing tool wear by spindle speed can highlight wear patterns that are critical at certain operating speeds."
+      },
+      {
+        "name": "Power_Proxy",
+        "formula": "torque_Nm * rpm",
+        "reason": "This product approximates the instantaneous power being exerted, which is a key indicator of machine load changes."
+      },
+      {
+        "name": "High_Load_Indicator",
+        "formula": "torque_Nm / (air_temp_K + 1)",
+        "reason": "How much torque is required relative to ambient temperature might signal increased resistance due to thermal effects."
+      },
+      {
+        "name": "Low_Speed_Wear_Ratio",
+        "formula": "tool_wear_min / (rpm ** 2 + 1)",
+        "reason": "This feature penalizes wear when the machine is operating at very high speeds, potentially identifying issues at low-speed regimes."
+      },
+      {
+        "name": "Process_Stability_Metric",
+        "formula": "Abs(process_temp_K - 310.0)",
+        "reason": "Measuring the deviation of the process temperature from a nominal value (310K) can flag operational drift."
+      },
+      {
+        "name": "Torque_vs_Wear_Interaction",
+        "formula": "torque_Nm * log(tool_wear_min + 1)",
+        "reason": "This interaction term captures how the required torque changes as the tool accumulates usage time."
+      }
+    ]
+  },
+  "gemma4:latest|L2|104": {
+    "model": "gemma4:latest",
+    "condition": "L2",
+    "gen_seed": 104,
+    "column_map": {
+      "type_ord": "type_ord",
+      "air_temp_K": "air_temp_K",
+      "process_temp_K": "process_temp_K",
+      "rpm": "rpm",
+      "torque_Nm": "torque_Nm",
+      "tool_wear_min": "tool_wear_min"
+    },
+    "status": "ok",
+    "features": [
+      {
+        "name": "Power_Density_Ratio",
+        "formula": "torque_Nm / (rpm * 0.1)",
+        "reason": "This feature estimates the power density by normalizing torque by a function of RPM, which is often critical during machining."
+      },
+      {
+        "name": "Temp_Spread",
+        "formula": "Abs(process_temp_K - air_temp_K)",
+        "reason": "The absolute difference between process and ambient temperature can indicate localized overheating or inefficient cooling."
+      },
+      {
+        "name": "Tool_Wear_Rate_Relative",
+        "formula": "torque_Nm / (tool_wear_min + 1)",
+        "reason": "This metric assesses how much torque is being exerted relative to the accumulated tool wear time."
+      },
+      {
+        "name": "High_Speed_Stress_Index",
+        "formula": "rpm * torque_Nm / (air_temp_K + 1)",
+        "reason": "A combined measure of rotational speed and torque, scaled by ambient temperature, might capture high-stress operating points."
+      },
+      {
+        "name": "Low_Wear_High_Torque_Indicator",
+        "formula": "torque_Nm / (tool_wear_min + 10)",
+        "reason": "This feature highlights instances where high torque is maintained despite low tool wear, which could signal unexpected resistance."
+      },
+      {
+        "name": "Temperature_Deviation_from_High",
+        "formula": "(process_temp_K - air_temp_K) / (300.0)",
+        "reason": "Normalizing the temperature difference by a baseline (300K) can create a more stable indicator of thermal deviation."
+      },
+      {
+        "name": "RPM_vs_Torque_Interaction",
+        "formula": "rpm * (torque_Nm / 10)",
+        "reason": "This simple product captures the interaction between spindle speed and torque, which is fundamental to cutting forces."
+      },
+      {
+        "name": "Combined_Stress_Factor",
+        "formula": "log(rpm + 1) * log(torque_Nm + 1) * (process_temp_K / 310.0)",
+        "reason": "Using log transformations helps stabilize the relationship between speed, torque, and process temperature."
+      }
+    ]
+  },
+  "gemma4:latest|L2|105": {
+    "model": "gemma4:latest",
+    "condition": "L2",
+    "gen_seed": 105,
+    "column_map": {
+      "type_ord": "type_ord",
+      "air_temp_K": "air_temp_K",
+      "process_temp_K": "process_temp_K",
+      "rpm": "rpm",
+      "torque_Nm": "torque_Nm",
+      "tool_wear_min": "tool_wear_min"
+    },
+    "status": "ok",
+    "features": [
+      {
+        "name": "Torque_Efficiency_Ratio",
+        "formula": "torque_Nm / (rpm * tool_wear_min)",
+        "reason": "This ratio normalizes torque by both speed and wear, potentially highlighting operational stress."
+      },
+      {
+        "name": "Temperature_Difference",
+        "formula": "process_temp_K - air_temp_K",
+        "reason": "The difference between process and ambient temperature can indicate localized overheating or cooling issues."
+      },
+      {
+        "name": "Wear_Rate_Indicator",
+        "formula": "tool_wear_min / (rpm + 1)",
+        "reason": "This feature estimates the wear rate relative to the spindle speed, which might correlate with stress."
+      },
+      {
+        "name": "High_Load_Indicator",
+        "formula": "torque_Nm * rpm / 100",
+        "reason": "A product of torque and RPM scaled down can serve as a proxy for the mechanical power being exerted."
+      },
+      {
+        "name": "Low_Wear_High_Torque_Ratio",
+        "formula": "torque_Nm / (tool_wear_min + 1)**0.5",
+        "reason": "This metric checks for high torque output when tool wear is minimal, which might be unusual."
+      },
+      {
+        "name": "Speed_Vs_Wear_Interaction",
+        "formula": "rpm / (tool_wear_min + 1)",
+        "reason": "This measures the rotational speed achieved relative to the total tool usage time."
+      },
+      {
+        "name": "Combined_Temperature_Stress",
+        "formula": "(process_temp_K + air_temp_K) / 2",
+        "reason": "A simple average of temperatures can serve as a general indicator of the thermal environment."
+      },
+      {
+        "name": "Torque_Relative_to_Type",
+        "formula": "torque_Nm / (type_ord + 1)",
+        "reason": "This normalizes torque by the product type order, which might capture inherent process differences."
+      }
+    ]
+  },
+  "gemma4:latest|L3|101": {
+    "model": "gemma4:latest",
+    "condition": "L3",
+    "gen_seed": 101,
+    "column_map": {
+      "type_ord": "x1",
+      "air_temp_K": "x2",
+      "process_temp_K": "x3",
+      "rpm": "x4",
+      "torque_Nm": "x5",
+      "tool_wear_min": "x6"
+    },
+    "status": "ok",
+    "features": [
+      {
+        "name": "x1_ratio",
+        "formula": "x1 / 300.0",
+        "reason": "Normalizing x1 by an approximate mean might help capture relative changes in x1."
+      },
+      {
+        "name": "x2_diff_x1",
+        "formula": "Abs(x2 - x1)",
+        "reason": "The absolute difference between x2 and x1 could indicate a relationship between the two features that is important for classification."
+      },
+      {
+        "name": "x3_interaction",
+        "formula": "x3 / (x1 + 1)",
+        "reason": "Dividing x3 by a combination of x1 and a constant might reveal a structural relationship that aids separation."
+      },
+      {
+        "name": "x4_scaled",
+        "formula": "x4 * 2.0",
+        "reason": "Scaling x4 by a constant multiplier might help balance its influence relative to other features."
+      },
+      {
+        "name": "x5_interaction",
+        "formula": "x5 * x6",
+        "reason": "The product of x5 and x6 could capture an interaction effect suggesting a combined importance for the target variable."
+      },
+      {
+        "name": "x3_over_x4",
+        "formula": "x3 / x4",
+        "reason": "The ratio of x3 to x4 might be a crucial indicator, as these two features seem to vary significantly across classes."
+      },
+      {
+        "name": "combined_log",
+        "formula": "log(x5 + x6 + 1)",
+        "reason": "Taking the log of the sum of x5 and x6 can dampen the effect of very large values while retaining non-linear information."
+      },
+      {
+        "name": "x1_x2_mean",
+        "formula": "(x1 + x2) / 2",
+        "reason": "A simple mean of x1 and x2 can create a consolidated feature representing the average level of these two measurements."
+      }
+    ]
+  },
+  "gemma4:latest|L3|102": {
+    "model": "gemma4:latest",
+    "condition": "L3",
+    "gen_seed": 102,
+    "column_map": {
+      "type_ord": "x1",
+      "air_temp_K": "x2",
+      "process_temp_K": "x3",
+      "rpm": "x4",
+      "torque_Nm": "x5",
+      "tool_wear_min": "x6"
+    },
+    "status": "ok",
+    "features": [
+      {
+        "name": "x1_ratio_x2",
+        "formula": "x1 / x2",
+        "reason": "The ratio between x1 and x2 might capture variations in the relationship between these two predictors."
+      },
+      {
+        "name": "x3_squared",
+        "formula": "x3 ** 2",
+        "reason": "Squaring x3 might help capture non-linear relationships with the target variable."
+      },
+      {
+        "name": "x4_interaction",
+        "formula": "x4 * x5",
+        "reason": "Multiplying x4 and x5 could reveal an interaction effect important for classification."
+      },
+      {
+        "name": "x6_log",
+        "formula": "log(x6)",
+        "reason": "Applying a log transformation to x6 can help normalize its distribution or stabilize variance."
+      },
+      {
+        "name": "x1_minus_x2",
+        "formula": "x1 - x2",
+        "reason": "The simple difference between x1 and x2 might isolate a key separation signal."
+      },
+      {
+        "name": "x3_over_x4",
+        "formula": "x3 / x4",
+        "reason": "The ratio of x3 to x4 can provide a dimensionally distinct feature that might separate classes."
+      },
+      {
+        "name": "x1_mean_interaction",
+        "formula": "(x1 + x2) / 2",
+        "reason": "A simple average of the first two features might capture a general magnitude indicative of the class."
+      },
+      {
+        "name": "x5_sqrt",
+        "formula": "sqrt(x5)",
+        "reason": "Taking the square root of x5 could help moderate the influence of larger values in this feature."
+      }
+    ]
+  },
+  "gemma4:latest|L3|103": {
+    "model": "gemma4:latest",
+    "condition": "L3",
+    "gen_seed": 103,
+    "column_map": {
+      "type_ord": "x1",
+      "air_temp_K": "x2",
+      "process_temp_K": "x3",
+      "rpm": "x4",
+      "torque_Nm": "x5",
+      "tool_wear_min": "x6"
+    },
+    "status": "ok",
+    "features": [
+      {
+        "name": "ratio_x1_x2",
+        "formula": "x1/x2",
+        "reason": "Checking the ratio between two highly correlated features might reveal separation patterns."
+      },
+      {
+        "name": "diff_x3_x4",
+        "formula": "Abs(x3 - x4)",
+        "reason": "The absolute difference between x3 and x4 could capture varying magnitudes of interaction between these two variables."
+      },
+      {
+        "name": "interaction_x1_x5",
+        "formula": "x1 * x5",
+        "reason": "Multiplying x1 and x5 might highlight a combined effect that differs significantly between classes."
+      },
+      {
+        "name": "log_ratio_x2_x3",
+        "formula": "log(x2) / log(x3)",
+        "reason": "Taking the ratio of the logarithms of x2 and x3 can stabilize variance and reveal non-linear relationships."
+      },
+      {
+        "name": "normalized_x6",
+        "formula": "x6 / (x1 + 1)",
+        "reason": "Scaling x6 relative to x1 might emphasize its contribution when x1 is large."
+      },
+      {
+        "name": "squared_diff_x4_x5",
+        "formula": "(x4 - x5)**2",
+        "reason": "The squared difference between x4 and x5 measures how far apart these two features are, potentially indicating a separation boundary."
+      },
+      {
+        "name": "combined_x1_x3",
+        "formula": "x1 + x3",
+        "reason": "A simple sum of two potentially important features might create a linear separator."
+      },
+      {
+        "name": "ratio_x6_x4",
+        "formula": "x6 / x4",
+        "reason": "The ratio between x6 and x4 could be indicative of a specific process or state differentiating the classes."
+      }
+    ]
+  },
+  "gemma4:latest|L3|104": {
+    "model": "gemma4:latest",
+    "condition": "L3",
+    "gen_seed": 104,
+    "column_map": {
+      "type_ord": "x1",
+      "air_temp_K": "x2",
+      "process_temp_K": "x3",
+      "rpm": "x4",
+      "torque_Nm": "x5",
+      "tool_wear_min": "x6"
+    },
+    "status": "ok",
+    "features": [
+      {
+        "name": "Ratio_x3_x4",
+        "formula": "x3 / x4",
+        "reason": "The ratio of x3 to x4 might capture structural differences between the two classes."
+      },
+      {
+        "name": "Diff_x1_x2",
+        "formula": "Abs(x1 - x2)",
+        "reason": "The absolute difference between x1 and x2 could highlight variability patterns associated with the target variable."
+      },
+      {
+        "name": "Interaction_x2_x5",
+        "formula": "x2 * x5",
+        "reason": "Multiplying x2 and x5 might create a feature sensitive to the combined magnitude of these two predictors."
+      },
+      {
+        "name": "Ratio_x6_x1",
+        "formula": "x6 / x1",
+        "reason": "This ratio could help distinguish groups based on how x6 scales relative to x1."
+      },
+      {
+        "name": "Combined_x3_x5",
+        "formula": "x3 + x5",
+        "reason": "Summing x3 and x5 might combine information that is jointly predictive of the outcome."
+      },
+      {
+        "name": "Log_Interaction",
+        "formula": "log(x4 * x5)",
+        "reason": "Taking the log of the product of x4 and x5 can normalize the relationship between these two features."
+      },
+      {
+        "name": "Scaled_x6_x4",
+        "formula": "x6 / (x4 + 1)",
+        "reason": "Scaling x6 by the sum of x4 and 1 might reveal differences in the influence of x6 when x4 is small."
+      },
+      {
+        "name": "Polynomial_x1",
+        "formula": "x1 ** 2",
+        "reason": "Including the squared term of x1 can capture non-linear relationships with the target variable."
+      }
+    ]
+  },
+  "gemma4:latest|L3|105": {
+    "model": "gemma4:latest",
+    "condition": "L3",
+    "gen_seed": 105,
+    "column_map": {
+      "type_ord": "x1",
+      "air_temp_K": "x2",
+      "process_temp_K": "x3",
+      "rpm": "x4",
+      "torque_Nm": "x5",
+      "tool_wear_min": "x6"
+    },
+    "status": "ok",
+    "features": [
+      {
+        "name": "x1_x2_diff",
+        "formula": "Abs(x1 - x2)",
+        "reason": "The absolute difference between x1 and x2 might capture variation in how these two features relate to the class."
+      },
+      {
+        "name": "x3_mean_sq",
+        "formula": "sqrt(x3 * 0.1)",
+        "reason": "Taking the square root scaled by x3 might normalize the contribution of this feature's magnitude."
+      },
+      {
+        "name": "x4_interaction",
+        "formula": "x4 * 0.01",
+        "reason": "Scaling x4 might help bring its influence into a more comparable range with other features."
+      },
+      {
+        "name": "x5_log_ratio",
+        "formula": "log(x5 + 1)",
+        "reason": "The log transformation on x5 can help stabilize variance and capture non-linear relationships."
+      },
+      {
+        "name": "x6_interaction",
+        "formula": "x6 / 10",
+        "reason": "Dividing x6 by a constant might scale down its impact relative to other features."
+      },
+      {
+        "name": "x1_x2_x3_combined",
+        "formula": "(x1 + x2 + x3) / 3",
+        "reason": "A simple average of the first three features can create a summary metric for core characteristics."
+      },
+      {
+        "name": "x4_x5_product",
+        "formula": "x4 * x5",
+        "reason": "The product of x4 and x5 might capture synergistic effects between these two variables."
+      },
+      {
+        "name": "x1_squared",
+        "formula": "x1 ** 2",
+        "reason": "Squaring x1 can introduce a quadratic term, useful if the relationship with the target is parabolic."
+      }
+    ]
+  },
+  "gemma4:latest|L4|101": {
+    "model": "gemma4:latest",
+    "condition": "L4",
+    "gen_seed": 101,
+    "column_map": {
+      "type_ord": "type_ord",
+      "air_temp_K": "air_temp_K",
+      "process_temp_K": "process_temp_K",
+      "rpm": "rpm",
+      "torque_Nm": "torque_Nm",
+      "tool_wear_min": "tool_wear_min"
+    },
+    "status": "ok",
+    "features": [
+      {
+        "name": "Temp_Difference",
+        "formula": "Abs(process_temp_K - air_temp_K)",
+        "reason": "Large deviations from the setpoint or outside conditions might indicate HVAC system stress or failure."
+      },
+      {
+        "name": "Temp_Gradient_Ratio",
+        "formula": "process_temp_K / (air_temp_K + 1)",
+        "reason": "Normalizing the temperature difference ratio can help establish a baseline for expected thermal performance."
+      },
+      {
+        "name": "Power_Consumption_Proxy",
+        "formula": "rpm * torque_Nm",
+        "reason": "The product of fan speed and torque serves as a proxy for the mechanical power being exerted by the system."
+      },
+      {
+        "name": "Fan_Efficiency_Proxy",
+        "formula": "torque_Nm / (rpm + 1)",
+        "reason": "This ratio can indicate changes in fan resistance or motor efficiency over time."
+      },
+      {
+        "name": "Wear_Interaction_Term",
+        "formula": "tool_wear_min * (process_temp_K / 100)",
+        "reason": "Combining wear and temperature suggests how aging components are stressed under current operating conditions."
+      },
+      {
+        "name": "Thermal_Stress_Metric",
+        "formula": "Abs(process_temp_K - air_temp_K) * (rpm / 10)",
+        "reason": "This feature quantifies the magnitude of the temperature difference scaled by fan activity, suggesting operational stress."
+      },
+      {
+        "name": "Torque_to_Speed_Ratio",
+        "formula": "torque_Nm / (rpm ** 2 + 1)",
+        "reason": "Analyzing how torque changes relative to the square of the speed can reveal mechanical binding or sudden load changes."
+      },
+      {
+        "name": "Normalized_Wear_Impact",
+        "formula": "log(tool_wear_min + 1) / (process_temp_K - air_temp_K + 1)",
+        "reason": "This feature combines the logarithmic growth of wear against the thermal differential, potentially highlighting failure susceptibility."
+      }
+    ]
+  },
+  "gemma4:latest|L4|102": {
+    "model": "gemma4:latest",
+    "condition": "L4",
+    "gen_seed": 102,
+    "column_map": {
+      "type_ord": "type_ord",
+      "air_temp_K": "air_temp_K",
+      "process_temp_K": "process_temp_K",
+      "rpm": "rpm",
+      "torque_Nm": "torque_Nm",
+      "tool_wear_min": "tool_wear_min"
+    },
+    "status": "ok",
+    "features": [
+      {
+        "name": "temp_differential",
+        "formula": "Abs(process_temp_K - air_temp_K)",
+        "reason": "The difference between interior and outside temperatures can indicate HVAC efficiency or extreme thermal loads."
+      },
+      {
+        "name": "temp_variance",
+        "formula": "(process_temp_K - air_temp_K)**2",
+        "reason": "Squaring the temperature differential helps emphasize larger deviations, which might precede failure."
+      },
+      {
+        "name": "fan_power_proxy",
+        "formula": "torque_Nm * rpm",
+        "reason": "The product of torque and speed serves as a proxy for the mechanical power being exerted by the fan motor."
+      },
+      {
+        "name": "fan_efficiency_ratio",
+        "formula": "torque_Nm / (rpm + 1e-6)",
+        "reason": "This ratio can indicate if the motor is drawing excessive torque relative to its rotational speed, suggesting strain."
+      },
+      {
+        "name": "wear_normalized",
+        "formula": "tool_wear_min / (1 + log(1 + rpm))",
+        "reason": "Normalizing wear by fan activity suggests if the filter age is problematic relative to the system's current operational intensity."
+      },
+      {
+        "name": "cooling_load_indicator",
+        "formula": "process_temp_K - air_temp_K",
+        "reason": "A consistently large positive value suggests the system is fighting a continuous, potentially overwhelming, heat load."
+      },
+      {
+        "name": "rpm_torque_ratio",
+        "formula": "torque_Nm / (rpm + 1e-6)",
+        "reason": "This ratio provides insight into the motor's operating curve; sudden changes might indicate mechanical binding or failure."
+      },
+      {
+        "name": "combined_stress_index",
+        "formula": "Abs(process_temp_K - air_temp_K) * (1 + tool_wear_min) / (rpm + 1e-6)",
+        "reason": "Combines thermal stress, filter wear, and fan operation into a single metric of overall system strain."
+      }
+    ]
+  },
+  "gemma4:latest|L4|103": {
+    "model": "gemma4:latest",
+    "condition": "L4",
+    "gen_seed": 103,
+    "column_map": {
+      "type_ord": "type_ord",
+      "air_temp_K": "air_temp_K",
+      "process_temp_K": "process_temp_K",
+      "rpm": "rpm",
+      "torque_Nm": "torque_Nm",
+      "tool_wear_min": "tool_wear_min"
+    },
+    "status": "ok",
+    "features": [
+      {
+        "name": "Temp_Delta",
+        "formula": "Abs(process_temp_K - air_temp_K)",
+        "reason": "A large absolute difference suggests the system is struggling to maintain the setpoint against extreme external conditions."
+      },
+      {
+        "name": "Temp_Gradient",
+        "formula": "process_temp_K - air_temp_K",
+        "reason": "The direct difference indicates the heat load the system needs to counteract, which might reveal operational strain."
+      },
+      {
+        "name": "Power_Ratio",
+        "formula": "torque_Nm / rpm",
+        "reason": "This ratio approximates the power output (Torque * Speed / constant), indicating mechanical load efficiency."
+      },
+      {
+        "name": "Fan_Efficiency_Index",
+        "formula": "torque_Nm / (rpm + 1)",
+        "reason": "Normalizing torque by fan speed can help detect if the motor is drawing excessive torque for the current fan speed."
+      },
+      {
+        "name": "Wear_Factor",
+        "formula": "log(tool_wear_min + 1)",
+        "reason": "Using the logarithm dampens the effect of very high wear times, making the feature more stable for modeling."
+      },
+      {
+        "name": "Temp_Change_Rate_Proxy",
+        "formula": "process_temp_K / (rpm + 1)",
+        "reason": "This attempts to scale the process temperature by the ventilation effort, flagging high temperatures despite high fan use."
+      },
+      {
+        "name": "Stress_Indicator",
+        "formula": "(process_temp_K - air_temp_K) * (torque_Nm / 10)",
+        "reason": "Multiplying the temperature differential by the torque creates a combined metric of thermal and mechanical stress."
+      },
+      {
+        "name": "Low_Fan_Activity_Flag",
+        "formula": "rpm < 5",
+        "reason": "Identifying cycles where ventilation is near zero, which might lead to overheating or failure if the temperature is high."
+      }
+    ]
+  },
+  "gemma4:latest|L4|104": {
+    "model": "gemma4:latest",
+    "condition": "L4",
+    "gen_seed": 104,
+    "column_map": {
+      "type_ord": "type_ord",
+      "air_temp_K": "air_temp_K",
+      "process_temp_K": "process_temp_K",
+      "rpm": "rpm",
+      "torque_Nm": "torque_Nm",
+      "tool_wear_min": "tool_wear_min"
+    },
+    "status": "ok",
+    "features": [
+      {
+        "name": "Temperature_Difference",
+        "formula": "Abs(process_temp_K - air_temp_K)",
+        "reason": "A large difference might indicate poor heat exchange or component stress."
+      },
+      {
+        "name": "Temp_Gradient_Ratio",
+        "formula": "process_temp_K / air_temp_K",
+        "reason": "This ratio indicates how much the greenhouse is heated relative to the outside air."
+      },
+      {
+        "name": "Mechanical_Load_Index",
+        "formula": "torque_Nm * rpm",
+        "reason": "The product of torque and speed represents the instantaneous mechanical power being exerted by the fan."
+      },
+      {
+        "name": "Fan_Efficiency_Proxy",
+        "formula": "torque_Nm / (rpm + 1e-6)",
+        "reason": "This metric estimates the required torque per unit of fan speed, potentially flagging motor strain."
+      },
+      {
+        "name": "Filter_Age_Factor",
+        "formula": "log(1 + tool_wear_min)",
+        "reason": "Using a log transformation dampens the effect of very old filters while retaining age information."
+      },
+      {
+        "name": "System_Stress_Metric",
+        "formula": "Abs(process_temp_K - air_temp_K) * (torque_Nm / 10)",
+        "reason": "Combines thermal stress with mechanical load, hypothesizing a critical interaction causing failure."
+      },
+      {
+        "name": "High_Fan_Operation_Indicator",
+        "formula": "sqrt(rpm) * (process_temp_K / 300)",
+        "reason": "Scales fan activity by temperature, potentially highlighting inefficient operation under certain thermal conditions."
+      },
+      {
+        "name": "Type_Specific_Temp_Deviation",
+        "formula": "process_temp_K - (air_temp_K * (type_ord / 3.0) + 273.15)",
+        "reason": "Adjusts the expected process temperature based on the greenhouse type and ambient conditions."
+      }
+    ]
+  },
+  "gemma4:latest|L4|105": {
+    "model": "gemma4:latest",
+    "condition": "L4",
+    "gen_seed": 105,
+    "column_map": {
+      "type_ord": "type_ord",
+      "air_temp_K": "air_temp_K",
+      "process_temp_K": "process_temp_K",
+      "rpm": "rpm",
+      "torque_Nm": "torque_Nm",
+      "tool_wear_min": "tool_wear_min"
+    },
+    "status": "ok",
+    "features": [
+      {
+        "name": "temp_difference",
+        "formula": "Abs(process_temp_K - air_temp_K)",
+        "reason": "The absolute difference between indoor and outdoor temperatures indicates the required cooling/heating load."
+      },
+      {
+        "name": "temp_gradient_ratio",
+        "formula": "process_temp_K / air_temp_K",
+        "reason": "This ratio indicates how much the greenhouse temperature is elevated relative to the outside air temperature."
+      },
+      {
+        "name": "fan_power_indicator",
+        "formula": "torque_Nm * rpm",
+        "reason": "The product of torque and RPM serves as a proxy for the power being exerted by the fan motor."
+      },
+      {
+        "name": "fan_efficiency_proxy",
+        "formula": "torque_Nm / rpm",
+        "reason": "This ratio can help detect if the fan is struggling (high torque for low speed) or operating normally."
+      },
+      {
+        "name": "wear_normalized",
+        "formula": "tool_wear_min / (1 + log(rpm + 1))",
+        "reason": "Normalizing wear by fan activity helps assess if filter age is disproportionately high given the fan usage."
+      },
+      {
+        "name": "temp_stability_proxy",
+        "formula": "process_temp_K ** 2",
+        "reason": "Squaring the process temperature can emphasize deviations or extreme values in the greenhouse temperature reading."
+      },
+      {
+        "name": "high_load_indicator",
+        "formula": "Abs(process_temp_K - air_temp_K) * (torque_Nm / 10)",
+        "reason": "This feature combines the required temperature differential with the motor load, indicating stress during temperature regulation."
+      },
+      {
+        "name": "relative_fan_stress",
+        "formula": "torque_Nm / (rpm + 1)",
+        "reason": "This feature measures the torque required per unit of fan speed, useful for detecting mechanical binding or increasing resistance."
+      }
+    ]
+  },
+  "gemma3:4b|L1|101": {
+    "model": "gemma3:4b",
+    "condition": "L1",
+    "gen_seed": 101,
+    "column_map": {
+      "type_ord": "type_ord",
+      "air_temp_K": "air_temp_K",
+      "process_temp_K": "process_temp_K",
+      "rpm": "rpm",
+      "torque_Nm": "torque_Nm",
+      "tool_wear_min": "tool_wear_min"
+    },
+    "status": "ok",
+    "features": [
+      {
+        "name": "RPM_Variance",
+        "formula": "log(abs(rpm - mean(rpm)))",
+        "reason": "Variations in spindle speed can indicate abnormal process behavior leading to tool wear or machine issues."
+      },
+      {
+        "name": "Temp_Ratio",
+        "formula": "log((process_temp_K - air_temp_K) / air_temp_K)",
+        "reason": "The temperature difference between the process and ambient air can be a strong indicator of process instability."
+      },
+      {
+        "name": "Torque_to_RPM",
+        "formula": "torque_nm / rpm",
+        "reason": "The ratio of torque to RPM can highlight potential overloading or inefficiencies in the milling process."
+      },
+      {
+        "name": "Tool_Wear_Rate",
+        "formula": "tool_wear_min / rpm",
+        "reason": "Calculating the tool wear rate per RPM helps quantify the impact of the milling process on tool life."
+      },
+      {
+        "name": "Temp_Squared",
+        "formula": "process_temp_K ** 2",
+        "reason": "Temperature squared can amplify the influence of temperature variations on failure risk."
+      },
+      {
+        "name": "RPM_Max",
+        "formula": "max(rpm)",
+        "reason": "Maximum RPM observed during the operation could signify a deviation from normal operation."
+      },
+      {
+        "name": "Temp_Diff",
+        "formula": "abs(process_temp_K - air_temp_K)",
+        "reason": "Absolute difference in temperature provides a direct measure of the temperature deviation."
+      },
+      {
+        "name": "Tool_Wear_Cumulative",
+        "formula": "tool_wear_min * (type_ord / 3)",
+        "reason": "Scaling tool wear by product quality variant allows the model to differentiate between expected wear for low, medium, and high quality products."
+      }
+    ]
+  },
+  "gemma3:4b|L1|102": {
+    "model": "gemma3:4b",
+    "condition": "L1",
+    "gen_seed": 102,
+    "column_map": {
+      "type_ord": "type_ord",
+      "air_temp_K": "air_temp_K",
+      "process_temp_K": "process_temp_K",
+      "rpm": "rpm",
+      "torque_Nm": "torque_Nm",
+      "tool_wear_min": "tool_wear_min"
+    },
+    "status": "ok",
+    "features": [
+      {
+        "name": "rpm_squared",
+        "formula": "rpm ** 2",
+        "reason": "Higher spindle speeds can contribute to tool wear and potentially instability."
+      },
+      {
+        "name": "temp_diff",
+        "formula": "(process_temp_K - air_temp_K)",
+        "reason": "Significant temperature differences between process and ambient air could indicate issues."
+      },
+      {
+        "name": "torque_rpm",
+        "formula": "torque_Nm / rpm",
+        "reason": "Combining torque and speed provides a measure of cutting force."
+      },
+      {
+        "name": "tool_wear_ratio",
+        "formula": "tool_wear_min / rpm",
+        "reason": "Higher tool wear relative to speed suggests increased stress."
+      },
+      {
+        "name": "temp_log",
+        "formula": "log(process_temp_K)",
+        "reason": "Log transformation can improve the model's sensitivity to temperature variations."
+      },
+      {
+        "name": "rpm_temp_interaction",
+        "formula": "rpm * process_temp_K",
+        "reason": "Captures the combined effect of speed and temperature on machine stress."
+      },
+      {
+        "name": "min_temp_diff",
+        "formula": "Min(process_temp_K, air_temp_K)",
+        "reason": "The lowest temperature provides a baseline for anomaly detection."
+      },
+      {
+        "name": "tool_wear_sqrt",
+        "formula": "sqrt(tool_wear_min)",
+        "reason": "Squaring reduces the impact of very high tool wear values."
+      }
+    ]
+  },
+  "gemma3:4b|L1|103": {
+    "model": "gemma3:4b",
+    "condition": "L1",
+    "gen_seed": 103,
+    "column_map": {
+      "type_ord": "type_ord",
+      "air_temp_K": "air_temp_K",
+      "process_temp_K": "process_temp_K",
+      "rpm": "rpm",
+      "torque_Nm": "torque_Nm",
+      "tool_wear_min": "tool_wear_min"
+    },
+    "status": "ok",
+    "features": [
+      {
+        "name": "RPM_Variance",
+        "formula": "sqrt(Abs(rpm - Avg(rpm)))",
+        "reason": "Variations in spindle speed can be a key indicator of developing issues."
+      },
+      {
+        "name": "Temp_Ratio",
+        "formula": "log((process_temp_K - air_temp_K) / air_temp_K)",
+        "reason": "The temperature differential can be a strong indicator of thermal stress."
+      },
+      {
+        "name": "Torque_to_RPM",
+        "formula": "torque_Nm / rpm",
+        "reason": "The relationship between torque and RPM is crucial for detecting abnormal cutting forces."
+      },
+      {
+        "name": "Tool_Wear_Rate",
+        "formula": "tool_wear_min / rpm",
+        "reason": "The rate of tool wear is directly related to cutting load and speed."
+      },
+      {
+        "name": "Temp_Squared",
+        "formula": "process_temp_K ** 2",
+        "reason": "Temperature has a non-linear relationship with machine performance."
+      },
+      {
+        "name": "RPM_Max",
+        "formula": "Max(rpm)",
+        "reason": "Identifying peak RPM values can highlight unusual cutting behavior."
+      },
+      {
+        "name": "Torque_Min",
+        "formula": "Min(torque_Nm)",
+        "reason": "Low torque values can signal issues with material removal or tool engagement."
+      },
+      {
+        "name": "Temp_Diff",
+        "formula": "Abs(process_temp_K - air_temp_K)",
+        "reason": "The absolute difference in temperature reflects the process temperature variation."
+      }
+    ]
+  },
+  "gemma3:4b|L1|104": {
+    "model": "gemma3:4b",
+    "condition": "L1",
+    "gen_seed": 104,
+    "column_map": {
+      "type_ord": "type_ord",
+      "air_temp_K": "air_temp_K",
+      "process_temp_K": "process_temp_K",
+      "rpm": "rpm",
+      "torque_Nm": "torque_Nm",
+      "tool_wear_min": "tool_wear_min"
+    },
+    "status": "ok",
+    "features": [
+      {
+        "name": "RPM_Variance",
+        "formula": "sqrt(Abs(rpm - Avg(rpm)))",
+        "reason": "High RPM variance compared to the average could indicate unstable cutting conditions leading to tool wear or vibration."
+      },
+      {
+        "name": "Temp_Ratio",
+        "formula": "log((process_temp_K - air_temp_K) / air_temp_K)",
+        "reason": "The ratio of process temperature to ambient temperature can highlight deviations from optimal cutting parameters."
+      },
+      {
+        "name": "Torque_RPM_Product",
+        "formula": "torque_Nm * rpm",
+        "reason": "Combining torque and RPM provides a measure of cutting load, potentially correlating with tool wear."
+      },
+      {
+        "name": "Tool_Wear_Rate",
+        "formula": "tool_wear_min / rpm",
+        "reason": "Calculating tool wear per unit of RPM reveals the cutting load's impact on tool life."
+      },
+      {
+        "name": "Temp_Diff_Squared",
+        "formula": "Abs(process_temp_K - Avg(process_temp_K))**2",
+        "reason": "Captures the magnitude of temperature deviations from the average process temperature."
+      },
+      {
+        "name": "RPM_Max",
+        "formula": "Max(rpm)",
+        "reason": "The maximum RPM reached during the operation may indicate a critical event or instability."
+      },
+      {
+        "name": "Torque_RPM_Ratio",
+        "formula": "torque_Nm / rpm",
+        "reason": "This ratio reflects the cutting force applied by the spindle, which can be a key indicator of tool stress."
+      },
+      {
+        "name": "Quality_Temp",
+        "formula": "process_temp_K",
+        "reason": "Using product quality as a feature allows the model to learn the relationship between temperature and quality outcomes."
+      }
+    ]
+  },
+  "gemma3:4b|L1|105": {
+    "model": "gemma3:4b",
+    "condition": "L1",
+    "gen_seed": 105,
+    "column_map": {
+      "type_ord": "type_ord",
+      "air_temp_K": "air_temp_K",
+      "process_temp_K": "process_temp_K",
+      "rpm": "rpm",
+      "torque_Nm": "torque_Nm",
+      "tool_wear_min": "tool_wear_min"
+    },
+    "status": "ok",
+    "features": [
+      {
+        "name": "RPM_squared",
+        "formula": "rpm ** 2",
+        "reason": "Higher RPM values are often associated with increased tool wear and potential instability."
+      },
+      {
+        "name": "Temp_Diff",
+        "formula": "(process_temp_K - air_temp_K)",
+        "reason": "Significant temperature differences can stress the machine and tooling."
+      },
+      {
+        "name": "Torque_RPM",
+        "formula": "torque_Nm / rpm",
+        "reason": "A high torque-to-RPM ratio can indicate excessive cutting forces and tool wear."
+      },
+      {
+        "name": "Tool_Wear_Rate",
+        "formula": "tool_wear_min / rpm",
+        "reason": "This rate quantifies the tool wear per unit of rotational speed."
+      },
+      {
+        "name": "Temp_Ratio",
+        "formula": "process_temp_K / air_temp_K",
+        "reason": "The ratio of process temperature to ambient temperature helps capture the relative heat input."
+      },
+      {
+        "name": "RPM_Temp_Interaction",
+        "formula": "rpm * process_temp_K",
+        "reason": "Combining RPM and temperature may reveal interactions relevant to failure."
+      },
+      {
+        "name": "Tool_Wear_Log",
+        "formula": "log(tool_wear_min + 1)",
+        "reason": "Taking the logarithm of tool wear can help normalize the distribution and capture non-linear relationships."
+      },
+      {
+        "name": "Max_Temp_Diff",
+        "formula": "Max(process_temp_K, air_temp_K) - Min(process_temp_K, air_temp_K)",
+        "reason": "The maximum difference between the process and ambient temperature can highlight extreme conditions."
+      }
+    ]
+  },
+  "gemma3:4b|L2|101": {
+    "model": "gemma3:4b",
+    "condition": "L2",
+    "gen_seed": 101,
+    "column_map": {
+      "type_ord": "type_ord",
+      "air_temp_K": "air_temp_K",
+      "process_temp_K": "process_temp_K",
+      "rpm": "rpm",
+      "torque_Nm": "torque_Nm",
+      "tool_wear_min": "tool_wear_min"
+    },
+    "status": "ok",
+    "features": [
+      {
+        "name": "rpm_squared",
+        "formula": "rpm**2",
+        "reason": "Higher spindle speeds are often associated with increased wear and vibration, potentially leading to failure."
+      },
+      {
+        "name": "temp_diff",
+        "formula": "(process_temp_K - air_temp_K)",
+        "reason": "Large temperature differences can stress the machine and tools."
+      },
+      {
+        "name": "rpm_temp_ratio",
+        "formula": "rpm / process_temp_K",
+        "reason": "This ratio captures the combined effect of speed and temperature on tool wear."
+      },
+      {
+        "name": "torque_rpm",
+        "formula": "torque_Nm * rpm",
+        "reason": "Higher torque at higher speeds can accelerate tool wear and machine stress."
+      },
+      {
+        "name": "tool_wear_temp",
+        "formula": "tool_wear_min / process_temp_K",
+        "reason": "This measures wear rate relative to temperature, indicating potential accelerated damage."
+      },
+      {
+        "name": "temp_range",
+        "formula": "abs(process_temp_K - air_temp_K)",
+        "reason": "The absolute difference in temperature provides a direct measure of thermal fluctuations."
+      },
+      {
+        "name": "rpm_max",
+        "formula": "max(rpm)",
+        "reason": "Identifying peak RPM values can signal abnormal operation or exceeding operational limits."
+      },
+      {
+        "name": "tool_wear_rpm",
+        "formula": "tool_wear_min / rpm",
+        "reason": "This ratio captures the tool wear rate relative to the spindle speed."
+      }
+    ]
+  },
+  "gemma3:4b|L2|102": {
+    "model": "gemma3:4b",
+    "condition": "L2",
+    "gen_seed": 102,
+    "column_map": {
+      "type_ord": "type_ord",
+      "air_temp_K": "air_temp_K",
+      "process_temp_K": "process_temp_K",
+      "rpm": "rpm",
+      "torque_Nm": "torque_Nm",
+      "tool_wear_min": "tool_wear_min"
+    },
+    "status": "ok",
+    "features": [
+      {
+        "name": "log_air_temp",
+        "formula": "log(air_temp_K)",
+        "reason": "Temperature variations can significantly impact tool wear and machine performance."
+      },
+      {
+        "name": "rpm_squared",
+        "formula": "rpm**2",
+        "reason": "Higher RPMs often correlate with increased vibration and potential tool wear."
+      },
+      {
+        "name": "torque_to_rpm",
+        "formula": "torque_Nm / rpm",
+        "reason": "The ratio of torque to RPM can indicate stress on the spindle."
+      },
+      {
+        "name": "temp_diff",
+        "formula": "process_temp_K - air_temp_K",
+        "reason": "The difference in temperature between the process and ambient air can be a key indicator of thermal stress."
+      },
+      {
+        "name": "tool_wear_log",
+        "formula": "log(tool_wear_min)",
+        "reason": "Log transformation can help normalize the skewed distribution of tool wear time."
+      },
+      {
+        "name": "rpm_min",
+        "formula": "min(rpm)",
+        "reason": "Identifying the lowest RPM during the operation might highlight instability."
+      },
+      {
+        "name": "torque_max",
+        "formula": "max(torque_Nm)",
+        "reason": "Maximum torque values can indicate peak loads and potential stress."
+      },
+      {
+        "name": "tool_wear_sqrt",
+        "formula": "sqrt(tool_wear_min)",
+        "reason": "Taking the square root of tool wear time can reduce the impact of outliers."
+      }
+    ]
+  },
+  "gemma3:4b|L2|103": {
+    "model": "gemma3:4b",
+    "condition": "L2",
+    "gen_seed": 103,
+    "column_map": {
+      "type_ord": "type_ord",
+      "air_temp_K": "air_temp_K",
+      "process_temp_K": "process_temp_K",
+      "rpm": "rpm",
+      "torque_Nm": "torque_Nm",
+      "tool_wear_min": "tool_wear_min"
+    },
+    "status": "ok",
+    "features": [
+      {
+        "name": "rpm_squared",
+        "formula": "rpm**2",
+        "reason": "Higher spindle speeds often correlate with increased stress and potential for tool wear or machine instability."
+      },
+      {
+        "name": "temp_diff",
+        "formula": "(process_temp_K - air_temp_K)",
+        "reason": "The difference between process and ambient temperature can significantly impact material properties and tool performance."
+      },
+      {
+        "name": "rpm_temp_ratio",
+        "formula": "rpm / process_temp_K",
+        "reason": "This ratio represents the speed relative to temperature, a key factor in machining performance."
+      },
+      {
+        "name": "torque_tool_ratio",
+        "formula": "torque_Nm / tool_wear_min",
+        "reason": "The ratio of torque to tool wear suggests a relationship between cutting force and tool degradation."
+      },
+      {
+        "name": "temp_squared",
+        "formula": "process_temp_K**2",
+        "reason": "Non-linear relationship between temperature and material properties might be captured."
+      },
+      {
+        "name": "air_temp_log",
+        "formula": "log(air_temp_K)",
+        "reason": "Log transformation can help normalize the distribution of air temperature values."
+      },
+      {
+        "name": "rpm_max",
+        "formula": "Max(rpm)",
+        "reason": "Identifying the highest observed RPM during a run could indicate peak stress."
+      },
+      {
+        "name": "tool_wear_sqrt",
+        "formula": "tool_wear_min**(1/2)",
+        "reason": "Taking the square root of tool wear may better represent the effective tool life and its impact on the process."
+      }
+    ]
+  },
+  "gemma3:4b|L2|104": {
+    "model": "gemma3:4b",
+    "condition": "L2",
+    "gen_seed": 104,
+    "column_map": {
+      "type_ord": "type_ord",
+      "air_temp_K": "air_temp_K",
+      "process_temp_K": "process_temp_K",
+      "rpm": "rpm",
+      "torque_Nm": "torque_Nm",
+      "tool_wear_min": "tool_wear_min"
+    },
+    "status": "ok",
+    "features": [
+      {
+        "name": "rpm_squared",
+        "formula": "rpm ** 2",
+        "reason": "Higher spindle speeds can contribute to tool wear and potential instability."
+      },
+      {
+        "name": "temp_diff",
+        "formula": "(process_temp_K - air_temp_K)",
+        "reason": "The difference between process and ambient temperature can significantly impact cutting performance."
+      },
+      {
+        "name": "rpm_temp_ratio",
+        "formula": "rpm / process_temp_K",
+        "reason": "This ratio captures the combined effect of speed and temperature on tool wear."
+      },
+      {
+        "name": "torque_rpm",
+        "formula": "torque_Nm * rpm",
+        "reason": "Combining torque and speed provides a measure of the cutting force."
+      },
+      {
+        "name": "tool_wear_log",
+        "formula": "log(tool_wear_min)",
+        "reason": "Log transformation can help normalize the distribution of tool wear values."
+      },
+      {
+        "name": "temp_max",
+        "formula": "max(process_temp_K, air_temp_K)",
+        "reason": "The maximum temperature provides a single value representing the most extreme thermal condition."
+      },
+      {
+        "name": "rpm_min",
+        "formula": "min(rpm)",
+        "reason": "The minimum rpm can indicate a potentially unstable operating condition."
+      },
+      {
+        "name": "temp_ratio",
+        "formula": "process_temp_K / air_temp_K",
+        "reason": "The ratio of process temperature to ambient temperature can highlight temperature gradients."
+      }
+    ]
+  },
+  "gemma3:4b|L2|105": {
+    "model": "gemma3:4b",
+    "condition": "L2",
+    "gen_seed": 105,
+    "column_map": {
+      "type_ord": "type_ord",
+      "air_temp_K": "air_temp_K",
+      "process_temp_K": "process_temp_K",
+      "rpm": "rpm",
+      "torque_Nm": "torque_Nm",
+      "tool_wear_min": "tool_wear_min"
+    },
+    "status": "ok",
+    "features": [
+      {
+        "name": "rpm_squared",
+        "formula": "rpm**2",
+        "reason": "Higher spindle speeds can contribute to tool wear and vibration-induced failures."
+      },
+      {
+        "name": "temp_diff",
+        "formula": "(process_temp_K - air_temp_K)",
+        "reason": "The difference between process and ambient temperatures can influence tool wear and thermal stress."
+      },
+      {
+        "name": "rpm_temp_ratio",
+        "formula": "rpm / process_temp_K",
+        "reason": "This ratio captures the speed-temperature interaction, which is a key factor in milling performance."
+      },
+      {
+        "name": "tool_wear_per_rpm",
+        "formula": "tool_wear_min / rpm",
+        "reason": "This feature quantifies the tool wear rate relative to the spindle speed."
+      },
+      {
+        "name": "torque_temp_ratio",
+        "formula": "torque_Nm / process_temp_K",
+        "reason": "Combines torque and temperature to assess the thermal load on the spindle."
+      },
+      {
+        "name": "temp_log",
+        "formula": "log(process_temp_K)",
+        "reason": "Log transformation can help to reduce skewness in the temperature data."
+      },
+      {
+        "name": "rpm_max",
+        "formula": "max(rpm)",
+        "reason": "Maximum RPM represents the highest operational stress on the machine."
+      },
+      {
+        "name": "tool_wear_sqrt",
+        "formula": "sqrt(tool_wear_min)",
+        "reason": "Taking the square root of tool wear can help to reduce the impact of large values."
+      }
+    ]
+  },
+  "gemma3:4b|L3|101": {
+    "model": "gemma3:4b",
+    "condition": "L3",
+    "gen_seed": 101,
+    "column_map": {
+      "type_ord": "x1",
+      "air_temp_K": "x2",
+      "process_temp_K": "x3",
+      "rpm": "x4",
+      "torque_Nm": "x5",
+      "tool_wear_min": "x6"
+    },
+    "status": "ok",
+    "features": [
+      {
+        "name": "x1_plus_x2",
+        "formula": "x1 + x2",
+        "reason": "Combining the most relevant features might capture non-linear relationships between them."
+      },
+      {
+        "name": "x1_times_x3",
+        "formula": "x1 * x3",
+        "reason": "Multiplying x1 and x3 could highlight interactions between their scales."
+      },
+      {
+        "name": "log(x4)",
+        "formula": "log(x4)",
+        "reason": "Applying a logarithmic transformation can help normalize the distribution of x4 and potentially improve separation."
+      },
+      {
+        "name": "x5_squared",
+        "formula": "x5 ** 2",
+        "reason": "Squaring x5 can emphasize larger values and potentially distinguish between classes."
+      },
+      {
+        "name": "x6_minus_x1",
+        "formula": "x6 - x1",
+        "reason": "The difference between x6 and x1 might be a good indicator of the target variable."
+      },
+      {
+        "name": "Max(x1, x2, x3, x4, x5, x6)",
+        "formula": "Max(x1, x2, x3, x4, x5, x6)",
+        "reason": "The maximum value across all features could capture the most extreme cases."
+      },
+      {
+        "name": "Abs(x1-x2)",
+        "formula": "Abs(x1 - x2)",
+        "reason": "The absolute difference between x1 and x2 can represent the magnitude of the difference and therefore be useful."
+      },
+      {
+        "name": "x1_over_x5",
+        "formula": "x1 / x5",
+        "reason": "This ratio might reveal relationships based on the relative magnitude of x1 and x5."
+      }
+    ]
+  },
+  "gemma3:4b|L3|102": {
+    "model": "gemma3:4b",
+    "condition": "L3",
+    "gen_seed": 102,
+    "column_map": {
+      "type_ord": "x1",
+      "air_temp_K": "x2",
+      "process_temp_K": "x3",
+      "rpm": "x4",
+      "torque_Nm": "x5",
+      "tool_wear_min": "x6"
+    },
+    "status": "ok",
+    "features": [
+      {
+        "name": "x1_plus_x2",
+        "formula": "x1 + x2",
+        "reason": "Combining potentially related features might reveal a stronger signal for the positive class."
+      },
+      {
+        "name": "x1_times_x3",
+        "formula": "x1 * x3",
+        "reason": "Interaction between x1 and x3 could be a significant predictor."
+      },
+      {
+        "name": "x4_minus_x5",
+        "formula": "x4 - x5",
+        "reason": "The difference between x4 and x5 might highlight a key distinction between the classes."
+      },
+      {
+        "name": "x6_squared",
+        "formula": "x6**2",
+        "reason": "Squaring x6 could capture non-linear relationships and increase its predictive power."
+      },
+      {
+        "name": "log(x1+x2)",
+        "formula": "log(x1 + x2)",
+        "reason": "Applying a log transformation can handle skewed data distributions."
+      },
+      {
+        "name": "x3_div_x4",
+        "formula": "x3 / x4",
+        "reason": "The ratio of x3 and x4 might indicate a distinct pattern for the positive class."
+      },
+      {
+        "name": "Max(x1, x2, x3, x4, x5, x6)",
+        "formula": "Max(x1, x2, x3, x4, x5, x6)",
+        "reason": "The maximum value among all features could represent an overall magnitude that separates the classes."
+      },
+      {
+        "name": "Abs(x1 - x2)",
+        "formula": "Abs(x1 - x2)",
+        "reason": "The absolute difference between x1 and x2 can highlight differences in their values that are important for classification."
+      }
+    ]
+  },
+  "gemma3:4b|L3|103": {
+    "model": "gemma3:4b",
+    "condition": "L3",
+    "gen_seed": 103,
+    "column_map": {
+      "type_ord": "x1",
+      "air_temp_K": "x2",
+      "process_temp_K": "x3",
+      "rpm": "x4",
+      "torque_Nm": "x5",
+      "tool_wear_min": "x6"
+    },
+    "status": "ok",
+    "features": [
+      {
+        "name": "x1_plus_x2",
+        "formula": "x1 + x2",
+        "reason": "Combining potentially related features may improve separation."
+      },
+      {
+        "name": "x1_times_x3",
+        "formula": "x1 * x3",
+        "reason": "Interaction between x1 and x3 could be a strong predictor."
+      },
+      {
+        "name": "x4_minus_x5",
+        "formula": "x4 - x5",
+        "reason": "The difference between x4 and x5 might highlight key variations."
+      },
+      {
+        "name": "x6_squared",
+        "formula": "x6 ** 2",
+        "reason": "Squaring x6 can capture non-linear relationships."
+      },
+      {
+        "name": "log(x1)",
+        "formula": "log(x1)",
+        "reason": "Applying a log transformation can help normalize the distribution of x1."
+      },
+      {
+        "name": "Max(x2, x3)",
+        "formula": "Max(x2, x3)",
+        "reason": "Identifying the maximum value between x2 and x3 could indicate a distinguishing characteristic."
+      },
+      {
+        "name": "x1_times_x4",
+        "formula": "x1 * x4",
+        "reason": "Multiplying x1 and x4 might generate a new feature reflecting their combined impact."
+      },
+      {
+        "name": "Abs(x5 - x6)",
+        "formula": "Abs(x5 - x6)",
+        "reason": "The absolute difference between x5 and x6 could reveal a significant disparity."
+      }
+    ]
+  },
+  "gemma3:4b|L3|104": {
+    "model": "gemma3:4b",
+    "condition": "L3",
+    "gen_seed": 104,
+    "column_map": {
+      "type_ord": "x1",
+      "air_temp_K": "x2",
+      "process_temp_K": "x3",
+      "rpm": "x4",
+      "torque_Nm": "x5",
+      "tool_wear_min": "x6"
+    },
+    "status": "ok",
+    "features": [
+      {
+        "name": "x1_plus_x2",
+        "formula": "x1 + x2",
+        "reason": "Combining related features may reveal non-linear relationships between the initial variables."
+      },
+      {
+        "name": "x1_times_x3",
+        "formula": "x1 * x3",
+        "reason": "Interaction between x1 and x3 could be a strong indicator of the target variable."
+      },
+      {
+        "name": "x4_minus_x5",
+        "formula": "x4 - x5",
+        "reason": "The difference between x4 and x5 might highlight a crucial distinction between the classes."
+      },
+      {
+        "name": "x6_squared",
+        "formula": "x6 ** 2",
+        "reason": "Squaring x6 can capture non-linear relationships and potentially highlight outliers."
+      },
+      {
+        "name": "log(x1)",
+        "formula": "log(x1)",
+        "reason": "Applying a logarithmic transformation can normalize the distribution of x1 and potentially improve separation."
+      },
+      {
+        "name": "x2_plus_x3",
+        "formula": "x2 + x3",
+        "reason": "Similar to x1_plus_x2, combining x2 and x3 could create a new feature that better represents the data."
+      },
+      {
+        "name": "Max(x1, x2, x3, x4, x5, x6)",
+        "formula": "Max(x1, x2, x3, x4, x5, x6)",
+        "reason": "The maximum value across all features could represent an overall 'intensity' that separates the classes."
+      },
+      {
+        "name": "sqrt(x4)",
+        "formula": "sqrt(x4)",
+        "reason": "Taking the square root of x4 might reduce the impact of large values and highlight differences more effectively."
+      }
+    ]
+  },
+  "gemma3:4b|L3|105": {
+    "model": "gemma3:4b",
+    "condition": "L3",
+    "gen_seed": 105,
+    "column_map": {
+      "type_ord": "x1",
+      "air_temp_K": "x2",
+      "process_temp_K": "x3",
+      "rpm": "x4",
+      "torque_Nm": "x5",
+      "tool_wear_min": "x6"
+    },
+    "status": "ok",
+    "features": [
+      {
+        "name": "x1_plus_x2",
+        "formula": "x1 + x2",
+        "reason": "Combining two potentially relevant features might capture non-linear relationships."
+      },
+      {
+        "name": "x1_times_x3",
+        "formula": "x1 * x3",
+        "reason": "Multiplying x1 and x3 could indicate a significant interaction effect."
+      },
+      {
+        "name": "x4_minus_x5",
+        "formula": "x4 - x5",
+        "reason": "The difference between x4 and x5 may highlight a relative scale difference."
+      },
+      {
+        "name": "x6_squared",
+        "formula": "x6 ** 2",
+        "reason": "Squaring x6 can capture non-linear relationships and potentially emphasize larger values."
+      },
+      {
+        "name": "log(x1)",
+        "formula": "log(x1)",
+        "reason": "Applying a log transformation can help normalize skewed features."
+      },
+      {
+        "name": "x2_times_x4",
+        "formula": "x2 * x4",
+        "reason": "Multiplying x2 and x4 may reveal interaction between these variables."
+      },
+      {
+        "name": "Max(x3,x5)",
+        "formula": "Max(x3, x5)",
+        "reason": "The maximum of x3 and x5 can capture the highest value within those two features."
+      },
+      {
+        "name": "Abs(x1 - x2)",
+        "formula": "Abs(x1 - x2)",
+        "reason": "The absolute difference between x1 and x2 could represent a crucial separation metric."
+      }
+    ]
+  },
+  "gemma3:4b|L4|101": {
+    "model": "gemma3:4b",
+    "condition": "L4",
+    "gen_seed": 101,
+    "column_map": {
+      "type_ord": "type_ord",
+      "air_temp_K": "air_temp_K",
+      "process_temp_K": "process_temp_K",
+      "rpm": "rpm",
+      "torque_Nm": "torque_Nm",
+      "tool_wear_min": "tool_wear_min"
+    },
+    "status": "ok",
+    "features": [
+      {
+        "name": "air_temp_K_diff",
+        "formula": "log(Abs(air_temp_K - process_temp_K))",
+        "reason": "A large difference between outside and inside temperature could indicate a control system issue."
+      },
+      {
+        "name": "rpm_squared",
+        "formula": "rpm**2",
+        "reason": "Higher fan speeds are often associated with increased energy consumption and potential motor stress."
+      },
+      {
+        "name": "torque_nm_over_rpm",
+        "formula": "torque_Nm / rpm",
+        "reason": "High torque at low RPM might signify a motor malfunction."
+      },
+      {
+        "name": "tool_wear_min_squared",
+        "formula": "tool_wear_min**2",
+        "reason": "Increased filter wear can correlate with reduced airflow and potential system instability."
+      },
+      {
+        "name": "temp_difference_ratio",
+        "formula": "(process_temp_K - air_temp_K) / air_temp_K",
+        "reason": "This ratio captures the degree of temperature regulation needed."
+      },
+      {
+        "name": "rpm_max",
+        "formula": "Max(rpm)",
+        "reason": "Identifying the highest fan speed within a cycle can be a key indicator of potential issues."
+      },
+      {
+        "name": "temp_diff_plus_tool_wear",
+        "formula": "air_temp_K + tool_wear_min",
+        "reason": "Combining temperature and filter age may reveal an interaction effect."
+      },
+      {
+        "name": "torque_max",
+        "formula": "Max(torque_Nm)",
+        "reason": "Maximum torque can indicate motor overload or a faulty control system."
+      }
+    ]
+  },
+  "gemma3:4b|L4|102": {
+    "model": "gemma3:4b",
+    "condition": "L4",
+    "gen_seed": 102,
+    "column_map": {
+      "type_ord": "type_ord",
+      "air_temp_K": "air_temp_K",
+      "process_temp_K": "process_temp_K",
+      "rpm": "rpm",
+      "torque_Nm": "torque_Nm",
+      "tool_wear_min": "tool_wear_min"
+    },
+    "status": "ok",
+    "features": [
+      {
+        "name": "RPM_Variance",
+        "formula": "Abs(rpm - Avg(rpm))",
+        "reason": "High variance in fan speed could indicate a malfunctioning control system."
+      },
+      {
+        "name": "Temp_Difference",
+        "formula": "(process_temp_K - air_temp_K) / air_temp_K",
+        "reason": "The difference between interior and exterior temperatures is a key indicator of control effectiveness."
+      },
+      {
+        "name": "Torque_RPM_Ratio",
+        "formula": "torque_Nm / rpm",
+        "reason": "A consistently high torque for a given RPM suggests motor strain or a problem."
+      },
+      {
+        "name": "Filter_Age_Squared",
+        "formula": "tool_wear_min ** 2",
+        "reason": "Filter age has a non-linear relationship with potential failures."
+      },
+      {
+        "name": "Temp_Diff_Log",
+        "formula": "log(abs(process_temp_K - air_temp_K))",
+        "reason": "Log transformation can improve the model's sensitivity to temperature differences."
+      },
+      {
+        "name": "RPM_Max",
+        "formula": "Max(rpm)",
+        "reason": "Maximum fan speed might be a threshold for normal operation."
+      },
+      {
+        "name": "Temp_Ratio",
+        "formula": "process_temp_K / air_temp_K",
+        "reason": "The ratio of interior to exterior temperature is important for maintaining optimal conditions."
+      },
+      {
+        "name": "Torque_Min",
+        "formula": "Min(torque_Nm)",
+        "reason": "Minimum fan motor torque could signal a problem if consistently low."
+      }
+    ]
+  },
+  "gemma3:4b|L4|103": {
+    "model": "gemma3:4b",
+    "condition": "L4",
+    "gen_seed": 103,
+    "column_map": {
+      "type_ord": "type_ord",
+      "air_temp_K": "air_temp_K",
+      "process_temp_K": "process_temp_K",
+      "rpm": "rpm",
+      "torque_Nm": "torque_Nm",
+      "tool_wear_min": "tool_wear_min"
+    },
+    "status": "ok",
+    "features": [
+      {
+        "name": "air_temp_K_diff",
+        "formula": "log(Abs(air_temp_K - process_temp_K))",
+        "reason": "The difference between outside and inside temperature is a key indicator of the system's workload."
+      },
+      {
+        "name": "rpm_squared",
+        "formula": "rpm ** 2",
+        "reason": "Fan speed has a non-linear relationship with the system's energy consumption."
+      },
+      {
+        "name": "torque_nm_div_rpm",
+        "formula": "torque_Nm / rpm",
+        "reason": "Torque per fan speed can identify inefficient operation."
+      },
+      {
+        "name": "tool_wear_min_squared",
+        "formula": "tool_wear_min ** 2",
+        "reason": "Filter wear impacts airflow and can be a strong predictor of issues."
+      },
+      {
+        "name": "temp_diff_plus_wear",
+        "formula": "air_temp_K_diff + tool_wear_min",
+        "reason": "Combining temperature difference with filter age provides a combined stress metric."
+      },
+      {
+        "name": "rpm_max",
+        "formula": "Max(rpm)",
+        "reason": "Maximum fan speed is a useful benchmark for normal operation."
+      },
+      {
+        "name": "temp_ratio",
+        "formula": "process_temp_K / air_temp_K",
+        "reason": "The ratio of inside to outside temperature can highlight thermal imbalances."
+      },
+      {
+        "name": "torque_min",
+        "formula": "Min(torque_Nm)",
+        "reason": "Minimum motor torque can indicate low operating conditions and potential issues."
+      }
+    ]
+  },
+  "gemma3:4b|L4|104": {
+    "model": "gemma3:4b",
+    "condition": "L4",
+    "gen_seed": 104,
+    "column_map": {
+      "type_ord": "type_ord",
+      "air_temp_K": "air_temp_K",
+      "process_temp_K": "process_temp_K",
+      "rpm": "rpm",
+      "torque_Nm": "torque_Nm",
+      "tool_wear_min": "tool_wear_min"
+    },
+    "status": "ok",
+    "features": [
+      {
+        "name": "air_temp_K_diff",
+        "formula": "log(Abs(air_temp_K - process_temp_K))",
+        "reason": "The difference in outside air temperature relative to the target interior temperature is a key indicator of control demand."
+      },
+      {
+        "name": "rpm_squared",
+        "formula": "rpm ** 2",
+        "reason": "Higher fan speeds, squared, contribute to increased cooling/heating demand."
+      },
+      {
+        "name": "torque_Nm_div_rpm",
+        "formula": "torque_Nm / rpm",
+        "reason": "The ratio of torque to fan speed can highlight excessive motor strain."
+      },
+      {
+        "name": "tool_wear_min_plus_air_temp_K",
+        "formula": "tool_wear_min + air_temp_K",
+        "reason": "Filter age combined with outside temperature suggests increased air quality demands."
+      },
+      {
+        "name": "process_temp_K_minus_air_temp_K",
+        "formula": "process_temp_K - air_temp_K",
+        "reason": "The difference between the target and actual interior temperature represents the control effort."
+      },
+      {
+        "name": "rpm_max",
+        "formula": "Max(rpm)",
+        "reason": "Identifying the maximum fan speed during a cycle can detect unusual behavior."
+      },
+      {
+        "name": "air_temp_K_min",
+        "formula": "Min(air_temp_K)",
+        "reason": "The minimum outside air temperature during a cycle may be a critical factor."
+      },
+      {
+        "name": "rpm_times_tool_wear_min",
+        "formula": "rpm * tool_wear_min",
+        "reason": "Fan speed multiplied by filter age could indicate excessive wear combined with high demand."
+      }
+    ]
+  },
+  "gemma3:4b|L4|105": {
+    "model": "gemma3:4b",
+    "condition": "L4",
+    "gen_seed": 105,
+    "column_map": {
+      "type_ord": "type_ord",
+      "air_temp_K": "air_temp_K",
+      "process_temp_K": "process_temp_K",
+      "rpm": "rpm",
+      "torque_Nm": "torque_Nm",
+      "tool_wear_min": "tool_wear_min"
+    },
+    "status": "ok",
+    "features": [
+      {
+        "name": "air_temp_K_diff",
+        "formula": "log(Abs(air_temp_K - process_temp_K))",
+        "reason": "A large difference between outside and inside temperature might indicate a control system response issue."
+      },
+      {
+        "name": "rpm_squared",
+        "formula": "rpm ** 2",
+        "reason": "High fan speeds can put strain on the motor and potentially contribute to failure."
+      },
+      {
+        "name": "torque_nm_div_rpm",
+        "formula": "torque_Nm / rpm",
+        "reason": "Excessive torque at a given fan speed could be a stress indicator."
+      },
+      {
+        "name": "tool_wear_min_squared",
+        "formula": "tool_wear_min ** 2",
+        "reason": "Increased filter wear often precedes component failure."
+      },
+      {
+        "name": "temp_difference_max",
+        "formula": "Max(Abs(air_temp_K - process_temp_K))",
+        "reason": "The peak temperature difference can highlight instability."
+      },
+      {
+        "name": "rpm_times_tool_wear",
+        "formula": "rpm * tool_wear_min",
+        "reason": "Combining fan speed and filter age represents accumulated stress."
+      },
+      {
+        "name": "process_temp_K_plus_air_temp_K",
+        "formula": "process_temp_K + air_temp_K",
+        "reason": "Calculating the combined temperature provides a better understanding of the environment."
+      },
+      {
+        "name": "rpm_min_div_torque",
+        "formula": "Min(rpm / torque_Nm)",
+        "reason": "Low RPM relative to torque suggests a potential motor issue or insufficient airflow."
+      }
+    ]
+  }
+}

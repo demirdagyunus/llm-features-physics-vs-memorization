@@ -1,0 +1,58 @@
+{
+  "condition": "e9-L2",
+  "gen_seed": 103,
+  "prompt_sha256": "3082ed1a964f41f9a469a0c20f59c6cdedddc7ae96efec60cdf47caa0bd24eb1",
+  "model": "openai/gpt-4.1",
+  "request": {
+    "model": "openai/gpt-4.1",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced aircraft propulsion and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from instantaneous engine sensor readings of a commercial turbofan engine, whether the engine is near failure (within its last few cycles). Very little labelled data is available.\n\nColumns:\n  T24_R         total temperature at low-pressure compressor (LPC) outlet [degR]\n  T30_R         total temperature at high-pressure compressor (HPC) outlet [degR]\n  T50_R         total temperature at low-pressure turbine (LPT) outlet [degR]\n  P30_psia      total pressure at high-pressure compressor (HPC) outlet [psia]\n  Nf_rpm        physical fan speed [rev/min]\n  Nc_rpm        physical core speed [rev/min]\n  Ps30_psia     static pressure at high-pressure compressor (HPC) outlet [psia]\n  phi_pps_psi   ratio of fuel flow to Ps30 [pps/psi]\n\n10 rows from the training data (failure = 1 means the engine is near failure):\n       T24_R       T30_R       T50_R    P30_psia      Nf_rpm      Nc_rpm   Ps30_psia  phi_pps_psi     failure\n      642.74     1590.84     1408.30      553.63     2388.07     9062.92       47.52       521.59           0\n      642.90     1597.07     1422.22      552.09     2388.17     9057.76       47.75       520.24           0\n      642.83     1594.59     1414.52      552.93     2388.09     9093.85       47.67       521.22           0\n      643.65     1603.50     1433.95      551.13     2388.29     9055.52       48.09       520.48           1\n      643.26     1592.93     1412.85      552.02     2388.18     9054.82       47.86       520.66           0\n      643.40     1604.79     1430.98      552.23     2388.16     9149.24       48.13       520.42           1\n      643.34     1597.46     1429.09      551.43     2388.25     9047.75       48.10       519.32           1\n      643.43     1605.43     1430.21      551.22     2388.23     9078.00       48.15       519.89           1\n      642.46     1585.39     1402.07      554.26     2388.03     9067.52       47.31       522.20           0\n      643.83     1601.88     1428.94      551.48     2388.29     9051.09       48.06       519.30           1\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate near-failure states from normal operation.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 103
+  },
+  "response": "[\n  {\n    \"name\": \"Delta_Turbine_Compressor\",\n    \"formula\": \"T50_R - T30_R\",\n    \"reason\": \"Measures temperature drop across the turbine, which may decrease as engine efficiency drops near failure.\"\n  },\n  {\n    \"name\": \"Compressor_Pressure_Ratio\",\n    \"formula\": \"P30_psia / Ps30_psia\",\n    \"reason\": \"Indicates compressor health; abnormal ratios can signal degraded performance or leakage.\"\n  },\n  {\n    \"name\": \"Core_Speed_to_Fan_Speed_Ratio\",\n    \"formula\": \"Nc_rpm / Nf_rpm\",\n    \"reason\": \"Changes in the relationship between core and fan speed may indicate mechanical or aerodynamic issues.\"\n  },\n  {\n    \"name\": \"Fuel_Flow_Normalized\",\n    \"formula\": \"phi_pps_psi / Nc_rpm\",\n    \"reason\": \"High normalized fuel flow can indicate that the engine is requiring more fuel for the same core speed, signaling inefficiency.\"\n  },\n  {\n    \"name\": \"Compressor_Temp_Rise\",\n    \"formula\": \"T30_R - T24_R\",\n    \"reason\": \"Represents the temperature rise across the compressor, which may change as compressor efficiency drops near failure.\"\n  },\n  {\n    \"name\": \"Turbine_Expansion_Ratio\",\n    \"formula\": \"T50_R / T30_R\",\n    \"reason\": \"A lower-than-normal ratio could indicate turbine health issues or excessive heat retention.\"\n  },\n  {\n    \"name\": \"High_Temp_or_Low_Pressure_Indicator\",\n    \"formula\": \"(T30_R > 1600) * (P30_psia < 552)\",\n    \"reason\": \"Flags points where the compressor outlet temperature is high and pressure is low, which can be a failure signature.\"\n  },\n  {\n    \"name\": \"Max_Temp_Deviation\",\n    \"formula\": \"Max(Abs(T24_R - 643), Abs(T30_R - 1600), Abs(T50_R - 1430))\",\n    \"reason\": \"Measures deviation from typical observed temperatures, with large deviations possibly indicating abnormal operation.\"\n  }\n]",
+  "finish_reason": "stop",
+  "returned_model": "openai/gpt-4.1",
+  "provider": "OpenAI",
+  "usage": {
+    "prompt_tokens": 1000,
+    "completion_tokens": 460,
+    "total_tokens": 1460,
+    "cost": 0.00568,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00568,
+      "upstream_inference_prompt_cost": 0.002,
+      "upstream_inference_completions_cost": 0.00368
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795706329-L96aSfHzyl6LW89o5Z3Y",
+  "elapsed_s": 2.95,
+  "created_utc": "2026-11-26T15:18:52+00:00"
+}

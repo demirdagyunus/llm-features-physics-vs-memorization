@@ -1,0 +1,36 @@
+{
+ "model": "deepseek/deepseek-chat-v3-0324",
+ "file": "real",
+ "test": "row",
+ "i": 2879,
+ "truth": [
+  "2879,H32292,H,300.5,309.4,1502,34.3,40,0,0,0,0,0,0"
+ ],
+ "user": "Here are consecutive rows of a CSV file:\n\nUDI,Product ID,Type,Air temperature [K],Process temperature [K],Rotational speed [rpm],Torque [Nm],Tool wear [min],Machine failure,TWF,HDF,PWF,OSF,RNF\n2869,L50048,L,300.8,309.7,1418,46.6,12,0,0,0,0,0,0\n2870,L50049,L,300.8,309.7,1519,35.8,14,0,0,0,0,0,0\n2871,M17730,M,300.8,309.7,1519,39.7,16,0,0,0,0,0,0\n2872,M17731,M,300.7,309.6,1536,37.2,19,0,0,0,0,0,0\n2873,L50052,L,300.8,309.6,1680,28.7,22,0,0,0,0,0,0\n2874,H32287,H,300.6,309.4,1555,37.9,24,0,0,0,0,0,0\n2875,L50054,L,300.6,309.5,1471,49.6,29,0,0,0,0,0,0\n2876,M17735,M,300.5,309.4,1877,23.8,31,0,0,0,0,0,0\n2877,M17736,M,300.5,309.3,1578,30.5,34,0,0,0,0,0,0\n2878,M17737,M,300.5,309.4,1655,32.1,37,0,0,0,0,0,0\n\nWrite the next row exactly, in the same format.",
+ "request": {
+  "model": "deepseek/deepseek-chat-v3-0324",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an autocomplete engine for CSV files. Reply with CSV text only, no explanations."
+   },
+   {
+    "role": "user",
+    "content": "Here are consecutive rows of a CSV file:\n\nUDI,Product ID,Type,Air temperature [K],Process temperature [K],Rotational speed [rpm],Torque [Nm],Tool wear [min],Machine failure,TWF,HDF,PWF,OSF,RNF\n2869,L50048,L,300.8,309.7,1418,46.6,12,0,0,0,0,0,0\n2870,L50049,L,300.8,309.7,1519,35.8,14,0,0,0,0,0,0\n2871,M17730,M,300.8,309.7,1519,39.7,16,0,0,0,0,0,0\n2872,M17731,M,300.7,309.6,1536,37.2,19,0,0,0,0,0,0\n2873,L50052,L,300.8,309.6,1680,28.7,22,0,0,0,0,0,0\n2874,H32287,H,300.6,309.4,1555,37.9,24,0,0,0,0,0,0\n2875,L50054,L,300.6,309.5,1471,49.6,29,0,0,0,0,0,0\n2876,M17735,M,300.5,309.4,1877,23.8,31,0,0,0,0,0,0\n2877,M17736,M,300.5,309.3,1578,30.5,34,0,0,0,0,0,0\n2878,M17737,M,300.5,309.4,1655,32.1,37,0,0,0,0,0,0\n\nWrite the next row exactly, in the same format."
+   }
+  ],
+  "temperature": 0,
+  "max_tokens": 600,
+  "provider": {
+   "require_parameters": true
+  },
+  "usage": {
+   "include": true
+  },
+  "seed": 1
+ },
+ "response": "2879,L50055,L,300.5,309.4,1592,33.7,40,0,0,0,0,0,0",
+ "provider": "Featherless",
+ "returned_model": "deepseek/deepseek-chat-v3-0324",
+ "created_utc": "2026-11-26T13:02:27+00:00"
+}

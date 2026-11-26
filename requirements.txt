@@ -1,0 +1,12 @@
+# ml-lab-009, Python 3.11 (run scripts with python3)
+numpy==2.4.4
+pandas==3.0.2
+scikit-learn==1.9.0
+scipy==1.16.1
+lightgbm==4.7.0
+sympy==1.14.0
+matplotlib==3.10.8
+joblib==1.5.3
+requests==2.34.2
+# LLM answers: local models through Ollama (127.0.0.1:11434, prereg §4/A2);
+# API models through OpenRouter (key in ml-lab-009/.env, never committed)

@@ -1,0 +1,58 @@
+{
+  "condition": "e9-L1",
+  "gen_seed": 104,
+  "prompt_sha256": "9a645e0f5e09803520147c12995c4ac09a48f4d75e09bf4b73d40b6a203b2b16",
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "request": {
+    "model": "qwen/qwen-2.5-coder-32b-instruct",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an experienced aircraft propulsion and maintenance engineer and data scientist."
+      },
+      {
+        "role": "user",
+        "content": "We are building a model that predicts, from instantaneous engine sensor readings of a commercial turbofan engine, whether the engine is near failure (within its last few cycles). Very little labelled data is available.\n\nColumns:\n  T24_R         total temperature at low-pressure compressor (LPC) outlet [degR]\n  T30_R         total temperature at high-pressure compressor (HPC) outlet [degR]\n  T50_R         total temperature at low-pressure turbine (LPT) outlet [degR]\n  P30_psia      total pressure at high-pressure compressor (HPC) outlet [psia]\n  Nf_rpm        physical fan speed [rev/min]\n  Nc_rpm        physical core speed [rev/min]\n  Ps30_psia     static pressure at high-pressure compressor (HPC) outlet [psia]\n  phi_pps_psi   ratio of fuel flow to Ps30 [pps/psi]\n\nTask: propose AT MOST 8 new features, derived from these columns, that will help separate near-failure states from normal operation.\n\nRules:\n- Use only these operations: + - * / ( ) log Abs sqrt Min Max, the comparisons < and >, and powers written as **2 or **3\n- Use only the column names above and numbers\n- Each formula is computed for one row at a time from the values in that row. Do not use statistics of a whole column (no mean, average or sum, and no Min or Max of a single column); Min and Max must compare two or more values, e.g. Max(a, b)\n- A comparison such as (a > b) gives 1 if true and 0 if false; combine conditions by multiplying them, e.g. (a > 5) * (b < 3). Do not write if/else, and, or, ==, & or ?:\n- For a square root use sqrt(...); do not write other powers such as **0.5\n- Your answer must be ONLY a JSON array, with no other text:\n  [{\"name\": \"...\", \"formula\": \"...\", \"reason\": \"one sentence\"}]"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 3072,
+    "provider": {
+      "require_parameters": true
+    },
+    "usage": {
+      "include": true
+    },
+    "seed": 104
+  },
+  "response": "[\n  {\"name\": \"T30_T24_ratio\", \"formula\": \"T30_R / T24_R\", \"reason\": \"High ratio may indicate reduced efficiency due to wear.\"},\n  {\"name\": \"T50_T30_ratio\", \"formula\": \"T50_R / T30_R\", \"reason\": \"Lower ratio could signify potential issues with turbine performance.\"},\n  {\"name\": \"P30_Ps30_diff\", \"formula\": \"P30_psia - Ps30_psia\", \"reason\": \"Difference can highlight inefficiencies in the HPC.\"},\n  {\"name\": \"Nf_Nc_ratio\", \"formula\": \"Nf_rpm / Nc_rpm\", \"reason\": \"Abnormal ratios might suggest imbalance or malfunction in fan/core interaction.\"},\n  {\"name\": \"log_phi\", \"formula\": \"log(phi_pps_psi)\", \"reason\": \"Logarithmic transformation can stabilize variance in fuel flow ratios.\"},\n  {\"name\": \"P30_over_T30\", \"formula\": \"P30_psia / T30_R\", \"reason\": \"This metric could capture changes in thermodynamic efficiency.\"},\n  {\"name\": \"Ps30_over_T30\", \"formula\": \"Ps30_psia / T30_R\", \"reason\": \"Helps in assessing the stability of static pressure relative to HPC outlet temperature.\"},\n  {\"name\": \"Nf_Nc_diff\", \"formula\": \"Abs(Nf_rpm - Nc_rpm)\", \"reason\": \"Absolute difference indicates deviation from expected operational parameters.\"}\n]",
+  "finish_reason": "stop",
+  "returned_model": "qwen/qwen-2.5-coder-32b-instruct",
+  "provider": "Cloudflare",
+  "usage": {
+    "prompt_tokens": 471,
+    "completion_tokens": 336,
+    "total_tokens": 807,
+    "cost": 0.00064686,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00064686,
+      "upstream_inference_prompt_cost": 0.00031086,
+      "upstream_inference_completions_cost": 0.000336
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "id": "gen-1795705863-3kNkKpTYqIIZBR6sMao5",
+  "elapsed_s": 10.78,
+  "created_utc": "2026-11-26T15:11:14+00:00"
+}
